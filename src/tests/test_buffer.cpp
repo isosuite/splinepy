@@ -251,6 +251,19 @@ TEST(MemoryArenaHygieneTest, MovedFromArenaStaysUsable) {
   EXPECT_EQ(target.AllocateSpan<int>(4, 2)[3], 2);
 }
 
+TEST(SpanHygieneTest, ContiguousAccessAndSubspan) {
+  std::vector<int> vec{10, 20, 30, 40, 50};
+  Span<int> sp(vec);
+  EXPECT_EQ(sp.size(), 5u);
+  EXPECT_FALSE(sp.empty());
+  EXPECT_EQ(sp[0], 10);
+  EXPECT_EQ(sp[4], 50);
+  const auto sub = sp.subspan(1, 3);
+  EXPECT_EQ(sub.size(), 3u);
+  EXPECT_EQ(sub[0], 20);
+  EXPECT_EQ(sub[2], 40);
+}
+
 TEST(SpanHygieneTest, OnlyLvalueContainers) {
   static_assert(
       std::is_constructible_v<Span<const double>, std::vector<double>&>);
@@ -287,9 +300,12 @@ TEST(DynamicBufferTest, FinishShrinksLargeSlack) {
   splinepy::core::DynamicBuffer<double> builder(100);
   builder.push_back(1.0);
   builder.push_back(2.0);
+  const double* before = builder.data();
   auto finished = std::move(builder).Finish();
   ASSERT_EQ(finished.size(), 2u);
   EXPECT_EQ(finished[1], 2.0);
+  // the two values moved out of the block reserved for 100
+  EXPECT_NE(finished.data(), before);
 }
 
 TEST(DynamicBufferTest, MovesNonTrivialElements) {
