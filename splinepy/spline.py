@@ -64,7 +64,12 @@ class RequiredProperties(_SplinepyBase):
         # extract pure `type`
         s_type = spline if isinstance(spline, type) else type(spline)
 
-        # __getitem__ checks if it is supported
+        # a subclass requires what its spline type does
+        for base in s_type.__mro__:
+            if base.__qualname__ in cls.__required_spline_properties:
+                return cls.__getitem__(base.__qualname__)
+
+        # __getitem__ raises, as it is not supported
         return cls.__getitem__(s_type.__qualname__)
 
     @classmethod
@@ -236,7 +241,6 @@ def _run_proximity(
     queries,
     tolerance,
     max_iterations,
-    tight_search_bounds,
     nthreads,
     return_verbose,
     out=None,
@@ -275,7 +279,6 @@ def _run_proximity(
         queries=queries,
         tolerance=tolerance,
         max_iterations=_default_if_none(max_iterations, -1),
-        aggressive_search_bounds=bool(tight_search_bounds),
         nthreads=_default_if_none(nthreads, _settings.NTHREADS),
         out=outputs,
     )
@@ -308,7 +311,6 @@ class _PreparedProximity:
         queries,
         tolerance=None,
         max_iterations=-1,
-        tight_search_bounds=False,
         nthreads=None,
         return_verbose=False,
         out=None,
@@ -319,11 +321,14 @@ class _PreparedProximity:
             queries,
             tolerance,
             max_iterations,
-            tight_search_bounds,
             nthreads,
             return_verbose,
             out,
         )
+
+
+def _from_properties(cls, properties):
+    return cls(**properties)
 
 
 class Spline(_core.SplineCore, _SplinepyBase):
@@ -352,8 +357,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
 
     Parameters
     -----------
-    spline: Spline
-        Initialize from another spline, sharing its current geometry arrays.
     degrees: (para_dim,) array-like
         Keyword only parameter.
     knot_vectors: (para_dim, n) list of array-like
@@ -385,25 +388,35 @@ class Spline(_core.SplineCore, _SplinepyBase):
 
     __show_option__ = _visualize.SplineShowOption
 
-    def __init__(self, spline=None, **kwargs):
+    def __init__(self, **kwargs):
         super().__init__()
         self._multi_index = None
 
-        # spline based init - shares the other spline's current arrays
-        if spline is not None:
-            self._assign(
-                spline._degrees,
-                spline._knot_vectors,
-                spline._control_points,
-                spline._weights,
-                validate=False,
-                trusted=spline._layout_validated,
-            )
-            return None
-
-        # property based init. all at once, so validation happens only once
+        # all at once, so validation happens only once
         if any(v is not None for v in kwargs.values()):
             self._set_properties(**kwargs)
+
+    @classmethod
+    def _retyped(cls, spline):
+        """A cls that takes over the arrays of a spline the core returned."""
+        new = cls()
+        new._assign(
+            spline._degrees,
+            spline._knot_vectors,
+            spline._control_points,
+            spline._weights,
+            validate=False,
+            trusted=spline._layout_validated,
+        )
+        return new
+
+    def __reduce__(self):
+        properties = self._properties()
+        if "knot_vectors" in properties:
+            properties["knot_vectors"] = [
+                _np.array(kv) for kv in properties["knot_vectors"]
+            ]
+        return _from_properties, (type(self), properties)
 
     @staticmethod
     def _normalize_property(key, value):
@@ -469,8 +482,7 @@ class Spline(_core.SplineCore, _SplinepyBase):
 
     def _set_property(self, key, value):
         if value is None:
-            self.clear()
-            return
+            raise ValueError(f"{key} cannot be None; clear() empties a spline.")
         properties = self._properties()
         if value is properties.get(key):
             return
@@ -1057,7 +1069,7 @@ class Spline(_core.SplineCore, _SplinepyBase):
 
         Returns
         --------
-        results: (n, para_dim, dim) np.ndarray
+        results: (n, dim, para_dim) np.ndarray
         """
         return _core.jacobian(
             self,
@@ -1210,7 +1222,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         initial_guess_sample_resolutions=None,
         tolerance=None,
         max_iterations=-1,
-        tight_search_bounds=False,
         nthreads=None,
         return_verbose=False,
         out=None,
@@ -1234,9 +1245,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
           and 1e-14.
         max_iterations: int
           Default is (para_dim * 20)
-        tight_search_bounds: bool
-          Default is False.
-          Set search bound to aabb of direct neighbors from the sample grid.
         nthreads: int
         return_verbose : bool
           If False, returns only parametric coords.
@@ -1276,7 +1284,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
             queries,
             tolerance,
             max_iterations,
-            tight_search_bounds,
             nthreads,
             return_verbose,
             out,
@@ -1399,7 +1406,7 @@ class Spline(_core.SplineCore, _SplinepyBase):
             _io.iges.export(fname, [self])
 
         elif ext == ".cats":
-            _io.cats.export(fname.replace(".cats", ".xml"), [self])
+            _io.cats.export(fname[: -len(ext)] + ".xml", [self])
 
         elif ext == ".xml":
             _io.gismo.export(fname, [self])

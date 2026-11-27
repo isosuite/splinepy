@@ -260,7 +260,11 @@ SplineData Elevate(const SplineView& spline,
                    const Options& options) {
   int32_t total = 0;
   for (const int32_t amount : amounts) {
-    total += std::max(amount, 0);
+    if (amount < 0) {
+      throw SplinepyException("Elevation amounts cannot be negative.",
+                              Status::kInvalidArgument);
+    }
+    total += amount;
   }
   Buffer<AxisMap> maps(total);
   Buffer<AxisStep> steps(total);
@@ -324,17 +328,22 @@ SplineData ReduceDegree(const SplineView& spline,
     throw SplinepyException("ReduceDegree: axis out of range [0, para_dim).",
                             Status::kOutOfBounds);
   }
-  if (amount <= 0) {
+  if (amount == 0) {
     return SplineData::FromView(spline);
   }
   {
-    if (spline.degrees[axis] - amount < 0) {
+    if (amount < 0 || spline.degrees[axis] - amount < 0) {
       throw SplinepyException(
           "ReduceDegree: resulting degree cannot be negative.",
           Status::kInvalidArgument);
     }
   }
 
+  if (spline.HasKnotVectors()
+      && !IsClamped(spline.knot_vectors[axis], spline.degrees[axis])) {
+    throw SplinepyException("Degree reduction needs clamped knots.",
+                            Status::kInvalidArgument);
+  }
   const double tol = (options.tolerance > 0.0) ? options.tolerance : 1e-8;
   auto result = ChangeDegree(
       spline,

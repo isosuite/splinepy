@@ -339,3 +339,52 @@ def test_field_assembly_scales_nonuniform_elements():
     )
     np.testing.assert_allclose(combined_matrix, matrix)
     np.testing.assert_allclose(combined_rhs, rhs)
+
+
+def test_default_quadrature_integrates_the_mass_matrix():
+    curve = splinepy.BSpline(
+        [4], [[0] * 5 + [1] * 5], np.linspace(0, 1, 5).reshape(-1, 1)
+    )
+    trafo = splinepy.helpme.integrate.Transformation(curve, curve.copy())
+    basis = curve.basis(trafo._quad_positions)
+    mass = np.einsum("qi,qj,q->ij", basis, basis, trafo._quad_weights)
+    assert np.linalg.matrix_rank(mass) == 5
+    np.testing.assert_allclose(mass.sum(), 1.0)
+
+
+def test_field_integrator_on_curves_and_coarser_fields():
+    integrator_type = splinepy.helpme.integrate.FieldIntegrator
+    curve = splinepy.BSpline(
+        [2], [[0, 0, 0, 0.5, 1, 1, 1]], np.linspace(0, 1, 4).reshape(-1, 1)
+    )
+    integrator = integrator_type(curve)
+    np.testing.assert_array_equal(integrator.get_boundary_dofs(), [0, 3])
+    np.testing.assert_allclose(
+        integrator.L2_projection(lambda x: x[:, :1]), curve.cps.ravel(), atol=1e-12
+    )
+    # elements end at the knots of the geometry and of the field
+    geometry = splinepy.BSpline(
+        [1, 1],
+        [[0, 0, 0.5, 1, 1], [0, 0, 1, 1]],
+        [[0, 0], [1, 0], [1.5, 0], [0, 1], [1, 1], [1.5, 1]],
+    )
+    field = splinepy.BSpline([1, 1], [[0, 0, 1, 1]] * 2, np.zeros((4, 1)))
+    integrator = integrator_type(geometry, field)
+    assert integrator._trafo._n_elems == 2
+    assert integrator.supports.max() == 3
+
+
+def test_field_assembly_keeps_rows_and_follows_a_refined_field():
+    field = splinepy.BSpline([1], [[0, 0, 1, 1]], np.zeros((2, 1)))
+    curve = splinepy.BSpline([1], [[0, 0, 1, 1]], [[0.0], [1.0]])
+    integrator = splinepy.helpme.integrate.FieldIntegrator(curve, field)
+    element_matrix = np.array([[1.0, 2.0], [3.0, 4.0]])
+    assembled = np.zeros((2, 2))
+    integrator.assemble_matrix(lambda **_: element_matrix.ravel(), assembled)
+    np.testing.assert_array_equal(assembled, element_matrix)
+
+    field.insert_knots(0, [0.5])
+    integrator.reset()
+    np.testing.assert_allclose(
+        integrator.L2_projection(lambda x: 2 * x[:, 0] + 1), [1, 2, 3], atol=1e-12
+    )

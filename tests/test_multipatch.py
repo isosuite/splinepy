@@ -814,3 +814,51 @@ def test_boundary_patch_ids_rejects_zero():
     mp = splinepy.Multipatch([p0, p1])
     with pytest.raises(ValueError, match="Boundary IDs start at 1"):
         mp.boundary_patch_ids(0)
+
+
+def test_boundaries_from_continuity_compares_tangent_planes():
+    """Coplanar faces are smooth, however their parameter lines cross the edge."""
+
+    def box(xy):
+        return splinepy.Bezier(
+            [1, 1, 1],
+            [
+                [*xy(u, v), w]
+                for w in (0.0, 1.0)
+                for v in (0.0, 1.0)
+                for u in (0.0, 1.0)
+            ],
+        )
+
+    sheared = box(lambda u, v: (u, v + 0.5 * (1 - u)))
+    straight = box(lambda u, v: (1 + u, v))
+    mp = splinepy.Multipatch([sheared, straight])
+    mp.boundaries_from_continuity()
+    # the faces of w = 0 and of w = 1 are planes, those of v are kinked
+    np.testing.assert_array_equal(
+        mp.interfaces, [[-1, 6, -2, -3, -4, -5], [1, -6, -7, -8, -4, -5]]
+    )
+
+
+def test_queries_follow_patches_that_replace_their_arrays():
+    patches = [
+        splinepy.Bezier([1, 1], [[x, 0], [x + 1, 0], [x, 1], [x + 1, 1]]).bspline
+        for x in (0.0, 1.0)
+    ]
+    multipatch = splinepy.Multipatch(patches)
+    np.testing.assert_allclose(multipatch.evaluate([[0.5, 0.5]])[0], [0.5, 0.5])
+    patches[0].control_points = patches[0].control_points + 10.0
+    np.testing.assert_allclose(multipatch.evaluate([[0.5, 0.5]])[0], [10.5, 10.5])
+    patches[0].insert_knots(0, [0.5])
+    patches[0].control_points[:] -= 10.0
+    np.testing.assert_allclose(multipatch.evaluate([[0.5, 0.5]])[0], [0.5, 0.5])
+
+
+def test_recomputed_interfaces_follow_moved_patches():
+    left = splinepy.Bezier([1, 1], [[0, 0], [1, 0], [0, 1], [1, 1]])
+    right = left.copy()
+    right.control_points[:, 0] += 1
+    multipatch = splinepy.Multipatch([left, right])
+    assert (multipatch.interfaces >= 0).sum() == 2
+    right.control_points = right.control_points + [5.0, 0.0]
+    assert (multipatch.determine_interfaces(recompute=True) >= 0).sum() == 0
