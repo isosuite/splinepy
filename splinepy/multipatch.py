@@ -15,7 +15,7 @@ from splinepy.helpme import visualize as _visualize
 from splinepy.helpme.extract import Extractor as _Extractor
 from splinepy.nurbs import NURBS as _NURBS
 from splinepy.rational_bezier import RationalBezier as _RationalBezier
-from splinepy.spline import Spline as _Spline
+from splinepy.spline import TensorSpline as _Spline
 from splinepy.spline import _default_if_none, _get_helper
 from splinepy.utils.data import MultipatchData as _MultipatchData
 
@@ -40,7 +40,7 @@ class _ImplicitZeroPatch:
         if patch is not None:
             return getattr(patch, name)
         if name in {
-            "name", "whatami", "dim", "para_dim", "is_rational", "has_knot_vectors",
+            "name", "dim", "para_dim", "is_rational", "has_knot_vectors",
             "degrees", "knot_vectors", "weights", "control_mesh_resolutions",
             "parametric_bounds",
         }:
@@ -276,20 +276,6 @@ class Multipatch(_SplinepyBase):
         name : str
         """
         return "Multipatch"
-
-    @property
-    def whatami(self):
-        """Short description of the object
-
-        Parameters
-        ----------
-        None
-
-        Returns
-        -------
-        description : str
-        """
-        return f"Multipatch with {len(self._patch_entries)} patches."
 
     @property
     def patches(self):
@@ -992,28 +978,8 @@ class Multipatch(_SplinepyBase):
         """
         return _get_helper(self, "_show_options", self.__show_option__)
 
-    def showable(self, **kwargs):
-        """Equivalent to
-
-        .. code-block:: python
-
-            splinepy.helpme.visualize.show(
-                spline, return_showable=True, **kwargs
-            )
-
-        Parameters
-        ----------
-        kwargs: kwargs
-          see splinepy.helpme.visualize.show
-
-        Returns
-        -------
-        spline_showable: dict
-        """
-        return _visualize.show(self, return_showable=True, **kwargs)
-
     def show(self, **kwargs):
-        """Show the multipatch with the selected backend.
+        """Show the multipatch.
 
         Parameters
         ----------
@@ -1022,8 +988,7 @@ class Multipatch(_SplinepyBase):
 
         Returns
         -------
-        viewer : Viewer, vedo.Plotter, dict or None
-            Visualization result for the selected backend.
+        viewer : Viewer
         """
         return _visualize.show(self, **kwargs)
 

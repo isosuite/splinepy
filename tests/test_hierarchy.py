@@ -543,17 +543,12 @@ def test_export_with_discontinuous_or_unclamped_knots(degree, knots, controls, q
 
 def test_hierarchy_show_uses_leaf_patches():
     hierarchy = _export_hierarchy(splinepy.THBSpline)
-    shown = hierarchy.show(backend="viewer", open=False, resolutions=3)
+    shown = hierarchy.show(open=False, resolutions=3)
     direct = splinepy.viewer.show(hierarchy, resolutions=3)
     shown_surface = shown.scene["layers"][0]["positions"]
     direct_surface = direct.scene["layers"][0]["positions"]
     assert len(shown_surface) == hierarchy.leaves.size * 9
     np.testing.assert_array_equal(shown_surface, direct_surface)
-
-    discrete = splinepy.show(
-        hierarchy, return_gustaf=True, resolutions=3, control_points=False
-    )
-    assert len(discrete["spline"].faces) == hierarchy.leaves.size * 4
 
 
 def test_volume_visualization_has_only_external_faces():
@@ -563,11 +558,11 @@ def test_volume_visualization_has_only_external_faces():
     hierarchy.refine([0], admissible=None)
     assert len(hierarchy.extract.multipatch().patches) == 15
 
-    shown = hierarchy.show(backend="viewer", open=False, resolutions=4)
+    shown = hierarchy.show(open=False, resolutions=4)
     vertices = np.asarray(shown.scene["layers"][0]["positions"])
     assert np.all(np.any(np.isclose(vertices, 0) | np.isclose(vertices, 1), axis=1))
     parametric = hierarchy.show(
-        backend="viewer", open=False, resolutions=4, parametric_space=True
+        open=False, resolutions=4, parametric_space=True
     )
     assert parametric.scene is not None
 
@@ -899,3 +894,69 @@ def test_hierarchy_copies_and_pickles():
             np.testing.assert_array_equal(other.evaluate(queries), expected)
             other.refine([1])
         np.testing.assert_array_equal(hierarchy.evaluate(queries), expected)
+
+
+@pytest.mark.parametrize("to_hierarchy", ["thb", "rationalthb", "hb"])
+def test_hierarchies_share_the_spline_interface(to_hierarchy, np_rng):
+    bspline = splinepy.helpme.create.box(2, 1).bspline
+    bspline.elevate_degrees([0, 1])
+    bspline.cps[:] += 0.1 * np_rng.random(bspline.cps.shape)
+    hierarchy = (
+        splinepy.HBSpline.from_bspline(bspline)
+        if to_hierarchy == "hb"
+        else getattr(bspline, to_hierarchy)
+    )
+    hierarchy.refine(elements=[0])
+    assert isinstance(hierarchy, splinepy.HierarchySpline)
+    assert isinstance(hierarchy, splinepy.Spline)
+    assert isinstance(bspline, splinepy.Spline)
+    assert not isinstance(hierarchy, splinepy.TensorSpline)
+    assert hierarchy.name == type(hierarchy).__name__
+
+    queries = np_rng.random((5, 2))
+    assert hierarchy.check.valid_queries(queries)
+    np.testing.assert_allclose(hierarchy.sample([4, 5]), bspline.sample([4, 5]))
+    np.testing.assert_allclose(
+        hierarchy.mapper(reference=hierarchy).gradient(queries),
+        bspline.mapper(reference=bspline).gradient(queries),
+        atol=1e-12,
+    )
+    # options and data stored on the hierarchy reach the viewer
+    hierarchy.spline_data["position"] = hierarchy
+    hierarchy.show_options["c"] = "red"
+    hierarchy.show_options["data"] = "position"
+    copied = hierarchy.copy()
+    assert copied.show_options["c"] == "red"
+    assert copied.spline_data["position"] is hierarchy
+    assert getattr(hierarchy.copy(saved_data=False), "_show_options", None) is None
+    surface = splinepy.viewer.show(copied).scene["layers"][0]
+    assert surface["kind"] == "mesh"
+    assert "scalars" in surface
+
+
+def test_spline_declares_the_queries_both_families_answer():
+    from inspect import getdoc, signature
+
+    queries = [
+        name
+        for name, member in vars(splinepy.Spline).items()
+        if getattr(member, "__code__", None) is not None
+        and "NotImplementedError" in member.__code__.co_names
+    ]
+    assert {"evaluate", "derivative", "basis", "support", "proximities"} <= set(
+        queries
+    )
+    for family in (splinepy.TensorSpline, splinepy.HierarchySpline):
+        assert "parametric_bounds" in vars(family)
+        for name in queries:
+            declared = list(signature(getattr(splinepy.Spline, name)).parameters)
+            answered = list(signature(vars(family)[name]).parameters)
+            assert answered[: len(declared)] == declared, (family, name)
+            assert getdoc(getattr(family, name))
+
+
+def test_hierarchy_check_offers_only_what_it_answers():
+    thb = splinepy.THBSpline([1], [[0, 0, 1, 1]], [[0], [1]])
+    assert thb.check.valid_queries([[0.5]])
+    assert not hasattr(thb.check, "clamped_knot_vectors")
+    assert splinepy.helpme.create.box(1, 1).bspline.check.clamped_knot_vectors()

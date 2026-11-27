@@ -752,7 +752,7 @@ def determinant_spline(spline):
     if spline.dim != spline.para_dim:
         raise ValueError(
             "Dimension of parameter space and physical space"
-            f"are not the same ({spline.whatami})!"
+            f"are not the same ({spline.name})!"
         )
 
     # checks if spline is rational and if weights differ
@@ -762,7 +762,7 @@ def determinant_spline(spline):
         spline.weights, spline.weights.ravel()[0]
     ):
         _log.warning(
-            f"Spline is rational ({spline.whatami}) with unequal weights!"
+            f"Spline is rational ({spline.name}) with unequal weights!"
             "Result is only an approximation."
         )
 
@@ -1395,7 +1395,7 @@ def converted(spline, target=None, *, nthreads=None):
 
     Parameters
     ----------
-    spline : Spline or HBSpline
+    spline : TensorSpline or HierarchySpline
         Geometry to convert.
     target : {"bspline", "nurbs", "bezier", "rationalbezier"}, optional
         Target representation.
@@ -1408,7 +1408,7 @@ def converted(spline, target=None, *, nthreads=None):
         Tensor spline or collection of Bezier elements.
     """
     from splinepy import NURBS, BSpline, Multipatch
-    from splinepy.hierarchy import HBSpline
+    from splinepy.hierarchy import HierarchySpline
 
     if target is None:
         target = "nurbs" if spline.is_rational else "bspline"
@@ -1417,7 +1417,7 @@ def converted(spline, target=None, *, nthreads=None):
     if spline.is_rational and target in ("bspline", "bezier"):
         raise ValueError("Cannot convert a rational spline to a polynomial family")
 
-    hierarchical = isinstance(spline, HBSpline)
+    hierarchical = isinstance(spline, HierarchySpline)
     if target in ("bezier", "rationalbezier"):
         patches = (
             spline.extract.beziers(nthreads=nthreads)

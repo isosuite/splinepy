@@ -22,10 +22,9 @@ as needed:
 
 | Extra | Adds |
 | --- | --- |
-| `splinepy[gustaf]` | The legacy Vedo backend and gustaf mesh conversion |
 | `splinepy[viewer]` | AnyWidget for interactive notebook output |
 | `splinepy[viewer-export]` | Playwright for headless screenshots; run `playwright install chromium` after installation |
-| `splinepy[all]` | All three extras |
+| `splinepy[all]` | Both extras |
 
 You can install it directly from the source:
 ```bash
@@ -82,7 +81,7 @@ nurbs.show()
 ### 2. Modifications
 All the splines can be modified. For example, by
 1. directly accessing properties,
-2. [elevating degrees](https://isosuite.github.io/splinepy/_generated/splinepy.spline.Spline.elevate_degrees.html#splinepy.spline.Spline.elevate_degrees),
+2. [elevating degrees](https://isosuite.github.io/splinepy/_generated/splinepy.spline.TensorSpline.elevate_degrees.html#splinepy.spline.TensorSpline.elevate_degrees),
 3. [inserting knots](https://isosuite.github.io/splinepy/_generated/splinepy.bspline.BSplineBase.insert_knots.html#splinepy.bspline.BSplineBase.insert_knots),
 4. [reducing degrees](https://isosuite.github.io/splinepy/_generated/splinepy.bspline.BSplineBase.reduce_degrees.html) and [removing knots](https://isosuite.github.io/splinepy/_generated/splinepy.bspline.BSplineBase.remove_knots.html) with a specified tolerance
 
@@ -139,7 +138,7 @@ p_basis0 = nurbs.basis(queries, nthreads=2)
 splinepy.settings.NTHREADS = 3
 p_basis1 = nurbs.basis(queries)
 ```
-We also implemented [point inversion](https://isosuite.github.io/splinepy/_generated/splinepy.spline.Spline.proximities.html#splinepy-spline-spline-proximities) for splines.
+We also implemented [point inversion](https://isosuite.github.io/splinepy/_generated/splinepy.spline.TensorSpline.proximities.html#splinepy-spline-tensorspline-proximities) for splines.
 ```python
 # see docs for options
 para_coordinates = nurbs.proximities(physical_coordinates)
@@ -202,8 +201,7 @@ swept = splinepy.helpme.create.swept(
 
 #### 4.2 Extract
 Sample a spline into meshes. A mesh is a plain dict of vertices and
-connectivity (see `splinepy.mesh`); `splinepy.mesh.to_gustaf()` converts it
-for gustaf.
+connectivity (see `splinepy.mesh`).
 ```python
 # extract meshes
 control_mesh = nurbs.extract.control_mesh()
@@ -245,9 +243,9 @@ splinepy.show(
 ![extract_spline](docs/source/_static/readme_extract_spline.png)
 
 #### 4.3 Free-form deformation
-Deform vertex arrays, mesh dicts or [gustaf](https://isosuite.github.io/gustaf) meshes with [free-form deformation](https://isosuite.github.io/splinepy/_generated/splinepy.helpme.ffd.FFD.html). The deformed mesh comes back in the type it was given.
+Deform vertex arrays or mesh dicts with [free-form deformation](https://isosuite.github.io/splinepy/_generated/splinepy.helpme.ffd.FFD.html). The deformed mesh comes back in the type it was given.
 ```python
-# sample a mesh, or bring one from gustaf (splinepy.mesh.from_gustaf)
+# sample a mesh
 mesh = splinepy.helpme.create.torus(2, 1).extract.faces([100, 100, 100])
 
 # initialize ffd and move control points

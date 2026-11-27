@@ -1,5 +1,5 @@
 """
-Abstract Spline
+The common spline interface and the tensor product spline.
 """
 
 import contextlib as _contextlib
@@ -13,159 +13,14 @@ from splinepy import settings as _settings
 from splinepy import splinepy_core as _core
 from splinepy import utils as _utils
 from splinepy._base import SplinepyBase as _SplinepyBase
+from splinepy.helpme import check as _check
 from splinepy.helpme import visualize as _visualize
-from splinepy.helpme.check import Checker as _Checker
 from splinepy.helpme.create import Creator as _Creator
 from splinepy.helpme.extract import Extractor as _Extractor
 from splinepy.helpme.integrate import Integrator as _Integrator
 from splinepy.knot_vector import KnotVector as _KnotVector
 from splinepy.utils.data import SplineData as _SplineData
 from splinepy.utils.data import cartesian_product as _cartesian_product
-
-
-class RequiredProperties(_SplinepyBase):
-    """
-    Helper class to hold required properties of each spline.
-    """
-
-    # name mangling to make direct access very annoying
-    __required_spline_properties = {
-        "Bezier": ("degrees", "control_points"),
-        "RationalBezier": ("degrees", "control_points", "weights"),
-        "BSpline": ("degrees", "knot_vectors", "control_points"),
-        "NURBS": ("degrees", "knot_vectors", "control_points", "weights"),
-    }
-
-    # union of all req props. nice for check support
-    __union_all = {rp for rps in __required_spline_properties.values() for rp in rps}
-
-    # intersection of all req props. nice for checking minimal support
-    __intersection_all = __union_all.intersection(
-        *[set(rps) for rps in __required_spline_properties.values()]
-    )
-
-    @classmethod
-    def __call__(cls, spline):
-        """
-        Given splinepy.Spline, returns required properties.
-        Wraps `__getitem__`.
-
-        Parameters
-        -----------
-        spline: Spline or type
-
-        Returns
-        --------
-        required_spline_properties: list
-        """
-        if isinstance(spline, str):
-            return cls.__getitem__(spline)
-
-        # extract pure `type`
-        s_type = spline if isinstance(spline, type) else type(spline)
-
-        # a subclass requires what its spline type does
-        for base in s_type.__mro__:
-            if base.__qualname__ in cls.__required_spline_properties:
-                return cls.__getitem__(base.__qualname__)
-
-        # __getitem__ raises, as it is not supported
-        return cls.__getitem__(s_type.__qualname__)
-
-    @classmethod
-    def __getitem__(cls, spline_type):
-        """
-        Given a name of spline type in str, returns required properties.
-        Checks if given spline type is supported.
-
-        Parameters
-        -----------
-        spline_type: str
-
-        Returns
-        --------
-        required_spline_properties: list
-        """
-        # do we support this spline type?
-        if spline_type not in cls.__required_spline_properties:
-            raise ValueError(
-                f"Sorry, we don't have support for ({spline_type})-types."
-                "Supported spline types are:"
-                f"{list(cls.__required_spline_properties.keys())}"
-            )
-
-        return cls.__required_spline_properties[spline_type]
-
-    @classmethod
-    def of(cls, spline):
-        """
-        Wrapper of __call__ and __getitem__ as classmethod.
-
-        Parameters
-        -----------
-        spline: Spline or str
-
-        Returns
-        --------
-        required_spline_properties: list
-
-        Examples
-        ---------
-        >>> myspline = NURBS(...)
-        >>> requirements = RequiredSplineProperties.of(myspline)
-        >>> requirements
-        ['degrees', 'knot_vectors', 'control_points', 'weights']
-        """
-        if isinstance(spline, str):
-            return cls.__getitem__(spline)
-        else:
-            return cls.__call__(spline)
-
-    @classmethod
-    def union(cls, *splines):
-        """
-        Checks union of required properties of given splines.
-        If nothing is given, returns union of all supported splines.
-
-        Parameters
-        ----------
-        *splines: Spline or str
-
-        Returns
-        -------
-        rp_union: list
-        """
-        if len(splines) == 0:
-            return cls.__union_all
-
-        rp_union = set()
-        for s in splines:
-            rp_union.update(cls.of(s))
-
-        return rp_union
-
-    @classmethod
-    def intersection(cls, *splines):
-        """
-        Checks intersection of required properties of given splines.
-        If nothing is given, returns intersection of all supported splines.
-
-        Parameters
-        ----------
-        *splines: Spline or str
-
-        Returns
-        -------
-        rp_intersection: list
-        """
-        if len(splines) == 0:
-            return cls.__intersection_all
-
-        rp_intersection = set(cls.of(splines[-1]))
-        for s in splines[:-1]:
-            rp_intersection.intersection_update(cls.of(s))
-
-        return rp_intersection
 
 
 def _default_if_none(arg, default):
@@ -212,6 +67,12 @@ def _get_helper(spl, attr_name, helper_class):
 
 
 _PROPERTY_KEYS = ("degrees", "knot_vectors", "control_points", "weights")
+_REQUIRED_PROPERTIES = {
+    "Bezier": ("degrees", "control_points"),
+    "RationalBezier": ("degrees", "control_points", "weights"),
+    "BSpline": ("degrees", "knot_vectors", "control_points"),
+    "NURBS": _PROPERTY_KEYS,
+}
 
 
 def _knot_vector_arrays(knot_vectors):
@@ -331,9 +192,9 @@ def _from_properties(cls, properties):
     return cls(**properties)
 
 
-class Spline(_core.SplineCore, _SplinepyBase):
+class Spline(_SplinepyBase):
     r"""
-    Spline base class.
+    Common interface of all splines.
 
     Generally, all types of splines can be seen as mappings from a
     :math:`N_{param}`-dimensional parametric domain
@@ -347,11 +208,408 @@ class Spline(_core.SplineCore, _SplinepyBase):
     :code:`splinepy` generally supports different combinations of embeddings,
     that is different combinations of dimensionalities :math:`N_{param}` and
     :math:`N_{phys}`, with up to 8 parametric dimensions.
-    The supported spline types differ in the way how the spline function
-    :math:`M` is defined. For an overview of the mathematical theories for the
-    different types of supported splines, we refer to the documentation of the
-    classes :class:`.BSplineBase` and :class:`.BezierBase` for a more in-depth
-    discussion of the theory on B-Spline/Bezier families, as well as to their
+    Tensor product splines derive from :class:`.TensorSpline`, hierarchical
+    splines from :class:`.HierarchySpline`. Both answer the queries declared
+    here with the same arguments.
+    """
+
+    __slots__ = ()
+
+    __show_option__ = _visualize.SplineShowOption
+    _checker = _check.Checker
+
+    @property
+    def name(self):
+        """
+        Name of the spline type.
+
+        Parameters
+        -----------
+        None
+
+        Returns
+        -------
+        name: str
+        """
+        return type(self).__name__
+
+    @property
+    def check(self):
+        """Returns spline checker. Can directly perform type and value checks
+        at `splinepy/helpme/check.py`.
+
+        Examples
+        ---------
+        >>> spline.check.valid_queries(queries)
+
+        Parameters
+        -----------
+        None
+
+        Returns
+        --------
+        checker: Checker
+        """
+        return self._checker(self)
+
+    @property
+    def create(self):
+        """Returns spline creator Can be used to create new splines using
+        geometric relations.
+
+        Examples
+        --------
+        >>> prism = spline.create.extrude(axis=[1, 4, 1])
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        creator: spline.Creator
+        """
+        return _Creator(self)
+
+    @property
+    def show_options(self):
+        """
+        Show option manager for splines.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        show_options: SplineShowOption
+        """
+        return _get_helper(self, "_show_options", self.__show_option__)
+
+    @property
+    def spline_data(self):
+        """
+        Spline data helper for splines.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline_data: SplineData
+        """
+        return _get_helper(self, "_spline_data", _SplineData)
+
+    @property
+    def control_point_bounds(self):
+        """
+        Returns bounds of control points.
+
+        Parameters
+        -----------
+        None
+
+        Returns
+        --------
+        control_point_bounds: (2, dim) np.ndarray
+        """
+        cps = self.control_points
+
+        return _np.vstack((cps.min(axis=0), cps.max(axis=0)))
+
+    def mapper(self, reference):
+        """Retrieve a mapper that can be used to get physical derivatives such
+        as a gradient or hessian in physical space
+
+        Parameters
+        ----------
+        reference : spline
+          Spline that represents the geometry of the field
+
+        Returns
+        -------
+        mapper : Mapper
+          Mapper to calculate physical gradients and hessians
+        """
+        return _helpme.mapper.Mapper(self, reference=reference)
+
+    def _copy_saved_data(self, new):
+        """Copies show_options and shallow copies spline_data, where they exist."""
+        if getattr(self, "_show_options", None) is not None:
+            self.show_options.copy_valid_options(new.show_options)
+        if getattr(self, "_spline_data", None) is not None:
+            new.spline_data._saved = self.spline_data._saved.copy()
+
+    @property
+    def parametric_bounds(self):
+        """
+        Returns bounds of parametric space.
+
+        Parameters
+        -----------
+        None
+
+        Returns
+        --------
+        parametric_bounds: (2, para_dim) np.ndarray
+          Lower and upper bounds.
+        """
+        raise NotImplementedError
+
+    def evaluate(self, queries, nthreads=None, out=None):
+        """
+        Evaluates spline.
+
+        Parameters
+        -----------
+        queries: (n, para_dim) array-like
+        nthreads: int
+        out: optional
+          Preallocated, C-contiguous result array (a float64 array of the shape of
+          the result), filled in place and returned, like numpy's ``out``.
+          A fresh array is created if it is not given.
+
+        Returns
+        --------
+        results: (n, dim) np.ndarray
+        """
+        raise NotImplementedError
+
+    def derivative(self, queries, orders, nthreads=None, out=None):
+        """
+        Evaluates derivatives of spline.
+
+        Parameters
+        -----------
+        queries: (n, para_dim) array-like
+        orders: (para_dim,) or (m, para_dim) array-like
+        nthreads: int
+        out: optional
+          Preallocated result array, see :meth:`evaluate`.
+
+        Returns
+        --------
+        results: (n, m, dim) np.ndarray
+          Iff m == 1, it will have (n, dim) shape.
+        """
+        raise NotImplementedError
+
+    def jacobian(self, queries, nthreads=None, out=None):
+        """
+        Evaluates jacobians on spline.
+
+        Parameters
+        -----------
+        queries: (n, para_dim) array-like
+        nthreads: int
+        out: optional
+          Preallocated result array, see :meth:`evaluate`.
+
+        Returns
+        --------
+        results: (n, dim, para_dim) np.ndarray
+        """
+        raise NotImplementedError
+
+    def basis(self, queries, nthreads=None, out=None):
+        """
+        Returns basis function values on the supports of given queries.
+
+        A tensor product spline has ``prod(degrees + 1)`` supports at every
+        query. On a hierarchy the count varies, so rows are padded to the
+        largest support of the batch, with value zero and support id -1.
+
+        Parameters
+        -----------
+        queries: (n, para_dim) array-like
+        nthreads: int
+        out: optional
+          Preallocated result array, see :meth:`evaluate`.
+
+        Returns
+        --------
+        basis: (n, n_support) np.ndarray
+        """
+        raise NotImplementedError
+
+    def support(self, queries, nthreads=None, out=None):
+        """
+        Returns basis support ids of given queries. See :meth:`basis` for
+        the number of supports.
+
+        Parameters
+        -----------
+        queries: (n, para_dim) array-like
+        nthreads: int
+        out: optional
+          Preallocated int32 result array, see :meth:`evaluate`.
+
+        Returns
+        --------
+        support: (n, n_support) np.ndarray
+        """
+        raise NotImplementedError
+
+    def basis_and_support(self, queries, nthreads=None, out=None):
+        """
+        Returns basis function values and their support ids of given queries.
+        Same as calling `basis` and `support` at the same time.
+
+        Parameters
+        -----------
+        queries: (n, para_dim) array-like
+        nthreads: int
+        out: optional
+          Preallocated, C-contiguous tuple of two result arrays (float64 basis
+          and int32 support), filled in place and returned like numpy's ``out``.
+
+        Returns
+        --------
+        basis: (n, n_support) np.ndarray
+        support: (n, n_support) np.ndarray
+        """
+        raise NotImplementedError
+
+    def basis_derivative(self, queries, orders, nthreads=None, out=None):
+        """
+        Returns derivative of basis functions evaluated on the supports
+        of given queries. See :meth:`basis` for the number of supports.
+
+        Parameters
+        ----------
+        queries: (n, para_dim) array-like
+        orders: (para_dim,) or (m, para_dim) array-like
+        nthreads: int
+        out: optional
+          Preallocated result array, see :meth:`evaluate`.
+
+        Returns
+        --------
+        basis_derivatives: (n, m, n_support) np.ndarray
+          Iff m == 1, it will have (n, n_support) shape.
+        """
+        raise NotImplementedError
+
+    def basis_derivative_and_support(self, queries, orders, nthreads=None, out=None):
+        """
+        Returns derivative of basis functions and their support ids of given
+        queries. Same as calling `basis_derivative` and `support` at the same
+        time.
+
+        Parameters
+        ----------
+        queries: (n, para_dim) array-like
+        orders: (para_dim,) or (m, para_dim) array-like
+        nthreads: int
+        out: optional
+          Tuple of two preallocated result arrays, see
+          :meth:`basis_and_support`.
+
+        Returns
+        --------
+        basis_derivatives: (n, m, n_support) np.ndarray
+          Iff m == 1, it will have (n, n_support) shape.
+        supports: (n, n_support) np.ndarray
+        """
+        raise NotImplementedError
+
+    def proximities(
+        self,
+        queries,
+        initial_guess_sample_resolutions=None,
+        tolerance=None,
+        max_iterations=-1,
+        nthreads=None,
+        return_verbose=False,
+    ):
+        """
+        Given physical coordinate, finds a parametric coordinate that maps to
+        the nearest physical coordinate. Also known as "point inversion".
+
+        Parameters
+        -----------
+        queries: (n, dim) array-like
+        initial_guess_sample_resolutions: (para_dim) array-like
+          Samples per parametric axis the initial guesses are taken from.
+        tolerance: float
+          Convergence tolerance.
+        max_iterations: int
+          -1 takes the default of the search.
+        nthreads: int
+        return_verbose : bool
+          If False, returns only parametric coords.
+
+        Returns
+        --------
+        para_coord: (n, para_dim) np.ndarray
+          Parametric coordinates
+        phys_coord: (n, dim) np.ndarray
+          (only if return_verbose) respective physical coordinates
+        phys_diff: (n, dim) np.ndarray
+          (only if return_verbose) respective cartesian difference to query
+        distance: (n, 1) np.ndarray
+          (only if return_verbose) respective 2-norm of difference
+        convergence_norm: (n, 1) np.ndarrray
+          (only if return_verbose) Newton residual
+        first_derivatives: (n, para_dim, dim) np.ndarray
+          (only if return_verbose) Convergence information
+        second_derivatives: (n, para_dim, para_dim, dim) np.ndarray
+          (only if return_verbose) Convergence information
+        """
+        raise NotImplementedError
+
+    def sample(self, resolutions, nthreads=None, out=None):
+        """
+        Uniformly sample along each parametric dimensions from spline.
+
+        Parameters
+        -----------
+        resolutions: (n,) array-like
+        nthreads: int
+        out: optional
+          Preallocated, C-contiguous result array (a float64 array of the shape of
+          the result), filled in place and returned, like numpy's ``out``.
+          A fresh array is created if it is not given.
+
+        Returns
+        --------
+        results: (math.product(resolutions), dim) np.ndarray
+        """
+        resolutions = _utils.data._enforce_len(resolutions, self.para_dim)
+        lows, highs = self.parametric_bounds
+        queries = _cartesian_product(
+            [
+                _np.linspace(low, high, n)
+                for low, high, n in zip(lows, highs, resolutions, strict=True)
+            ]
+        )
+        return self.evaluate(queries, nthreads=nthreads, out=out)
+
+    def show(self, **kwargs):
+        """Equivalent to
+
+        .. code-block:: python
+
+            splinepy.helpme.visualize.show(spline, **kwargs)
+
+        Parameters
+        ----------
+        kwargs: kwargs
+          see splinepy.helpme.visualize.show
+
+        Returns
+        -------
+        viewer: splinepy.viewer.Viewer
+        """
+        return _visualize.show(self, **kwargs)
+
+
+class TensorSpline(_core.SplineCore, Spline):
+    r"""
+    Tensor product spline, the base of the Bezier and B-Spline families.
+
+    For the theory, see :class:`.BSplineBase` and :class:`.BezierBase`, and their
     children :class:`.BSpline`, :class:`.NURBS`, :class:`.Bezier`, and
     :class:`.RationalBezier` for usage examples.
 
@@ -386,7 +644,7 @@ class Spline(_core.SplineCore, _SplinepyBase):
         "__weakref__",
     )
 
-    __show_option__ = _visualize.SplineShowOption
+    _checker = _check.TensorChecker
 
     def __init__(self, **kwargs):
         super().__init__()
@@ -446,7 +704,7 @@ class Spline(_core.SplineCore, _SplinepyBase):
                     f"len({first}) ({len(properties[first])}) should "
                     f"match len({second_name}) ({len(properties[second])})."
                 )
-        return all(key in properties for key in self.required_properties)
+        return all(key in properties for key in self._required_properties())
 
     def _commit(self, properties):
         """Validate (once complete) and store properties in the native slots."""
@@ -489,52 +747,24 @@ class Spline(_core.SplineCore, _SplinepyBase):
         properties[key] = self._normalize_property(key, value)
         self._commit(properties)
 
-    @property
-    def required_properties(self):
-        """
-        Returns required property of current spline.
+    @classmethod
+    def _type_name(cls):
+        """Name of the spline type this class is or derives from, if any."""
+        for base in cls.__mro__:
+            if base.__name__ in _REQUIRED_PROPERTIES:
+                return base.__name__
+        return None
 
-        Parameters
-        -----------
-        None
-
-        Returns
-        --------
-        requied_properties: dict
-        """
-        try:
-            return RequiredProperties.of(self)
-        except ValueError:
-            # Spline
-            self._logd(
-                f"`required_properties` of {type(self)} is undefined."
-                "Returning maximal set of properties."
-            )
-            return RequiredProperties.union()
-
-    @property
-    def whatami(self):
-        """
-        Answers a deep philosophical question of "what am i?"
-
-        Parameters
-        -----------
-        None
-
-        Returns
-        --------
-        whatami: str
-        """
-        if self.has_knot_vectors:
-            return "NURBS" if self.is_rational else "BSpline"
-        return "RationalBezier" if self.is_rational else "Bezier"
+    @classmethod
+    def _required_properties(cls):
+        """Properties the type needs; a plain `TensorSpline` may hold all of them."""
+        return _REQUIRED_PROPERTIES[cls._type_name() or "NURBS"]
 
     @property
     def name(self):
         """
-        Name of the spline provided by cpp side as a str.
-        Should be same as type(spline).__qualname__ if you are using
-        a specified spline, i.e., not `Spline`.
+        Name of the spline type: "Bezier", "RationalBezier", "BSpline" or
+        "NURBS". A plain `TensorSpline` is named after the properties it holds.
 
         Parameters
         -----------
@@ -544,7 +774,12 @@ class Spline(_core.SplineCore, _SplinepyBase):
         -------
         name: str
         """
-        return self.whatami
+        name = self._type_name()
+        if name is not None:
+            return name
+        if self.has_knot_vectors:
+            return "NURBS" if self.is_rational else "BSpline"
+        return "RationalBezier" if self.is_rational else "Bezier"
 
     @property
     def extract(self):
@@ -564,25 +799,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         extractor: Extractor
         """
         return _Extractor(self)
-
-    @property
-    def check(self):
-        """Returns spline checker. Can directly perform type and value checks
-        at `splinepy/helpme/check.py`.
-
-        Examples
-        ---------
-        >>> spline.check.valid_queries(queries)
-
-        Parameters
-        -----------
-        None
-
-        Returns
-        --------
-        checker: Checker
-        """
-        return _Checker(self)
 
     @property
     def integrate(self):
@@ -605,55 +821,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         integrator: Integrator
         """
         return _Integrator(self)
-
-    @property
-    def create(self):
-        """Returns spline creator Can be used to create new splines using
-        geometric relations.
-
-        Examples
-        --------
-        >>> prism = spline.create.extrude(axis=[1, 4, 1])
-
-        Parameters
-        ----------
-        None
-
-        Returns
-        -------
-        creator: spline.Creator
-        """
-        return _Creator(self)
-
-    @property
-    def show_options(self):
-        """
-        Show option manager for splines.
-
-        Parameters
-        ----------
-        None
-
-        Returns
-        -------
-        show_options: SplineShowOption
-        """
-        return _get_helper(self, "_show_options", self.__show_option__)
-
-    @property
-    def spline_data(self):
-        """
-        Spline data helper for splines.
-
-        Parameters
-        ----------
-        None
-
-        Returns
-        -------
-        spline_data: SplineData
-        """
-        return _get_helper(self, "_spline_data", _SplineData)
 
     def clear(self):
         """
@@ -750,7 +917,7 @@ class Spline(_core.SplineCore, _SplinepyBase):
         knot_vectors: list of numpy.ndarray
         """
         if not self.has_knot_vectors:
-            raise ValueError(f"{self.whatami} has no knot vectors.")
+            raise ValueError(f"{self.name} has no knot vectors.")
         knot_vectors = [_np.array(kv) for kv in self._knot_vectors]
         yield knot_vectors
         self.knot_vectors = knot_vectors
@@ -794,17 +961,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
 
     @property
     def parametric_bounds(self):
-        """
-        Returns bounds of parametric_space.
-
-        Parameters
-        -----------
-        None
-
-        Returns
-        --------
-        parametric_bounds: (2, para_dim) np.ndarray
-        """
         return _core.parametric_bounds(self)
 
     @property
@@ -838,23 +994,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         self._set_property("control_points", control_points)
 
     @property
-    def control_point_bounds(self):
-        """
-        Returns bounds of control points.
-
-        Parameters
-        -----------
-        None
-
-        Returns
-        --------
-        control_point_bounds: (2, dim) np.ndarray
-        """
-        cps = self.control_points
-
-        return _np.vstack((cps.min(axis=0), cps.max(axis=0)))
-
-    @property
     def control_mesh_resolutions(self):
         """
         Returns control mesh resolutions.
@@ -868,22 +1007,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         control_mesh_resolutions: (para_dim) np.ndarray
         """
         return _core.control_mesh_resolutions(self)
-
-    def mapper(self, reference):
-        """Retrieve a mapper that can be used to get physical derivatives such
-        as a gradient or hessian in physical space
-
-        Parameters
-        ----------
-        reference : spline
-          Spline that represents the geometry of the field
-
-        Returns
-        -------
-        mapper : Mapper
-          Mapper to calculate physical gradients and hessians
-        """
-        return _helpme.mapper.Mapper(self, reference=reference)
 
     def greville_abscissae(self, duplicate_tolerance=None):
         """
@@ -976,22 +1099,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         return _core.validate(self)
 
     def evaluate(self, queries, nthreads=None, out=None):
-        """
-        Evaluates spline.
-
-        Parameters
-        -----------
-        queries: (n, para_dim) array-like
-        n_threads: int
-        out: optional
-          Preallocated, C-contiguous result array (a float64 array of the shape of
-          the result), filled in place and returned, like numpy's ``out``.
-          A fresh array is created if it is not given.
-
-        Returns
-        --------
-        results: (n, dim) np.ndarray
-        """
         return _core.evaluate(
             self,
             queries,
@@ -1027,24 +1134,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         )
 
     def derivative(self, queries, orders, nthreads=None, out=None):
-        """
-        Evaluates derivatives of spline.
-
-        Parameters
-        -----------
-        queries: (n, para_dim) array-like
-        orders: (para_dim,) or (m, para_dim) array-like
-        nthreads: int
-        out: optional
-          Preallocated, C-contiguous result array (a float64 array of the shape of
-          the result), filled in place and returned, like numpy's ``out``.
-          A fresh array is created if it is not given.
-
-        Returns
-        --------
-        results: (n, m, dim) np.ndarray
-          Iff m == 1, it will have (n, dim) shape.
-        """
         return _core.derivative(
             self,
             queries=queries,
@@ -1055,22 +1144,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         )
 
     def jacobian(self, queries, nthreads=None, out=None):
-        """
-        Evaluates jacobians on spline.
-
-        Parameters
-        -----------
-        queries: (n, para_dim) array-like
-        n_threads: int
-        out: optional
-          Preallocated, C-contiguous result array (a float64 array of the shape of
-          the result), filled in place and returned, like numpy's ``out``.
-          A fresh array is created if it is not given.
-
-        Returns
-        --------
-        results: (n, dim, para_dim) np.ndarray
-        """
         return _core.jacobian(
             self,
             queries,
@@ -1080,22 +1153,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         )
 
     def support(self, queries, nthreads=None, out=None):
-        """
-        Returns basis support ids of given queries.
-
-        Parameters
-        -----------
-        queries: (n, para_dim) array-like
-        n_threads: int
-        out: optional
-          Preallocated, C-contiguous result array (a int32 array of the shape of
-          the result), filled in place and returned, like numpy's ``out``.
-          A fresh array is created if it is not given.
-
-        Returns
-        --------
-        support: (n, prod(degrees + 1)) np.ndarray
-        """
         return _core.support(
             self,
             queries=queries,
@@ -1105,22 +1162,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         )
 
     def basis(self, queries, nthreads=None, out=None):
-        """
-        Returns basis function values on the supports of given queries.
-
-        Parameters
-        -----------
-        queries: (n, para_dim) array-like
-        n_threads: int
-        out: optional
-          Preallocated, C-contiguous result array (a float64 array of the shape of
-          the result), filled in place and returned, like numpy's ``out``.
-          A fresh array is created if it is not given.
-
-        Returns
-        --------
-        basis: (n, prod(degrees + 1)) np.ndarray
-        """
         return _core.basis(
             self,
             queries=queries,
@@ -1130,24 +1171,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         )
 
     def basis_and_support(self, queries, nthreads=None, out=None):
-        """
-        Returns basis function values and their support ids of given queries.
-        Same as calling `basis` and `support` at the same time.
-
-        Parameters
-        -----------
-        queries: (n, para_dim) array-like
-        n_threads: int
-        out: optional
-          Preallocated, C-contiguous tuple of two result arrays (float64 basis
-          and int32 support), filled in place and returned like numpy's ``out``.
-          A fresh array is created if it is not given.
-
-        Returns
-        --------
-        basis: (n, prod(degrees + 1)) np.ndarray
-        support: (n, prod(degrees + 1)) np.ndarray
-        """
         return _core.basis_and_support(
             self,
             queries=queries,
@@ -1157,25 +1180,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         )
 
     def basis_derivative(self, queries, orders, nthreads=None, out=None):
-        """
-        Returns derivative of basis functions evaluated on the supports
-        of given queries.
-
-        Parameters
-        ----------
-        queries: (n, para_dim) array-like
-        orders: (para_dim,) or (m, para_dim) array-like
-        nthreads: int
-        out: optional
-          Preallocated, C-contiguous result array (a float64 array of the shape of
-          the result), filled in place and returned, like numpy's ``out``.
-          A fresh array is created if it is not given.
-
-        Returns
-        --------
-        basis_derivatives: (n, m, prod(degrees + 1)) np.ndarray
-          Iff m == 1, it will have (n, prod(degrees + 1)) shape.
-        """
         return _core.basis_derivative(
             self,
             queries=queries,
@@ -1186,27 +1190,6 @@ class Spline(_core.SplineCore, _SplinepyBase):
         )
 
     def basis_derivative_and_support(self, queries, orders, nthreads=None, out=None):
-        """
-        Returns derivative of basis functions and their support ids of given
-        queries. Same as calling `basis_derivative` and `support` at the same
-        time.
-
-        Parameters
-        ----------
-        queries: (n, para_dim) array-like
-        orders: (para_dim,) or (m, para_dim) array-like
-        nthreads: int
-        out: optional
-          Preallocated, C-contiguous tuple of two result arrays (float64 basis
-          and int32 support), filled in place and returned like numpy's ``out``.
-          A fresh array is created if it is not given.
-
-        Returns
-        --------
-        basis_derivatives: (n, m, prod(degrees + 1)) np.ndarray
-          Iff m == 1, it will have (n, prod(degrees + 1)) shape.
-        supports: (n, prod(degrees + 1)) np.ndarray
-        """
         return _core.basis_derivative_and_support(
             self,
             queries=queries,
@@ -1448,7 +1431,7 @@ class Spline(_core.SplineCore, _SplinepyBase):
         """
         dict_spline = {}
         properties = self._properties()
-        for p in self.required_properties:
+        for p in self._required_properties():
             value = properties.get(p, None)
             if value is not None:
                 if p == "knot_vectors":
@@ -1493,51 +1476,9 @@ class Spline(_core.SplineCore, _SplinepyBase):
         )
 
         if saved_data:
-            # copy show_options and shallow copy spline_data, where they exist
-            if getattr(self, "_show_options", None) is not None:
-                self.show_options.copy_valid_options(new.show_options)
-            if getattr(self, "_spline_data", None) is not None:
-                new.spline_data._saved = self.spline_data._saved.copy()
+            self._copy_saved_data(new)
 
         return new
-
-    def show(self, **kwargs):
-        """Equivalent to
-
-        .. code-block:: python
-
-            splinepy.helpme.visualize.show(spline, **kwargs)
-
-        Parameters
-        ----------
-        kwargs: kwargs
-          see splinepy.helpme.visualize.show
-
-        Returns
-        -------
-        showable_or_plotter: dict or vedo.Plotter
-        """
-        return _visualize.show(self, **kwargs)
-
-    def showable(self, **kwargs):
-        """Equivalent to
-
-        .. code-block:: python
-
-            splinepy.helpme.visualize.show(
-                spline, return_showable=True, **kwargs
-            )
-
-        Parameters
-        ----------
-        kwargs: kwargs
-          see splinepy.helpme.visualize.show
-
-        Returns
-        -------
-        spline_showable: dict
-        """
-        return _visualize.show(self, return_showable=True, **kwargs)
 
     # short cuts / alias
     ds = degrees

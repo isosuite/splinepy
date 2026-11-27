@@ -120,7 +120,14 @@ def _eval_data(spline, source, queries, parent=None, patch_index=None):
                     f"Data '{source}' has no field for {spline}"
                 ) from None
             return _np.asarray(patch.evaluate(queries))
-        return _data_values(data, queries)
+        values = _data_values(data, queries)
+        # a callback on a multipatch answers for all patches, one after another
+        n_patches = len(getattr(parent, "patches", ()))
+        if n_patches > 1 and len(values) == n_patches * len(queries):
+            if patch_index is None:
+                patch_index = parent.patches.index(spline)
+            values = values.reshape(n_patches, len(queries), -1)[patch_index]
+        return values
     raise _DataLookupError(f"Data '{source}' not found on {spline}")
 
 
@@ -335,12 +342,12 @@ def scene_from_splines(
     if not isinstance(splines, (list, tuple)):
         splines = [splines]
 
-    from splinepy.hierarchy import HBSpline
+    from splinepy.hierarchy import HierarchySpline
 
     layers = []
     for source in splines:
         s = source
-        if isinstance(s, HBSpline):
+        if isinstance(s, HierarchySpline):
             s = s._visualization_spline(
                 global_parameters=texture is not None
                 or callable(scalars)
@@ -558,6 +565,7 @@ def scene_from_mesh(
     uv=None,
     arrow_color=None,
     arrow_to_origin=False,
+    point_size=None,
 ):
     """Creates a scene from a mesh dict or a bare (n, dim) vertex array.
 
@@ -574,7 +582,7 @@ def scene_from_mesh(
 
     Parameters
     ----------
-    mesh : dict, array-like or gustaf.Vertices
+    mesh : dict or array-like
         Mesh or point coordinates.
     mode : {"edges", "faces", "points"}, optional
         Geometry to draw.
@@ -608,6 +616,8 @@ def scene_from_mesh(
         Arrow color.
     arrow_to_origin : bool, optional
         Place arrow tips at their associated vertices.
+    point_size : float, optional
+        Size of the points in pixels.
 
     Returns
     -------
@@ -616,14 +626,13 @@ def scene_from_mesh(
     """
     if lighting is not None and lighting not in LIGHTING:
         raise ValueError(f"lighting must be one of {LIGHTING}")
-    if hasattr(mesh, "vertices") and not isinstance(mesh, dict):
-        mesh = _mesh.from_gustaf(mesh)
-    elif not isinstance(mesh, dict):
+    if not isinstance(mesh, dict):
         mesh = _mesh.make_mesh("vertex", mesh)
     etype = mesh["element_type"]
     layers = _mesh_layers(
         mesh, etype, mode, scalars, arrows, arrow_scale, colormap, vmin, vmax,
         color, opacity, name, lighting, texture, uv, arrow_color, arrow_to_origin,
+        point_size,
     )  # fmt: skip
     return _assemble(layers, axes, background, camera)
 
@@ -637,6 +646,7 @@ def _vertex_values(mesh, source):
 def _mesh_layers(
     mesh, etype, mode, scalars, arrows, arrow_scale, colormap, vmin, vmax,
     color, opacity, name, lighting, texture, uv, arrow_color, arrow_to_origin,
+    point_size=None,
 ):  # fmt: skip
     if mode not in ("edges", "faces", "points"):
         raise ValueError(f"Unknown mode: {mode}")
@@ -646,8 +656,8 @@ def _mesh_layers(
     if etype == "vertex" or mode == "points":
         layers.append(
             _layer("points", name, verts, scalars=sc, color=_color(color, "#1f77b4"),
-                   colormap=colormap if sc is not None else None, size=6,
-                   vmin=vmin, vmax=vmax)
+                   colormap=colormap if sc is not None else None,
+                   size=point_size or 6, opacity=opacity, vmin=vmin, vmax=vmax)
         )  # fmt: skip
     elif mode == "faces" and etype != "line":
         surf = mesh
