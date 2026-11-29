@@ -36,9 +36,7 @@ def test_permute_parametric_axes(spline, queries_3D, inplace):
     permuted = reparametrize.permute_parametric_axes(
         target, permutation, inplace=inplace
     )
-    if inplace:
-        assert permuted is None
-        permuted = target
+    assert (permuted is target) == inplace
     assert np.allclose(expected, permuted.evaluate(queries[:, permutation]))
 
 

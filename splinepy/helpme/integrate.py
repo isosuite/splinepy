@@ -205,10 +205,10 @@ def physical_function(spline, function, orders=None):
 
 
 def _integrate(spline, orders, function=None, *, physical=False):
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _TensorSpline
 
-    if not isinstance(spline, _Spline):
-        raise NotImplementedError("integration only works for splines")
+    if not isinstance(spline, _TensorSpline):
+        raise TypeError("Integration requires a tensor spline.")
 
     measure = _get_integral_measure(spline)
     positions, weights = _get_quadrature_information(spline, orders)

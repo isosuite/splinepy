@@ -12,6 +12,7 @@ from splinepy import settings as _settings
 from splinepy._base import SplinepyBase as _SplinepyBase
 from splinepy.helpme.create import from_bounds as _from_bounds
 from splinepy.spline import Spline as _Spline
+from splinepy.spline import TensorSpline as _TensorSpline
 
 
 class FFD(_SplinepyBase):
@@ -89,7 +90,11 @@ class FFD(_SplinepyBase):
         if self._spline is None:
             raise ValueError("Please set spline first.")
 
-        vertices = self._spline.evaluate(self._q_vertices)
+        queries = self._q_vertices
+        if not isinstance(self._spline, _TensorSpline):
+            lo, hi = self._spline.parametric_bounds
+            queries = lo + queries * (hi - lo)
+        vertices = self._spline.evaluate(queries)
         if isinstance(self._mesh, _np.ndarray):
             return vertices
         result = _deepcopy(self._mesh)
@@ -170,8 +175,8 @@ class FFD(_SplinepyBase):
 
     @spline.setter
     def spline(self, spline):
-        """Sets spline. The spline parametric range bounds will be converted
-        into the bounds [0,1]^para_dim.
+        """Copy the deformation spline. Tensor knot vectors are normalized;
+        hierarchical splines are evaluated in their own parametric domain.
 
         Parameters
         -----------
@@ -203,7 +208,7 @@ class FFD(_SplinepyBase):
         self._spline = spline.copy()
 
         # normalize if needed
-        if spline.has_knot_vectors:
+        if isinstance(spline, _TensorSpline) and spline.has_knot_vectors:
             self._spline.normalize_knot_vectors()
 
     @property

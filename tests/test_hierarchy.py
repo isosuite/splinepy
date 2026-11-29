@@ -297,7 +297,9 @@ def test_rational_hb_refine_allows_zero_new_weight():
     queries = np.linspace(0, 1, 101)[:, None]
     expected = hierarchy.evaluate(queries)
     hierarchy.refine([1], admissible=None)
-    np.testing.assert_array_equal(hierarchy.weights, [1, 2, 3, 2, 1, 0])
+    np.testing.assert_array_equal(
+        hierarchy.weights, np.array([[1], [2], [3], [2], [1], [0]])
+    )
     np.testing.assert_allclose(hierarchy.evaluate(queries), expected, atol=1e-14)
 
 
@@ -951,7 +953,7 @@ def test_spline_declares_the_queries_both_families_answer():
         for name in queries:
             declared = list(signature(getattr(splinepy.Spline, name)).parameters)
             answered = list(signature(vars(family)[name]).parameters)
-            assert answered[: len(declared)] == declared, (family, name)
+            assert answered == declared, (family, name)
             assert getdoc(getattr(family, name))
 
 
@@ -960,3 +962,87 @@ def test_hierarchy_check_offers_only_what_it_answers():
     assert thb.check.valid_queries([[0.5]])
     assert not hasattr(thb.check, "clamped_knot_vectors")
     assert splinepy.helpme.create.box(1, 1).bspline.check.clamped_knot_vectors()
+
+
+def test_hierarchy_proximities_fill_out_and_take_max_starts():
+    tensor = _tensor_spline(False)
+    thb = splinepy.THBSpline.from_bspline(tensor)
+    expected = np.array([[0.3, 0.7], [0.6, 0.2]])
+    queries = tensor.evaluate(expected)
+
+    out = np.empty_like(expected)
+    assert thb.proximities(queries, out=out) is out
+    assert np.allclose(out, expected)
+
+    verbose = thb.proximities(queries, return_verbose=True)
+    outs = tuple(np.empty_like(array) for array in verbose)
+    filled = thb.proximities(queries, return_verbose=True, out=outs, max_starts=1)
+    for given, array, reference in zip(outs, filled, verbose, strict=True):
+        assert array is given
+        assert np.allclose(array, reference, atol=1e-9)
+
+    with pytest.raises(ValueError, match="max_starts"):
+        thb.proximities(queries, max_starts=0)
+    with pytest.raises(ValueError):
+        thb.proximities(queries, out=np.empty((2, 3)))
+    with pytest.raises(ValueError, match="overlap"):
+        thb.proximities(queries, return_verbose=True, out=(outs[0],) * 2 + outs[2:])
+
+
+@pytest.mark.parametrize("cls", [splinepy.HBSpline, splinepy.RationalTHBSpline])
+def test_edit_active_geometry_and_ffd(cls):
+    knots = [[2, 2, 3, 4, 4]]
+    tensor = splinepy.BSpline([1], knots, [[0], [1], [2]])
+    if cls is splinepy.RationalTHBSpline:
+        tensor = tensor.nurbs
+        tensor.weights[1] = 1.5
+    hierarchy = cls.from_bspline(tensor).refine([0])
+    ffd = splinepy.FFD([[0], [1], [2]], spline=hierarchy)
+    h = ffd.spline
+    before = ffd.mesh
+    original = h.control_points
+    values = h.extraction["values"]
+    queries = [[2.25], [3.5]]
+    physical = h.evaluate(queries)
+    h.proximities(physical)
+    with h.edit_control_points() as pts:
+        pts[:] *= 2
+    pts[:] = 0
+    np.testing.assert_allclose(ffd.mesh, before * 2)
+    np.testing.assert_allclose(h.proximities(physical * 2), queries)
+    assert np.shares_memory(values, h.extraction["values"])
+    np.testing.assert_array_equal(hierarchy.control_points, original)
+    with pytest.raises(ValueError):
+        h.control_points = original[:-1]
+    invalid = original.copy()
+    invalid[0] = np.nan
+    with pytest.raises(ValueError, match="finite"):
+        h.control_points = invalid
+    np.testing.assert_array_equal(h.control_points, original * 2)
+    with pytest.raises(RuntimeError, match="changed"), h.edit_control_points():
+        h.refine([0])
+    with pytest.raises(ZeroDivisionError), h.edit_control_points() as pts:
+        pts[:] = 0
+        raise ZeroDivisionError
+    np.testing.assert_allclose(ffd.mesh, before * 2)
+
+
+@pytest.mark.parametrize("cls", [splinepy.HBSpline, splinepy.THBSpline])
+def test_mapper_across_local_refinement(cls):
+    knots = [[0, 0, 0, 0.25, 0.5, 0.75, 1, 1, 1]]
+    geo = splinepy.BSpline([2], knots, [[0], [0.125], [0.375], [0.625], [0.875], [1]])
+    field = geo.copy()
+    field.cps[:] **= 2
+    hierarchy = cls.from_bspline(field).refine([1, 2])
+    queries = np.arange(0.05, 1, 0.1)[:, None].tolist()
+    assert hierarchy.support(queries).shape[1] > 3
+    for method in ("gradient", "divergence", "hessian", "laplacian"):
+        expected = getattr(field.mapper(geo), method)(queries)
+        evaluate = getattr(hierarchy.mapper(geo), method)
+        out = np.empty_like(expected)
+        assert evaluate(queries, out=out) is out
+        np.testing.assert_allclose(out, expected, atol=1e-12)
+        with pytest.raises(ValueError, match="shape"):
+            evaluate(queries, out=out[:1])
+    with pytest.raises(ValueError):
+        hierarchy.sample(1)

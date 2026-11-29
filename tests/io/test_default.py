@@ -8,10 +8,10 @@ import splinepy
 def test_extension_selects_the_format(extension, tmp_path):
     nurbs = splinepy.helpme.create.box(1, 2).nurbs
     nurbs.weights[1] = 0.5
-    fname = str(tmp_path / f"box{extension.upper()}")
-    splinepy.io.export(fname, nurbs if extension == ".mesh" else [nurbs])
+    fname = tmp_path / f"box{extension.upper()}"
+    splinepy.io.export(fname, nurbs)
 
-    loaded = splinepy.io.load(fname)
+    loaded = splinepy.io.load(str(fname))
 
     # gismo also returns its options, and each format its own container
     if isinstance(loaded, tuple):

@@ -292,6 +292,10 @@ def curve(
 
     # create fitting_spline
     if fitting_spline is not None:
+        from splinepy.spline import TensorSpline as _TensorSpline
+
+        if not isinstance(fitting_spline, _TensorSpline):
+            raise TypeError("fitting_spline must be a tensor spline.")
         # spline dimension check
         if fitting_spline.para_dim != 1:
             raise ValueError(
@@ -495,6 +499,10 @@ def tensor(
             _np.zeros((_np.prod([len(axis.control_points) for axis in axes]), dim)),
         )
     else:
+        from splinepy.spline import TensorSpline as _TensorSpline
+
+        if not isinstance(fitting_spline, _TensorSpline):
+            raise TypeError("fitting_spline must be a tensor spline.")
         if fitting_spline.para_dim != para_dim or fitting_spline.dim != dim:
             raise ValueError("fitting_spline dimensions must match the sample grid")
         fitted = fitting_spline.copy()

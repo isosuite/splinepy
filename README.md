@@ -192,6 +192,11 @@ splinepy.show(["extruded", extruded], ["revolved", revolved])
 ![create_derived](docs/source/_static/readme_create_derived.png)
 You can also create swept surfaces and solids along spline trajectories.
 ```python
+trajectory = splinepy.BSpline(
+    degrees=[3],
+    knot_vectors=[[0, 0, 0, 0, 0.5, 1, 1, 1, 1]],
+    control_points=[[0.5, 0], [0.5, 2], [1, 3], [2, 4], [2.2, 5]],
+)
 swept = splinepy.helpme.create.swept(
     cross_section=splinepy.helpme.create.circle(0.5).nurbs,
     trajectory=trajectory,
@@ -279,9 +284,8 @@ surface, residual_surface = splinepy.helpme.fit.surface(
     data, size=[3, 2], fitting_spline=nurbs
 )
 
-# set visuals for data
-d = gus.Vertices(data)
-d.show_options.update(c="blue", r=15)
+# an array of points is shown as a point set
+d = np.asarray(data)
 
 splinepy.show(
     ["curve fit", d, curve],

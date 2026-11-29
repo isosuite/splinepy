@@ -174,7 +174,7 @@ class BezierBase(_spline.TensorSpline):
 
     @staticmethod
     def compose_batch(
-        outers, inners, compute_sensitivities=False, nthreads=1
+        outers, inners, compute_sensitivities=False, nthreads=None
     ):
         r"""
         Composes every outer spline with every inner spline, see
@@ -195,8 +195,8 @@ class BezierBase(_spline.TensorSpline):
           Bezier-Type splines. ``inner.dim`` has to match ``outer.para_dim``.
         compute_sensitivities : bool
           If set, the sensitivities are returned as well, default False
-        nthreads : int
-          Number of threads, default 1
+        nthreads : int, optional
+          Number of threads, defaults to ``settings.NTHREADS``.
 
         Returns
         -------
@@ -208,7 +208,7 @@ class BezierBase(_spline.TensorSpline):
           ``composed[o][i]``, see :meth:`compose`.
         """
         outers, inners = list(outers), list(inners)
-        nthreads = int(nthreads)
+        nthreads = int(_settings.NTHREADS if nthreads is None else nthreads)
 
         composed = _core.compose_batch(outers, inners, nthreads)
         if not compute_sensitivities:
@@ -221,7 +221,7 @@ class BezierBase(_spline.TensorSpline):
 
     @staticmethod
     def composition_derivative_batch(
-        outers, inners, inner_derivatives, nthreads=1
+        outers, inners, inner_derivatives, nthreads=None
     ):
         r"""
         Batched :meth:`composition_derivative`: pairs every outer with every
@@ -236,8 +236,8 @@ class BezierBase(_spline.TensorSpline):
           Bezier-Type splines.
         inner_derivatives : list
           One derivative spline per inner.
-        nthreads : int
-          Number of threads, default 1
+        nthreads : int, optional
+          Number of threads, defaults to ``settings.NTHREADS``.
 
         Returns
         -------
@@ -245,8 +245,9 @@ class BezierBase(_spline.TensorSpline):
           ``composition_ders[o][i]`` belongs to ``outers[o]`` and
           ``inners[i]``.
         """
+        nthreads = int(_settings.NTHREADS if nthreads is None else nthreads)
         return _core.composition_derivative_batch(
-            list(outers), list(inners), list(inner_derivatives), int(nthreads)
+            list(outers), list(inners), list(inner_derivatives), nthreads
         )
 
     def composition_derivative(self, inner, inner_derivative):
@@ -292,15 +293,24 @@ class BezierBase(_spline.TensorSpline):
         Parameters
         ----------
         para_dim: int
-        locations: array-like
-          Should be in range of (0, 1)
+        locations: float or 1D array-like
+          Split coordinate(s) strictly inside (0, 1).
 
         Returns
         -------
         split: list
           list of split splines. Self stays intact.
         """
-        if max(locations) > 1 or min(locations) < 0:
+        locations = _np.atleast_1d(_np.asarray(locations, dtype="float64"))
+        if locations.ndim != 1:
+            raise ValueError("Split locations must be a scalar or 1D array-like.")
+        if locations.size == 0:
+            return [self.copy(saved_data=False)]
+        if (
+            not _np.isfinite(locations).all()
+            or (locations <= 0).any()
+            or (locations >= 1).any()
+        ):
             raise ValueError("Invalid split location. Should be in (0, 1).")
         return _core.split(self, para_dim, locations)
 

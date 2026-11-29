@@ -658,6 +658,11 @@ def export(fname, nurbs, precision=None):
     --------
     None
     """
+    if not hasattr(nurbs, "nurbs"):
+        raise TypeError(
+            "mfem.export takes one spline. Use mfem.export_cartesian for a "
+            "list of splines or a Multipatch."
+        )
     if nurbs.name != "NURBS":
         nurbs = nurbs.nurbs
 

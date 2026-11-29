@@ -55,6 +55,10 @@ def test_orientation():
     interfaces = mp.interfaces
     assert np.all(interfaces == expected_interfaces)
 
+    # The local axes of A and B are exchanged along their shared edge.
+    a, b = mp.sample(5).reshape(5, 5, 5, 2)[:2]
+    np.testing.assert_allclose(a[:, -1], b[0])
+
     # Then check orientations
     orientations = mp.interface_orientations()
     assert np.all(orientations == expected_orientations)

@@ -11,20 +11,6 @@ from splinepy import settings as _settings
 from splinepy.utils.log import debug as _debug
 
 
-def _hierarchy_types():
-    from splinepy.hierarchy import (
-        HBSpline,
-        RationalHBSpline,
-        RationalTHBSpline,
-        THBSpline,
-    )
-
-    return {
-        cls.__name__: cls
-        for cls in (HBSpline, RationalHBSpline, THBSpline, RationalTHBSpline)
-    }
-
-
 def _hierarchy_record(spline):
     degrees, levels = spline.degrees, spline.levels
     points, weights = spline.control_points, spline.weights
@@ -36,13 +22,12 @@ def _hierarchy_record(spline):
     }
     if weights is not None:
         record["weights"] = weights.tolist()
-        record["weights_ndim"] = weights.ndim
     return record
 
 
 def load(fname):
     """
-    Loads splines from json file. Returns a list of splines
+    Loads splines (or a Multipatch) from a json file.
 
     Parameters
     -----------
@@ -50,18 +35,20 @@ def load(fname):
 
     Returns
     --------
-    spline_list: list
+    loaded: list or Multipatch
     """
+    from splinepy.hierarchy import HierarchySpline as _HierarchySpline
+
     # Import data from file into dict format
     with open(fname) as f:
         jsonbz = _json.load(f)
 
     spline_list = []
     base64encoding = jsonbz["Base64Encoding"]
-    hierarchy_types = _hierarchy_types()
 
     for jbz in jsonbz["SplineList"]:
-        hierarchy_type = hierarchy_types.get(jbz["SplineType"])
+        spline_type = _settings.NAME_TO_TYPE[jbz["SplineType"]]
+        is_hierarchy = issubclass(spline_type, _HierarchySpline)
         # Convert Base64 str into np array
         if base64encoding:
             jbz["control_points"] = _np.frombuffer(
@@ -73,33 +60,51 @@ def load(fname):
                     _base64.b64decode(jbz["weights"].encode("ascii")),
                     dtype=_np.float64,
                 ).reshape((-1, 1))
-                if hierarchy_type is not None and jbz.get("weights_ndim") == 1:
-                    jbz["weights"] = jbz["weights"].ravel()
 
-        if hierarchy_type is not None:
-            spline_list.append(
-                hierarchy_type.from_hierarchy(
-                    jbz["degrees"],
-                    jbz["levels"],
-                    jbz["leaf_cells"],
-                    jbz["control_points"],
-                    weights=jbz.get("weights"),
-                )
+        if is_hierarchy:
+            spline = spline_type.from_hierarchy(
+                jbz["degrees"],
+                jbz["levels"],
+                jbz["leaf_cells"],
+                jbz["control_points"],
+                weights=jbz.get("weights"),
             )
-            continue
-
-        spline_type = _settings.NAME_TO_TYPE[jbz["SplineType"]]
-        spline_list.append(
-            spline_type(**{key: jbz[key] for key in spline_type._required_properties()})
-        )
+        else:
+            spline = spline_type(
+                **{key: jbz[key] for key in spline_type._required_properties()}
+            )
 
         # Add show options if any
         show_options = jbz.get("show_options", None)
         if show_options is not None:
             for key, value in show_options.items():
-                spline_list[-1].show_options[key] = value
+                spline.show_options[key] = value
+
+        spline_list.append(spline)
 
     _debug("Imported " + str(len(spline_list)) + " splines from file.")
+
+    mp_meta = jsonbz.get("Multipatch")
+    if mp_meta is not None:
+        n_patches = mp_meta["n_patches"]
+        mp = _settings.NAME_TO_TYPE["Multipatch"](
+            spline_list[:n_patches],
+            interfaces=mp_meta.get("interfaces"),
+        )
+        offset = n_patches
+        for count in mp_meta.get("fields", ()):
+            field_patches = spline_list[offset : offset + count]
+            offset += count
+            if field_patches:
+                mp.add_fields(
+                    [field_patches],
+                    field_patches[0].dim,
+                    check_compliance=False,
+                    check_conformity=False,
+                )
+        for key, value in mp_meta.get("show_options", {}).items():
+            mp.show_options[key] = value
+        return mp
 
     return spline_list
 
@@ -108,14 +113,14 @@ def export(
     fname, spline_list, list_name=None, base64encoding=False, *, extraction_basis=None
 ):
     """
-    Exports a list of arbitrary splines in json-format
+    Exports a spline, list of splines, or Multipatch in json-format.
 
     Parameters
     ----------
     fname : str
       Export Filename
-    spline_list: list
-      List of arbitrary Spline-Types
+    spline_list: Spline, list of Spline, or Multipatch
+      Spline(s) or Multipatch to export.
     list_name: str
       Default is None and "SplineGroup" will be assigned. Used to define name.
     base64encoding: bool
@@ -128,15 +133,31 @@ def export(
     Returns
     -------
     output_dict : dict
-      Dictornay data written into file
-
+      Dictionary data written into file
     """
+    from splinepy.hierarchy import HierarchySpline as _HierarchySpline
+    from splinepy.multipatch import Multipatch as _Multipatch
+    from splinepy.spline import TensorSpline as _Spline
+
     # Determine Spline Group
     if list_name is None:
         list_name = "SplineGroup"
 
-    # Ensure spline_list is actually a list
-    if not isinstance(spline_list, list):
+    mp_meta = None
+    if isinstance(spline_list, _Multipatch):
+        mp = spline_list
+        mp_meta = {"n_patches": len(mp.patches)}
+        if mp._interfaces is not None:
+            mp_meta["interfaces"] = mp._interfaces.tolist()
+        if mp.fields:
+            mp_meta["fields"] = [len(field.patches) for field in mp.fields]
+        options = getattr(mp, "_show_options", None)
+        if options:
+            mp_meta["show_options"] = dict(options)
+        spline_list = list(mp.patches) + [
+            patch for field in mp.fields for patch in field.patches
+        ]
+    elif not isinstance(spline_list, list):
         spline_list = [spline_list]
 
     # Number of splines in group
@@ -147,14 +168,13 @@ def export(
         "NumberOfSplines": n_splines,
         "Base64Encoding": base64encoding,
     }
+    if mp_meta is not None:
+        output_dict["Multipatch"] = mp_meta
 
     # Append all splines to a dictionary
-    from splinepy.spline import TensorSpline as _Spline
-
-    hierarchy_types = tuple(_hierarchy_types().values())
     spline_dictonary_list = []
     for i_spline in spline_list:
-        is_hierarchy = type(i_spline) in hierarchy_types
+        is_hierarchy = isinstance(i_spline, _HierarchySpline)
         if is_hierarchy:
             i_spline_dict = _hierarchy_record(i_spline)
             if extraction_basis is not None:
@@ -181,10 +201,9 @@ def export(
                     _np.array(i_spline_dict["weights"], dtype=_np.float64)
                 ).decode("utf-8")
 
-        if not is_hierarchy:
-            # read what is stored: no helper is created, no zero patch allocated
-            options = getattr(i_spline, "_show_options", None)
-            i_spline_dict["show_options"] = dict(options or {})
+        # read what is stored: no helper is created, no zero patch allocated
+        options = getattr(i_spline, "_show_options", None)
+        i_spline_dict["show_options"] = dict(options or {})
 
         spline_dictonary_list.append(i_spline_dict)
 

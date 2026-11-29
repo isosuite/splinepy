@@ -8,12 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Hierarchical control-point assignment and `edit_control_points()` for batched edits in active basis order. FFD accepts hierarchical deformation splines in their original parameter domain.
+- Physical field gradients, Hessians, Laplacians and divergences accept a keyword-only `out` array and support locally refined fields.
 - Standalone C++17 core library (`src/splinepy/core`) with allocation-free query kernels, manipulation, Bezier algebra and multipatch topology, plus a GoogleTest suite run in CI.
 - Hierarchical splines: `HBSpline`, `THBSpline`, `RationalHBSpline`, `RationalTHBSpline` with refinement, coarsening, leaf Bezier extraction and JSON IO ([examples/iga/hierarchical_refinement.py](examples/iga/hierarchical_refinement.py)).
 - `HierarchySpline`, the base of the four hierarchy types. It shares `sample`, `mapper`, `check`, `create`, `show`, `show_options` and `spline_data` with tensor splines through `Spline`.
 - Point sets with their own style: `mesh.make_mesh("vertex", points, show_options={"c": ..., "r": ..., "data": ...})` in `show()` and in `io.svg.export()`, which also takes bare `(n, 2)` arrays.
 - three.js viewer (`splinepy.viewer`), which `splinepy.show()` and `spline.show()` now use.
 - `out=` argument on evaluation queries to write into existing arrays.
+- `out` and `max_starts` on `proximities` of hierarchies, as on tensor splines; results are written into the given arrays.
 - `Spline.validate()` for an explicit check of the complete layout and all values.
 - `Bezier.compose_batch()` and `Bezier.composition_derivative_batch()`.
 - `Spline.prepare_proximity()` for reusable point inversion searches; it accepts `guess="bvh"` or `"grid"`.
@@ -27,6 +30,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `TileBase._affine`: a tile whose control points are affine in its parameters is built for all cells from one probe, and needs no derivative code.
 
 ### Changed
+- `mp.interfaces` is a read-only view, discovered on first read with `settings.TOLERANCE`. Change labels through the boundary methods, assign a whole table to replace connectivity, and call `mp.determine_interfaces(tolerance=None)` to discover it again. `determine_interfaces` always recomputes and no longer takes `recompute`; the multipatch-specific `tolerance` attribute is gone.
+- `helpme.reparametrize.permute_parametric_axes` defaults to `inplace=False`, as `flip_axes` does, and both return the spline in either mode. Pass `inplace=True` to keep the old default.
+- `Bezier.split` takes locations strictly inside (0, 1); 0 and 1 raise. A scalar location is accepted.
+- `create.cone(volumetric=False)` is the lateral surface over an arc and follows `angle`, which it ignored before. `create.surface_circle` is an alias of `create.plate`.
+- `io.json` and `io.npz` store a `Multipatch` with its interfaces, boundary labels and fields, and `load` returns a `Multipatch` for such a file. A file written from a list still loads as a list. JSON keeps the show options of hierarchical splines.
+- The command line flag is `--no-control-points` (was `--no-control_points`).
+- Integer arguments accept NumPy integers and reject booleans throughout (`uniform_refine`, `flip_axes`, show options, multipatch resolutions); helpers that need a tensor spline raise `TypeError` for a hierarchy.
+- `Multipatch.sample(n)` takes one integer resolution of at least two. Named multipatch fields refer to attached field objects and clear when patches are replaced.
+- Export single splines with `splinepy.io.export(path, spline)`. The instance export method and `splinepy.to_derived()` have been removed.
 - `Spline` is now the interface shared by tensor and hierarchical splines. The tensor product class is `TensorSpline`; construct a spline of undetermined type with `TensorSpline(**properties)`.
 - `Spline` declares the queries both families answer (`evaluate`, `derivative`, `jacobian`, the basis queries, `proximities`, `parametric_bounds`) with one signature and docstring.
 - `spline.check` of a hierarchy offers `valid_queries` only; `clamped_knot_vectors` belongs to tensor splines.

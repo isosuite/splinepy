@@ -77,9 +77,9 @@ def show(args):
 def entry():
     """Entry point for splinepy commandline interface.
 
-    Currently only supports version and show commands.
+    Supports version, show, and convert commands.
 
-    Try out `splinpy -h` for more information.
+    Try out `splinepy -h` for more information.
 
     Parameters
     ----------
@@ -153,7 +153,7 @@ def entry():
     )
     parser_plot.add_argument(
         "-c",
-        "--no-control_points",
+        "--no-control-points",
         action="store_false",
         help="Do not show control points.",
     )
@@ -201,7 +201,6 @@ def entry():
             "numpy",
             # "funi", # has currently no __version__ attribute
             "scipy",
-            "meshio",
         ]
         print(f"splinepy version: {__version__}")
         for lib in dependent_versions:

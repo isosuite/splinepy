@@ -173,13 +173,13 @@ class BSplineBase(_spline.TensorSpline):
             para_dims = range(self.para_dim)
 
         # if an integer is given, make it a list
-        elif isinstance(para_dims, int):
-            para_dims = [para_dims]
+        elif _utils.data._is_int(para_dims):
+            para_dims = [int(para_dims)]
 
         # if an integer is given, assume that each given dimension should be
         # equally refined - make it a list and apply it to all para_dims
-        if isinstance(n_knots, int):
-            n_knots = [n_knots] * len(para_dims)
+        if _utils.data._is_int(n_knots):
+            n_knots = [int(n_knots)] * len(para_dims)
 
         # check if the lengths of both lists are equal
         if len(n_knots) != len(para_dims):
@@ -190,6 +190,8 @@ class BSplineBase(_spline.TensorSpline):
 
         def determine_new_knots(kv_unique, n_knots):
             """Generate candidate knots for the requested split."""
+            if not _utils.data._is_int(n_knots) or n_knots < 0:
+                raise ValueError("n_knots must be a non-negative integer.")
             if n_knots == 0:
                 return []
             kv_diffs = _np.diff(kv_unique) / (n_knots + 1)

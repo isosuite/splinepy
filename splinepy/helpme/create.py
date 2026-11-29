@@ -33,11 +33,11 @@ def embedded(spline, new_dimension):
     -------
     embedded_spline : Spline
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     # Check input type
     if not isinstance(spline, _Spline):
-        raise NotImplementedError("Embedded only works for splines")
+        raise NotImplementedError("Embedding requires a tensor spline.")
 
     if new_dimension < 1:
         raise ValueError("Cannot reduce dimension below 1")
@@ -78,11 +78,11 @@ def extruded(spline, extrusion_vector=None):
     -------
     extruded_spline : Spline
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     # Check input type
     if not isinstance(spline, _Spline):
-        raise NotImplementedError("Extrude only works for splines")
+        raise NotImplementedError("Extrusion requires a tensor spline.")
 
     # Check extrusion_vector
     if extrusion_vector is not None:
@@ -153,11 +153,11 @@ def revolved(
     -------
     spline : RationalBezier or NURBS
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     # Check input type
     if not isinstance(spline, _Spline):
-        raise NotImplementedError("Revolutions only works for splines")
+        raise NotImplementedError("Revolution requires a tensor spline.")
     # an arc needs weights
     if not spline.is_rational:
         spline = spline.nurbs if spline.has_knot_vectors else spline.rationalbezier
@@ -389,12 +389,14 @@ def swept(
 
     from splinepy import NURBS as _NURBS
     from splinepy import BSpline as _BSpline
-    from splinepy import Spline
+    from splinepy import TensorSpline
 
     ### INPUT CHECKS ###
 
-    if not (isinstance(cross_section, Spline) and isinstance(trajectory, Spline)):
-        raise TypeError("cross_section and trajectory must be instances of Spline")
+    if not (
+        isinstance(cross_section, TensorSpline) and isinstance(trajectory, TensorSpline)
+    ):
+        raise TypeError("cross_section and trajectory must be tensor splines")
 
     def as_knot_vector_spline(spline):
         """Converts (rational) Bezier splines to BSpline / NURBS."""
@@ -737,6 +739,10 @@ def determinant_spline(spline):
       Spline which represents the jacobian determinant of the
       given spline object.
     """
+    from splinepy.spline import TensorSpline
+
+    if not isinstance(spline, TensorSpline):
+        raise TypeError("Determinant projection requires a tensor spline.")
     from splinepy.utils.data import has_scipy as _has_scipy
 
     # choose solver (numpy/scipy)
@@ -855,6 +861,10 @@ def parametric_view(spline, axes=True, conform=False):
     --------
     para_spline: BSpline
     """
+    from splinepy.spline import TensorSpline
+
+    if not isinstance(spline, TensorSpline):
+        raise TypeError("A tensor parametric view requires a tensor spline.")
     p_bounds = spline.parametric_bounds
     para_spline = from_bounds(parametric_bounds=p_bounds, physical_bounds=p_bounds)
 
@@ -1275,36 +1285,21 @@ def sphere(
 
 def surface_circle(outer_radius):
     """
-    Create a circle consisting of a single surface patch
+    Create a circle consisting of a single surface patch.
+
+    Alias for :func:`plate`.
 
     Parameters
     ----------
-    outer_rarius : float
-      radius
+    outer_radius : float
+      Radius of the circular plate.
 
     Returns
     -------
-    patch : spline
-      Circle spline
+    patch : RationalBezier
+      Circle spline.
     """
-    aux_0_w = 2**-0.5
-    aux_0 = outer_radius * aux_0_w
-
-    return _settings.NAME_TO_TYPE["RationalBezier"](
-        degrees=[2, 2],
-        control_points=[
-            [-aux_0, -aux_0],
-            [0, -2 * aux_0],
-            [aux_0, -aux_0],
-            [-2 * aux_0, 0],
-            [0, 0],
-            [2 * aux_0, 0],
-            [-aux_0, aux_0],
-            [0, 2 * aux_0],
-            [aux_0, aux_0],
-        ],
-        weights=[1, aux_0_w, 1, aux_0_w, 1, aux_0_w, 1, aux_0_w, 1],
-    )
+    return plate(radius=outer_radius)
 
 
 def cone(
@@ -1319,19 +1314,23 @@ def cone(
 
     Parameters
     ----------
-    radius : float
+    outer_radius : float
       Radius of the base
     height : float
       Height of the cone
+    inner_radius : float, optional
+      Inner radius of the base when ``volumetric=True``.
     volumetric : bool, optional
       Parameter whether surface or volume spline, by default True
-    angle : float
-      Rotation angle in degrees, only used for solid model
+    angle : float, optional
+      Rotation angle, defaults to 360.
+    degree : bool, optional
+      Whether ``angle`` is given in degrees, defaults to True.
 
     Returns
     -------
-    cone: NURBS
-      Volumetric or surface NURBS describing a cone
+    cone: NURBS or RationalBezier
+      Volumetric or surface spline describing a cone
     """
 
     if volumetric:
@@ -1339,7 +1338,7 @@ def cone(
             outer_radius, inner_radius=inner_radius, angle=angle, degree=degree
         )
     else:
-        ground = circle(outer_radius)
+        ground = arc(radius=outer_radius, angle=angle, degree=degree)
 
     # Extrude in z
     cone = ground.create.extruded([0, 0, height])
@@ -1368,7 +1367,7 @@ def pyramid(width, length, height):
 
     Returns
     -------
-    pyramid: BSpline
+    pyramid: Bezier
       Volumetric linear spline in the shape of a pyramid
     """
 
@@ -1445,7 +1444,7 @@ class Creator:
 
     Examples
     ---------
-    >>> spline_faces = my_spline.create.extrude(vector=[3, 1, 3])
+    >>> tensor = my_spline.create.converted()
     """
 
     __slots__ = ("_helpee",)
@@ -1456,6 +1455,12 @@ class Creator:
     @_wraps(converted)
     def converted(self, target=None, *, nthreads=None):
         return converted(self._helpee, target, nthreads=nthreads)
+
+
+class TensorCreator(Creator):
+    """Geometry constructors that operate on a tensor control mesh."""
+
+    __slots__ = ()
 
     @_wraps(extruded)
     def extruded(self, *args, **kwargs):

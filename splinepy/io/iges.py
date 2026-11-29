@@ -20,7 +20,11 @@ def _make_block(s, width=72, align_right=False):
 
 
 def _export_internal(fname, splines):
-    if not isinstance(splines, (list, tuple)):
+    from splinepy.multipatch import Multipatch as _Multipatch
+
+    if isinstance(splines, _Multipatch):
+        splines = splines.patches
+    elif not isinstance(splines, (list, tuple)):
         splines = [splines]
 
     d_lines = []

@@ -49,21 +49,6 @@ splinepy_core._register_types(Bezier, RationalBezier, BSpline, NURBS, KnotVector
 utils.log.configure()
 
 
-def to_derived(spline):
-    """
-    Returns derived spline type based on NAME_TO_TYPE conversion.
-
-    Parameters
-    ----------
-    spline: CoreSpline
-
-    Returns
-    -------
-    derived_spline: DerivedSpline
-    """
-    return settings.NAME_TO_TYPE[spline.name]._retyped(spline)
-
-
 __all__ = [
     "KnotVector",
     "__version__",
@@ -95,7 +80,6 @@ __all__ = [
     "SplinepyError",
     "SplineDataAdaptor",
     "FFD",
-    "to_derived",
     "show",
     "Microstructure",
     "cartesian_product",

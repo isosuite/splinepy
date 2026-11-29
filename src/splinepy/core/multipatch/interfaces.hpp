@@ -54,17 +54,18 @@ Buffer<double> ComputeBoundaryCenters(const SplineBatchView& patches,
 /// Output buffer has shape (num_patches, 2 * para_dim).
 /// Entry at (p, f) is the global face index of its neighbor (q * 2 * para_dim +
 /// g), or -1 if external boundary.
-Buffer<int32_t> InterfacesFromBoundaryCenters(Span<const double> centers,
-                                              int32_t num_patches,
-                                              int32_t para_dim,
-                                              int32_t dim,
-                                              double tolerance = 1e-4);
+Buffer<int32_t>
+InterfacesFromBoundaryCenters(Span<const double> centers,
+                              int32_t num_patches,
+                              int32_t para_dim,
+                              int32_t dim,
+                              double tolerance = kDefaultTolerance);
 
 /// Determines the interface connectivity of a batch of patches by computing
 /// boundary centers and matching them. Output buffer has shape (num_patches, 2
 /// * para_dim).
 Buffer<int32_t> DetermineInterfaces(const SplineBatchView& patches,
-                                    double tolerance = 1e-4,
+                                    double tolerance = kDefaultTolerance,
                                     const Options& options = {});
 
 } // namespace splinepy::core
