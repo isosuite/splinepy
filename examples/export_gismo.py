@@ -46,7 +46,6 @@ def create_geometry():
 
     # Initialize Multipatch object
     multipatch = spp.Multipatch(splines=[arc_inner, arc_outer])
-    multipatch.determine_interfaces()
 
     # Identify the patches' boundaries which correspond to the Dirichlet BCs
     # Points with y=0 or (x=0 and y=2) are identified as Dirichlet boundaries

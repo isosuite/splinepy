@@ -5,7 +5,6 @@ keys in raw files are:
   - control_points : (ncpts, dim) np.ndarray, float64
   - degrees : (para_dim,) np.ndarray, int32
   - knot_vectors : (1,) np.ndarray, str
-  - whatami : (1,) np.ndarray, str
 """
 
 import numpy as _np
@@ -17,7 +16,7 @@ def load(
     fname,
 ):
     """
-    Read a list of splines in `.npz` form.
+    Read a list of splines or a Multipatch in `.npz` form.
 
     Parameters
     -----------
@@ -25,9 +24,14 @@ def load(
 
     Returns
     --------
-    list_spline: list of NURBS / BSpline / Bezier / Rational Bezier
+    loaded: list or Multipatch
     """
+    from splinepy import settings as _settings
+
     list_of_spline_dicts = []
+    mp_n_patches = None
+    mp_interfaces = None
+    mp_field_counts = ()
     with _np.load(fname) as loaded:
         # Loop through keys in loaded dictionary and find 'spline_'
         for i in range(loaded["number_of_splines"]):
@@ -43,41 +47,80 @@ def load(
                     for j in range(dict_spline["degrees"].size)
                 ]
             list_of_spline_dicts.append(dict_spline)
+        if "multipatch_n_patches" in loaded:
+            mp_n_patches = int(loaded["multipatch_n_patches"])
+            if "multipatch_interfaces" in loaded:
+                mp_interfaces = loaded["multipatch_interfaces"]
+            if "multipatch_field_counts" in loaded:
+                mp_field_counts = loaded["multipatch_field_counts"].tolist()
 
-    return _io.ioutils.dict_to_spline(list_of_spline_dicts)
+    splines = _io.ioutils.dict_to_spline(list_of_spline_dicts)
+    if mp_n_patches is not None:
+        mp = _settings.NAME_TO_TYPE["Multipatch"](
+            splines[:mp_n_patches], interfaces=mp_interfaces
+        )
+        offset = mp_n_patches
+        for count in mp_field_counts:
+            field_patches = splines[offset : offset + count]
+            offset += count
+            if field_patches:
+                mp.add_fields(
+                    [field_patches],
+                    field_patches[0].dim,
+                    check_compliance=False,
+                    check_conformity=False,
+                )
+        return mp
+    return splines
 
 
 def export(fname, list_of_splines):
     """
-    Save a list of splines as `.npz`.
+    Save a spline, list of splines, or Multipatch as `.npz`.
 
     Parameters
     -----------
     fname: str
-    splines: list of NURBS / BSpline / Bezier / Rational Bezier
+    list_of_splines: TensorSpline, list of TensorSpline, or Multipatch
 
     Returns
     --------
     None
     """
+    from splinepy.multipatch import Multipatch as _Multipatch
+    from splinepy.spline import TensorSpline as _Spline
 
-    # Checking for proper type of input
-    if not isinstance(list_of_splines, list):
-        from splinepy.spline import Spline as _Spline
-
-        if isinstance(list_of_splines, _Spline):
-            list_of_splines = [list_of_splines]
-        else:
-            raise TypeError("Only a list of splines or a spline can be saved.")
-
-    # Initialize an empty dictionary to store the properties of each spline
     property_dicts = {}
+    if isinstance(list_of_splines, _Multipatch):
+        mp = list_of_splines
+        property_dicts["multipatch_n_patches"] = len(mp.patches)
+        if mp._interfaces is not None:
+            property_dicts["multipatch_interfaces"] = mp._interfaces
+        if mp.fields:
+            property_dicts["multipatch_field_counts"] = _np.array(
+                [len(field.patches) for field in mp.fields], dtype=_np.int64
+            )
+        list_of_splines = list(mp.patches) + [
+            patch for field in mp.fields for patch in field.patches
+        ]
+    elif isinstance(list_of_splines, _Spline):
+        list_of_splines = [list_of_splines]
+    elif isinstance(list_of_splines, (list, tuple)):
+        list_of_splines = list(list_of_splines)
+    else:
+        raise TypeError(
+            "Only a tensor spline, list of tensor splines, or Multipatch can be saved."
+        )
 
     # Add number of splines in list to dict
     property_dicts["number_of_splines"] = len(list_of_splines)
 
     # Loop through the list of splines and add their properties to the dictionary
     for i, spline in enumerate(list_of_splines):
+        if not isinstance(spline, _Spline):
+            raise TypeError(
+                "Only tensor splines can be saved in .npz format."
+            )
         # Use a prefix to distinguish different splines
         prefix = f"spline_{i}_"
 
@@ -96,8 +139,9 @@ def export(fname, list_of_splines):
                     spline.knot_vectors[j]
                 )
 
-    # Save the dictionary as `.npz`
-    _np.savez(
-        fname,
-        **property_dicts,
-    )
+    # numpy appends ".npz" to names that do not end with it in lower case
+    if str(fname).lower().endswith(".npz"):
+        with open(fname, "wb") as file:
+            _np.savez(file, **property_dicts)
+    else:
+        _np.savez(fname, **property_dicts)

@@ -3,6 +3,7 @@ import xml.etree.ElementTree as _ET
 import numpy as _np
 
 from splinepy import settings as _settings
+from splinepy.mesh import make_mesh as _make_mesh
 from splinepy.utils.log import debug as _debug
 from splinepy.utils.log import warning as _warning
 from splinepy.viewer.compat import colormap as _colormap
@@ -147,93 +148,6 @@ def _export_spline_field(spline, svg_element, box_min_x, box_max_y, **kwargs):
     image_svg.attrib["xlink:href"] = "data:image/png;base64," + _write_png(
         bitmap=bitmap.reshape(height, width, 4), as_base64=True
     ).decode("utf-8")
-
-
-def _export_gustaf_object(
-    gus_object, svg_spline_element, box_min_x, box_max_y, **kwargs
-):
-    """
-    Exports gustaf-type objects in svg format
-
-    Parameters
-    """
-    color = _css(gus_object.show_options.get("c", "red"))
-    a = gus_object.show_options.get("alpha", 1.0)
-    radius = gus_object.show_options.get("r", 0.1)
-
-    if hasattr(gus_object, "vertices"):
-        data_name = gus_object.show_options.get("data", None)
-        if data_name is not None:
-            # Retrieve information on colors and values
-            values = gus_object.vertex_data[data_name]
-            v_min = gus_object.show_options.get("vmin", _np.min(values))
-            v_max = gus_object.show_options.get("vmax", _np.max(values))
-            cmap_style = gus_object.show_options.get("cmap", "plasma")
-            colors = [
-                _rgb_2_hex(r, g, b)
-                for r, g, b in _colormap(
-                    values.ravel(), cmap_style, vmin=v_min, vmax=v_max
-                )
-            ]
-        else:
-            colors = [color] * gus_object.vertices.shape[0]
-
-        svg_control_points = _ET.SubElement(
-            svg_spline_element,
-            "g",
-            id="control_points",
-        )
-
-        for vertex, color in zip(gus_object.vertices, colors, strict=True):
-            _ET.SubElement(
-                svg_control_points,
-                "circle",
-                cx=str(vertex[0] - box_min_x),
-                cy=str(box_max_y - vertex[1]),
-                r=str(radius),
-                style=f"fill:{color};fill-opacity:{a}",
-            )
-
-        labels = gus_object.show_options.get("labels", None)
-        if (labels is None) and (
-            gus_object.show_options.get("vertex_ids", None) is not None
-        ):
-            labels = [str(i) for i in range(gus_object.vertices.shape[0])]
-        if labels is not None:
-            svg_labels = _ET.SubElement(
-                svg_spline_element,
-                "g",
-                id="labels",
-            )
-
-            # Set text options
-            if kwargs.get("font_family") is not None:
-                svg_labels.attrib["font-family"] = kwargs["font_family"]
-
-            svg_labels.attrib["font-size"] = str(kwargs.get("font_size", 0.1))
-            svg_labels.attrib["text-anchor"] = kwargs.get(
-                "text_anchor", "middle"
-            )
-            svg_labels.attrib["fill"] = _css(kwargs.get("text_color", "k"))
-            svg_labels.attrib["stroke"] = "none"
-            dx = radius
-
-            for ctp, label in zip(gus_object.vertices, labels, strict=True):
-                text_element = _ET.SubElement(
-                    svg_labels,
-                    "text",
-                    x=str(ctp[0] - box_min_x),
-                    y=str(box_max_y - ctp[1]),
-                    dx=str(dx),
-                    dy=str(dx),
-                )
-                text_element.text = label
-
-    else:
-        raise NotImplementedError(
-            "Sorry, this feature is still being worked on. So far, svg_export "
-            "is limited to vertices"
-        )
 
 
 def _export_control_mesh(
@@ -401,6 +315,60 @@ def _export_control_mesh(
             text_element.text = str(i)
 
 
+def _export_points(mesh, svg_element, box_min_x, box_max_y, **kwargs):
+    """
+    Exports a vertex mesh as circles.
+
+    Parameters
+    ----------
+    mesh : dict
+      Vertex mesh, see :func:`splinepy.mesh.make_mesh`
+    svg_element : xml.etree.ElementTree.Element
+      Parent element of the circles
+    box_min_x : float
+      Minimum coordinate of the box
+    box_max_y : float
+      Maximum coordinate of the box
+    kwargs :
+      Options that override the ``show_options`` of the mesh: ``c``,
+      ``alpha``, ``r`` (in the units of the vertices), ``data`` (a key of
+      ``vertex_data``), ``cmap``, ``vmin`` and ``vmax``
+
+    Returns
+    -------
+    None
+    """
+    options = {**mesh.get("show_options", {}), **kwargs}
+    vertices = mesh["vertices"]
+    data = options.get("data")
+    if data is None:
+        colors = [_css(options.get("c", "red"))] * len(vertices)
+    else:
+        values = _np.asarray(mesh["vertex_data"][data]).reshape(len(vertices), -1)
+        if values.shape[1] > 1:
+            values = _np.linalg.norm(values, axis=1)
+        colors = [
+            _rgb_2_hex(*rgb)
+            for rgb in _colormap(
+                values,
+                options.get("cmap", "plasma"),
+                vmin=options.get("vmin"),
+                vmax=options.get("vmax"),
+            )
+        ]
+    alpha = options.get("alpha", 1.0)
+    radius = str(options.get("r", 0.1))
+    for vertex, color in zip(vertices, colors, strict=True):
+        _ET.SubElement(
+            svg_element,
+            "circle",
+            cx=str(vertex[0] - box_min_x),
+            cy=str(box_max_y - vertex[1]),
+            r=radius,
+            style=f"fill:{color};fill-opacity:{alpha}",
+        )
+
+
 def _quiver_plot(
     spline, svg_spline_element, box_min_x, box_max_y, tolerance=0.0, **kwargs
 ):
@@ -470,15 +438,18 @@ def _quiver_plot(
 
     # Use Arrow Data to retrieve spline data (prevent from scaling)
     arrow_data = spline.extract.arrow_data(arrow_data_field)
-    ends = arrow_data["vertices"][arrow_data["connectivity"]]
-    positions = ends[:, 0]
-    directions = ends[:, 1] - positions
 
     # Set back data to original options
     if original_scale is None:
         spline.show_options.pop("arrow_data_scale")
     else:
         spline.show_options["arrow_data_scale"] = original_scale
+
+    if arrow_data["element_type"] != "line":
+        raise ValueError("arrow_data needs one component per spline dimension.")
+    ends = arrow_data["vertices"][arrow_data["connectivity"]]
+    positions = ends[:, 0]
+    directions = ends[:, 1] - positions
 
     # Retrieve scaling
     arrow_data_scale = spline.show_options.get("arrow_data_scale", 1)
@@ -855,13 +826,7 @@ def _export_spline(
                 )
 
         # Sanity check
-        if not (
-            (spline_approximation.degrees[0] == 3)
-            or (not spline_approximation.is_rational)
-            or (
-                original_spline.is_rational and original_spline.degrees[0] <= 1
-            )
-        ):
+        if spline_approximation.degrees[0] != 3:
             raise RuntimeError(
                 "Spline Approximation returned unexpected result that is "
                 "non-compliant to svg standard. Expected cubic bezier spline."
@@ -1102,8 +1067,10 @@ def export(
     ----------
     fname : string
         name of the output file
-    splines : Spline-Type, list, Gustaf-type
-        Splines to be exported
+    splines : Spline-Type, vertex mesh, (n, 2) array or list of them
+        Splines and point sets to be exported. A point set is a vertex mesh
+        of :func:`splinepy.mesh.make_mesh`; its ``show_options`` set ``c``,
+        ``alpha``, ``r`` and ``data``.
     indent: bool
       Appends white spaces using xml.etree.ElementTree.indent, if possible.
       Makes it more human-readable
@@ -1151,7 +1118,7 @@ def export(
     -------
     None
     """
-    from splinepy.spline import Spline
+    from splinepy.spline import TensorSpline
 
     # Check arguments
     if not isinstance(fname, str):
@@ -1163,25 +1130,33 @@ def export(
     if (len(objects_to_plot) == 1) and isinstance(objects_to_plot[0], list):
         objects_to_plot = objects_to_plot[0]
 
+    # Point sets are vertex meshes
+    objects_to_plot = [
+        _make_mesh("vertex", object) if isinstance(object, _np.ndarray) else object
+        for object in objects_to_plot
+    ]
     for object in objects_to_plot:
-        if isinstance(object, Spline):
-            if not 1 <= object.para_dim <= 2:
-                raise ValueError("Only lines and surfaces supported")
-            if not object.dim == 2:
+        if isinstance(object, dict):
+            if object.get("element_type") != "vertex":
+                raise ValueError("Only vertex meshes can be exported")
+            if object["vertices"].shape[1] != 2:
                 raise ValueError("Only 2D geometries supported")
-        elif hasattr(object, "vertices") and hasattr(object, "show_options"):
-            if not object.vertices.shape[1] == 2:
-                raise ValueError("Only 2D geometries supported")
-        else:
-            raise ValueError("Unexpected spline or gustaf type")
+            continue
+        if not isinstance(object, TensorSpline):
+            raise ValueError("Only splines and point sets can be exported")
+        if not 1 <= object.para_dim <= 2:
+            raise ValueError("Only lines and surfaces supported")
+        if not object.dim == 2:
+            raise ValueError("Only 2D geometries supported")
 
     # Determine bounding box of all elements
     ctps_bounds = _np.nan * _np.ones((2, 2))
     for object in objects_to_plot:
-        if isinstance(object, Spline):
-            l_bounds = object.control_point_bounds
+        if isinstance(object, dict):
+            vertices = object["vertices"]
+            l_bounds = _np.vstack((vertices.min(axis=0), vertices.max(axis=0)))
         else:
-            l_bounds = object.bounds()
+            l_bounds = object.control_point_bounds
         ctps_bounds[0, :] = _np.fmin(l_bounds[0, :], ctps_bounds[0, :])
         ctps_bounds[1, :] = _np.fmax(l_bounds[1, :], ctps_bounds[1, :])
 
@@ -1239,9 +1214,19 @@ def export(
     # Quiver plots should always be grouped in the top layer
     splines_group = _ET.SubElement(svg_data, "g", id="spline_list")
     quiver_list = _ET.SubElement(svg_data, "g", id="quiver_list")
+    points_list = _ET.SubElement(svg_data, "g", id="points_list")
 
     # Write splines in svg file
     for i, object in enumerate(objects_to_plot):
+        if isinstance(object, dict):
+            _export_points(
+                object,
+                _ET.SubElement(points_list, "g", id="points" + str(i)),
+                box_min_x,
+                box_max_y,
+                **kwargs,
+            )
+            continue
         # Copy spline options from keyword arguments
         # (taken from visualize to ensure conformity)
         orig_show_options = None
@@ -1252,38 +1237,32 @@ def export(
             for key, value in kwargs.items():
                 try:
                     object.show_options[key] = value
-                except BaseException:
+                except Exception:
                     continue
 
-        if isinstance(object, Spline):
-            # Put every spline and its dedicated information into a new
-            # dedicated group
-            spline_group = _ET.SubElement(
-                splines_group, "g", id="spline" + str(i)
-            )
-            _export_spline(
-                object,
-                spline_group,
-                box_min_x,
-                box_max_y,
-                tolerance=tolerance,
-                **kwargs,
-            )
-            _export_control_mesh(
-                object, spline_group, box_min_x, box_max_y, **kwargs
-            )
-            _quiver_plot(
-                spline=object,
-                svg_spline_element=quiver_list,
-                box_min_x=box_min_x,
-                box_max_y=box_max_y,
-                **kwargs,
-            )
-        else:
-            gus_grounp = _ET.SubElement(svg_data, "g", id="gus_obj_" + str(i))
-            _export_gustaf_object(
-                object, gus_grounp, box_min_x, box_max_y, **kwargs
-            )
+        # Put every spline and its dedicated information into a new
+        # dedicated group
+        spline_group = _ET.SubElement(
+            splines_group, "g", id="spline" + str(i)
+        )
+        _export_spline(
+            object,
+            spline_group,
+            box_min_x,
+            box_max_y,
+            tolerance=tolerance,
+            **kwargs,
+        )
+        _export_control_mesh(
+            object, spline_group, box_min_x, box_max_y, **kwargs
+        )
+        _quiver_plot(
+            spline=object,
+            svg_spline_element=quiver_list,
+            box_min_x=box_min_x,
+            box_max_y=box_max_y,
+            **kwargs,
+        )
 
         # set original options back
         if orig_show_options is not None:

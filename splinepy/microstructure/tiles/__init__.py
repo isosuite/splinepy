@@ -171,7 +171,7 @@ def show(**kwargs):
     Returns
     -------
     show: Any
-      show() return based on kwargs. Look gus.show() documentations.
+      What splinepy.show() returns for the given kwargs.
     """
     from splinepy import Multipatch, show
 

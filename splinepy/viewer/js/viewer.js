@@ -43,26 +43,33 @@ function colorize(layer, vals, lo, hi) {
   return out;
 }
 
-// [roughness, metalness, environment reflection]; "off" is unlit
+// [roughness, metalness, environment reflection, ambient light, headlight];
+// "off" is unlit. "default" is a soft gloss; the others keep the bright,
+// high-contrast lights.
 const LIGHTING = {
-  default: [0.55, 0.05, 0], metallic: [0.4, 0.6, 0.8], plastic: [0.45, 0, 0.3],
-  shiny: [0.2, 0.1, 0.6], glossy: [0.15, 0, 0.5], ambient: [1, 0, 0],
+  default: [0.4, 0, 0.1, 0.3, 2.4], metallic: [0.4, 0.6, 0.8, 1.1, 2.2],
+  plastic: [0.45, 0, 0.3, 1.1, 2.2], shiny: [0.2, 0.1, 0.6, 1.1, 2.2],
+  glossy: [0.15, 0, 0.5, 1.1, 2.2], ambient: [1, 0, 0, 1.1, 2.2],
 };
+const preset = (name) => LIGHTING[name] || LIGHTING.default;
 
-let envTexture = null;
+// per renderer: a texture lives in the WebGL context it was rendered in
+const envTextures = new WeakMap();
 function environment(renderer) {
-  if (envTexture === null) {
+  if (!envTextures.has(renderer)) {
+    let texture = null;
     try {
       const pmrem = new THREE.PMREMGenerator(renderer);
-      envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    } catch (e) { envTexture = false; }
+      texture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    } catch (e) { /* no environment */ }
+    envTextures.set(renderer, texture);
   }
-  return envTexture || null;
+  return envTextures.get(renderer);
 }
 
 function surfaceMaterial(layer, opts, renderer) {
   if (layer.lighting === "off") return new THREE.MeshBasicMaterial(opts);
-  const [roughness, metalness, env] = LIGHTING[layer.lighting] || LIGHTING.default;
+  const [roughness, metalness, env] = preset(layer.lighting);
   const m = new THREE.MeshStandardMaterial({ ...opts, roughness, metalness });
   if (env > 0 && (m.envMap = environment(renderer))) m.envMapIntensity = env;
   return m;
@@ -267,12 +274,16 @@ async function renderGrid(el, scene) {
   const n = scene.panels.length;
   el.style.display = "grid";
   el.style.gridAutoRows = "1fr";
+  // empty cells of the last row take the background the panels share
+  const backgrounds = new Set(scene.panels.map((p) => p.options?.background || "#ffffff"));
+  if (backgrounds.size === 1) el.style.background = [...backgrounds][0];
   let enlarged = -1;      // index of the panel filling the grid, or -1
   // without ncols: the column count that gives panels the most room
-  // (as 4:3 boxes) for the current size of the window
+  // (as 4:3 boxes) for the current size of the window; 3 panels sit in a row
   const columns = () => {
     if (enlarged >= 0) return 1;
     if (ncols) return ncols;
+    if (n === 3) return 3;
     const W = el.clientWidth || 640, H = el.clientHeight || 480;
     let best = 1, bestArea = -1;
     for (let c = 1; c <= n; c++) {
@@ -294,12 +305,15 @@ async function renderGrid(el, scene) {
     arrange();
     requestAnimationFrame(() => handles.forEach((h) => h.draw()));
   };
-  for (const [i, panel] of scene.panels.entries()) {
+  for (let i = 0; i < n; i++) {
     const cell = document.createElement("div");
     cell.style.cssText = "position:relative;min-width:0;min-height:0;border:1px solid #ddd;--spv-top:24px";
     el.appendChild(cell);
     cells.push(cell);
     linked.push(!!link);
+  }
+  for (const [i, panel] of scene.panels.entries()) {
+    const cell = cells[i];
     const h = await renderScene(cell, panel);
     const bar = document.createElement("div");
     bar.style.cssText = "position:absolute;left:0;right:0;top:0;height:22px;line-height:22px;text-align:center;font:600 12px/22px sans-serif;color:#333;background:#f3f3f3cc;border-bottom:1px solid #ddd;z-index:1;user-select:none";
@@ -307,7 +321,7 @@ async function renderGrid(el, scene) {
     bar.ondblclick = () => enlarge(i);
     const tool = (text, tip, onclick) => {
       const b = document.createElement("span");
-      b.textContent = text; b.title = tip;
+      b.textContent = text; b.title = tip; b.className = "spv-ui";
       b.style.cssText = "position:absolute;top:0;cursor:pointer;padding:0 6px;font:12px/22px sans-serif";
       b.onclick = (e) => { e.stopPropagation(); onclick(b); };
       bar.appendChild(b);
@@ -356,9 +370,9 @@ export async function renderScene(el, scene) {
   el.appendChild(renderer.domElement);
 
   const three = new THREE.Scene();
-  three.add(new THREE.AmbientLight(0xffffff, 1.1));
+  const ambient = new THREE.AmbientLight(0xffffff, 1.1);
   const headlight = new THREE.DirectionalLight(0xffffff, 2.2);
-  three.add(headlight);
+  three.add(ambient, headlight);
   const camera = new THREE.PerspectiveCamera(40, W() / H(), 0.01, 1000);
   const controls = new OrbitControls(camera, renderer.domElement);
 
@@ -421,6 +435,11 @@ export async function renderScene(el, scene) {
     for (let j = 0; j < 3; j++) if (j !== i && Math.abs(u.getComponent(j)) > best) { best = Math.abs(u.getComponent(j)); bi = j; }
     viewAlong(dir, AXES[bi].map((c) => c * Math.sign(u.getComponent(bi) || 1)), false);
   }
+  // 3D: iso view with z up, as vedo; planar data: from +z with y up
+  function isoView() {
+    if (flat) viewAlong([0, 0, -1], [0, 1, 0]);
+    else viewAlong([-1, 1.4, -0.8], [0, 0, 1]);
+  }
   function fitView() {
     const d = camera.position.clone().sub(controls.target).normalize();
     controls.target.copy(center);
@@ -435,7 +454,7 @@ export async function renderScene(el, scene) {
     if (k === "1") viewAlong([0, s, 0], [0, 0, 1]);
     else if (k === "3") viewAlong([-s, 0, 0], [0, 0, 1]);
     else if (k === "7") viewAlong([0, 0, -s], [0, 1, 0]);
-    else if (k === "0") { viewAlong([-1, -0.8, -1.4], flat ? [0, 1, 0] : [0, 1, 0]); }
+    else if (k === "0") isoView();
     else if (k === "f" || k === "home") fitView();
     else if (k === "a") snapToAxis();
     else return;
@@ -452,6 +471,9 @@ export async function renderScene(el, scene) {
     center = bmin.clone().add(bmax).multiplyScalar(0.5);
     diag = Math.max(bmax.clone().sub(bmin).length(), 1e-9);
     three.background = new THREE.Color(opt.background || "#ffffff");
+    // lights follow the lighting of the first lit surface
+    const lit = sc.layers.find((l) => l.kind === "mesh" && l.lighting && l.lighting !== "off");
+    [, , , ambient.intensity, headlight.intensity] = preset(lit?.lighting);
     camera.near = diag * 1e-3; camera.far = diag * 100; camera.updateProjectionMatrix();
 
     const toggles = document.createElement("div");
@@ -514,13 +536,7 @@ export async function renderScene(el, scene) {
     flat = bmax.z - bmin.z < 1e-6 * diag;  // planar (2D) data lies in z = const
     if (first || opt.camera) {
       first = false;
-      if (flat) viewAlong([0, 0, -1], [0, 1, 0]);  // look from +z downwards
-      else {
-        camera.position.copy(center).add(new THREE.Vector3(1, 0.8, 1.4).normalize().multiplyScalar(fitDistance()));
-        controls.target.copy(center);
-        camera.up.set(0, 1, 0);
-        controls.update();
-      }
+      isoView();
       setCamera(opt.camera || {});
     }
     setUI(uiOn);

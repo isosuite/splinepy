@@ -64,8 +64,8 @@ bool QueriesInBounds(const core::SplineView& view,
   const size_t size = queries.size();
   for (size_t i = 0; i < size; i += dimension) {
     for (size_t d = 0; d < dimension; ++d) {
-      // like numpy's min / max checks, NaN passes
-      if (q[i + d] < lower[d] || q[i + d] > upper[d]) {
+      // written so that NaN fails
+      if (!(q[i + d] >= lower[d] && q[i + d] <= upper[d])) {
         return false;
       }
     }
@@ -774,9 +774,18 @@ nb::list GrevilleAbscissae(nb::handle spline, const double tolerance) {
   return result;
 }
 
+/// Pin() of a spline whose layout is complete and valid.
+SplineArrays PinValid(nb::handle spline) {
+  SplineArrays wrapper = Pin(spline);
+  if (!NativeOf(spline).layout_validated) {
+    core::ThrowIfInvalid(wrapper.view);
+  }
+  return wrapper;
+}
+
 /// Lower and upper parametric bounds, shape (2, para_dim).
 nb::object ParametricBounds(nb::handle spline) {
-  const SplineArrays wrapper = Pin(spline);
+  const SplineArrays wrapper = PinValid(spline);
   const auto box = core::ParametricBounds(wrapper.view);
   const size_t shape[2] = {2, static_cast<size_t>(wrapper.view.para_dim)};
   return CopyNumPyArray(box.data(), {shape, 2});
@@ -784,7 +793,7 @@ nb::object ParametricBounds(nb::handle spline) {
 
 /// Control points per axis.
 nb::object ControlMeshResolutions(nb::handle spline) {
-  const SplineArrays wrapper = Pin(spline);
+  const SplineArrays wrapper = PinValid(spline);
   const auto grid = core::ControlGrid(wrapper.view);
   core::AxisArray<int32_t> n;
   n.assign(grid.n.begin(), grid.n.end());
@@ -794,11 +803,8 @@ nb::object ControlMeshResolutions(nb::handle spline) {
 
 /// Distinct knots of every axis inside its domain; its bounds for a Bezier.
 nb::list UniqueKnots(nb::handle spline) {
-  const SplineArrays wrapper = Pin(spline);
+  const SplineArrays wrapper = PinValid(spline);
   const auto& view = wrapper.view;
-  if (!NativeOf(spline).layout_validated) {
-    core::ThrowIfInvalid(view);
-  }
   nb::list result;
   for (int32_t d = 0; d < view.para_dim; ++d) {
     const core::AxisKnots axis(view, d);
@@ -874,7 +880,6 @@ ProximityHandle::ProximityHandle(nb::handle spline,
 void ProximityHandle::Query(nb::object queries,
                             double tolerance,
                             int max_iterations,
-                            bool aggressive_search_bounds,
                             int nthreads,
                             nb::tuple out) const {
   proximity::ValidateIterationBudget(max_iterations);
@@ -893,16 +898,8 @@ void ProximityHandle::Query(nb::object queries,
   using Output = nb::ndarray<nb::numpy, double, nb::c_contig, nb::device::cpu>;
   auto buffer = [&](size_t slot,
                     std::initializer_list<size_t> shape,
-                    bool optional = false) -> Output {
-    if (optional && out[slot].is_none()) {
-      return {};
-    }
-    Output array;
-    if (!nb::try_cast(out[slot], array, false) || array.ndim() != shape.size()
-        || !std::equal(shape.begin(), shape.end(), array.shape_ptr())) {
-      throw nb::value_error("Invalid proximity output shape, dtype or layout");
-    }
-    return array;
+                    bool optional = false) {
+    return ProximityOutput(out[slot], shape, optional);
   };
   const auto params = buffer(0, {count, pdim});
   const auto points = buffer(1, {count, physical}, true);
@@ -923,7 +920,6 @@ void ProximityHandle::Query(nb::object queries,
       proximity_->VerboseQuery(q_ptr + static_cast<size_t>(i) * physical,
                                tolerance,
                                max_iterations,
-                               aggressive_search_bounds,
                                row(params, i, pdim),
                                row(points, i, physical),
                                row(differences, i, physical),
@@ -1074,7 +1070,6 @@ void init_nb_spline(nb::module_& m) {
            nb::arg("queries"),
            nb::arg("tolerance"),
            nb::arg("max_iterations"),
-           nb::arg("aggressive_search_bounds"),
            nb::arg("nthreads"),
            nb::arg("out"));
 }

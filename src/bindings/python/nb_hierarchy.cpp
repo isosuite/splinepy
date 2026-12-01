@@ -119,37 +119,46 @@ struct QueryArrays {
   Span<const int32_t> Orders() const { return {orders.data(), orders.size()}; }
 };
 
-/// A hierarchical spline's data and caches. Immutable once built; arrays
-/// handed to Python and running calls hold it, so a refine that replaces it
-/// never frees memory in use.
-struct State {
+/// Basis data and extraction shared by successive edits of the same geometry
+/// layout.
+struct BasisLayout {
   Buffer<int32_t> degrees;
   HierarchyData data;
+  LevelViews views;
+  Buffer<ThbCacheData> extraction;
+
+  BasisLayout(Buffer<int32_t> degrees_in, HierarchyData&& data_in)
+      : degrees(std::move(degrees_in)),
+        data(std::move(data_in)),
+        views(data.level_knots, degrees.size()) {}
+};
+
+/// Published states are immutable. Running queries and Python views keep
+/// their snapshot alive across geometry edits and refinement.
+struct State {
+  std::shared_ptr<BasisLayout> layout;
   Buffer<double> control_points;
   Buffer<double> weights;
-  int32_t dim{0};
-  LevelViews views;
+  int32_t dim;
   HierarchicalSplineView spline;
-  Buffer<ThbCacheData> extraction;
   ThbGeometryData geometry;
   mutable std::shared_ptr<const HierarchyProximityData> proximity;
 
-  State(Buffer<int32_t> degrees_in,
-        HierarchyData&& data_in,
+  State(std::shared_ptr<BasisLayout> layout_in,
         Buffer<double> control_points_in,
         Buffer<double> weights_in,
         int32_t dim_in)
-      : degrees(std::move(degrees_in)),
-        data(std::move(data_in)),
+      : layout(std::move(layout_in)),
         control_points(std::move(control_points_in)),
         weights(std::move(weights_in)),
-        dim(dim_in),
-        views(data.level_knots, degrees.size()) {
-    spline.hierarchy = data.View(views.levels.span(), views.axes.span());
+        dim(dim_in) {
+    const auto& data = layout->data;
+    spline.hierarchy =
+        data.View(layout->views.levels.span(), layout->views.axes.span());
     auto& tensor = spline.tensor;
-    tensor.para_dim = static_cast<int32_t>(degrees.size());
+    tensor.para_dim = static_cast<int32_t>(layout->degrees.size());
     tensor.dim = dim;
-    tensor.degrees = degrees.cspan();
+    tensor.degrees = layout->degrees.cspan();
     tensor.knot_vectors = spline.hierarchy.level_knots.front();
     tensor.control_points_data = control_points.data();
     tensor.num_control_points = static_cast<int64_t>(data.active.size());
@@ -159,15 +168,15 @@ struct State {
 
   /// The result of refining or coarsening source.
   State(const State& source, ThbRefinementData&& result)
-      : State(source.degrees,
-              std::move(result.hierarchy),
+      : State(std::make_shared<BasisLayout>(source.layout->degrees,
+                                            std::move(result.hierarchy)),
               std::move(result.control_points),
               std::move(result.weights),
               source.dim) {
-    extraction.resize(1);
-    extraction[0] = std::move(result.extraction);
+    layout->extraction.resize(1);
+    layout->extraction[0] = std::move(result.extraction);
     nb::gil_scoped_release release;
-    geometry = BuildThbGeometry(spline, extraction[0]);
+    geometry = BuildThbGeometry(spline, layout->extraction[0]);
   }
 };
 
@@ -208,15 +217,16 @@ public:
       }
       weights.assign(w.data(), w.data() + w.size());
     }
-    auto state = std::make_shared<State>(std::move(degrees),
-                                         std::move(data),
-                                         std::move(coefficients),
-                                         std::move(weights),
-                                         static_cast<int32_t>(points.shape(1)));
+    auto state = std::make_shared<State>(
+        std::make_shared<BasisLayout>(std::move(degrees), std::move(data)),
+        std::move(coefficients),
+        std::move(weights),
+        static_cast<int32_t>(points.shape(1)));
     {
       nb::gil_scoped_release release;
-      state->extraction = BuildThbCaches({&state->spline, 1});
-      state->geometry = BuildThbGeometry(state->spline, state->extraction[0]);
+      state->layout->extraction = BuildThbCaches({&state->spline, 1});
+      state->geometry =
+          BuildThbGeometry(state->spline, state->layout->extraction[0]);
     }
     Replace(std::move(state));
   }
@@ -228,37 +238,59 @@ public:
 
   nb::object Degrees() const {
     return Cached(0, [this](const State& s) {
-      return View(s.degrees.data(), {s.degrees.size()});
+      return View(s.layout->degrees.data(), {s.layout->degrees.size()});
     });
   }
   nb::object Leaves() const {
     return Cached(1, [this](const State& s) {
-      return View(s.data.leaves.data(), {s.data.leaves.size()});
+      return View(s.layout->data.leaves.data(), {s.layout->data.leaves.size()});
     });
   }
   nb::object Active() const {
     return Cached(2, [this](const State& s) {
-      return View(s.data.active.data(), {s.data.active.size()});
+      return View(s.layout->data.active.data(), {s.layout->data.active.size()});
     });
   }
   nb::object ControlPoints() const {
     return Cached(3, [this](const State& s) {
-      return View(s.control_points.data(),
-                  {s.data.active.size(), static_cast<std::size_t>(s.dim)});
+      return View(
+          s.control_points.data(),
+          {s.layout->data.active.size(), static_cast<std::size_t>(s.dim)});
     });
+  }
+  void SetControlPoints(nb::handle values) {
+    const auto previous = RequireState();
+    const ContiguousAdapter<double> points(values, "float64");
+    if (points.ndim() != 2
+        || points.shape(0) != previous->layout->data.active.size()
+        || points.shape(1) != static_cast<std::size_t>(previous->dim)) {
+      throw nb::value_error("expected the current control point shape");
+    }
+    Buffer<double> coefficients;
+    coefficients.assign(points.data(), points.data() + points.size());
+    auto next = std::make_shared<State>(previous->layout,
+                                        std::move(coefficients),
+                                        previous->weights,
+                                        previous->dim);
+    {
+      nb::gil_scoped_release release;
+      next->geometry =
+          BuildThbGeometry(next->spline, next->layout->extraction[0]);
+    }
+    ReplaceIfCurrent(previous, std::move(next));
   }
   nb::object Weights() const {
     if (!IsRational()) {
       return nb::none();
     }
     return Cached(4, [this](const State& s) {
-      return View(s.weights.data(), {s.weights.size()});
+      return View(s.weights.data(), {s.weights.size(), 1});
     });
   }
   nb::object Levels() const {
     return Cached(5, [this](const State& s) {
       nb::list levels;
-      for (const auto& level : s.data.level_knots) {
+      for (const auto& level : s.layout->data.level_knots) {
         nb::list axes;
         for (const auto& axis : level) {
           axes.append(View(axis.data(), {axis.size()}));
@@ -272,7 +304,7 @@ public:
   bool IsAdmissible(int32_t admissible) const {
     const auto state = RequireState();
     nb::gil_scoped_release release;
-    return IsThbAdmissible(state->extraction[0], admissible);
+    return IsThbAdmissible(state->layout->extraction[0], admissible);
   }
 
   nb::object
@@ -288,7 +320,7 @@ public:
     {
       nb::gil_scoped_release release;
       closure = ThbAdmissibleClosure(state->spline,
-                                     state->extraction[0],
+                                     state->layout->extraction[0],
                                      {marked.data(), marked.size()},
                                      admissible,
                                      options);
@@ -308,13 +340,14 @@ public:
     {
       nb::gil_scoped_release release;
       result = RefineThb(state->spline,
-                         state->extraction[0],
+                         state->layout->extraction[0],
                          state->geometry,
                          {marked.data(), marked.size()},
                          admissible,
                          options);
     }
-    Replace(std::make_shared<const State>(*state, std::move(result)));
+    ReplaceIfCurrent(state,
+                     std::make_shared<const State>(*state, std::move(result)));
   }
 
   bool Coarsen(nb::handle indices,
@@ -334,7 +367,7 @@ public:
     {
       nb::gil_scoped_release release;
       result = CoarsenThb(state->spline,
-                          state->extraction[0],
+                          state->layout->extraction[0],
                           {marked.data(), marked.size()},
                           admissible,
                           exact,
@@ -343,7 +376,9 @@ public:
                           options);
     }
     if (result) {
-      Replace(std::make_shared<const State>(*state, std::move(*result)));
+      ReplaceIfCurrent(
+          state,
+          std::make_shared<const State>(*state, std::move(*result)));
     }
     return result.has_value();
   }
@@ -367,7 +402,7 @@ public:
     {
       nb::gil_scoped_release release;
       EvaluateThb({&state->spline, 1},
-                  state->extraction,
+                  state->layout->extraction,
                   {&state->geometry, 1},
                   {&query.points, 1},
                   query.Orders(),
@@ -394,7 +429,7 @@ public:
     {
       nb::gil_scoped_release release;
       JacobianThb({&state->spline, 1},
-                  state->extraction,
+                  state->layout->extraction,
                   {&state->geometry, 1},
                   {&points, 1},
                   {&values, 1},
@@ -438,7 +473,7 @@ public:
     {
       nb::gil_scoped_release release;
       layout = BuildThbBasisLayout(state->spline,
-                                   state->extraction[0],
+                                   state->layout->extraction[0],
                                    points,
                                    options);
     }
@@ -467,7 +502,7 @@ public:
     {
       nb::gil_scoped_release release;
       BasisThb(state->spline,
-               state->extraction[0],
+               state->layout->extraction[0],
                state->geometry,
                points,
                multi_indices,
@@ -480,15 +515,16 @@ public:
                           support ? support->result() : nb::none());
   }
 
-  nb::object Proximities(nb::handle queries,
-                         nb::handle resolutions,
-                         double tolerance,
-                         int32_t max_iterations,
-                         bool tight,
-                         int threads,
-                         bool verbose) const {
+  void Proximities(nb::handle queries,
+                   nb::handle resolutions,
+                   int32_t max_starts,
+                   double tolerance,
+                   int32_t max_iterations,
+                   int threads,
+                   nb::tuple out) const {
     const auto state = RequireState();
-    const ContiguousAdapter<double> points(queries, "float64");
+    ContiguousAdapter<double> points(queries, "float64");
+    points.ProtectOutput(out);
     const ContiguousAdapter<int32_t> samples(resolutions, "int32");
     const auto pd = static_cast<std::size_t>(state->spline.tensor.para_dim);
     const auto dim = static_cast<std::size_t>(state->spline.tensor.dim);
@@ -496,6 +532,28 @@ public:
         || samples.size() != pd) {
       throw nb::value_error("invalid hierarchy proximity array shape");
     }
+    if (max_starts < 1) {
+      throw nb::value_error("max_starts must be >= 1");
+    }
+    if (out.size() != 7) {
+      throw nb::value_error("Expected seven proximity output slots");
+    }
+    CheckOutputsDisjoint(out);
+    const auto n = points.shape(0);
+    const auto rows = [&](size_t slot,
+                          std::initializer_list<size_t> shape,
+                          bool optional = true) {
+      const auto array = ProximityOutput(out[slot], shape, optional);
+      return array.is_valid() ? Span<double>(array.data(), array.size())
+                              : Span<double>();
+    };
+    const HierarchyProximityOutput output{rows(0, {n, pd}, false),
+                                          rows(1, {n, dim}),
+                                          rows(2, {n, dim}),
+                                          rows(3, {n, 1}),
+                                          rows(4, {n, 1}),
+                                          rows(5, {n, pd, dim}),
+                                          rows(6, {n, pd, pd, dim})};
     Options options;
     options.nthreads = threads;
     auto proximity = state->proximity;
@@ -504,7 +562,7 @@ public:
       {
         nb::gil_scoped_release release;
         *built = BuildHierarchyProximity(state->spline,
-                                         state->extraction[0],
+                                         state->layout->extraction[0],
                                          state->geometry,
                                          options);
       }
@@ -513,33 +571,17 @@ public:
       }
       proximity = state->proximity;
     }
-    HierarchyProximityResult result;
-    {
-      nb::gil_scoped_release release;
-      result = HierarchyProximities(state->spline,
-                                    state->extraction[0],
-                                    *proximity,
-                                    {points.data(), points.size()},
-                                    {samples.data(), samples.size()},
-                                    tolerance,
-                                    max_iterations,
-                                    tight,
-                                    verbose,
-                                    options);
-    }
-    const auto n = points.shape(0);
-    auto parameters = TakeNumPyBuffer(result.parameters, {n, pd});
-    if (!verbose) {
-      return parameters;
-    }
-    return nb::make_tuple(
-        parameters,
-        TakeNumPyBuffer(result.points, {n, dim}),
-        TakeNumPyBuffer(result.differences, {n, dim}),
-        TakeNumPyBuffer(result.distances, {n, 1}),
-        TakeNumPyBuffer(result.residuals, {n, 1}),
-        TakeNumPyBuffer(result.first_derivatives, {n, pd, dim}),
-        TakeNumPyBuffer(result.second_derivatives, {n, pd, pd, dim}));
+    nb::gil_scoped_release release;
+    HierarchyProximities(state->spline,
+                         state->layout->extraction[0],
+                         *proximity,
+                         {points.data(), points.size()},
+                         {samples.data(), samples.size()},
+                         tolerance,
+                         max_iterations,
+                         max_starts,
+                         output,
+                         options);
   }
 
   nb::object Bernstein(int threads) const {
@@ -549,11 +591,13 @@ public:
     Buffer<double> values;
     {
       nb::gil_scoped_release release;
-      values =
-          BernsteinExtraction(state->spline, state->extraction[0], options);
+      values = BernsteinExtraction(state->spline,
+                                   state->layout->extraction[0],
+                                   options);
     }
-    const std::size_t shape[] = {state->extraction[0].active_indices.size(),
-                                 state->extraction[0].local_size};
+    const std::size_t shape[] = {
+        state->layout->extraction[0].active_indices.size(),
+        state->layout->extraction[0].local_size};
     return nb::cast(WrapBuffer<const double>(values, {shape, 2}));
   }
 
@@ -562,7 +606,7 @@ public:
     Options options;
     options.nthreads = threads;
     ThbGeometryData result;
-    const auto& cache = state->extraction[0];
+    const auto& cache = state->layout->extraction[0];
     {
       nb::gil_scoped_release release;
       result =
@@ -588,7 +632,7 @@ public:
     {
       nb::gil_scoped_release release;
       result = HierarchyToBSpline(state->spline,
-                                  state->extraction[0],
+                                  state->layout->extraction[0],
                                   state->geometry,
                                   options);
     }
@@ -608,7 +652,7 @@ public:
 
   nb::dict Extraction() const {
     const auto state = RequireState();
-    const auto& cache = state->extraction[0];
+    const auto& cache = state->layout->extraction[0];
     const auto array = [&](const auto* data,
                            std::initializer_list<std::size_t> shape) {
       return View(data, shape);
@@ -631,6 +675,14 @@ public:
   }
 
 private:
+  void ReplaceIfCurrent(const std::shared_ptr<const State>& previous,
+                        std::shared_ptr<const State> next) {
+    if (previous != state_) {
+      throw std::runtime_error("hierarchy changed during update");
+    }
+    Replace(std::move(next));
+  }
+
   void Replace(std::shared_ptr<const State> state) {
     state_ = std::move(state);
     for (auto& array : arrays_) {
@@ -711,9 +763,11 @@ void init_nb_hierarchy(nb::module_& module) {
       .def_prop_ro("active_functions",
                    &Hierarchy::Active,
                    "Sorted packed active function keys.")
-      .def_prop_ro("control_points",
+      .def_prop_rw("control_points",
                    &Hierarchy::ControlPoints,
-                   "Read-only coefficients in active basis order.")
+                   &Hierarchy::SetControlPoints,
+                   "Active coefficients in a read-only view. Assign a "
+                   "same-shape array to edit.")
       .def_prop_ro("weights",
                    &Hierarchy::Weights,
                    "Rational weights in active basis order, or None.")
@@ -750,7 +804,15 @@ void init_nb_hierarchy(nb::module_& module) {
       .def("_bernstein_extraction", &Hierarchy::Bernstein)
       .def("_bezier_geometry", &Hierarchy::BezierGeometry)
       .def("_to_bspline", &Hierarchy::ToBSpline)
-      .def("_proximities", &Hierarchy::Proximities)
+      .def("_proximities",
+           &Hierarchy::Proximities,
+           nb::arg("queries"),
+           nb::arg("resolutions"),
+           nb::arg("max_starts"),
+           nb::arg("tolerance"),
+           nb::arg("max_iterations"),
+           nb::arg("nthreads"),
+           nb::arg("out"))
       .def("_is_admissible", &Hierarchy::IsAdmissible)
       .def("_admissible_closure", &Hierarchy::Closure)
       .def("_refine", &Hierarchy::Refine)

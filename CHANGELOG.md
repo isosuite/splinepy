@@ -8,10 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Hierarchical control-point assignment and `edit_control_points()` for batched edits in active basis order. FFD accepts hierarchical deformation splines in their original parameter domain.
+- Physical field gradients, Hessians, Laplacians and divergences accept a keyword-only `out` array and support locally refined fields.
 - Standalone C++17 core library (`src/splinepy/core`) with allocation-free query kernels, manipulation, Bezier algebra and multipatch topology, plus a GoogleTest suite run in CI.
 - Hierarchical splines: `HBSpline`, `THBSpline`, `RationalHBSpline`, `RationalTHBSpline` with refinement, coarsening, leaf Bezier extraction and JSON IO ([examples/iga/hierarchical_refinement.py](examples/iga/hierarchical_refinement.py)).
-- three.js viewer (`splinepy.viewer`), the default backend of `splinepy.show()`; select with `settings.SHOW_BACKEND` or `show(backend=...)`.
+- `HierarchySpline`, the base of the four hierarchy types. It shares `sample`, `mapper`, `check`, `create`, `show`, `show_options` and `spline_data` with tensor splines through `Spline`.
+- Point sets with their own style: `mesh.make_mesh("vertex", points, show_options={"c": ..., "r": ..., "data": ...})` in `show()` and in `io.svg.export()`, which also takes bare `(n, 2)` arrays.
+- three.js viewer (`splinepy.viewer`), which `splinepy.show()` and `spline.show()` now use.
+- Meshes show as what they are by default: closed, shaded surfaces in gold for faces and hotpink for volumes, lines for edges and points for vertices. Element edges are overlaid on surfaces of up to 5000 triangles; `mode="edges"` still gives the wireframe.
+- `lighting=` presets after vedo's: `"default"` (soft gloss, now the default for 3D), `"glossy"` (the earlier bright, high-contrast look), `"shiny"`, `"metallic"`, `"plastic"`, `"ambient"` and `"off"` (unlit, the default for 2D). Each preset sets its own light strengths.
+- 3D scenes open in an iso view with z up, as vedo did, seen from the front (-y) side; planar data still opens from +z with y up. The `0` hotkey returns to that view.
 - `out=` argument on evaluation queries to write into existing arrays.
+- `out` and `max_starts` on `proximities` of hierarchies, as on tensor splines; results are written into the given arrays.
 - `Spline.validate()` for an explicit check of the complete layout and all values.
 - `Bezier.compose_batch()` and `Bezier.composition_derivative_batch()`.
 - `Spline.prepare_proximity()` for reusable point inversion searches; it accepts `guess="bvh"` or `"grid"`.
@@ -25,6 +33,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `TileBase._affine`: a tile whose control points are affine in its parameters is built for all cells from one probe, and needs no derivative code.
 
 ### Changed
+- `mp.interfaces` is a read-only view, discovered on first read with `settings.TOLERANCE`. Change labels through the boundary methods, assign a whole table to replace connectivity, and call `mp.determine_interfaces(tolerance=None)` to discover it again. `determine_interfaces` always recomputes and no longer takes `recompute`; the multipatch-specific `tolerance` attribute is gone.
+- `helpme.reparametrize.permute_parametric_axes` defaults to `inplace=False`, as `flip_axes` does, and both return the spline in either mode. Pass `inplace=True` to keep the old default.
+- `Bezier.split` takes locations strictly inside (0, 1); 0 and 1 raise. A scalar location is accepted.
+- `create.cone(volumetric=False)` is the lateral surface over an arc and follows `angle`, which it ignored before. `create.surface_circle` is an alias of `create.plate`.
+- `io.json` and `io.npz` store a `Multipatch` with its interfaces, boundary labels and fields, and `load` returns a `Multipatch` for such a file. A file written from a list still loads as a list. JSON keeps the show options of hierarchical splines.
+- The command line flag is `--no-control-points` (was `--no-control_points`).
+- Integer arguments accept NumPy integers and reject booleans throughout (`uniform_refine`, `flip_axes`, show options, multipatch resolutions); helpers that need a tensor spline raise `TypeError` for a hierarchy.
+- `Multipatch.sample(n)` takes one integer resolution of at least two. Named multipatch fields refer to attached field objects and clear when patches are replaced.
+- Export single splines with `splinepy.io.export(path, spline)`. The instance export method and `splinepy.to_derived()` have been removed.
+- `Spline` is now the interface shared by tensor and hierarchical splines. The tensor product class is `TensorSpline`; construct a spline of undetermined type with `TensorSpline(**properties)`.
+- `Spline` declares the queries both families answer (`evaluate`, `derivative`, `jacobian`, the basis queries, `proximities`, `parametric_bounds`) with one signature and docstring.
+- `spline.check` of a hierarchy offers `valid_queries` only; `clamped_knot_vectors` belongs to tensor splines.
+- `THBSpline` no longer derives from `HBSpline`; both derive from `HierarchySpline`.
 - Degree inputs own immutable storage; coordinates and weights still share compatible writable inputs.
 - Knot uniqueness and multiplicities preserve every distinct knot, including narrow spans.
 - Proximity searches stop at a stationary point of working precision instead of running the trust region to collapse; distances are unchanged and the gradient norm at the result is smaller.
@@ -38,13 +59,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Degree elevation/reduction and Bezier extraction accept C^-1 knots.
 - IGES IO is implemented in Python.
 - FFD accepts native mesh inputs.
-- `gustaf` is optional (`splinepy[gustaf]`); viewer extras are `splinepy[viewer]` and `splinepy[viewer-export]`.
+- Viewer extras are `splinepy[viewer]` and `splinepy[viewer-export]`.
+- `helpme.create.revolved()` always returns the exact revolution: a `Bezier` gives a `RationalBezier`, a `BSpline` a `NURBS`.
+- `KnotVector.find_span()` clips queries at the ends to the first and last span that is not empty.
 - macOS wheels are built for arm64 only.
 - `Microstructure.create()` composes all cells in one native call and shares composed bases between identical tile patches; against 0.2.1, a parametrized structure builds 30x (2D) to 50x (3D) faster, and 300x with macro sensitivities. The parametrization functions are called once, on the evaluation points of all cells.
 - The derivatives of the affine built-in tiles come from their control point map instead of hand-written derivative code.
 - Splines have at most 8 parametric dimensions (0.2.1 wheels allowed 10); compile with `-DSPLINEPY_MAX_PARA_DIM=N` for more.
 
 ### Fixed
+- Empty cells of a panel grid take the background the panels share instead of staying white.
+- Screenshots of a panel grid hide the link and enlarge buttons of the panel headers, as they hide the other viewer controls.
+- A vedo style camera dict (`cam={"focal_point": ..., "viewup": ...}`) aims the viewer camera instead of keeping only its position.
 - `insert_knots` and `remove_knots` reject a negative parametric dimension (`insert_knots` crashed); `reduce_degrees` raises on errors instead of reporting `False`.
 - Reject non-Bezier inputs to Bezier algebra, malformed tensor arrays, and nonfinite knot edits; preserve inputs when output arrays overlap them.
 - Rational addition under weight scaling, geometric tolerance checks for rational simplification, and integer overflow in high-degree algebra.
@@ -55,6 +81,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `swept()`: misaligned cross sections for normals with a y-component, trajectories whose parametric bounds do not start at 0, closure along closed trajectories, and degenerate frames.
 
 ### Removed
+- The gustaf and vedo backend: `showable()`, `show(return_gustaf=...)`, `show(return_showable=...)`, `show(backend=...)`, `settings.SHOW_BACKEND`, `mesh.to_gustaf()`, `mesh.from_gustaf()`, gustaf meshes in `FFD`, `splinepy.viewer` and `io.svg.export`, and the `splinepy[gustaf]` extra. Meshes are plain dicts (`splinepy.mesh`).
+- `Spline.whatami`, `Multipatch.whatami` (use `name`), `Spline.required_properties` and `RequiredProperties`.
 - C++ spline class hierarchy (`SplinepyBase`, `Bezier`, `BSpline`, ...), `PySpline`, `PyMultipatch`, `PhysicalSpaceArray` and the coordinate pointer layer.
 - Bundled `pybind11`, `BSplineLib`, `bezman` and `napf`.
 - Build options `SPLINEPY_MORE`, `SPLINEPY_BUILD_EXPLICIT`, `SPLINEPY_COMPILE_BSPLINELIB`, `SPLINEPY_BUILD_SHARED`, `SPLINEPY_ENABLE_WARNINGS` and the `splinepy` C++ library target.

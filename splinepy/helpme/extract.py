@@ -6,7 +6,7 @@ from splinepy import mesh as _mesh
 from splinepy import settings as _settings
 from splinepy import splinepy_core as _core
 from splinepy.utils import log as _log
-from splinepy.utils.data import _enforce_len
+from splinepy.utils.data import _enforce_len, _is_int, _sample_grid
 from splinepy.utils.data import cartesian_product as _cartesian_product
 
 
@@ -26,13 +26,7 @@ def _sampled_grid(spline, resolution):
     res = [int(r) for r in _enforce_len(resolution, spline.para_dim)]
     etype, connectivity = _mesh.grid_elements(res)
     patches = _patches(spline)
-    # Multipatch.sample takes a uniform resolution. Keep that fast path;
-    # anisotropic extraction must sample the same grid as its connectivity.
-    vertices = (
-        _np.vstack([patch.sample(res) for patch in patches])
-        if spline.name.startswith("Multi") and len(set(res)) > 1
-        else spline.sample(res)
-    )
+    vertices = _sample_grid(spline, res)
     return _mesh.make_mesh(
         etype,
         vertices,
@@ -101,6 +95,32 @@ def edges(
     return _mesh.merge(lines)
 
 
+def _boundary_faces(spline, resolution):
+    """Quads on the six sides of volumes, wound to face outwards where the
+    jacobian determinant is positive."""
+    multi = spline.name.startswith("Multi")
+    if multi:
+        sides = spline.boundary_patch_ids() % 6
+        patches = spline.boundary_multipatch().patches
+    meshes = []
+    for side in range(6):
+        if multi:
+            group = [patches[i] for i in _np.flatnonzero(sides == side)]
+            if not group:
+                continue
+            boundary = type(spline)(group)
+        else:
+            boundary = spline.extract.boundaries([side])[0]
+        # sides 2k and 2k+1 are normal to axis k
+        mesh = _sampled_grid(
+            boundary, resolution[: side // 2] + resolution[side // 2 + 1 :]
+        )
+        if (side // 2 + side) % 2 == 0:
+            mesh["connectivity"] = mesh["connectivity"][:, ::-1]
+        meshes.append(mesh)
+    return _mesh.merge(meshes)
+
+
 def faces(
     spline,
     resolution,
@@ -130,15 +150,7 @@ def faces(
     if spline.para_dim == 2:
         faces = _sampled_grid(spline, resolution)
     elif spline.para_dim == 3:
-        full_res = [int(r) for r in _enforce_len(resolution, 3)]
-        if spline.name.startswith("Multi"):
-            faces = _sampled_grid(spline.boundary_multipatch(), max(full_res))
-        else:
-            # boundary 2k and 2k+1 are normal to axis k
-            faces = _mesh.merge(
-                _sampled_grid(b, full_res[: i // 2] + full_res[i // 2 + 1 :])
-                for i, b in enumerate(spline.extract.boundaries())
-            )
+        faces = _boundary_faces(spline, [int(r) for r in _enforce_len(resolution, 3)])
     else:
         raise ValueError("Invalid spline to make faces.")
 
@@ -167,7 +179,7 @@ def volumes(spline, resolution, watertight=False):
             "Volume extraction from a spline is only valid for "
             "para_dim: 3 dim: 3 splines."
         )
-    if spline.name.startswith("Multi") and not isinstance(resolution, int):
+    if spline.name.startswith("Multi") and not _is_int(resolution):
         raise ValueError(
             "Resolution for sampling must be integer type for Multipatch objects"
         )
@@ -287,10 +299,12 @@ def spline(spline, para_dim, split_plane):
     -------
     spline
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.hierarchy import HierarchySpline as _HierarchySpline
+    from splinepy.spline import TensorSpline as _TensorSpline
 
-    # Check type
-    if not isinstance(spline, _Spline):
+    if isinstance(spline, _HierarchySpline):
+        return spline.extract.spline(para_dim, split_plane)
+    if not isinstance(spline, _TensorSpline):
         raise TypeError("Unknown spline representation passed to sub spline")
 
     if not isinstance(para_dim, (int, _np.integer)) or not (
@@ -456,7 +470,7 @@ def arrow_data(spline, adata_name):
         origins = (
             faces(spline, res, watertight=False)["vertices"]
             if spline.para_dim > 2
-            else spline.sample(res)
+            else _sample_grid(spline, res)
         )
         values = spline.spline_data.as_arrow(adata_name, resolutions=res)
 
@@ -529,14 +543,8 @@ def bases(spline, ids=None, parametric_view=True):
     return basis_splines
 
 
-class Extractor:
-    """Helper class to allow direct extraction from spline obj (BSpline or
-    NURBS). Internal use only.
-
-    Examples
-    ---------
-    >>> spline_faces = my_spline.extract.faces()
-    """
+class MultipatchExtractor:
+    """Extraction helper shared by multipatch and tensor-spline objects."""
 
     __slots__ = ("_helpee",)
 
@@ -572,13 +580,40 @@ class Extractor:
     def control_faces(self):
         return control_faces(self._helpee)
 
-    @_wraps(control_points)
+    @_wraps(control_volumes)
     def control_volumes(self):
         return control_volumes(self._helpee)
 
     @_wraps(control_mesh)
     def control_mesh(self):
         return control_mesh(self._helpee)
+
+    def beziers(self):
+        """Extract all (rational) Bezier patches of every patch."""
+        return [
+            bezier
+            for patch in self._helpee.patches
+            for bezier in patch.extract.beziers()
+        ]
+
+    @_wraps(boundaries)
+    def boundaries(self, *args, **kwargs):
+        return boundaries(self._helpee, *args, **kwargs)
+
+    @_wraps(arrow_data)
+    def arrow_data(self, *args, **kwargs):
+        return arrow_data(self._helpee, *args, **kwargs)
+
+
+class Extractor(MultipatchExtractor):
+    """Helper class to allow direct extraction from a tensor spline.
+
+    Examples
+    ---------
+    >>> spline_faces = my_spline.extract.faces()
+    """
+
+    __slots__ = ()
 
     def beziers(self):
         """
@@ -597,10 +632,6 @@ class Extractor:
         if not self._helpee.has_knot_vectors:
             return [self._helpee]
         return self._helpee.extract_bezier_patches()
-
-    @_wraps(boundaries)
-    def boundaries(self, *args, **kwargs):
-        return boundaries(self._helpee, *args, **kwargs)
 
     def spline(self, splitting_plane=None, interval=None):
         """Extract a spline from a spline.
@@ -633,10 +664,6 @@ class Extractor:
             return spline_copy
         else:
             return spline(self._helpee, splitting_plane, interval)
-
-    @_wraps(arrow_data)
-    def arrow_data(self, *args, **kwargs):
-        return arrow_data(self._helpee, *args, **kwargs)
 
     @_wraps(bases)
     def bases(self, *args, **kwargs):

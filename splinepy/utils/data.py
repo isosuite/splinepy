@@ -19,12 +19,27 @@ except ImportError:
     has_scipy = False
 
 __all__ = [
-    "_DataHolder",
-    "enforce_contiguous_values",
     "cartesian_product",
+    "make_matrix",
+    "uniform_query",
     "SplineDataAdaptor",
     "SplineData",
+    "MultipatchData",
 ]
+
+
+def _is_int(value):
+    """True for Python or NumPy integers, excluding booleans."""
+    return isinstance(value, (int, _np.integer)) and not isinstance(
+        value, (bool, _np.bool_)
+    )
+
+
+def _is_number(value):
+    """True for real Python or NumPy numbers, excluding booleans."""
+    return isinstance(value, (int, float, _np.integer, _np.floating)) and not (
+        isinstance(value, (bool, _np.bool_))
+    )
 
 
 def _enforce_len(value, length):
@@ -34,6 +49,17 @@ def _enforce_len(value, length):
     if len(array) != length:
         raise ValueError(f"Expected {length} entries, got {len(array)}.")
     return array
+
+
+def _sample_grid(spline, resolutions):
+    from splinepy.multipatch import Multipatch
+
+    if isinstance(spline, Multipatch):
+        counts = _enforce_len(resolutions, spline.para_dim)
+        if _np.all(counts == counts[0]):
+            return spline.sample(counts[0])
+        return _np.vstack([patch.sample(counts) for patch in spline.patches])
+    return spline.sample(resolutions)
 
 
 class _DataHolder:
@@ -55,7 +81,10 @@ class _DataHolder:
         return len(self._saved)
 
     def get(self, key, default_values=None):
-        return self._saved.get(key, default_values)
+        try:
+            return self[key]
+        except (KeyError, IndexError):
+            return default_values
 
     def pop(self, key, default=None):
         return self._saved.pop(key, default)
@@ -107,43 +136,6 @@ def enforce_contiguous(array, dtype=None, asarray=False):
         return _np.ascontiguousarray(array, dtype=dtype)
 
     return array
-
-
-def enforce_contiguous_values(dict_):
-    """
-    Returns a new dict where values are contiguous. If the value is
-    an array, enforces contiguous elements for one recursive level.
-    This also removes None values.
-
-    Parameters
-    ----------
-    dict_: dict
-
-    Returns
-    -------
-    dict_with_contiguous: dict
-    """
-    dict_with_contiguous = {}
-    for key, value in dict_.items():
-        # most likely will be asking about np.ndarray
-        if isinstance(value, _np.ndarray):
-            contig_value = enforce_contiguous(value)
-
-        # or, list. only check if the first element is np.ndarray
-        elif isinstance(value, list) and isinstance(value[0], _np.ndarray):
-            contig_value = [enforce_contiguous(v) for v in value]
-
-        # abandon Nones
-        elif value is None:
-            continue
-
-        else:
-            contig_value = value
-
-        # set item
-        dict_with_contiguous[key] = contig_value
-
-    return dict_with_contiguous
 
 
 def cartesian_product(arrays, reverse=True):
@@ -250,7 +242,6 @@ def make_matrix(values, supports, n_cols, as_array=False):
 
 def uniform_query(bounds, resolutions):
     """Creates uniform query within the given bounds and resolutions.
-    Same as `gus.create.vertices.raster(bounds, resolution).vertices`.
 
     Parameters
     ----------
@@ -298,6 +289,8 @@ class SplineDataAdaptor(_SplinepyBase):
     function: callable
       Optional. A callable used to evaluate values using data at query points.
       function(data, queries) -> values
+      On a multipatch it is called once per patch, with the queries of
+      that patch.
     parametric_bounds: 2D array-like
       Optional. Parametric bounds of supporting spline. Required for stand-alone
       use. Otherwise, set by helping spline. Used to compute query points for
@@ -422,7 +415,7 @@ class SplineDataAdaptor(_SplinepyBase):
                     "vertices"
                 ]
             else:
-                return self.data.sample(resolutions)
+                return _sample_grid(self.data, resolutions)
 
         # runtime location query
         if on is not None:
@@ -462,8 +455,10 @@ class SplineData(_DataHolder):
 
     def __init__(self, helpee):
         """ """
-        if "Spline" not in str(type(helpee).__mro__):
-            raise AttributeError("Helpee is not a Spline")
+        from splinepy.spline import Spline as _Spline
+
+        if not isinstance(helpee, _Spline):
+            raise TypeError("Expected a Spline.")
 
         super().__init__(helpee)
 
@@ -555,7 +550,7 @@ class SplineData(_DataHolder):
         return saved.as_vertex_data(resolutions=resolutions, on=on)
 
 
-class MultipatchData(SplineData):
+class MultipatchData(_DataHolder):
     """
     Data manager for multipatch
     """
@@ -563,17 +558,11 @@ class MultipatchData(SplineData):
     __slots__ = ()
 
     def __init__(self, helpee):
-        """
-        Strictly, we don't need to inherit from SplineData and only implement
-        interfaces, since _saved equivalent is managed in multipatch.
-        However, it's an index based holder and we want to support the same
-        syntax.
-        Here, we will use _saved as key_to_id lookup
-        """
-        if "Multipatch" not in str(type(helpee).__mro__):
-            raise AttributeError("Helpee is not a multipatch")
+        from splinepy.multipatch import Multipatch
 
-        _DataHolder.__init__(self, helpee)
+        if not isinstance(helpee, Multipatch):
+            raise TypeError("Expected a Multipatch.")
+        super().__init__(helpee)
 
     def __setitem__(self, key, value):
         """
@@ -586,51 +575,25 @@ class MultipatchData(SplineData):
         -------
         None
         """
+        from splinepy.multipatch import Multipatch
+
         if isinstance(value, SplineDataAdaptor):
-            self._saved[key] = value
-            # set parametric_bounds of the first patch
+            if not self._helpee.patches:
+                raise ValueError("Cannot attach data adaptor to an empty Multipatch.")
             value.parametric_bounds = self._helpee.patches[0].parametric_bounds
-        elif hasattr(value, "patches") and hasattr(value, "interfaces"):
-            # get id of this field that's about to be added
-            self._saved[key] = len(self._helpee.fields)
-            # add fields expects list of list
-            # TODO @jzwar add type check to except both?
+        elif isinstance(value, Multipatch):
             self._helpee.add_fields([value.patches], value.dim)
-        elif isinstance(value, int):
-            # also accept integers as a reference to the field
-            self._saved[key] = value
+            value = self._helpee.fields[-1]
+        elif _is_int(value):
+            value = self._helpee.fields[int(value)]
         else:
-            raise TypeError(
-                "MultipatchData supports SplineDataAdapter or Multipatch."
-                f"given type: {type(value)}"
-            )
+            raise TypeError("Expected a data adaptor, multipatch or field index.")
+        self._saved[key] = value
 
     def __getitem__(self, key):
-        """
-        Returns value from __setitem__
-
-        Parameters
-        ----------
-        key: str
-
-        Returns
-        -------
-        value: object
-        """
-
-        # integer input refers to saved field's number
-        if isinstance(key, int):
-            return self._helpee.fields[key]
-        elif isinstance(key, str):
-            saved = _DataHolder.__getitem__(self, key)  # will raise KeyError
-            if isinstance(saved, int):
-                return self._helpee.fields[saved]
-            elif isinstance(saved, SplineDataAdaptor):
-                return saved
-        raise RuntimeError(
-            "Invalid saved data / key type. Please help us by writing an "
-            "issue at github.com/tataratat/splinepy. Thank you!"
-        )
+        if _is_int(key):
+            return self._helpee.fields[int(key)]
+        return super().__getitem__(key)
 
     def as_scalar(self, key, resolutions, default=None):
         """

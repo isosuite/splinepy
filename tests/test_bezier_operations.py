@@ -60,6 +60,24 @@ def test_rational_sixth_derivative_spline_matches_analytic_derivative():
     )
 
 
+def test_rational_derivative_spline_adds_the_weight_degrees_per_order(np_rng):
+    spline = splinepy.RationalBezier(
+        [3, 2], np_rng.random((12, 2)), np_rng.random(12) + 0.5
+    )
+    queries = np_rng.random((5, 2))
+    for orders in ([1, 0], [1, 1], [2, 1], [0, 3]):
+        result = spline.derivative_spline(orders)
+        np.testing.assert_array_equal(
+            result.degrees, (sum(orders) + 1) * spline.degrees
+        )
+        np.testing.assert_allclose(
+            result.evaluate(queries),
+            spline.derivative(queries, orders),
+            rtol=1e-10,
+            atol=1e-10,
+        )
+
+
 def test_composition():
     # Here we only try 2D compositions (surface-line is tested in bezman)
     # Init Splines to be tested
@@ -275,45 +293,7 @@ def test_close_form_derivative(np_rng):
     )
 
 
-def test_compose_batch_matches_compose():
-    """compose_batch shares the composed basis, results must equal compose."""
-    rng = np.random.default_rng(0)
-
-    def bezier(degrees, dim, rational):
-        n = int(np.prod(np.asarray(degrees) + 1))
-        cps = rng.uniform(size=(n, dim))
-        if rational:
-            return splinepy.RationalBezier(
-                degrees=degrees,
-                control_points=cps,
-                weights=rng.uniform(0.5, 1.5, size=n),
-            )
-        return splinepy.Bezier(degrees=degrees, control_points=cps)
-
-    for outer_rational in (False, True):
-        for inner_rational in (False, True):
-            outers = [bezier([2, 3], 3, outer_rational) for _ in range(3)]
-            inners = [bezier([2, 1], 2, inner_rational) for _ in range(4)]
-
-            for nthreads in (1, 4):
-                batch = splinepy.Bezier.compose_batch(
-                    outers, inners, nthreads=nthreads
-                )
-                assert len(batch) == 3 and all(len(row) == 4 for row in batch)
-                for o, outer in enumerate(outers):
-                    for i, inner in enumerate(inners):
-                        expected = outer.compose(inner)
-                        assert np.allclose(batch[o][i].cps, expected.cps)
-                        assert np.array_equal(
-                            batch[o][i].degrees, expected.degrees
-                        )
-                        if outer_rational or inner_rational:
-                            assert np.allclose(
-                                batch[o][i].weights, expected.weights
-                            )
-
-
-def test_compose_batch_sensitivities_and_derivative_match_single():
+def test_compose_batch_matches_single_compositions():
     rng = np.random.default_rng(5)
 
     def bezier(degrees, dim, rational):
@@ -340,12 +320,20 @@ def test_compose_batch_sensitivities_and_derivative_match_single():
                 ders = splinepy.Bezier.composition_derivative_batch(
                     outers, inners, inner_ders, nthreads=nthreads
                 )
+                plain = splinepy.Bezier.compose_batch(
+                    outers, inners, nthreads=nthreads
+                )
+                assert len(plain) == 3 and all(len(row) == 2 for row in plain)
                 for o, outer in enumerate(outers):
                     for i, inner in enumerate(inners):
                         exp_c, exp_s = outer.compose(
                             inner, compute_sensitivities=True
                         )
-                        assert np.allclose(composed[o][i].cps, exp_c.cps)
+                        for got in (composed[o][i], plain[o][i]):
+                            assert np.allclose(got.cps, exp_c.cps)
+                            assert np.array_equal(got.degrees, exp_c.degrees)
+                            if outer_rational or inner_rational:
+                                assert np.allclose(got.weights, exp_c.weights)
                         assert len(sens[o][i]) == len(exp_s)
                         for got, exp in zip(sens[o][i], exp_s, strict=True):
                             assert np.allclose(got.cps, exp.cps)
@@ -471,3 +459,35 @@ def test_bezier_operators_reject_other_types():
             bezier + other
         with pytest.raises(TypeError):
             bezier * other
+
+
+@pytest.mark.parametrize("rational", [False, True])
+def test_split_and_extract_dim(rational, np_rng):
+    spline = splinepy.Bezier([2, 1], np_rng.random((6, 3)))
+    if rational:
+        spline = spline.rationalbezier
+        spline.weights[:] = np_rng.random((6, 1)) + 0.5
+    queries = np_rng.random((10, 2))
+    expected = spline.evaluate(queries)
+
+    bounds = [0, 0.3, 0.8, 1]
+    pieces = spline.split(0, bounds[1:3])
+    assert len(pieces) == 3
+    for piece, low, high in zip(pieces, bounds[:-1], bounds[1:], strict=True):
+        assert type(piece) is type(spline)
+        np.testing.assert_allclose(
+            piece.evaluate(queries),
+            spline.evaluate(queries * [high - low, 1] + [low, 0]),
+            atol=1e-14,
+        )
+    with pytest.raises(ValueError, match="split location"):
+        spline.split(0, [1.2])
+
+    for dim in range(3):
+        np.testing.assert_allclose(
+            spline.extract_dim(dim).evaluate(queries),
+            expected[:, [dim]],
+            atol=1e-14,
+        )
+    with pytest.raises(ValueError, match="Can't extract"):
+        spline.extract_dim(3)

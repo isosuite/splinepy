@@ -12,7 +12,7 @@ def _no_browser(monkeypatch):
     monkeypatch.setattr(viewer.Viewer, "open", lambda _self, **_kw: None)
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def chromium():
     playwright = pytest.importorskip("playwright.sync_api")
     with playwright.sync_playwright() as pw:
@@ -55,11 +55,9 @@ def _hex_grid(n):
     )
 
 
-def test_gustaf_tetrahedron():
-    gustaf = pytest.importorskip("gustaf")
-    volume = gustaf.Volumes(
-        vertices=[[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]],
-        volumes=[[0, 1, 2, 3]],
+def test_tetrahedron_mesh():
+    volume = splinepy.mesh.make_mesh(
+        "tet", [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 2, 3]]
     )
     faces = viewer.scene_from_mesh(volume, mode="faces")["layers"][0]
     edges = viewer.scene_from_mesh(volume, mode="edges")["layers"][0]
@@ -140,17 +138,53 @@ def test_show_bare_vertices_as_points():
     assert [layer["kind"] for layer in v.scene["layers"]] == ["points"]
 
 
-def test_show_mesh_defaults_to_edges_and_faces_on_request():
+def test_point_sets_are_styled_by_their_own_options():
+    vertices = np.random.default_rng(42).random((10, 3))
+    blue = splinepy.mesh.make_mesh(
+        "vertex", vertices, show_options={"c": "blue", "r": 10, "alpha": 0.5}
+    )
+    height = splinepy.mesh.make_mesh(
+        "vertex",
+        vertices,
+        vertex_data={"z": vertices[:, 2]},
+        show_options={"data": "z"},
+    )
+    first, second, plain = viewer.show([blue, height, vertices]).scene["layers"]
+    assert (first["color"], first["size"], first["opacity"]) == ("blue", 10, 0.5)
+    assert "scalars" in second
+    assert second["size"] == plain["size"] == 6
+    assert "scalars" not in plain
+    # an argument of show wins over the options of the mesh
+    assert viewer.show(blue, c="red").scene["layers"][0]["color"] == "red"
+
+
+def test_show_mesh_defaults_to_closed_surfaces():
     m = _hex_grid(2)
     m["vertex_data"]["u"] = m["vertices"][:, 0]
-    edges = viewer.show(m).scene["layers"]
-    assert [layer["kind"] for layer in edges] == ["lines"]
-    assert len(edges[0]["indices"]) == 54
+    # a volume is drawn as its shaded, hotpink boundary with an edge overlay
+    volume = viewer.show(m).scene["layers"]
+    assert [layer["kind"] for layer in volume] == ["mesh", "lines"]
+    assert volume[0]["color"] == "#ff69b4"
+    # 6 sides * 2x2 quads * 2 triangles
+    assert len(volume[0]["indices"]) == 48
     faces = viewer.show(m, mode="faces", scalars="u").scene["layers"]
     assert faces[0]["kind"] == "mesh"
     assert faces[0]["scalars"] is not None
-    # 6 sides * 2x2 quads * 2 triangles
-    assert len(faces[0]["indices"]) == 48
+    # the wireframe is still available on request
+    edges = viewer.show(m, mode="edges").scene["layers"]
+    assert [layer["kind"] for layer in edges] == ["lines"]
+    assert len(edges[0]["indices"]) == 54
+    # faces are gold, lines stay lines
+    quad = mesh.make_mesh("quad", [[0, 0], [1, 0], [1, 1], [0, 1]], [[0, 1, 2, 3]])
+    assert viewer.show(quad).scene["layers"][0]["color"] == "#d4af37"
+    tri = mesh.to_triangles(quad)
+    assert viewer.show(tri).scene["layers"][0]["color"] == "#d4af37"
+    # the edge overlay outlines quads, without the triangle diagonals
+    assert len(viewer.show(quad).scene["layers"][1]["indices"]) == 4
+    line = mesh.make_mesh("line", [[0, 0], [1, 0]], [[0, 1]])
+    assert [layer["kind"] for layer in viewer.show(line).scene["layers"]] == ["lines"]
+    # an explicit color wins
+    assert viewer.show(quad, c="red").scene["layers"][0]["color"] == "red"
 
 
 def test_html_is_self_contained():
@@ -282,7 +316,7 @@ def test_scalar_errors_are_reported():
         viewer.show(spline, scalars=lambda _: [0])
 
 
-def test_vedo_names_are_aliases():
+def test_short_names_are_aliases():
     from splinepy.viewer import compat
 
     out = compat.translate(
@@ -292,6 +326,12 @@ def test_vedo_names_are_aliases():
     assert out == {
         "color": "#ff0000", "opacity": 0.5, "colormap": "plasma",
         "axes": True, "arrows": "v", "knot_line_width": 3,
+    }  # fmt: skip
+    # a vedo camera dict
+    cam = {"position": (1, 2, 3), "focal_point": (0, 0, 0),
+           "viewup": (0, 0, 1), "roll": 72.6, "distance": 3.7}  # fmt: skip
+    assert compat.translate({"cam": cam})["camera"] == {
+        "position": (1, 2, 3), "target": (0, 0, 0), "up": (0, 0, 1),
     }  # fmt: skip
     sc = viewer.show(_surface(), c="red", alpha=0.5, cmap="plasma").scene
     layer = sc["layers"][0]
@@ -321,38 +361,45 @@ def test_integer_colors():
     points = viewer.scene_from_mesh(spline.control_points, color=0)["layers"][0]
     assert points["color"] == colors[0]
     spline.show_options["c"] = 2
-    shown = spline.show(backend="viewer", open=False)
+    shown = spline.show(open=False)
     assert shown.scene["layers"][0]["color"] == colors[2]
 
 
 @pytest.mark.usefixtures("chromium")
-def test_refined_thb_renders_headlessly(tmp_path):
-    spline = splinepy.THBSpline(
+def test_headless_frames_of_other_scenes_and_cameras(tmp_path):
+    """one browser renders a refined THB surface, a textured surface and a
+    second camera"""
+    thb = splinepy.THBSpline(
         [1, 1],
         [[0, 0, 1, 1]] * 2,
         [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 1]],
     )
-    spline.refine([0], admissible=None)
-    shown = spline.show(backend="viewer", open=False, resolutions=4, c=1)
-    path = shown.screenshot(tmp_path / "thb.png", 320, 240)
-    _assert_drawn(path, 320, 240)
+    thb.refine([0], admissible=None)
+    refined = thb.show(open=False, resolutions=4, c=1)
+    img = np.zeros((2, 2, 3))
+    img[0, 0] = img[1, 1] = 1
+    textured = viewer.show(_surface(), texture=img, lighting="glossy")
+    camera = viewer.turntable(textured.scene, 4)[1]
+
+    paths = refined.render_frames(
+        tmp_path, [refined.scene, textured.scene, camera], 320, 240
+    )
+
+    assert [path.name for path in paths] == ["00000.png", "00001.png", "00002.png"]
+    for path in paths:
+        _assert_drawn(path, 320, 240)
+    images = [path.read_bytes() for path in paths]
+    assert len(set(images)) == 3
 
 
-def test_spline_show_backend_switch(monkeypatch):
-    s = _surface()
-    assert isinstance(s.show(backend="viewer"), viewer.Viewer)
-    monkeypatch.setattr(splinepy.settings, "SHOW_BACKEND", "viewer")
-    assert isinstance(s.show(control_points=False), viewer.Viewer)
-    # gustaf objects are only available from the vedo backend
-    assert "spline" in s.show(return_gustaf=True)
-    with pytest.raises(ValueError):
-        s.show(backend="nope")
+def test_spline_show_returns_a_viewer():
+    assert isinstance(_surface().show(control_points=False), viewer.Viewer)
 
 
 def test_widget_cannot_open_browser():
     pytest.importorskip("anywidget")
     with pytest.raises(ValueError, match="open=True is incompatible"):
-        _surface().show(backend="viewer", widget=True, open=True)
+        _surface().show(widget=True, open=True)
 
 
 def test_show_backend_reads_show_options_and_spline_data():
@@ -360,13 +407,13 @@ def test_show_backend_reads_show_options_and_spline_data():
     s.spline_data["f"] = s
     s.show_options["control_points"] = False
     s.show_options["data"] = "f"
-    names = [layer["name"] for layer in s.show(backend="viewer").scene["layers"]]
+    names = [layer["name"] for layer in s.show().scene["layers"]]
     assert "control_points" not in names
-    assert s.show(backend="viewer").scene["layers"][0]["scalars"] is not None
+    assert s.show().scene["layers"][0]["scalars"] is not None
 
 
 def test_parametric_space_makes_second_panel():
-    v = _surface().show(backend="viewer", parametric_space=True)
+    v = _surface().show(parametric_space=True)
     assert len(v.scene["panels"]) == 2
     assert v.scene["options"]["titles"][0] == "Parametric Space"
     # parametric panel has the unit square, physical one has height
@@ -398,10 +445,10 @@ def test_lighting_and_texture_in_scene():
     assert layer["uv"].shape == (len(layer["positions"]), 2)
     assert layer["uv"].min() >= 0 and layer["uv"].max() <= 1
     # dim 3 surfaces are glossy by default
-    assert viewer.show(s).scene["layers"][0]["lighting"] == "glossy"
+    assert viewer.show(s).scene["layers"][0]["lighting"] == "default"
     with pytest.raises(ValueError):
         viewer.scene_from_splines(s, lighting="nope")
-    # show() is lenient with unknown (vedo) lighting names
+    # show() is lenient with unknown lighting names
     assert viewer.show(s, lighting="nope").scene["layers"][0]["lighting"] == "default"
 
 
@@ -426,15 +473,6 @@ def test_png_encoder_roundtrip():
     assert np.array_equal(np.asarray(Image.open(io.BytesIO(_png(arr)))), arr)
 
 
-@pytest.mark.usefixtures("chromium")
-def test_headless_render_with_texture_and_lighting(tmp_path):
-    img = np.zeros((2, 2, 3))
-    img[0, 0] = img[1, 1] = 1
-    v = viewer.show(_surface(), texture=img, lighting="glossy")
-    v.screenshot(tmp_path / "t.png", 200, 150)
-    _assert_drawn(tmp_path / "t.png", 200, 150)
-
-
 def test_show_opens_browser_outside_notebooks(monkeypatch):
     opened = []
     monkeypatch.setattr(viewer.Viewer, "open", lambda _self, **_kw: opened.append(1))
@@ -449,30 +487,22 @@ def test_grid_columns_are_left_to_the_page_by_default():
     assert viewer.show(a, a, a, a, ncols=2).scene["options"]["ncols"] == 2
 
 
-def test_default_viewer_without_gustaf(tmp_path):
-    import subprocess
-    import sys
-    from textwrap import dedent
-
-    script = dedent("""
-        import sys
-
-        class BlockGustaf:
-            def find_spec(self, name, *args):
-                if name == "gustaf" or name.startswith("gustaf."):
-                    raise ModuleNotFoundError(name)
-
-        sys.meta_path.insert(0, BlockGustaf())
-        import splinepy
-
-        spline = splinepy.Bezier(
-            degrees=[1], control_points=[[0, 0], [1, 0]]
+@pytest.mark.usefixtures("chromium")
+def test_three_panels_default_to_single_row():
+    a = splinepy.Bezier(degrees=[1], control_points=[[0, 0], [1, 1]])
+    shown = viewer.show(a, a, a)
+    with shown._page(600, 450) as page:
+        cols = page.evaluate(
+            "() => getComputedStyle(document.getElementById('v'))"
+            ".gridTemplateColumns.split(' ').length"
         )
-        assert spline.sample(3).shape == (3, 2)
-        assert spline.show(open=False) is not None
-    """)
-    # Import the installed package rather than the source tree in CI.
-    subprocess.run([sys.executable, "-c", script], cwd=tmp_path, check=True)
+        assert cols == 3
+    with viewer.show(a, a, a, ncols=2)._page(600, 450) as page:
+        cols = page.evaluate(
+            "() => getComputedStyle(document.getElementById('v'))"
+            ".gridTemplateColumns.split(' ').length"
+        )
+        assert cols == 2
 
 
 def test_colormap_matches_viewer_stops():

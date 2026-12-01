@@ -33,11 +33,11 @@ def embedded(spline, new_dimension):
     -------
     embedded_spline : Spline
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     # Check input type
     if not isinstance(spline, _Spline):
-        raise NotImplementedError("Embedded only works for splines")
+        raise NotImplementedError("Embedding requires a tensor spline.")
 
     if new_dimension < 1:
         raise ValueError("Cannot reduce dimension below 1")
@@ -78,11 +78,11 @@ def extruded(spline, extrusion_vector=None):
     -------
     extruded_spline : Spline
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     # Check input type
     if not isinstance(spline, _Spline):
-        raise NotImplementedError("Extrude only works for splines")
+        raise NotImplementedError("Extrusion requires a tensor spline.")
 
     # Check extrusion_vector
     if extrusion_vector is not None:
@@ -131,6 +131,9 @@ def revolved(
 ):
     """Revolve spline around an axis and extend its parametric dimension.
 
+    The revolution is exact, so the result is always rational: a Bezier
+    gives a RationalBezier and a BSpline gives a NURBS.
+
     Parameters
     ----------
     spline: Spline
@@ -148,13 +151,16 @@ def revolved(
 
     Returns
     -------
-    spline : Spline
+    spline : RationalBezier or NURBS
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     # Check input type
     if not isinstance(spline, _Spline):
-        raise NotImplementedError("Revolutions only works for splines")
+        raise NotImplementedError("Revolution requires a tensor spline.")
+    # an arc needs weights
+    if not spline.is_rational:
+        spline = spline.nurbs if spline.has_knot_vectors else spline.rationalbezier
 
     # Check axis
     if axis is not None:
@@ -270,18 +276,9 @@ def revolved(
         kv = [0, 0, 0]
         [kv.extend([i + 1, i + 1]) for i in range(n_knot_spans - 1)]
         spline_dict["knot_vectors"] = spline.knot_vectors + [kv + [n_knot_spans] * 3]
-    if spline.is_rational:
-        mid_weights = spline.weights * weight
-        spline_dict["weights"] = spline.weights
-        for _i_segment in range(n_knot_spans):
-            spline_dict["weights"] = _np.concatenate(
-                (spline_dict["weights"], mid_weights, spline.weights)
-            )
-    else:
-        _log.debug(
-            "True revolutions are only possible for rational spline types. "
-            "Creating Approximation."
-        )
+    spline_dict["weights"] = _np.concatenate(
+        [spline.weights] + [spline.weights * weight, spline.weights] * n_knot_spans
+    )
 
     if center is not None:
         spline_dict["control_points"] += center
@@ -392,12 +389,14 @@ def swept(
 
     from splinepy import NURBS as _NURBS
     from splinepy import BSpline as _BSpline
-    from splinepy import Spline
+    from splinepy import TensorSpline
 
     ### INPUT CHECKS ###
 
-    if not (isinstance(cross_section, Spline) and isinstance(trajectory, Spline)):
-        raise TypeError("cross_section and trajectory must be instances of Spline")
+    if not (
+        isinstance(cross_section, TensorSpline) and isinstance(trajectory, TensorSpline)
+    ):
+        raise TypeError("cross_section and trajectory must be tensor splines")
 
     def as_knot_vector_spline(spline):
         """Converts (rational) Bezier splines to BSpline / NURBS."""
@@ -740,6 +739,10 @@ def determinant_spline(spline):
       Spline which represents the jacobian determinant of the
       given spline object.
     """
+    from splinepy.spline import TensorSpline
+
+    if not isinstance(spline, TensorSpline):
+        raise TypeError("Determinant projection requires a tensor spline.")
     from splinepy.utils.data import has_scipy as _has_scipy
 
     # choose solver (numpy/scipy)
@@ -755,7 +758,7 @@ def determinant_spline(spline):
     if spline.dim != spline.para_dim:
         raise ValueError(
             "Dimension of parameter space and physical space"
-            "are not the same ({spline.whatami})!"
+            f"are not the same ({spline.name})!"
         )
 
     # checks if spline is rational and if weights differ
@@ -765,7 +768,7 @@ def determinant_spline(spline):
         spline.weights, spline.weights.ravel()[0]
     ):
         _log.warning(
-            f"Spline is rational ({spline.whatami}) with unequal weights!"
+            f"Spline is rational ({spline.name}) with unequal weights!"
             "Result is only an approximation."
         )
 
@@ -779,17 +782,18 @@ def determinant_spline(spline):
         # initialize lists for knot vectors
         knot_vectors_determinant_spline = []
 
-        for u_kv, kn_m, m in zip(
+        for u_kv, kn_m, m, degree in zip(
             spline.unique_knots,
             spline.knot_multiplicities,
             multiplicity_increase,
+            degrees_determinant_spline,
             strict=True,
         ):
             # increase knot multiplicities:
-            #   @ each inner knot -> mult_inc + 1
+            #   @ each inner knot -> mult_inc + 1, up to a discontinuity
             #   @ begin & end -> mult_inc
             # since continuity at inner knots further decreases by 1
-            kn_m[1:-1] += 1
+            kn_m[1:-1] = _np.minimum(kn_m[1:-1] + 1, degree + 1 - m)
             temp_knot_vector = _np.repeat(u_kv, kn_m + m)
             knot_vectors_determinant_spline.append(temp_knot_vector)
 
@@ -857,6 +861,10 @@ def parametric_view(spline, axes=True, conform=False):
     --------
     para_spline: BSpline
     """
+    from splinepy.spline import TensorSpline
+
+    if not isinstance(spline, TensorSpline):
+        raise TypeError("A tensor parametric view requires a tensor spline.")
     p_bounds = spline.parametric_bounds
     para_spline = from_bounds(parametric_bounds=p_bounds, physical_bounds=p_bounds)
 
@@ -1277,36 +1285,21 @@ def sphere(
 
 def surface_circle(outer_radius):
     """
-    Create a circle consisting of a single surface patch
+    Create a circle consisting of a single surface patch.
+
+    Alias for :func:`plate`.
 
     Parameters
     ----------
-    outer_rarius : float
-      radius
+    outer_radius : float
+      Radius of the circular plate.
 
     Returns
     -------
-    patch : spline
-      Circle spline
+    patch : RationalBezier
+      Circle spline.
     """
-    aux_0_w = 2**-0.5
-    aux_0 = outer_radius * aux_0_w
-
-    return _settings.NAME_TO_TYPE["RationalBezier"](
-        degrees=[2, 2],
-        control_points=[
-            [-aux_0, -aux_0],
-            [0, -2 * aux_0],
-            [aux_0, -aux_0],
-            [-2 * aux_0, 0],
-            [0, 0],
-            [2 * aux_0, 0],
-            [-aux_0, aux_0],
-            [0, 2 * aux_0],
-            [aux_0, aux_0],
-        ],
-        weights=[1, aux_0_w, 1, aux_0_w, 1, aux_0_w, 1, aux_0_w, 1],
-    )
+    return plate(radius=outer_radius)
 
 
 def cone(
@@ -1321,19 +1314,23 @@ def cone(
 
     Parameters
     ----------
-    radius : float
+    outer_radius : float
       Radius of the base
     height : float
       Height of the cone
+    inner_radius : float, optional
+      Inner radius of the base when ``volumetric=True``.
     volumetric : bool, optional
       Parameter whether surface or volume spline, by default True
-    angle : float
-      Rotation angle in degrees, only used for solid model
+    angle : float, optional
+      Rotation angle, defaults to 360.
+    degree : bool, optional
+      Whether ``angle`` is given in degrees, defaults to True.
 
     Returns
     -------
-    cone: NURBS
-      Volumetric or surface NURBS describing a cone
+    cone: NURBS or RationalBezier
+      Volumetric or surface spline describing a cone
     """
 
     if volumetric:
@@ -1341,7 +1338,7 @@ def cone(
             outer_radius, inner_radius=inner_radius, angle=angle, degree=degree
         )
     else:
-        ground = circle(outer_radius)
+        ground = arc(radius=outer_radius, angle=angle, degree=degree)
 
     # Extrude in z
     cone = ground.create.extruded([0, 0, height])
@@ -1370,7 +1367,7 @@ def pyramid(width, length, height):
 
     Returns
     -------
-    pyramid: BSpline
+    pyramid: Bezier
       Volumetric linear spline in the shape of a pyramid
     """
 
@@ -1397,7 +1394,7 @@ def converted(spline, target=None, *, nthreads=None):
 
     Parameters
     ----------
-    spline : Spline or HBSpline
+    spline : TensorSpline or HierarchySpline
         Geometry to convert.
     target : {"bspline", "nurbs", "bezier", "rationalbezier"}, optional
         Target representation.
@@ -1410,7 +1407,7 @@ def converted(spline, target=None, *, nthreads=None):
         Tensor spline or collection of Bezier elements.
     """
     from splinepy import NURBS, BSpline, Multipatch
-    from splinepy.hierarchy import HBSpline
+    from splinepy.hierarchy import HierarchySpline
 
     if target is None:
         target = "nurbs" if spline.is_rational else "bspline"
@@ -1419,7 +1416,7 @@ def converted(spline, target=None, *, nthreads=None):
     if spline.is_rational and target in ("bspline", "bezier"):
         raise ValueError("Cannot convert a rational spline to a polynomial family")
 
-    hierarchical = isinstance(spline, HBSpline)
+    hierarchical = isinstance(spline, HierarchySpline)
     if target in ("bezier", "rationalbezier"):
         patches = (
             spline.extract.beziers(nthreads=nthreads)
@@ -1447,7 +1444,7 @@ class Creator:
 
     Examples
     ---------
-    >>> spline_faces = my_spline.create.extrude(vector=[3, 1, 3])
+    >>> tensor = my_spline.create.converted()
     """
 
     __slots__ = ("_helpee",)
@@ -1458,6 +1455,12 @@ class Creator:
     @_wraps(converted)
     def converted(self, target=None, *, nthreads=None):
         return converted(self._helpee, target, nthreads=nthreads)
+
+
+class TensorCreator(Creator):
+    """Geometry constructors that operate on a tensor control mesh."""
+
+    __slots__ = ()
 
     @_wraps(extruded)
     def extruded(self, *args, **kwargs):

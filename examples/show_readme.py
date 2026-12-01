@@ -1,16 +1,38 @@
-import contextlib
+"""Renders the images of the README, section by section.
 
-import gustaf as gus
+The viewer runs offscreen (needs ``pip install playwright`` and
+``playwright install chromium``); no browser window opens. The images are
+written to the directory given as the first argument, by default
+``readme_images``. To update the README, pass ``docs/source/_static``.
+"""
+
+import pathlib
+import sys
+
 import numpy as np
 
 import splinepy
 
 # for consistent viewing for both dark and light modes
 bg = "grey"
+out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "readme_images")
+out.mkdir(parents=True, exist_ok=True)
 
-### 1.
 
-# Initialize nurbs with any array-like input
+def save(name, viewer, width=1440, height=480):
+    """Writes ``viewer`` to ``out/name.png``."""
+    viewer.screenshot(out / f"{name}.png", width=width, height=height)
+    print("wrote", out / f"{name}.png")
+
+
+def points(x, color):
+    """Point set with its own color, drawn on top of a spline."""
+    return splinepy.mesh.make_mesh(
+        "vertex", np.atleast_2d(x), show_options={"c": color, "r": 10}
+    )
+
+
+### 1. NURBS
 nurbs = splinepy.NURBS(
     degrees=[2, 1],
     knot_vectors=[
@@ -34,180 +56,231 @@ nurbs = splinepy.NURBS(
         [1.0],
     ],
 )
+save("readme_nurbs", nurbs.show(background=bg, open=False), 720, 720)
 
-# vizusalize
-nurbs.show(background=bg)
-
-
-### 2.
-
-# start with a copy of the original spline
+### 2. Modifications
 modified = nurbs.copy()
-
-# manipulate control points
-# 1. all at once
 modified.control_points /= 2.0
-# 2. indexwise (flat indexing)
 modified.control_points[[3, 4, 5]] *= [1.3, 2.0]
-# 3. with grid-like indexing using multi_index helper
 multi_index = modified.multi_index
 modified.control_points[multi_index[0, 1]] = [-1.5, -0.3]
 modified.control_points[multi_index[2, :]] += [2.0, 0.1]
-
-# modified.show()  # visualize Nr. 1
 view1 = modified.copy()
 
-# elevate degrees and insert knots
 modified.elevate_degrees([0, 1])
-# modified.show()  # visualize Nr. 2
 view2 = modified.copy()
 
 modified.insert_knots(1, [0.5])
-# modified.show()  # visualize Nr. 3
 view3 = modified.copy()
 
-splinepy.show(
-    ["1", view1],
-    ["2", view2],
-    ["3", view3],
-    background=bg,
+save(
+    "readme_modifications",
+    splinepy.show(
+        ["1", view1], ["2", view2], ["3", view3], background=bg, open=False
+    ),
 )
 
+# local refinement with hierarchical splines
+coarse = nurbs.copy()
+coarse.uniform_refine(n_knots=[3, 3])
+thb = splinepy.THBSpline.from_bspline(coarse)
+levels = []
+for r in [0.4, 0.2, 0.1]:
+    thb.refine(box=[[0.5 - r, 0.0], [0.5 + r, r]])
+    levels.append([f"{len(thb.levels)} levels", thb.copy()])
+save(
+    "readme_hierarchy",
+    splinepy.show(*levels, control_points=False, background=bg, open=False),
+)
 
-### 3.
-
-# first, create parametric coordinate queries
+### 3. Evaluate
 queries = [
-    [0.1, 0.2],  # first query
-    [0.4, 0.5],  # second query
-    [0.1156, 0.9091],  # third query
+    [0.1, 0.2],
+    [0.4, 0.5],
+    [0.1156, 0.9091],
 ]
-
-# evaluate basis, spline and derivatives.
-# for derivatives, specify order per parametric dimension.
-basis = nurbs.basis(queries)
-basis_derivative = nurbs.basis_derivative(queries, [1, 1])
 physical_coordinates = nurbs.evaluate(queries)
-physical_derivatives = nurbs.derivative(queries, [2, 0])
-
-p_basis0 = nurbs.basis(queries, nthreads=2)
-# or
-splinepy.settings.NTHREADS = 3
-p_basis1 = nurbs.basis(queries)
-
-para_queries = []
-phys_queries = []
-colors = ["red", "yellow", "blue"]
-for q, pc, c in zip(queries, physical_coordinates, colors, strict=False):
-    para_q, phys_q = gus.Vertices([q]), gus.Vertices([pc])
-    para_q.show_options["c"] = c
-    para_q.show_options["r"] = 10
-    phys_q.show_options["c"] = c
-    phys_q.show_options["r"] = 10
-    para_queries.append(para_q)
-    phys_queries.append(phys_q)
-
-splinepy.show(
-    ["Parametric", *para_queries, nurbs.create.parametric_view()],
-    ["Physical", *phys_queries, nurbs],
-    background=bg,
+colors = ["red", "gold", "blue"]
+save(
+    "readme_evaluate",
+    splinepy.show(
+        [
+            "Parametric",
+            nurbs.create.parametric_view(),
+            *(points(q, c) for q, c in zip(queries, colors, strict=True)),
+        ],
+        [
+            "Physical",
+            nurbs,
+            *(
+                points(p, c)
+                for p, c in zip(physical_coordinates, colors, strict=True)
+            ),
+        ],
+        background=bg,
+        open=False,
+    ),
+    1440,
+    720,
 )
 
-# see docs for options
-para_coordinates = nurbs.proximities(physical_coordinates)
-assert np.allclose(queries, para_coordinates)
-
-(
-    parametric_coordinates,
-    physical_coordindates,
-    physical_difference,
-    distance,
-    convergence_norm,
-    first_derivatives,
-    second_derivatives,
-) = nurbs.proximities(physical_coordinates, return_verbose=True)
+# data on a spline: Gaussian curvature and isophotes of a wavy surface
+surface = splinepy.helpme.create.box(2, 2).bspline
+surface.elevate_degrees([0, 0, 1, 1])
+surface.uniform_refine(n_knots=[3, 3])
+x, y = surface.control_points.T
+surface.control_points = np.c_[x, y, 0.3 * np.sin(3 * x) * np.cos(2 * y)]
 
 
-### 4.1
+def dot(a, b):
+    return (a * b).sum(axis=1)
 
-# basic splines
-box = splinepy.helpme.create.box(1, 2, 3)  # length per dim
+
+def gaussian_curvature(s, on):
+    du, dv = s.derivative(on, [1, 0]), s.derivative(on, [0, 1])
+    n = np.cross(du, dv)
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    L, M, N = (
+        dot(s.derivative(on, o), n) for o in ([2, 0], [1, 1], [0, 2])
+    )
+    return (L * N - M**2) / (dot(du, du) * dot(dv, dv) - dot(du, dv) ** 2)
+
+
+def isophotes(s, on):
+    n = np.cross(s.derivative(on, [1, 0]), s.derivative(on, [0, 1]))
+    return np.cos(40 * np.arccos(n[:, 2] / np.linalg.norm(n, axis=1)))
+
+
+curvature, zebra = surface.copy(), surface.copy()
+curvature.spline_data["K"] = splinepy.SplineDataAdaptor(
+    surface, function=gaussian_curvature
+)
+curvature.show_options.update(data="K", cmap="coolwarm", vmin=-1.5, vmax=1.5)
+zebra.spline_data["zebra"] = splinepy.SplineDataAdaptor(
+    surface, function=isophotes
+)
+zebra.show_options.update(
+    data="zebra", cmap="gray", lighting="off", knots=False, resolutions=300
+)
+save(
+    "readme_data",
+    splinepy.show(
+        ["Gaussian curvature", curvature],
+        ["isophotes", zebra],
+        control_points=False,
+        background=bg,
+        open=False,
+    ),
+    1440,
+    720,
+)
+
+### 4.1 Create
+box = splinepy.helpme.create.box(1, 2, 3)
 disk = splinepy.helpme.create.disk(outer_radius=3, inner_radius=2, angle=256)
 torus = splinepy.helpme.create.torus(torus_radius=3, section_outer_radius=1.5)
-
-splinepy.show(
-    ["box", box],
-    ["disk", disk],
-    ["torus", torus],
-    background=bg,
-    resolutions=201,
+save(
+    "readme_create_basic",
+    splinepy.show(
+        ["box", box], ["disk", disk], ["torus", torus], background=bg, open=False
+    ),
 )
 
-
-# based on existing splines
 extruded = nurbs.create.extruded(extrusion_vector=[1, 2, 3])
 revolved = nurbs.create.revolved(axis=[1, 0, 0], center=[-1, -1, 0], angle=50)
-
-splinepy.show(["extruded", extruded], ["revolved", revolved], background=bg)
-
-### 4.2
-
-# extract meshes (plain dicts, see splinepy.mesh)
-control_mesh = nurbs.extract.control_mesh()
-control_points = nurbs.extract.control_points()
-mesh = nurbs.extract.faces([201, 33])  # specify sample resolutions
-
-splinepy.show(
-    ["control mesh", splinepy.mesh.unique_edges(control_mesh)],
-    ["control points", control_points],
-    ["spline", mesh],
-    background=bg,
+save(
+    "readme_create_derived",
+    splinepy.show(
+        ["extruded", extruded], ["revolved", revolved], background=bg, open=False
+    ),
+    1440,
+    720,
 )
 
-# extract splines
+# a hook trajectory, as in show_swept.py
+trajectory = splinepy.BSpline(
+    degrees=[3],
+    knot_vectors=[[0, 0, 0, 0, 0.2, 0.4, 0.6, 0.8, 0.9, 1, 1, 1, 1]],
+    control_points=[
+        [0.5, 0],
+        [0.5, 2],
+        [1.0, 3],
+        [2.0, 4],
+        [2.15, 5],
+        [1.8, 5.9],
+        [1.0, 6.2],
+        [-0.25, 6],
+        [-0.5, 5],
+    ],
+)
+trajectory.uniform_refine(0, 1)
+circle = splinepy.helpme.create.circle(0.5).nurbs
+swept = splinepy.helpme.create.swept(
+    trajectory=trajectory,
+    cross_section=circle,
+    cross_section_normal=None,
+    anchor="auto",
+    set_on_trajectory=False,
+    rotation_adaption=None,
+)
+save(
+    "show_swept",
+    splinepy.show(
+        ["Trajectory", trajectory],
+        ["1D Cross Section", circle],
+        ["Swept Surface", swept],
+        resolution=51,
+        control_mesh=False,
+        control_point_ids=False,
+        background=bg,
+        open=False,
+    ),
+)
+
+### 4.2 Extract
+control_mesh = nurbs.extract.control_mesh()
+control_points = nurbs.extract.control_points()
+mesh = nurbs.extract.faces([201, 33])
+save(
+    "readme_extract_mesh",
+    splinepy.show(
+        ["control mesh", splinepy.mesh.unique_edges(control_mesh)],
+        ["control points", control_points],
+        ["spline", mesh],
+        background=bg,
+        open=False,
+    ),
+)
+
 boundaries = nurbs.extract.boundaries()
 partial = nurbs.extract.spline(0, [0.5, 0.78])
 partial_partial = nurbs.extract.spline(0, [0.1, 0.3]).extract.spline(
     1, [0.65, 0.9]
 )
-bases = nurbs.extract.bases()  # basis functions as splines
-# insert knots to increase number of bezier patches
+bases = nurbs.extract.bases()
 inserted = nurbs.copy()
 inserted.insert_knots(0, [0.13, 0.87])
 beziers_patches = inserted.extract.beziers()
-
-splinepy.show(
-    ["boundaries and part of splines", boundaries, partial, partial_partial],
-    ["beziers", beziers_patches],
-    ["bases", bases],
-    background=bg,
+save(
+    "readme_extract_spline",
+    splinepy.show(
+        ["boundaries and part of splines", boundaries, partial, partial_partial],
+        ["beziers", beziers_patches],
+        ["bases", bases],
+        background=bg,
+        open=False,
+    ),
 )
 
-### 4.3
-# sample a mesh, or bring one from gustaf (splinepy.mesh.from_gustaf)
+### 4.3 Free-form deformation
 mesh = splinepy.helpme.create.torus(2, 1).extract.faces([100, 100, 100])
-
-# initialize ffd and move control points
 ffd = splinepy.FFD(mesh=mesh)
 multi_index = ffd.spline.multi_index
 ffd.spline.control_points[multi_index[-1, :, -1]] += [3, 0.5, 0.1]
+ffd.spline.show_options["alpha"] = 0.3
+save("readme_ffd", ffd.show(background=bg, open=False))
 
-cam = {
-    "position": (-9.96434, -7.98279, 7.95655),
-    "focal_point": (0.361918, -0.129347, 0.348385),
-    "viewup": (0.440934, 0.254149, 0.860805),
-    "roll": 72.6622,
-    "distance": 15.0397,
-    "clipping_range": (7.14564, 27.5698),
-}
-
-ffd.show(background=bg, cam=cam)
-
-# get deformed mesh - FFD.mesh attribute deforms mesh before returning
-deformed = ffd.mesh
-
-
-### 4.4
+### 4.4 Fitting
 data = [
     [-0.955, 0.293],
     [-0.707, 0.707],
@@ -216,120 +289,61 @@ data = [
     [-1.414, 1.414],
     [-0.587, 1.911],
 ]
-
 curve, residual_curve = splinepy.helpme.fit.curve(data, degree=2)
-# you can also use any existing spline's basis
 surface, residual_surface = splinepy.helpme.fit.surface(
     data, size=[3, 2], fitting_spline=nurbs
 )
-
-# set visuals for data
-d = gus.Vertices(data)
-d.show_options.update(c="blue", r=15)
-
-splinepy.show(
-    ["curve fit", d, curve],
-    ["surface fit", d, surface],
-    background=bg,
+d = points(data, "blue")
+save(
+    "readme_fit",
+    splinepy.show(
+        ["curve fit", curve, d],
+        ["surface fit", surface, d],
+        background=bg,
+        open=False,
+    ),
+    1440,
+    720,
 )
 
-
-### 4.5
-# create solution spline
-solution_field = nurbs.create.embedded(1)
-
-# refine
-solution_field.elevate_degrees([0, 1])
-solution_field.uniform_refine(n_knots=[4, 4])
-
-# create matrix using mapper
-# collocation points at greville abcissae
-mapper = solution_field.mapper(reference=nurbs)
-laplacian, support = mapper.basis_laplacian_and_support(
-    solution_field.greville_abscissae()
-)
-laplacian_matrix = splinepy.utils.data.make_matrix(
-    laplacian,
-    support,
-    n_cols=solution_field.control_points.shape[0],
-    as_array=True,
+### 5. Microstructure
+save(
+    "readme_tiles",
+    splinepy.microstructure.tiles.show(
+        ncols=5, alpha=0.5, background=bg, open=False
+    ),
+    1440,
+    864,
 )
 
-# for this one, we want zero to the mittle value to be zero to highlight
-# sparse matrix
-vmin = laplacian_matrix.min()
-vmax = laplacian_matrix.max()
-v_abs = max(vmin, vmax)
-vmin = v_abs * np.sign(vmin)
-vmax = v_abs * np.sign(vmax)
-
-try:
-    import vedo
-
-    vedo_mat = vedo.pyplot.matrix(
-        laplacian_matrix, cmap="seismic", vmin=vmin, vmax=vmax
-    )
-    splinepy.show(vedo_mat, background=bg)
-except ImportError:
-    pass
-
-
-### 5.
-
-splinepy.microstructure.tiles.show(alpha=0.7, background=bg)
-
-# get specific dimensions as dict
-para_2_dim_2 = splinepy.microstructure.tiles.by_dim(para_dim=2, dim=2)
-dim_2 = splinepy.microstructure.tiles.by_dim(dim=2)
-
-
-# create microstructure generator
 microstructure = splinepy.Microstructure()
-# set outer spline and a (micro) tile
 microstructure.deformation_function = nurbs
 microstructure.microtile = splinepy.microstructure.tiles.get("Cross2D")
-# tiling determines tile resolutions within each bezier patch
 microstructure.tiling = [5, 3]
-
-microstructure.show(background=bg)
-
-# extract only generated parts as multipatch
+save("readme_microstructure", microstructure.show(background=bg, open=False))
 generated = microstructure.create()
 
-
-### 6.
-# use previously generated microtiles
-interface_info_array = generated.interfaces
+### 6. Multipatch
+left = nurbs.extract.boundaries()[3]
 
 
-# Mark boundaries to set boundary conditions
-# In case of micro structure, you can use outer spline's boundary
 def is_left_bdr(x):
-    left = nurbs.extract.boundaries()[3]
     return (left.proximities(x, return_verbose=True)[3] < 1e-8).ravel()
 
 
 generated.boundary_from_function(is_left_bdr, boundary_id=5)
-
-splinepy.show(
-    ["All", generated],
-    ["Boundaries", generated.boundary_multipatch()],
-    ["Boundary 5", generated.boundary_multipatch(5)],
-    control_points=False,
-    background=bg,
+save(
+    "readme_multipatch",
+    splinepy.show(
+        ["All", generated],
+        ["Boundaries", generated.boundary_multipatch()],
+        ["Boundary 5", generated.boundary_multipatch(5)],
+        control_points=False,
+        background=bg,
+        open=False,
+    ),
 )
 
-# export for the solver
-splinepy.io.gismo.export("microstructure.xml", generated)
-
-
-### 7.
-# export
-splinepy.io.mfem.export("quarter_circle.mesh", nurbs)
-
-# load
-quarter_circle = splinepy.io.mfem.load("quarter_circle.mesh")
-
-# svg export (requires optional vedo)
-with contextlib.suppress(ImportError):
-    splinepy.io.svg.export("nurbs.svg", nurbs, background=bg)
+### 7. Vector graphics
+splinepy.io.svg.export(str(out / "nurbs.svg"), nurbs, background=bg)
+print("wrote", out / "nurbs.svg")

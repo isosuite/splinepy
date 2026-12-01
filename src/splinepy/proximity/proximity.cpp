@@ -108,36 +108,14 @@ void Proximity::MakeInitialGuess(Span<const double> goal,
   initial_guess_->Guess(goal.data(), guess.data());
 }
 
-void Proximity::MakeInitialGuess(SearchData& data) const {
-  MakeInitialGuess(data.phys_query, data.initial_guess);
-  std::copy(data.initial_guess.begin(),
-            data.initial_guess.end(),
-            data.current_guess.begin());
-}
-
-void Proximity::FindSearchBound(SearchData& data, const bool tight) const {
+void Proximity::FindSearchBound(SearchData& data) const {
   auto pb = splinepy::core::ParametricBounds(spline_);
   std::copy(pb.begin(), pb.end(), data.search_bounds.data());
-
-  // you need to be sure that you have sampled your spline fine enough
-  const double* step_size =
-      (tight && initial_guess_) ? initial_guess_->StepSize() : nullptr;
-  if (step_size == nullptr) {
-    return;
-  }
-  // adjust bounds aggressively, but not out of the parametric bounds
-  for (int i{}; i < data.para_dim; ++i) {
-    data.lower_bound[i] =
-        std::max(data.lower_bound[i], data.current_guess[i] - step_size[i]);
-    data.upper_bound[i] =
-        std::min(data.upper_bound[i], data.current_guess[i] + step_size[i]);
-  }
 }
 
 void Proximity::SolveFrom(const double* query,
                           const double& tolerance,
                           const int& max_iterations,
-                          const bool tight_bounds,
                           const double* start,
                           double* final_guess,
                           double* nearest,
@@ -184,8 +162,7 @@ void Proximity::SolveFrom(const double* query,
     convergence_norm = data.status.convergence_norm;
   };
 
-  // tight bounds are based on the sampling grid of the initial guess source
-  FindSearchBound(data, tight_bounds && !bvh_);
+  FindSearchBound(data);
 
   // run the chain of solvers, each one starts from the best guess so far
   const int base_max_iter = data.options.max_iter;
@@ -238,7 +215,6 @@ void Proximity::SolveFrom(const double* query,
 void Proximity::VerboseQuery(const double* query,
                              const double& tolerance,
                              const int& max_iterations,
-                             const bool tight_bounds,
                              double* final_guess,
                              double* nearest,
                              double* nearest_minus_query,
@@ -264,7 +240,6 @@ void Proximity::VerboseQuery(const double* query,
     SolveFrom(query,
               tolerance,
               max_iterations,
-              tight_bounds,
               start,
               final_guess,
               nearest,
@@ -301,7 +276,6 @@ void Proximity::VerboseQuery(const double* query,
     SolveFrom(query,
               tolerance,
               max_iterations,
-              tight_bounds,
               start,
               t_guess.data(),
               t_nearest.data(),

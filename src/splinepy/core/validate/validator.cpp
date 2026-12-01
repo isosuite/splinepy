@@ -1,6 +1,7 @@
 #include "splinepy/core/validate/validator.hpp"
 
 #include <cmath>
+#include <limits>
 #include <sstream>
 
 #include "splinepy/core/math/bspline_basis.hpp"
@@ -12,9 +13,7 @@ namespace {
 
 bool IsFinite(double val) noexcept { return std::isfinite(val); }
 
-Status ValidateImpl(const SplineView& view,
-                    const Options& options,
-                    bool throw_on_error) {
+Status ValidateImpl(const SplineView& view, bool throw_on_error) {
   auto fail = [&](Status status, auto&& build_msg) -> Status {
     if (throw_on_error) {
       std::ostringstream oss;
@@ -70,7 +69,7 @@ Status ValidateImpl(const SplineView& view,
             os << "Non-finite knot value at axis " << i << ", index " << j;
           });
         }
-        if (j > 0 && kv[j] < kv[j - 1] - options.tolerance) {
+        if (j > 0 && kv[j] < kv[j - 1]) {
           return fail(Status::kInvalidArgument, [&](auto& os) {
             os << "Knot vector at axis " << i << " is not non-decreasing: knot["
                << (j - 1) << "]=" << kv[j - 1] << " > knot[" << j
@@ -118,10 +117,11 @@ Status ValidateImpl(const SplineView& view,
           os << "Weight at index " << i << " is non-finite";
         });
       }
-      if (w <= 0.0) {
+      // a subnormal weight has no finite reciprocal
+      if (w < std::numeric_limits<double>::min()) {
         return fail(Status::kInvalidArgument, [&](auto& os) {
           os << "Weight at index " << i << " (" << w
-             << ") must be strictly positive";
+             << ") must be a positive normal number";
         });
       }
     }
@@ -131,8 +131,8 @@ Status ValidateImpl(const SplineView& view,
 
 } // namespace
 
-Status Validate(const SplineView& view, const Options& options) {
-  return ValidateImpl(view, options, false);
+Status Validate(const SplineView& view, const Options&) {
+  return ValidateImpl(view, false);
 }
 
 Status Validate(SplineBatchView batch, const Options& options) {
@@ -145,8 +145,8 @@ Status Validate(SplineBatchView batch, const Options& options) {
   return Status::kOk;
 }
 
-void ThrowIfInvalid(const SplineView& view, const Options& options) {
-  ValidateImpl(view, options, true);
+void ThrowIfInvalid(const SplineView& view, const Options&) {
+  ValidateImpl(view, true);
 }
 
 void ThrowIfInvalidQueryValues(const SplineView& view,
@@ -159,9 +159,10 @@ void ThrowIfInvalidQueryValues(const SplineView& view,
     }
     if (view.IsRational()) {
       const double weight = view.Weight(cp);
-      if (!(weight > 0.) || !std::isfinite(weight)) {
+      if (!(weight >= std::numeric_limits<double>::min())
+          || !std::isfinite(weight)) {
         throw SplinepyException(
-            "A queried weight must be finite and positive.");
+            "A queried weight must be a finite, positive normal number.");
       }
     }
   };

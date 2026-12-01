@@ -52,10 +52,6 @@ public:
 
   /// @brief writes a parametric guess (para_dim) for a physical query (dim)
   virtual void Guess(const double* query, double* guess) const = 0;
-
-  /// @brief parametric distance between samples per axis (para_dim), used to
-  /// bound the search in the neighborhood of the guess. Null if unknown.
-  virtual const double* StepSize() const { return nullptr; }
 };
 
 namespace detail {
@@ -188,11 +184,6 @@ public:
   void MakeInitialGuess(Span<const double> goal, Span<double> guess) const;
 
 private:
-  /// @brief make initial guess from the initial guess source.
-  /// Initial guess is saved to both initial_guess and current_guess
-  /// @param data
-  void MakeInitialGuess(detail::SearchData& data) const;
-
   /// @brief updates current_guess with delta_guess and clips result
   /// @param data
   void UpdateAndClip(detail::SearchData& data) const;
@@ -212,12 +203,9 @@ private:
   void ComputeStatus(detail::SearchData& data,
                      const bool recompute_costs) const;
 
-  /// @brief resets search bounds to spline's parametric bounds. if tight==true,
-  /// current_guess +- the sampling step size of the initial guess source.
+  /// @brief resets search bounds to spline's parametric bounds
   /// @param data
-  /// @param tight
-  void FindSearchBound(detail::SearchData& data,
-                       const bool tight = false) const;
+  void FindSearchBound(detail::SearchData& data) const;
 
   /// @brief Prepares lhs and rhs of newton iteration
   void PrepareIterationNewton(detail::SearchData& data) const;
@@ -264,7 +252,6 @@ public:
   void SolveFrom(const double* query,
                  const double& tolerance,
                  const int& max_iterations,
-                 const bool tight_bounds,
                  const double* start,
                  double* final_guess,
                  double* nearest,
@@ -281,7 +268,6 @@ public:
   /// @param[in] query
   /// @param[in] tolerance
   /// @param[in] max_iterations
-  /// @param[in] tight_bounds
   /// @param[out] final_guess (para_dim)
   /// @param[out] nearest (dim)
   /// @param[out] nearest_minus_query (dim)
@@ -292,7 +278,6 @@ public:
   void VerboseQuery(const double* query,
                     const double& tolerance,
                     const int& max_iterations,
-                    const bool tight_bounds,
                     double* final_guess,
                     double* nearest /* spline(final_guess) */,
                     double* nearest_minus_query /* difference */,

@@ -1,5 +1,7 @@
 """Hierarchical B-splines with leaf-local tensor extraction."""
 
+from contextlib import contextmanager as _contextmanager
+from functools import partial as _partial
 from itertools import product as _product
 from operator import index as _index
 
@@ -7,6 +9,8 @@ import numpy as _np
 
 from splinepy import settings as _settings
 from splinepy import splinepy_core as _core
+from splinepy.spline import Spline as _Spline
+from splinepy.spline import _run_proximity
 
 _INT32_MAX = _np.iinfo(_np.int32).max
 
@@ -24,10 +28,17 @@ def _thread_count(nthreads):
     return _settings.NTHREADS if nthreads is None else nthreads
 
 
-class HBSpline(_core.HierarchyCore):
-    """Polynomial hierarchical B-spline with axis-zero-fastest coefficients.
+def _from_hierarchy(cls, degrees, levels, leaf_cells, control_points, weights):
+    return cls.from_hierarchy(
+        degrees, levels, leaf_cells, control_points, weights=weights
+    )
 
-    Construct a single-level spline from tensor data or use
+
+class HierarchySpline(_core.HierarchyCore, _Spline):
+    """Hierarchical spline with axis-zero-fastest coefficients.
+
+    The base of :class:`HBSpline`, :class:`THBSpline` and their rational
+    variants. Construct a single-level spline from tensor data or use
     :meth:`from_hierarchy` when the leaf partition and active coefficients
     are already known.
     """
@@ -97,13 +108,54 @@ class HBSpline(_core.HierarchyCore):
 
         Returns
         -------
-        spline : HBSpline
+        spline : HierarchySpline
             Constructed hierarchy.
         """
         result = cls.__new__(cls)
         _core.HierarchyCore.__init__(result)
         result._initialize(degrees, levels, leaf_cells, control_points, weights)
         return result
+
+    def __reduce__(self):
+        return _from_hierarchy, (
+            type(self),
+            self.degrees,
+            self.levels,
+            self.leaf_cells,
+            self.control_points,
+            self.weights if self.is_rational else None,
+        )
+
+    @_contextmanager
+    def edit_control_points(self):
+        """Edit a copy of the active coefficients and commit on clean exit.
+
+        Rows follow active_functions. A refinement or another edit during the
+        block invalidates the working copy.
+        """
+        version = self._layout
+        points = self.control_points.copy()
+        yield points
+        if self._layout != version:
+            raise RuntimeError("hierarchy changed while editing control points")
+        self.control_points = points
+
+    def copy(self, saved_data=True):
+        """Returns an independent copy.
+
+        Parameters
+        ----------
+        saved_data : bool, optional
+            Copy show_options and shallow copy spline_data.
+
+        Returns
+        -------
+        spline : HierarchySpline
+        """
+        new = _from_hierarchy(*self.__reduce__()[1])
+        if saved_data:
+            self._copy_saved_data(new)
+        return new
 
     @staticmethod
     def active_keys(degrees, levels, leaf_cells):
@@ -142,7 +194,7 @@ class HBSpline(_core.HierarchyCore):
 
         Returns
         -------
-        spline : HBSpline
+        spline : HierarchySpline
             Single-level hierarchy with the same geometry.
         """
         if not spline.has_knot_vectors:
@@ -164,16 +216,6 @@ class HBSpline(_core.HierarchyCore):
 
     @property
     def parametric_bounds(self):
-        """Return the lower and upper parameter bounds.
-
-        Parameters
-        ----------
-        None
-
-        Returns
-        -------
-        bounds : (2, para_dim) numpy.ndarray
-        """
         return _np.array(
             [
                 [
@@ -203,60 +245,21 @@ class HBSpline(_core.HierarchyCore):
 
         return HierarchyExtractor(self)
 
-    @property
-    def create(self):
-        """Access spline construction helpers.
-
-        Parameters
-        ----------
-        None
-
-        Returns
-        -------
-        creator : Creator
-        """
-        from splinepy.helpme.create import Creator
-
-        return Creator(self)
-
     def _visualization_spline(self, *, global_parameters=False):
         # A finest-level tensor volume exposes the outer boundary without
         # rendering unmatched hanging faces from the leaf multipatch.
-        if self.para_dim == 3 or global_parameters:
-            return self.create.converted()
-        return self.extract.multipatch()
-
-    def show(self, **kwargs):
-        """Display the hierarchy through splinepy's visualization backends.
-
-        Parameters
-        ----------
-        **kwargs
-            Options forwarded to splinepy.show.
-
-        Returns
-        -------
-        viewer : Viewer, vedo.Plotter, dict or None
-            Visualization result for the selected backend.
-        """
-        from splinepy import show
-
-        return show(self, **kwargs)
-
-    def showable(self, **kwargs):
-        """Return showable objects for the hierarchy.
-
-        Parameters
-        ----------
-        **kwargs
-            Options forwarded to splinepy.show.
-
-        Returns
-        -------
-        items : dict
-            Backend objects for the hierarchy.
-        """
-        return self.show(return_showable=True, **kwargs)
+        # Stored data is given in the parameters of the hierarchy.
+        data = getattr(self, "_spline_data", None)
+        if self.para_dim == 3 or global_parameters or data is not None:
+            spline = self.create.converted()
+        else:
+            spline = self.extract.multipatch()
+            data = None
+        if getattr(self, "_show_options", None) is not None:
+            self.show_options.copy_valid_options(spline.show_options)
+        if data is not None:
+            spline.spline_data._saved = data._saved.copy()
+        return spline
 
     @staticmethod
     def _cells(degrees, knot_levels, extraction):
@@ -438,7 +441,7 @@ class HBSpline(_core.HierarchyCore):
 
         Returns
         -------
-        spline : HBSpline
+        spline : HierarchySpline
             The updated hierarchy.
         """
         m = 0 if admissible is None else self._admissibility_class(admissible)
@@ -456,69 +459,30 @@ class HBSpline(_core.HierarchyCore):
         initial_guess_sample_resolutions=None,
         tolerance=None,
         max_iterations=-1,
-        tight_search_bounds=False,
         nthreads=None,
         return_verbose=False,
+        out=None,
+        max_starts=4,
     ):
-        """Find closest points by searching Bézier leaf bounds.
-
-        Queries have shape (n, dim). Sampling resolutions are per leaf and
-        default to degree + 3 per axis. The verbose result uses the tensor
-        spline convention: parameters, points, differences, distances,
-        residuals, first derivatives and second derivatives. Derivatives
-        use global coordinates and residuals use the leaf's unit box.
-
-        Parameters
-        ----------
-        queries : (n, dim) array-like
-            Physical points to project.
-        initial_guess_sample_resolutions : array-like, optional
-            Samples per parametric axis on each leaf.
-        tolerance : float, optional
-            Convergence tolerance.
-        max_iterations : int, optional
-            Iteration limit. Use -1 for the kernel default.
-        tight_search_bounds : bool, optional
-            Restrict the local search around the initial guess.
-        nthreads : int, optional
-            Number of worker threads.
-        return_verbose : bool, optional
-            Include projection diagnostics.
-
-        Returns
-        -------
-        result : numpy.ndarray or tuple
-            Closest parameters, or the parameters and diagnostics described above.
-        """
         if initial_guess_sample_resolutions is None:
             initial_guess_sample_resolutions = self.degrees.astype(_np.int64) + 3
-        resolutions = _integers(initial_guess_sample_resolutions, "resolutions")
-        return self._proximities(
-            _np.asarray(queries, dtype=_np.float64, order="C"),
-            resolutions,
-            1e-14 if tolerance is None else tolerance,
-            -1 if max_iterations is None else _index(max_iterations),
-            bool(tight_search_bounds),
-            _thread_count(nthreads),
-            bool(return_verbose),
+        return _run_proximity(
+            _partial(
+                self._proximities,
+                resolutions=_integers(initial_guess_sample_resolutions, "resolutions"),
+                max_starts=max_starts,
+            ),
+            self.para_dim,
+            self.dim,
+            queries,
+            tolerance,
+            max_iterations,
+            nthreads,
+            return_verbose,
+            out,
         )
 
     def evaluate(self, queries, nthreads=None, out=None):
-        """Evaluate the geometry at queries of shape (n, para_dim).
-
-        Parameters
-        ----------
-        queries : (n, para_dim) array-like
-            Parametric evaluation points.
-        nthreads : int, optional
-            Number of worker threads.
-        out : numpy.ndarray, optional
-            Buffer for the result.
-
-        Returns
-        -------
-        points : (n, dim) numpy.ndarray
-        """
         return self.derivative(queries, None, nthreads, out)
 
     def _derivative_orders(self, orders):
@@ -532,24 +496,6 @@ class HBSpline(_core.HierarchyCore):
         return orders
 
     def derivative(self, queries, orders, nthreads=None, out=None):
-        """Evaluate one or several derivative multi-indices.
-
-        Parameters
-        ----------
-        queries : (n, para_dim) array-like
-            Parametric evaluation points.
-        orders : array-like
-            One derivative multi-index or a row of orders per multi-index.
-        nthreads : int, optional
-            Number of worker threads.
-        out : numpy.ndarray, optional
-            Buffer for the result.
-
-        Returns
-        -------
-        derivatives : numpy.ndarray
-            Physical derivatives for each query and requested order.
-        """
         return self._evaluate(
             _np.asarray(queries, dtype=_np.float64, order="C"),
             self._derivative_orders(orders),
@@ -558,21 +504,6 @@ class HBSpline(_core.HierarchyCore):
         )
 
     def jacobian(self, queries, nthreads=None, out=None):
-        """Return the Jacobian with shape (n, dim, para_dim).
-
-        Parameters
-        ----------
-        queries : (n, para_dim) array-like
-            Parametric evaluation points.
-        nthreads : int, optional
-            Number of worker threads.
-        out : numpy.ndarray, optional
-            Buffer for the result.
-
-        Returns
-        -------
-        jacobians : (n, dim, para_dim) numpy.ndarray
-        """
         queries = _np.asarray(queries, dtype=_np.float64, order="C")
         return self._jacobian(queries, _thread_count(nthreads), out)
 
@@ -599,27 +530,6 @@ class HBSpline(_core.HierarchyCore):
         )
 
     def basis_derivative_and_support(self, queries, orders, nthreads=None, out=None):
-        """Return basis derivatives and global support indices.
-
-        Rows are padded to the largest support in the query batch. Unused
-        entries have value zero and support index -1.
-
-        Parameters
-        ----------
-        queries : (n, para_dim) array-like
-            Parametric evaluation points.
-        orders : array-like
-            One derivative multi-index or a row of orders per multi-index.
-        nthreads : int, optional
-            Number of worker threads.
-        out : tuple of numpy.ndarray, optional
-            Buffers for basis values and support indices.
-
-        Returns
-        -------
-        derivatives, indices : tuple of numpy.ndarray
-            Basis derivatives and corresponding global indices.
-        """
         if out is None:
             out = (None, None)
         if len(out) != 2:
@@ -633,83 +543,17 @@ class HBSpline(_core.HierarchyCore):
         )
 
     def basis_and_support(self, queries, nthreads=None, out=None):
-        """Return basis values and global support indices.
-
-        Parameters
-        ----------
-        queries : (n, para_dim) array-like
-            Parametric evaluation points.
-        nthreads : int, optional
-            Number of worker threads.
-        out : tuple of numpy.ndarray, optional
-            Buffers for basis values and support indices.
-
-        Returns
-        -------
-        values, indices : tuple of numpy.ndarray
-            Basis values and corresponding global indices.
-        """
         return self.basis_derivative_and_support(queries, None, nthreads, out)
 
     def basis(self, queries, nthreads=None, out=None):
-        """Return basis values with zero padding.
-
-        Parameters
-        ----------
-        queries : (n, para_dim) array-like
-            Parametric evaluation points.
-        nthreads : int, optional
-            Number of worker threads.
-        out : numpy.ndarray, optional
-            Buffer for the result.
-
-        Returns
-        -------
-        values : numpy.ndarray
-            Basis values padded with zero.
-        """
         return self.basis_derivative(queries, None, nthreads, out)
 
     def support(self, queries, nthreads=None, out=None):
-        """Return global basis indices with -1 padding.
-
-        Parameters
-        ----------
-        queries : (n, para_dim) array-like
-            Parametric evaluation points.
-        nthreads : int, optional
-            Number of worker threads.
-        out : numpy.ndarray, optional
-            Buffer for the result.
-
-        Returns
-        -------
-        indices : numpy.ndarray
-            Global basis indices padded with -1.
-        """
         return self._basis_query(
             queries, None, nthreads, None, out, return_support=True
         )[1]
 
     def basis_derivative(self, queries, orders, nthreads=None, out=None):
-        """Return basis derivatives with zero padding.
-
-        Parameters
-        ----------
-        queries : (n, para_dim) array-like
-            Parametric evaluation points.
-        orders : array-like
-            One derivative multi-index or a row of orders per multi-index.
-        nthreads : int, optional
-            Number of worker threads.
-        out : numpy.ndarray, optional
-            Buffer for the result.
-
-        Returns
-        -------
-        derivatives : numpy.ndarray
-            Basis derivatives padded with zero.
-        """
         return self._basis_query(
             queries,
             self._derivative_orders(orders),
@@ -720,13 +564,17 @@ class HBSpline(_core.HierarchyCore):
         )[0]
 
 
+class HBSpline(HierarchySpline):
+    """Polynomial hierarchical B-spline."""
+
+
 class RationalHBSpline(HBSpline):
     """Rational hierarchical B-spline."""
 
     _rational = True
 
 
-class THBSpline(HBSpline):
+class THBSpline(HierarchySpline):
     """Polynomial truncated hierarchical B-spline."""
 
     _truncate = True

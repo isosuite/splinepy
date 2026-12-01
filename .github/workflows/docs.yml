@@ -1,9 +1,16 @@
 name: docs
 
-on: [push, pull_request]
+on:
+  push:
+    branches: ["main"]
+  pull_request:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   minimal_explicit_build_and_docs:
@@ -30,7 +37,7 @@ jobs:
         python-version: "3.10"
 
     - name: build splinepy linux
-      run: pip install ".[gustaf,viewer]" -v
+      run: pip install ".[viewer]" -v
 
     - name: sphinx
       run: |

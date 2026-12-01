@@ -12,12 +12,13 @@ from splinepy._base import SplinepyBase as _SplinepyBase
 from splinepy.bezier import Bezier as _Bezier
 from splinepy.bspline import BSpline as _BSpline
 from splinepy.helpme import visualize as _visualize
-from splinepy.helpme.extract import Extractor as _Extractor
+from splinepy.helpme.extract import MultipatchExtractor as _Extractor
 from splinepy.nurbs import NURBS as _NURBS
 from splinepy.rational_bezier import RationalBezier as _RationalBezier
-from splinepy.spline import Spline as _Spline
+from splinepy.spline import TensorSpline as _Spline
 from splinepy.spline import _default_if_none, _get_helper
 from splinepy.utils.data import MultipatchData as _MultipatchData
+from splinepy.utils.data import _is_int
 
 
 class _ImplicitZeroPatch:
@@ -40,7 +41,7 @@ class _ImplicitZeroPatch:
         if patch is not None:
             return getattr(patch, name)
         if name in {
-            "name", "whatami", "dim", "para_dim", "is_rational", "has_knot_vectors",
+            "name", "dim", "para_dim", "is_rational", "has_knot_vectors",
             "degrees", "knot_vectors", "weights", "control_mesh_resolutions",
             "parametric_bounds",
         }:
@@ -162,7 +163,6 @@ class Multipatch(_SplinepyBase):
         "_control_point_seams",
         "n_default_threads",
         "same_parametric_bounds",
-        "tolerance",
         "_extractor",
         "_show_options",
         "_spline_data",
@@ -171,7 +171,7 @@ class Multipatch(_SplinepyBase):
 
     __show_option__ = _visualize.SplineShowOption
 
-    def __init__(self, splines=None, interfaces=None, *, spline=None):
+    def __init__(self, splines=None, interfaces=None):
         """
         Multipatch
 
@@ -181,9 +181,6 @@ class Multipatch(_SplinepyBase):
           List of splines to store as multipatch
         interfaces : array-like
           Defines the connectivity in between patches
-        spline : PyMultipatch
-          keyword only argument, implemented to support to_derived() interface.
-          calls move constructor.
 
         Returns
         -------
@@ -192,17 +189,11 @@ class Multipatch(_SplinepyBase):
         # Init values
         self.n_default_threads = _settings.NTHREADS
         self.same_parametric_bounds = False
-        self.tolerance = 1e-4
         self._patches = []
         self._fields = []
         self._clear_caches()
 
-        if spline is not None:
-            # to_derived() interface: shares the patches
-            self._patches = list(spline.patches)
-            self._interfaces = spline._interfaces
-            self._interface_orientations = spline._interface_orientations
-        elif splines is not None:
+        if splines is not None:
             self._patches = list(splines)
 
         self._logd("Initialized Multipatch object")
@@ -225,6 +216,8 @@ class Multipatch(_SplinepyBase):
         """
         self._patches = []
         self._fields = []
+        if getattr(self, "_spline_data", None) is not None:
+            self._spline_data.clear()
         self._clear_caches()
 
     @property
@@ -278,20 +271,6 @@ class Multipatch(_SplinepyBase):
         return "Multipatch"
 
     @property
-    def whatami(self):
-        """Short description of the object
-
-        Parameters
-        ----------
-        None
-
-        Returns
-        -------
-        description : str
-        """
-        return f"Multipatch with {len(self._patch_entries)} patches."
-
-    @property
     def patches(self):
         """List of splines in splinepy format
 
@@ -339,7 +318,8 @@ class Multipatch(_SplinepyBase):
 
     def _patch_cache(self, sparse=False):
         entries = self._patch_entries if sparse else self._patches
-        if self._native_cache is None:
+        # a patch may have replaced its arrays since
+        if self._native_cache is None or not self._native_cache.current():
             if sparse and self._zero_layout_cache is not None:
                 self._native_cache = _core._MultipatchCache(
                     entries, self._zero_layout_cache
@@ -355,8 +335,10 @@ class Multipatch(_SplinepyBase):
         Returns its interfaces in the form as an array of size
         n_patches x n_sides_per_patch
 
-        Use boundary methods to change labels. To replace connectivity,
-        edit a copy of this array and assign it back to this property.
+        The returned array is a read-only view. Use the boundary methods to
+        change labels, assign a whole table to replace connectivity, and call
+        :meth:`determine_interfaces` to discover it again, with a tolerance
+        of your choice. The first read discovers it with settings.TOLERANCE.
 
         The interfaces are stored as indices. If the index is negative, the ID
         is referring to a boundary (e.g. for boundary conditions). If the
@@ -392,6 +374,34 @@ class Multipatch(_SplinepyBase):
         interfaces : np.ndarray
           inter-patch connectivitiy and boundaries
         """
+        table = self._interface_table().view()
+        table.flags.writeable = False
+        return table
+
+    def determine_interfaces(self, tolerance=None):
+        """Discover the interfaces from the geometry of the patches.
+
+        Faces whose centers lie within the tolerance of each other are
+        connected. This replaces the current table: boundary labels start
+        again at 1.
+
+        Parameters
+        ----------
+        tolerance : float, optional
+          Distance up to which two face centers are the same point. Defaults
+          to settings.TOLERANCE.
+
+        Returns
+        -------
+        interfaces : np.ndarray
+          Read-only view, as :attr:`interfaces`.
+        """
+        self._sub_multipatch = None
+        self._sub_patch_centers = None
+        self._set_interface_table(self._compute_interfaces(tolerance))
+        return self.interfaces
+
+    def _interface_table(self):
         if self._interfaces is None:
             self._interfaces = self._compute_interfaces()
         return self._interfaces
@@ -409,11 +419,18 @@ class Multipatch(_SplinepyBase):
         -------
         None
         """
-        self._interfaces = _np.ascontiguousarray(con, dtype="int32")
+        if con is None:
+            raise TypeError(
+                "Expected an interface table. Call determine_interfaces() to "
+                "discover it from the geometry."
+            )
+        self._set_interface_table(_np.array(con, dtype="int32", order="C", copy=True))
+
+    def _set_interface_table(self, table):
+        self._interfaces = table
         self._interface_orientations = None
         self._control_point_seams = None
-        self._boundary_multipatch = None
-        self._boundary_patch_ids = None
+        self._invalidate_boundary_caches()
 
     def interface_orientations(self, tolerance=None, nthreads=None):
         """
@@ -427,7 +444,7 @@ class Multipatch(_SplinepyBase):
         nthreads : int, optional
           Number of workers when discovering orientations. Defaults to
           settings.NTHREADS. Previously computed or explicitly assigned
-          orientations are returned directly.
+          orientations are returned as a copy.
 
         Returns
         -------
@@ -438,11 +455,11 @@ class Multipatch(_SplinepyBase):
         if self._interface_orientations is None:
             self._interface_orientations = _core.interface_orientations(
                 self._patches,
-                self.interfaces,
+                self._interface_table(),
                 _default_if_none(tolerance, _settings.TOLERANCE),
                 _default_if_none(nthreads, _settings.NTHREADS),
             )
-        return self._interface_orientations
+        return self._interface_orientations.copy()
 
     def set_interface_orientations(self, interface_orientations):
         """
@@ -471,8 +488,8 @@ class Multipatch(_SplinepyBase):
         None
         """
         self._control_point_seams = None
-        self._interface_orientations = _np.ascontiguousarray(
-            interface_orientations, dtype="int32"
+        self._interface_orientations = _np.array(
+            interface_orientations, dtype="int32", order="C", copy=True
         )
 
     @property
@@ -495,12 +512,12 @@ class Multipatch(_SplinepyBase):
         # Get minimum boundary id - boundary ids are stored as negative values
         if not self._patches:
             return []
-        max_BID = self.interfaces.min()
+        max_BID = self._interface_table().min()
 
         boundary_list = []
         for i_bid in range(-1, max_BID - 1, -1):
             self._logd(f"Extracting boundary with ID {abs(i_bid)}")
-            boundary_list.append(_np.where(self.interfaces == i_bid))
+            boundary_list.append(_np.where(self._interface_table() == i_bid))
             self._logd(
                 f"Found {boundary_list[-1][1].size} boundary "
                 f"elements on boundary {abs(i_bid)}"
@@ -529,7 +546,7 @@ class Multipatch(_SplinepyBase):
             return self._boundary_multipatch
 
         # only the faces asked for, not the sub multipatch of all faces
-        n_faces = self.interfaces.shape[1]
+        n_faces = self._interface_table().shape[1]
         b_patches = type(self)(
             [
                 _core.extract_boundaries(self._patches[i // n_faces], [i % n_faces])[0]
@@ -564,12 +581,12 @@ class Multipatch(_SplinepyBase):
         if bid == 0:
             raise ValueError("Boundary IDs start at 1.")
         if bid < 0 and self._boundary_patch_ids is not None:
-            return self._boundary_patch_ids
+            return self._boundary_patch_ids.copy()
 
-        flat = self.interfaces.ravel()
+        flat = self._interface_table().ravel()
         if bid < 0:
             ids = _np.flatnonzero(flat < 0).astype("int32")
-            self._boundary_patch_ids = ids
+            self._boundary_patch_ids = ids.copy()
         else:
             ids = _np.flatnonzero(flat == -bid).astype("int32")
         return ids
@@ -620,8 +637,11 @@ class Multipatch(_SplinepyBase):
         -------
         None
         """
+        if not self._patches:
+            raise ValueError("Multipatch has no patches.")
+
         # Get minimum boundary id - boundary ids are stored as negative values
-        max_BID = self.interfaces.min()
+        max_BID = self._interface_table().min()
 
         if boundary_id is None:
             new_BID = max_BID - 1
@@ -640,7 +660,7 @@ class Multipatch(_SplinepyBase):
                 )
 
         try:
-            old_indices = self.interfaces[spline_ids, boundary_faces]
+            old_indices = self._interface_table()[spline_ids, boundary_faces]
 
         except (IndexError, TypeError):
             raise ValueError(
@@ -657,7 +677,7 @@ class Multipatch(_SplinepyBase):
             )
 
         # set boundary id
-        self.interfaces[spline_ids, boundary_faces] = new_BID
+        self._interface_table()[spline_ids, boundary_faces] = new_BID
         self._invalidate_boundary_caches()
 
     @property
@@ -725,7 +745,7 @@ class Multipatch(_SplinepyBase):
         """Map each shared patch-local row to its entire interface group."""
         if self._control_point_seams is None:
             self._control_point_seams = self._patch_cache().seam_control_points(
-                self.interfaces,
+                self._interface_table(),
                 self.interface_orientations(),
                 _settings.TOLERANCE,
             )
@@ -846,36 +866,12 @@ class Multipatch(_SplinepyBase):
             )
         return self._sub_patch_centers
 
-    def determine_interfaces(self, tolerance=None, recompute=False):
-        """
-        Retrieve interfaces info
-
-        Stores new information as interfaces
-
-        Parameters
-        ----------
-        tolerance : double
-          normed distance between two neighboring points to be considered equal
-        recompute : bool (False)
-          Enforce recomputation of interfaces
-
-        Returns
-        -------
-        interfaces : array-like (n_patch x n_boundaries)
-        """
-        if tolerance is None:
-            tolerance = _settings.TOLERANCE
-
-        if recompute or self._interfaces is None:
-            self.interfaces = self._compute_interfaces(tolerance)
-        return self._interfaces
-
     def _compute_interfaces(self, tolerance=None):
         if not self._patches:
             return _np.empty((0, 0), dtype="int32")
         return _core.interfaces_from_boundary_centers(
             self.sub_patch_centers,
-            _default_if_none(tolerance, self.tolerance),
+            _default_if_none(tolerance, _settings.TOLERANCE),
             self.para_dim,
         )
 
@@ -903,8 +899,11 @@ class Multipatch(_SplinepyBase):
         -------
         None
         """
+        if not self._patches:
+            return None
+
         # Get minimum boundary id - boundary ids are stored as negative values
-        max_BID = self.interfaces.min()
+        max_BID = self._interface_table().min()
 
         if boundary_id is None:
             new_BID = max_BID - 1
@@ -923,10 +922,10 @@ class Multipatch(_SplinepyBase):
                 )
 
         # retrieve all boundary elements
-        boundary_ids = self.interfaces < 0
+        boundary_ids = self._interface_table() < 0
         if mask is not None:
             labels = -_np.abs(_np.asarray(mask, dtype="int64"))
-            boundary_ids &= _np.isin(self.interfaces, labels)
+            boundary_ids &= _np.isin(self._interface_table(), labels)
 
         # Check if there is a boundary
         if not boundary_ids.any():
@@ -953,7 +952,7 @@ class Multipatch(_SplinepyBase):
             raise ValueError("Boundary function must return one boolean per face.")
 
         # Assign new boundary ID to interfaces array
-        self.interfaces[
+        self._interface_table()[
             row_ids[new_boundary_bools], col_ids[new_boundary_bools]
         ] = new_BID
         self._invalidate_boundary_caches()
@@ -961,8 +960,7 @@ class Multipatch(_SplinepyBase):
     @property
     def spline_data(self):
         """
-        Spline data helper for splines. @todo (does not do anything at the
-        moment)
+        Named attached fields and visualization data for this multipatch.
 
         Parameters
         ----------
@@ -989,28 +987,8 @@ class Multipatch(_SplinepyBase):
         """
         return _get_helper(self, "_show_options", self.__show_option__)
 
-    def showable(self, **kwargs):
-        """Equivalent to
-
-        .. code-block:: python
-
-            splinepy.helpme.visualize.show(
-                spline, return_showable=True, **kwargs
-            )
-
-        Parameters
-        ----------
-        kwargs: kwargs
-          see splinepy.helpme.visualize.show
-
-        Returns
-        -------
-        spline_showable: dict
-        """
-        return _visualize.show(self, return_showable=True, **kwargs)
-
     def show(self, **kwargs):
-        """Show the multipatch with the selected backend.
+        """Show the multipatch.
 
         Parameters
         ----------
@@ -1019,8 +997,7 @@ class Multipatch(_SplinepyBase):
 
         Returns
         -------
-        viewer : Viewer, vedo.Plotter, dict or None
-            Visualization result for the selected backend.
+        viewer : Viewer
         """
         return _visualize.show(self, **kwargs)
 
@@ -1056,7 +1033,7 @@ class Multipatch(_SplinepyBase):
         n_new_boundaries = _core.boundaries_from_continuity(
             b_patches.patches,
             b_patches.interfaces,
-            self.interfaces,
+            self._interface_table(),
             tolerance,
             nthreads,
         )
@@ -1068,12 +1045,12 @@ class Multipatch(_SplinepyBase):
 
         Pass a sequence of boundary IDs, or omit it to combine every boundary.
         """
-        selected = self.interfaces < 0
+        selected = self._interface_table() < 0
         if mask is not None:
             labels = -_np.abs(_np.asarray(mask, dtype="int64"))
-            selected &= _np.isin(self.interfaces, labels)
+            selected &= _np.isin(self._interface_table(), labels)
         if selected.any():
-            self.interfaces[selected] = self.interfaces[selected].max()
+            self._interface_table()[selected] = self._interface_table()[selected].max()
             self._invalidate_boundary_caches()
 
     def add_fields(
@@ -1221,8 +1198,7 @@ class Multipatch(_SplinepyBase):
         Parameters
         -----------
         resolutions : int
-          Number of samples per axis, at least two. For a sequence, the first
-          entry supplies the resolution for every axis.
+          Number of samples on every axis, at least two.
         nthreads : int, optional
         out: np.ndarray, optional
           Writable C-contiguous float64 array of the result shape, filled and
@@ -1235,14 +1211,10 @@ class Multipatch(_SplinepyBase):
           An empty multipatch returns None.
         """
 
-        if not isinstance(resolutions, int) and hasattr(
-            resolutions, "__getitem__"
-        ):
-            self._logd(
-                "sample() only supports uniform sample. Taking first entry."
-            )
-            # for now, just take the first elem
-            resolutions = int(resolutions[0])
+        if not _is_int(resolutions):
+            raise TypeError("Multipatch.sample expects one integer resolution.")
+        if resolutions < 2:
+            raise ValueError("Resolution must be at least two.")
 
         nthreads = _default_if_none(nthreads, _settings.NTHREADS)
         if not self._patch_entries:
@@ -1438,7 +1410,7 @@ class Multipatch(_SplinepyBase):
         Hierarchical splines use their own leaf-based refinement API.
         """
         count = n_new_knots_per_knot_span
-        if not isinstance(count, (int, _np.integer)) or count < 0:
+        if not _is_int(count) or count < 0:
             raise ValueError("Knots per span must be a non-negative integer.")
         if count:
             self._refine_patches("uniform_refine", nthreads, int(count))

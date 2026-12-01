@@ -205,10 +205,10 @@ def physical_function(spline, function, orders=None):
 
 
 def _integrate(spline, orders, function=None, *, physical=False):
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _TensorSpline
 
-    if not isinstance(spline, _Spline):
-        raise NotImplementedError("integration only works for splines")
+    if not isinstance(spline, _TensorSpline):
+        raise TypeError("Integration requires a tensor spline.")
 
     measure = _get_integral_measure(spline)
     positions, weights = _get_quadrature_information(spline, orders)
@@ -310,10 +310,15 @@ class Transformation:
         if self._para_dim == 3:
             raise NotImplementedError("Not yet tested for 3D")
 
-        if solution_field is None:
-            self._ukv = spline.unique_knots
-        else:
-            self._ukv = self._solution_field.unique_knots
+        self._ukv = spline.unique_knots
+        if solution_field is not None:
+            # both are polynomial only between the knots of either
+            self._ukv = [
+                _np.union1d(geometry, field)
+                for geometry, field in zip(
+                    self._ukv, solution_field.unique_knots, strict=True
+                )
+            ]
         n_elems_per_dim = [len(kv) - 1 for kv in self._ukv]
         self._n_elems = _np.prod(n_elems_per_dim)
 
@@ -321,27 +326,11 @@ class Transformation:
         spline_for_quad = spline if solution_field is None else solution_field
 
         if orders is None:
-            quad_positions = []
-            quad_weights = []
-            for dim_quadrature_order in _default_quadrature_orders(
-                spline_for_quad
-            ):
-                quad_position, quad_weight = _np.polynomial.legendre.leggauss(
-                    deg=dim_quadrature_order
-                )
-                # Make quadrature points go from [0,1] instead of [-1,1]
-                quad_positions.append((quad_position + 1) / 2)
-                # Adjust weights accordingly
-                quad_weights.append(quad_weight / 2)
-
-            self._quad_positions = _cartesian_product(quad_positions)
-            self._quad_weights = _np.prod(
-                _cartesian_product(quad_weights), axis=1
-            )
-        else:
-            self._quad_positions, self._quad_weights = (
-                _get_quadrature_information(spline_for_quad, orders)
-            )
+            # products of two basis functions (mass matrix) on affine elements
+            orders = spline_for_quad.degrees + 1
+        self._quad_positions, self._quad_weights = _get_quadrature_information(
+            spline_for_quad, orders
+        )
 
         # Precompute grid IDs
         self._grid_ids = _cartesian_product(
@@ -741,6 +730,13 @@ class Transformation:
         )
 
 
+def _add_element_matrix(system_matrix, support, element_matrix):
+    """Adds a row-major (flattened) element matrix to its global entries."""
+    rows = _np.repeat(support, len(support))
+    columns = _np.tile(support, len(support))
+    system_matrix[rows, columns] += _np.ravel(element_matrix)
+
+
 class FieldIntegrator:
     """
     Class for the numerical evaluation of a PDE on a single-patch geometry.
@@ -784,7 +780,6 @@ class FieldIntegrator:
             )
         else:
             self._solution_field = solution_field
-        self._ndofs = len(self._solution_field.control_points)
         self._mapper = self._solution_field.mapper(reference=self._helpee)
 
         self.reset(orders)
@@ -807,6 +802,7 @@ class FieldIntegrator:
         )
         self.precompute_transformation()
 
+        self._ndofs = len(self._solution_field.control_points)
         self._supports = None
         self._global_rhs = None
         self._global_system_matrix = None
@@ -841,7 +837,7 @@ class FieldIntegrator:
             The supports
         """
         if self._supports is None:
-            self._supports = self._helpee.support(
+            self._supports = self._solution_field.support(
                 self._trafo.all_quad_points.reshape(-1, self._helpee.para_dim)
             )
 
@@ -898,12 +894,7 @@ class FieldIntegrator:
                 quad_weights=quad_weights * measure,
                 jacobian_det=element_jacobian_det,
             )
-            matrix_element_support = _cartesian_product(
-                [element_support, element_support]
-            )
-            system_matrix[
-                matrix_element_support[:, 0], matrix_element_support[:, 1]
-            ] += element_matrix
+            _add_element_matrix(system_matrix, element_support, element_matrix)
 
     def assemble_vector(self, function, current_sol=None, vectorout=None):
         """Assemble the rhs for a given function. If rhs is already assembled,
@@ -1040,12 +1031,7 @@ class FieldIntegrator:
             element_matrix, element_vector = function(**function_args)
 
             # Add element vector to global system matrix
-            matrix_element_support = _cartesian_product(
-                [element_support, element_support]
-            )
-            system_matrix[
-                matrix_element_support[:, 0], matrix_element_support[:, 1]
-            ] += element_matrix
+            _add_element_matrix(system_matrix, element_support, element_matrix)
 
             # Add element vector to global rhs vector
             rhs_vector[element_support] += element_vector
@@ -1083,7 +1069,7 @@ class FieldIntegrator:
             quad_points_forward = mapper._geometry_reference.evaluate(
                 quad_points
             )
-            function_values = function(quad_points_forward)
+            function_values = _np.reshape(function(quad_points_forward), -1)
             element_vector = _np.einsum(
                 "qj,q,q,q->j",
                 bf_values,
@@ -1168,20 +1154,21 @@ class FieldIntegrator:
 
         multi_index = relevant_spline.multi_index
 
-        multi_indices = [
-            multi_index[0, :],
-            multi_index[-1, :],
-            multi_index[:, 0],
-            multi_index[:, -1],
-        ]
+        # west, east, south, north: both ends of every axis
+        multi_indices = []
+        for axis in range(relevant_spline.para_dim):
+            for end in (0, -1):
+                face = [slice(None)] * relevant_spline.para_dim
+                face[axis] = end
+                multi_indices.append(multi_index[tuple(face)])
 
         # If at least one boundary is True, set all_boundaries to False
         if north or east or south or west:
             all_boundaries = False
 
-        boundaries = (
-            [True] * 4 if all_boundaries else [west, east, south, north]
-        )
+        boundaries = [west, east, south, north][: len(multi_indices)]
+        if all_boundaries:
+            boundaries = [True] * len(multi_indices)
 
         indices = _np.unique(
             _np.hstack(
@@ -1358,7 +1345,7 @@ class FieldIntegrator:
         error_integration = _np.einsum(
             "i...,i,i->...",
             error_norm_values,
-            self._trafo._all_jacobian_determinants.ravel()
+            _np.abs(self._trafo._all_jacobian_determinants.ravel())
             * _np.repeat(self._trafo._all_element_measures, n_weights),
             quad_weights,
             optimize=True,

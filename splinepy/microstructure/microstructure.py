@@ -5,7 +5,7 @@ from splinepy import splinepy_core as _core
 from splinepy._base import SplinepyBase as _SplinepyBase
 from splinepy.microstructure.tiles.tile_base import _affine_map, _bounds, _stack
 from splinepy.multipatch import Multipatch as _Multipatch
-from splinepy.spline import Spline as _Spline
+from splinepy.spline import TensorSpline as _Spline
 
 
 class Microstructure(_SplinepyBase):
@@ -81,10 +81,11 @@ class Microstructure(_SplinepyBase):
             raise ValueError(
                 "Deformation function must be splinepy-Spline. e.g. splinepy.NURBS"
             )
+        if (deformation_function.parametric_bounds != [[0.0], [1.0]]).any():
+            # the spline of the caller keeps its parametrization
+            deformation_function = deformation_function.copy()
+            deformation_function.normalize_knot_vectors()
         self._deformation_function = deformation_function
-
-        if self._deformation_function.has_knot_vectors:
-            self._deformation_function.normalize_knot_vectors()
 
         self._sanity_check()
 
@@ -507,7 +508,7 @@ class Microstructure(_SplinepyBase):
     def show(self, use_saved=False, **kwargs):
         """
         Shows microstructure. Consists of deformation_function, microtile, and
-        microstructure. Supported only by vedo.
+        microstructure.
 
         Parameters
         ----------
@@ -517,7 +518,7 @@ class Microstructure(_SplinepyBase):
 
         Returns
         -------
-        plt: vedo.Plotter
+        viewer: Viewer
         """
         if use_saved:
             if hasattr(self, "_microstructure"):
@@ -548,14 +549,6 @@ class Microstructure(_SplinepyBase):
         show_kwargs = {
             k: v for k, v in kwargs.items() if k not in creation_keys
         }
-
-        if kwargs.get("return_showable_list"):
-            tiles = (
-                list(microtile[0])
-                if isinstance(microtile[0], (list, tuple))
-                else [microtile[0]]
-            )
-            return None, [deformation_function, *tiles, microstructure]
 
         from splinepy.helpme import visualize as _visualize
 

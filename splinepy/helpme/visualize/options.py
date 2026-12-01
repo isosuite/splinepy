@@ -1,11 +1,14 @@
-"""Show options shared by the viewer and the legacy Vedo backend."""
+"""Show options of splines and multipatches."""
 
 from copy import deepcopy as _deepcopy
 
 import numpy as _np
 
-_color = (str, tuple, list, int)
-_number = (float, int)
+from splinepy.utils.data import _is_int, _is_number
+
+_color = (str, tuple, list, int, _np.integer)
+_number = (float, int, _np.floating, _np.integer)
+_int = (int, _np.integer)
 _common_options = {
     "c": _color,
     "alpha": _number,
@@ -17,7 +20,7 @@ _common_options = {
     "vmin": _number,
     "vmax": _number,
     "cmap_alpha": _number,
-    "cmap_n_colors": (int,),
+    "cmap_n_colors": _int,
     "scalarbar": (bool, dict),
     "scalarbar3d": (bool, dict),
     "arrow_data": (str,),
@@ -38,7 +41,7 @@ _common_options = {
     "control_mesh_c": _color,
     "control_mesh_lw": _number,
     "control_mesh_alpha": _number,
-    "resolutions": (int, list, tuple, _np.ndarray),
+    "resolutions": (int, _np.integer, list, tuple, _np.ndarray),
     "lw": _number,
 }
 
@@ -49,7 +52,10 @@ class _ShowOption:
     _valid_options = _common_options
 
     def __init__(self, helpee):
-        if self._helps not in str(type(helpee).__mro__):
+        from splinepy.multipatch import Multipatch as _Multipatch
+        from splinepy.spline import Spline as _Spline
+
+        if not isinstance(helpee, (_Spline, _Multipatch)):
             raise TypeError(f"These show options are for {self._helps}.")
         self._helpee = helpee
         self._options = {}
@@ -58,7 +64,15 @@ class _ShowOption:
         allowed = self._valid_options.get(key)
         if allowed is None:
             raise ValueError(f"{key} is an invalid option for {self._helps}.")
-        if not isinstance(value, allowed):
+        if allowed is _number:
+            valid = _is_number(value)
+        elif allowed is _int:
+            valid = _is_int(value)
+        elif isinstance(value, (bool, _np.bool_)) and bool not in allowed:
+            valid = False
+        else:
+            valid = isinstance(value, allowed)
+        if not valid:
             raise TypeError(f"{type(value)} is invalid for show option {key!r}.")
         self._options[key] = value
 

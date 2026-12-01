@@ -57,8 +57,6 @@ def test_interfaces(self_referencing_spline, rotated_l_splines):
     single_p_multipatch.patches = [self_referencing_spline]
 
     # Determine connectivities
-    single_p_multipatch.determine_interfaces()
-    multipatch.determine_interfaces()
     assert np.all(
         single_p_multipatch.interfaces == np.array([[1, 0, -1, -1]], dtype=int)
     )
@@ -79,7 +77,6 @@ def test_boundaries(rotated_l_splines):
     # init multipatch with multiple splines
     multipatch = splinepy.Multipatch()
     multipatch.patches = rotated_l_splines
-    multipatch.determine_interfaces()
 
     # Using a function
     def west_side(points):
@@ -261,7 +258,7 @@ def test_edit_patches_control_points_propagates_reversed_seam():
         points[1] += [0.25, 0.125]
 
     np.testing.assert_array_equal(right.cps[2], left.cps[1])
-    assert mp.interfaces is interfaces
+    np.testing.assert_array_equal(mp.interfaces, interfaces)
     assert mp.sub_multipatch is not boundaries
 
     before = mp.control_points.copy()
@@ -337,7 +334,10 @@ def test_multipatch_native_sampling_uses_each_patches_domain():
     first = splinepy.BSpline([1], [[2, 2, 3, 3]], [[0, 0], [1, 2]])
     second = splinepy.BSpline([1], [[-2, -2, -1, -1]], [[1, 2], [2, 4]])
     patches = [first, second]
-    result = splinepy.Multipatch(patches).sample([5, 7], nthreads=2)
+    mp = splinepy.Multipatch(patches)
+    with pytest.raises(TypeError):
+        mp.sample([5, 7])
+    result = mp.sample(np.int32(5), nthreads=2)
     np.testing.assert_allclose(
         result, np.vstack([patch.sample([5]) for patch in patches])
     )
@@ -354,7 +354,7 @@ def test_native_patch_cache_survives_coordinate_edits():
     np.testing.assert_allclose(mp.evaluate([[0.5]]), [[2.5]])
     np.testing.assert_allclose(mp.sample(2), [[2], [3]])
     assert mp._native_cache is cache
-    assert mp.interfaces is interfaces
+    np.testing.assert_array_equal(mp.interfaces, interfaces)
 
     patches = mp.patches
     patches[0] = splinepy.Bezier([1], [[4], [5]])
@@ -441,7 +441,7 @@ def test_batched_refinement_preserves_geometry_and_fields():
     np.testing.assert_array_equal(mp.patches[0].control_mesh_resolutions, [4, 6])
     np.testing.assert_array_equal(field.patches[0].control_mesh_resolutions, [4, 6])
     assert mp.fields[0] is field
-    assert mp.interfaces is interfaces
+    np.testing.assert_array_equal(mp.interfaces, interfaces)
     np.testing.assert_array_equal(mp.interface_orientations(), orientations)
 
     patch = mp.patches[0]
@@ -814,3 +814,93 @@ def test_boundary_patch_ids_rejects_zero():
     mp = splinepy.Multipatch([p0, p1])
     with pytest.raises(ValueError, match="Boundary IDs start at 1"):
         mp.boundary_patch_ids(0)
+
+
+def test_boundaries_from_continuity_compares_tangent_planes():
+    """Coplanar faces are smooth, however their parameter lines cross the edge."""
+
+    def box(xy):
+        return splinepy.Bezier(
+            [1, 1, 1],
+            [
+                [*xy(u, v), w]
+                for w in (0.0, 1.0)
+                for v in (0.0, 1.0)
+                for u in (0.0, 1.0)
+            ],
+        )
+
+    sheared = box(lambda u, v: (u, v + 0.5 * (1 - u)))
+    straight = box(lambda u, v: (1 + u, v))
+    mp = splinepy.Multipatch([sheared, straight])
+    mp.boundaries_from_continuity()
+    # the faces of w = 0 and of w = 1 are planes, those of v are kinked
+    np.testing.assert_array_equal(
+        mp.interfaces, [[-1, 6, -2, -3, -4, -5], [1, -6, -7, -8, -4, -5]]
+    )
+
+
+def test_queries_follow_patches_that_replace_their_arrays():
+    patches = [
+        splinepy.Bezier([1, 1], [[x, 0], [x + 1, 0], [x, 1], [x + 1, 1]]).bspline
+        for x in (0.0, 1.0)
+    ]
+    multipatch = splinepy.Multipatch(patches)
+    np.testing.assert_allclose(multipatch.evaluate([[0.5, 0.5]])[0], [0.5, 0.5])
+    patches[0].control_points = patches[0].control_points + 10.0
+    np.testing.assert_allclose(multipatch.evaluate([[0.5, 0.5]])[0], [10.5, 10.5])
+    patches[0].insert_knots(0, [0.5])
+    patches[0].control_points[:] -= 10.0
+    np.testing.assert_allclose(multipatch.evaluate([[0.5, 0.5]])[0], [0.5, 0.5])
+
+
+def test_recomputed_interfaces_follow_moved_patches():
+    left = splinepy.Bezier([1, 1], [[0, 0], [1, 0], [0, 1], [1, 1]])
+    right = left.copy()
+    right.control_points[:, 0] += 1
+    multipatch = splinepy.Multipatch([left, right])
+    assert (multipatch.interfaces >= 0).sum() == 2
+    right.control_points = right.control_points + [5.0, 0.0]
+    assert (multipatch.determine_interfaces() >= 0).sum() == 0
+
+
+def test_interface_discovery_and_ownership(monkeypatch):
+    left = splinepy.helpme.create.box(1, 1)
+    right = left.copy()
+    right.cps[:, 0] += 1 + 1e-6
+    mp = splinepy.Multipatch([left, right])
+    assert np.all(mp.interfaces < 0)
+    # a tolerance per call, or the global one
+    assert np.count_nonzero(mp.determine_interfaces(tolerance=1e-5) >= 0) == 2
+    assert np.all(mp.determine_interfaces() < 0)
+    monkeypatch.setattr(splinepy.settings, "TOLERANCE", 1e-5)
+    table = mp.determine_interfaces().copy()
+    assert np.count_nonzero(table >= 0) == 2
+    mp.interfaces = table
+    exterior = mp.boundary_patch_ids()
+    table[:] = -7
+    with pytest.raises(ValueError, match="read-only"):
+        mp.interfaces[:] = -8
+    with pytest.raises(TypeError, match="determine_interfaces"):
+        mp.interfaces = None
+    mp.boundary_patch_ids()[:] = 0
+    assert np.count_nonzero(mp.interfaces >= 0) == 2
+    np.testing.assert_array_equal(mp.boundary_patch_ids(), exterior)
+
+
+def test_named_fields_follow_attachment_lifetime():
+    box = splinepy.helpme.create.box(1, 1).bspline
+    mp = splinepy.Multipatch([box])
+    data = mp.spline_data
+    field = splinepy.Multipatch([box.copy()])
+    data["stress"] = field
+    data["alias"] = 0
+    attached = mp.fields[0]
+    with pytest.raises(RuntimeError):
+        data["stress"] = splinepy.Multipatch([box, box])
+    mp.uniform_refine()
+    assert data.get("stress") is data["alias"] is attached
+    mp.patches = [box]
+    data["temperature"] = field
+    assert data.get("stress") is None
+    assert data["temperature"] is mp.fields[0]

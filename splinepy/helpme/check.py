@@ -36,6 +36,9 @@ def valid_queries(spline, queries):
 
     if not len(queries):
         return True
+    # NaN would hide every other query from the comparisons below
+    if not _np.isfinite(queries).all():
+        raise ValueError("Queries must be finite.")
 
     # Check minimum value
     min_query = _np.min(queries, axis=0)
@@ -107,8 +110,8 @@ def clamped_knot_vectors(spline, warning=True):
 
 
 class Checker:
-    """Helper class to allow direct extraction from spline obj (BSpline or
-    NURBS). Internal use only.
+    """Helper class to allow direct checks from any spline obj.
+    Internal use only.
 
     Examples
     ---------
@@ -131,6 +134,12 @@ class Checker:
     @_wraps(valid_queries)
     def valid_queries(self, queries):
         return valid_queries(self._helpee, queries)
+
+
+class TensorChecker(Checker):
+    """Checker of tensor product splines, which have knot vectors."""
+
+    __slots__ = ()
 
     @_wraps(clamped_knot_vectors)
     def clamped_knot_vectors(self, warning=True):

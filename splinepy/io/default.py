@@ -48,7 +48,7 @@ def export(fname, splinepy_obj):
         raise ValueError("Extension not supported")
 
     # Export
-    return extension_to_io[extension].export(fname, splinepy_obj)
+    return extension_to_io[extension].export(str(fname), splinepy_obj)
 
 
 def load(fname):
@@ -76,4 +76,4 @@ def load(fname):
         raise ValueError("Extension not supported")
 
     # Load
-    return module.load(fname)
+    return module.load(str(fname))

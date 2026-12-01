@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include "splinepy/core/hierarchy/coarsen.hpp"
 #include "splinepy/core/hierarchy/export.hpp"
 #include "splinepy/core/hierarchy/extraction.hpp"
 #include "splinepy/core/hierarchy/hierarchy.hpp"
@@ -465,19 +466,23 @@ TEST_F(HierarchyQueryTest, LeafProximityInvertsAnalyticGeometry) {
     EXPECT_EQ(proximity.bvh.NumElements(),
               static_cast<int64_t>(cache.leaf_levels.size()));
     const std::array<int32_t, 1> resolution{4};
-    const auto closest = HierarchyProximities(source,
-                                              cache,
-                                              proximity,
-                                              physical,
-                                              resolution,
-                                              1e-13,
-                                              -1,
-                                              false,
-                                              true,
-                                              options);
+    std::array<double, queries.size()> parameters{}, distances{};
+    HierarchyProximityOutput closest;
+    closest.parameters = parameters;
+    closest.distances = distances;
+    HierarchyProximities(source,
+                         cache,
+                         proximity,
+                         physical,
+                         resolution,
+                         1e-13,
+                         -1,
+                         4,
+                         closest,
+                         options);
     for (std::size_t i = 0; i < queries.size(); ++i) {
-      EXPECT_NEAR(closest.parameters[i], queries[i], 1e-10);
-      EXPECT_NEAR(closest.distances[i], 0.0, 1e-12);
+      EXPECT_NEAR(parameters[i], queries[i], 1e-10);
+      EXPECT_NEAR(distances[i], 0.0, 1e-12);
     }
   }
 }
@@ -520,7 +525,7 @@ TEST_F(HierarchyQueryTest, BernsteinExtractionAndBezierGeometry) {
   }
 }
 
-TEST(Hierarchy, RefinementPreservesRationalGeometryWithAndWithoutTruncation) {
+TEST(Hierarchy, RefinementAndCoarseningPreserveRationalGeometry) {
   const std::array<int32_t, 1> degree{1};
   const std::array<double, 7> knots{0, 0, 0.25, 0.5, 0.75, 1, 1};
   const std::array<Span<const double>, 1> axes{knots};
@@ -607,6 +612,33 @@ TEST(Hierarchy, RefinementPreservesRationalGeometryWithAndWithoutTruncation) {
                 options);
     for (std::size_t i = 0; i < queries.size(); ++i) {
       EXPECT_NEAR(before[i], after[i], 2e-14);
+    }
+
+    // coarsening needs truncation. One of two siblings is no group; both
+    // merge back to what was refined
+    const std::array<std::size_t, 2> children{1, 2};
+    const auto coarsen = [&](Span<const std::size_t> marks) {
+      return CoarsenThb(refined,
+                        result.extraction,
+                        marks,
+                        0,
+                        true,
+                        1e-12,
+                        -1,
+                        options);
+    };
+    if (!truncate) {
+      EXPECT_THROW(coarsen(children), SplinepyException);
+      continue;
+    }
+    EXPECT_FALSE(coarsen({children.data(), 1}));
+    const auto merged = coarsen(children);
+    ASSERT_TRUE(merged);
+    EXPECT_EQ(merged->hierarchy.leaves.size(), 4u);
+    ASSERT_EQ(merged->weights.size(), weights.size());
+    for (std::size_t i = 0; i < weights.size(); ++i) {
+      EXPECT_NEAR(merged->control_points[i], points[i], 1e-13);
+      EXPECT_NEAR(merged->weights[i], weights[i], 1e-13);
     }
   }
 }
