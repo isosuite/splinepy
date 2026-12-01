@@ -76,6 +76,7 @@ build = ["cp*-many*"]
 skip = "pp*"
 
 [tool.ruff]
+line-length = 88
 lint.select = [
   "E", "F", "W", # flake8
   "B",           # flake8-bugbear
