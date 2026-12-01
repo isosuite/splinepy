@@ -68,3 +68,25 @@ uv run --no-sync --with-requirements docs/requirements.txt sphinx-build -W --kee
 
 Open `docs/build/index.html` for Sphinx or `docs/build/doxy/html/index.html`
 for the C++ reference.
+
+## Releasing
+
+Feature branches are squash-merged into `develop`; `develop` goes into `main`
+with a merge commit, so the two keep a shared history.
+
+1. On `develop`, set `splinepy/_version.py` to the new version and rename
+   `## [Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD`.
+2. Merge `develop` into `main` with a merge commit.
+3. Tag that merge commit and push the tag:
+
+   ```bash
+   git switch main && git pull
+   git tag vX.Y.Z && git push origin vX.Y.Z
+   ```
+
+The `release` workflow checks that the tag is on `main`, matches
+`__version__` and has a changelog section, then builds the wheels and the
+sdist, publishes them (after approval in the `pypi` environment) and creates
+a GitHub release with the changelog section as notes. Tags such as
+`vX.Y.Zrc1` publish pre-releases, which pip installs only with `--pre`.
+Running the workflow by hand only builds the wheels.
