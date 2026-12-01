@@ -156,9 +156,10 @@ def test_svg_export_draws_a_field_as_an_image(surface, tmp_path):
     assert kind == "data:image/png;base64"
     png = base64.b64decode(data)
     assert png[:8] == b"\x89PNG\r\n\x1a\n"
-    assert (int.from_bytes(png[16:20]), int.from_bytes(png[20:24])) == (10, 10)
+    width, height = (int.from_bytes(png[i : i + 4], "big") for i in (16, 20))
+    assert (width, height) == (10, 10)
     start = png.index(b"IDAT")
-    length = int.from_bytes(png[start - 4 : start])
+    length = int.from_bytes(png[start - 4 : start], "big")
     rows = np.frombuffer(
         zlib.decompress(png[start + 4 : start + 4 + length]), dtype=np.uint8
     ).reshape(10, 41)
