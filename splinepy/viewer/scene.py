@@ -411,7 +411,7 @@ def scene_from_splines(
                 colormap=colormap if sdata is not None else None,
                 vmin=vmin,
                 vmax=vmax,
-                color=_color(color, "#000000" if et == "line" else "#3fa34d"),
+                color=_color(color, "#000000" if et == "line" else "#008000"),
                 opacity=opacity,
                 width=(line_width or 4) if et == "line" else None,
                 lighting=_lighting(lighting, sub[0].dim) if et != "line" else None,
@@ -689,7 +689,7 @@ def _mesh_layers(
         layers.append(
             _layer("mesh", name, verts, indices=surf["connectivity"], scalars=sc,
                    colormap=colormap if sc is not None else None, vmin=vmin,
-                   vmax=vmax, color=_color(color, _MESH_COLORS.get(etype, "#3fa34d")),
+                   vmax=vmax, color=_color(color, _MESH_COLORS.get(etype, "#008000")),
                    opacity=opacity, lighting=_lighting(lighting, verts.shape[1]),
                    uv=tex, texture=_to_data_url(texture) if tex is not None else None)
         )  # fmt: skip

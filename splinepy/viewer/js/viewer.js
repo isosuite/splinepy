@@ -47,7 +47,7 @@ function colorize(layer, vals, lo, hi) {
 // "off" is unlit. "default" is a soft gloss; the others keep the bright,
 // high-contrast lights.
 const LIGHTING = {
-  default: [0.35, 0, 0.25, 0.7, 1.5], metallic: [0.4, 0.6, 0.8, 1.1, 2.2],
+  default: [0.4, 0, 0.1, 0.3, 2.4], metallic: [0.4, 0.6, 0.8, 1.1, 2.2],
   plastic: [0.45, 0, 0.3, 1.1, 2.2], shiny: [0.2, 0.1, 0.6, 1.1, 2.2],
   glossy: [0.15, 0, 0.5, 1.1, 2.2], ambient: [1, 0, 0, 1.1, 2.2],
 };
