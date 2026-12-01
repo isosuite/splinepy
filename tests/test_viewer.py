@@ -158,17 +158,33 @@ def test_point_sets_are_styled_by_their_own_options():
     assert viewer.show(blue, c="red").scene["layers"][0]["color"] == "red"
 
 
-def test_show_mesh_defaults_to_edges_and_faces_on_request():
+def test_show_mesh_defaults_to_closed_surfaces():
     m = _hex_grid(2)
     m["vertex_data"]["u"] = m["vertices"][:, 0]
-    edges = viewer.show(m).scene["layers"]
-    assert [layer["kind"] for layer in edges] == ["lines"]
-    assert len(edges[0]["indices"]) == 54
+    # a volume is drawn as its shaded, hotpink boundary with an edge overlay
+    volume = viewer.show(m).scene["layers"]
+    assert [layer["kind"] for layer in volume] == ["mesh", "lines"]
+    assert volume[0]["color"] == "#ff69b4"
+    # 6 sides * 2x2 quads * 2 triangles
+    assert len(volume[0]["indices"]) == 48
     faces = viewer.show(m, mode="faces", scalars="u").scene["layers"]
     assert faces[0]["kind"] == "mesh"
     assert faces[0]["scalars"] is not None
-    # 6 sides * 2x2 quads * 2 triangles
-    assert len(faces[0]["indices"]) == 48
+    # the wireframe is still available on request
+    edges = viewer.show(m, mode="edges").scene["layers"]
+    assert [layer["kind"] for layer in edges] == ["lines"]
+    assert len(edges[0]["indices"]) == 54
+    # faces are gold, lines stay lines
+    quad = mesh.make_mesh("quad", [[0, 0], [1, 0], [1, 1], [0, 1]], [[0, 1, 2, 3]])
+    assert viewer.show(quad).scene["layers"][0]["color"] == "#d4af37"
+    tri = mesh.to_triangles(quad)
+    assert viewer.show(tri).scene["layers"][0]["color"] == "#d4af37"
+    # the edge overlay outlines quads, without the triangle diagonals
+    assert len(viewer.show(quad).scene["layers"][1]["indices"]) == 4
+    line = mesh.make_mesh("line", [[0, 0], [1, 0]], [[0, 1]])
+    assert [layer["kind"] for layer in viewer.show(line).scene["layers"]] == ["lines"]
+    # an explicit color wins
+    assert viewer.show(quad, c="red").scene["layers"][0]["color"] == "red"
 
 
 def test_html_is_self_contained():
@@ -311,6 +327,12 @@ def test_short_names_are_aliases():
         "color": "#ff0000", "opacity": 0.5, "colormap": "plasma",
         "axes": True, "arrows": "v", "knot_line_width": 3,
     }  # fmt: skip
+    # a vedo camera dict
+    cam = {"position": (1, 2, 3), "focal_point": (0, 0, 0),
+           "viewup": (0, 0, 1), "roll": 72.6, "distance": 3.7}  # fmt: skip
+    assert compat.translate({"cam": cam})["camera"] == {
+        "position": (1, 2, 3), "target": (0, 0, 0), "up": (0, 0, 1),
+    }  # fmt: skip
     sc = viewer.show(_surface(), c="red", alpha=0.5, cmap="plasma").scene
     layer = sc["layers"][0]
     assert layer["color"] == "red" and layer["opacity"] == 0.5
@@ -423,7 +445,7 @@ def test_lighting_and_texture_in_scene():
     assert layer["uv"].shape == (len(layer["positions"]), 2)
     assert layer["uv"].min() >= 0 and layer["uv"].max() <= 1
     # dim 3 surfaces are glossy by default
-    assert viewer.show(s).scene["layers"][0]["lighting"] == "glossy"
+    assert viewer.show(s).scene["layers"][0]["lighting"] == "default"
     with pytest.raises(ValueError):
         viewer.scene_from_splines(s, lighting="nope")
     # show() is lenient with unknown lighting names
@@ -463,6 +485,24 @@ def test_grid_columns_are_left_to_the_page_by_default():
     a = splinepy.Bezier(degrees=[1], control_points=[[0, 0], [1, 1]])
     assert viewer.show(a, a, a, a).scene["options"]["ncols"] is None
     assert viewer.show(a, a, a, a, ncols=2).scene["options"]["ncols"] == 2
+
+
+@pytest.mark.usefixtures("chromium")
+def test_three_panels_default_to_single_row():
+    a = splinepy.Bezier(degrees=[1], control_points=[[0, 0], [1, 1]])
+    shown = viewer.show(a, a, a)
+    with shown._page(600, 450) as page:
+        cols = page.evaluate(
+            "() => getComputedStyle(document.getElementById('v'))"
+            ".gridTemplateColumns.split(' ').length"
+        )
+        assert cols == 3
+    with viewer.show(a, a, a, ncols=2)._page(600, 450) as page:
+        cols = page.evaluate(
+            "() => getComputedStyle(document.getElementById('v'))"
+            ".gridTemplateColumns.split(' ').length"
+        )
+        assert cols == 2
 
 
 def test_colormap_matches_viewer_stops():

@@ -225,7 +225,7 @@ def _control_mesh(spline):
 
 
 def _lighting(lighting, dim):
-    return lighting or ("glossy" if dim > 2 else "off")
+    return lighting or ("default" if dim > 2 else "off")
 
 
 def _color(name, default):
@@ -314,7 +314,10 @@ def scene_from_splines(
     camera: dict
         Initial camera, any of ``position``, ``target``, ``up``, ``fov``.
     lighting: str
-        One of :data:`LIGHTING`. Default "glossy" for dim 3, flat (unlit "off") for 2D.
+        One of :data:`LIGHTING`, like vedo's: "default" (soft gloss),
+        "glossy" (bright, high contrast), "shiny", "metallic", "plastic",
+        "ambient" and "off" (unlit). Defaults to "default" for dim 3 and
+        "off" for 2D.
     texture: path / bytes / (h, w, 3|4) array
         Image mapped on surfaces (para_dim >= 2) with the normalized
         parametric coordinates as uv. Overrides scalar colors.
@@ -547,7 +550,7 @@ def _assemble(layers, axes=True, background=None, camera=None):
 
 def scene_from_mesh(
     mesh,
-    mode="edges",
+    mode=None,
     scalars=None,
     arrows=None,
     arrow_scale=None,
@@ -569,11 +572,13 @@ def scene_from_mesh(
 ):
     """Creates a scene from a mesh dict or a bare (n, dim) vertex array.
 
-    Connectivity is optional: vertices alone are shown as points. With
-    connectivity, ``mode="edges"`` (default) draws the unique edges of any
-    element type, which is cheap and needs no element knowledge.
-    ``mode="faces"`` draws a shaded surface (boundary faces for tet/hexa) and
-    ``mode="points"`` draws vertices only.
+    Connectivity is optional: vertices alone are shown as points. By default
+    a mesh is drawn as what it is: a closed, shaded surface for faces
+    (tri/quad, gold) and volumes (boundary faces of tet/hexa, hotpink), lines for
+    edges and points for vertices. Element edges are overlaid on surfaces of
+    up to 5000 triangles. ``mode="edges"`` draws the unique edges of
+    any element type instead, ``mode="faces"`` the shaded surface and
+    ``mode="points"`` the vertices only.
 
     ``scalars`` / ``arrows`` are keys of ``mesh["vertex_data"]`` or arrays
     with one value per vertex. ``texture`` (see :func:`scene_from_splines`) is
@@ -585,7 +590,7 @@ def scene_from_mesh(
     mesh : dict or array-like
         Mesh or point coordinates.
     mode : {"edges", "faces", "points"}, optional
-        Geometry to draw.
+        Geometry to draw. Defaults to the one that fits the element type.
     scalars, arrows : str or array-like, optional
         Vertex data used for colors or vectors.
     arrow_scale : float, optional
@@ -595,7 +600,8 @@ def scene_from_mesh(
     vmin, vmax : float, optional
         Scalar color limits.
     color : str or int, optional
-        Mesh color.
+        Mesh color. Defaults to gold for faces, hotpink for volumes and blue for
+        edges and points.
     opacity : float, optional
         Layer opacity.
     axes : bool, optional
@@ -607,7 +613,7 @@ def scene_from_mesh(
     camera : dict, optional
         Initial camera settings.
     lighting : str, optional
-        Surface lighting style.
+        Surface lighting style, see :func:`scene_from_splines`.
     texture : path, bytes or array-like, optional
         Image to map onto faces.
     uv : str or (n, 2) array-like, optional
@@ -643,11 +649,20 @@ def _vertex_values(mesh, source):
     return _np.asarray(source)
 
 
+# default face colors of meshes: faces gold, volumes hotpink
+_MESH_COLORS = {
+    "triangle": "#d4af37", "quad": "#d4af37", "tet": "#ff69b4", "hexa": "#ff69b4",
+}  # fmt: skip
+_MAX_EDGE_OVERLAY_TRIANGLES = 5000
+
+
 def _mesh_layers(
     mesh, etype, mode, scalars, arrows, arrow_scale, colormap, vmin, vmax,
     color, opacity, name, lighting, texture, uv, arrow_color, arrow_to_origin,
     point_size=None,
 ):  # fmt: skip
+    if mode is None:
+        mode = "edges" if etype == "line" else "faces"
     if mode not in ("edges", "faces", "points"):
         raise ValueError(f"Unknown mode: {mode}")
     verts = mesh["vertices"]
@@ -663,6 +678,7 @@ def _mesh_layers(
         surf = mesh
         if etype in ("tet", "hexa"):
             surf = _mesh.boundary_faces(mesh)
+        faces = surf  # quads keep their outline in the edge overlay
         surf = _mesh.to_triangles(surf)
         tex = None
         if texture is not None:
@@ -673,15 +689,17 @@ def _mesh_layers(
         layers.append(
             _layer("mesh", name, verts, indices=surf["connectivity"], scalars=sc,
                    colormap=colormap if sc is not None else None, vmin=vmin,
-                   vmax=vmax, color=_color(color, "#3fa34d"), opacity=opacity,
-                   lighting=_lighting(lighting, verts.shape[1]),
+                   vmax=vmax, color=_color(color, _MESH_COLORS.get(etype, "#3fa34d")),
+                   opacity=opacity, lighting=_lighting(lighting, verts.shape[1]),
                    uv=tex, texture=_to_data_url(texture) if tex is not None else None)
         )  # fmt: skip
-        layers.append(
-            _layer("lines", name + "_edges", verts,
-                   indices=_mesh.unique_edges(surf)["connectivity"],
-                   color="#000000", width=1, opacity=0.4)
-        )  # fmt: skip
+        # element edges help on coarse meshes but blacken dense ones
+        if len(surf["connectivity"]) <= _MAX_EDGE_OVERLAY_TRIANGLES:
+            layers.append(
+                _layer("lines", name + "_edges", verts,
+                       indices=_mesh.unique_edges(faces)["connectivity"],
+                       color="#000000", width=1, opacity=0.4)
+            )  # fmt: skip
     else:
         edges = _mesh.unique_edges(mesh)["connectivity"]
         layers.append(

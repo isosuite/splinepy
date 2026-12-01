@@ -81,9 +81,10 @@ nurbs.show()
 ### 2. Modifications
 All the splines can be modified. For example, by
 1. directly accessing properties,
-2. [elevating degrees](https://isosuite.github.io/splinepy/_generated/splinepy.spline.TensorSpline.elevate_degrees.html#splinepy.spline.TensorSpline.elevate_degrees),
+2. [elevating degrees](https://isosuite.github.io/splinepy/_generated/splinepy.spline.Spline.elevate_degrees.html),
 3. [inserting knots](https://isosuite.github.io/splinepy/_generated/splinepy.bspline.BSplineBase.insert_knots.html#splinepy.bspline.BSplineBase.insert_knots),
 4. [reducing degrees](https://isosuite.github.io/splinepy/_generated/splinepy.bspline.BSplineBase.reduce_degrees.html) and [removing knots](https://isosuite.github.io/splinepy/_generated/splinepy.bspline.BSplineBase.remove_knots.html) with a specified tolerance
+5. [refining locally](https://isosuite.github.io/splinepy/_generated/splinepy.hierarchy.THBSpline.html) with hierarchical splines (HB and THB)
 
 *Note: currently {3, 4} are limited to BSpline families.*
 ```python
@@ -112,10 +113,24 @@ modified.show()  # visualize Nr. 3
 
 ![modifications](docs/source/_static/readme_modifications.png)
 
+Unlike knot insertion, hierarchical refinement only splits marked elements.
+```python
+# convert to THB - rational splines become RationalTHBSpline
+coarse = nurbs.copy()
+coarse.uniform_refine(n_knots=[3, 3])
+thb = splinepy.THBSpline.from_bspline(coarse)
+
+# refine three times around the same spot, by parametric box
+for r in [0.4, 0.2, 0.1]:
+    thb.refine(box=[[0.5 - r, 0.0], [0.5 + r, r]])
+    thb.show()
+```
+
+![hierarchy](docs/source/_static/readme_hierarchy.png)
+
 ### 3. Evaluate
 You can evaluate spline's basis functions, mapping, and their derivatives by giving parametric coordinate queries.
 They should be 2D array-like objects and functions return 2D np.ndarray.
-![evaluate](docs/source/_static/readme_evaluate.png)
 ```python
 # first, create parametric coordinate queries
 queries = [
@@ -131,6 +146,9 @@ basis_derivative = nurbs.basis_derivative(queries, [1, 1])
 physical_coordinates = nurbs.evaluate(queries)
 physical_derivatives = nurbs.derivative(queries, [2, 0])
 ```
+
+![evaluate](docs/source/_static/readme_evaluate.png)
+
 Many of splinepy's multi-query functions can be executed in parallel using multithread executions on c++ side. For that, set either the global flag or pass the `nthreads` argument.
 ```python
 p_basis0 = nurbs.basis(queries, nthreads=2)
@@ -138,7 +156,7 @@ p_basis0 = nurbs.basis(queries, nthreads=2)
 splinepy.settings.NTHREADS = 3
 p_basis1 = nurbs.basis(queries)
 ```
-We also implemented [point inversion](https://isosuite.github.io/splinepy/_generated/splinepy.spline.TensorSpline.proximities.html#splinepy-spline-tensorspline-proximities) for splines.
+We also implemented [point inversion](https://isosuite.github.io/splinepy/_generated/splinepy.spline.Spline.proximities.html) for splines.
 ```python
 # see docs for options
 para_coordinates = nurbs.proximities(physical_coordinates)
@@ -146,6 +164,12 @@ para_coordinates = nurbs.proximities(physical_coordinates)
 import numpy as np
 
 assert np.allclose(queries, para_coordinates)
+```
+For repeated searches on the same geometry, [prepare](https://isosuite.github.io/splinepy/_generated/splinepy.spline.Spline.prepare_proximity.html) the search once and reuse it:
+```python
+# builds the search tree once - "bvh" (default) or "grid"
+search = nurbs.prepare_proximity()
+para_coordinates = search.query(physical_coordinates)
 ```
 In cases, where you may have to compute derivatives at the inverted locations or you just want to know more information about the search, you can set the keyword `return_verbose=True`:
 ```python
@@ -159,6 +183,55 @@ In cases, where you may have to compute derivatives at the inverted locations or
     second_derivatives,
 ) = nurbs.proximities(physical_coordinates, return_verbose=True)
 ```
+
+Anything you evaluate can also be shown on the spline using `spline_data`. For example, the curvature and smoothness of a wavy surface:
+```python
+surface = splinepy.helpme.create.box(2, 2).bspline
+surface.elevate_degrees([0, 0, 1, 1])
+surface.uniform_refine(n_knots=[3, 3])
+x, y = surface.control_points.T
+surface.control_points = np.c_[x, y, 0.3 * np.sin(3 * x) * np.cos(2 * y)]
+```
+First, define what to plot as a function of the spline and parametric coordinates. Gaussian curvature, from the first and second fundamental forms:
+```python
+def gaussian_curvature(s, on):
+    du, dv = s.derivative(on, [1, 0]), s.derivative(on, [0, 1])
+    n = np.cross(du, dv)
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    dot = lambda a, b: (a * b).sum(axis=1)
+    L, M, N = (
+        dot(s.derivative(on, o), n) for o in ([2, 0], [1, 1], [0, 2])
+    )
+    return (L * N - M**2) / (dot(du, du) * dot(dv, dv) - dot(du, dv) ** 2)
+```
+Isophotes (zebra stripes), by the angle between the normal and the z axis:
+```python
+def isophotes(s, on):
+    n = np.cross(s.derivative(on, [1, 0]), s.derivative(on, [0, 1]))
+    return np.cos(40 * np.arccos(n[:, 2] / np.linalg.norm(n, axis=1)))
+```
+Then, add them to `spline_data` and choose what to show in `show_options`.
+```python
+curvature, zebra = surface.copy(), surface.copy()
+
+curvature.spline_data["K"] = splinepy.SplineDataAdaptor(
+    surface, function=gaussian_curvature
+)
+curvature.show_options.update(
+    data="K", cmap="coolwarm", vmin=-1.5, vmax=1.5
+)
+
+zebra.spline_data["zebra"] = splinepy.SplineDataAdaptor(
+    surface, function=isophotes
+)
+zebra.show_options.update(
+    data="zebra", cmap="gray", lighting="off", knots=False, resolutions=300
+)
+
+splinepy.show(["Gaussian curvature", curvature], ["isophotes", zebra])
+```
+
+![data](docs/source/_static/readme_data.png)
 
 ### 4. Helper Modules
 There's a list of helper modules under the namespace `splinepy.helpme` to boost prototyping efficiencies. Please check out the full list [here](https://isosuite.github.io/splinepy/_generated/splinepy.helpme.html)!

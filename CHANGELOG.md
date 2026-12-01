@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `HierarchySpline`, the base of the four hierarchy types. It shares `sample`, `mapper`, `check`, `create`, `show`, `show_options` and `spline_data` with tensor splines through `Spline`.
 - Point sets with their own style: `mesh.make_mesh("vertex", points, show_options={"c": ..., "r": ..., "data": ...})` in `show()` and in `io.svg.export()`, which also takes bare `(n, 2)` arrays.
 - three.js viewer (`splinepy.viewer`), which `splinepy.show()` and `spline.show()` now use.
+- Meshes show as what they are by default: closed, shaded surfaces in gold for faces and hotpink for volumes, lines for edges and points for vertices. Element edges are overlaid on surfaces of up to 5000 triangles; `mode="edges"` still gives the wireframe.
+- `lighting=` presets after vedo's: `"default"` (soft gloss, now the default for 3D), `"glossy"` (the earlier bright, high-contrast look), `"shiny"`, `"metallic"`, `"plastic"`, `"ambient"` and `"off"` (unlit, the default for 2D). Each preset sets its own light strengths.
+- 3D scenes open in an iso view with z up, as vedo did, seen from the front (-y) side; planar data still opens from +z with y up. The `0` hotkey returns to that view.
 - `out=` argument on evaluation queries to write into existing arrays.
 - `out` and `max_starts` on `proximities` of hierarchies, as on tensor splines; results are written into the given arrays.
 - `Spline.validate()` for an explicit check of the complete layout and all values.
@@ -65,6 +68,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Splines have at most 8 parametric dimensions (0.2.1 wheels allowed 10); compile with `-DSPLINEPY_MAX_PARA_DIM=N` for more.
 
 ### Fixed
+- Empty cells of a panel grid take the background the panels share instead of staying white.
+- Screenshots of a panel grid hide the link and enlarge buttons of the panel headers, as they hide the other viewer controls.
+- A vedo style camera dict (`cam={"focal_point": ..., "viewup": ...}`) aims the viewer camera instead of keeping only its position.
 - `insert_knots` and `remove_knots` reject a negative parametric dimension (`insert_knots` crashed); `reduce_degrees` raises on errors instead of reporting `False`.
 - Reject non-Bezier inputs to Bezier algebra, malformed tensor arrays, and nonfinite knot edits; preserve inputs when output arrays overlap them.
 - Rational addition under weight scaling, geometric tolerance checks for rational simplification, and integer overflow in high-degree algebra.

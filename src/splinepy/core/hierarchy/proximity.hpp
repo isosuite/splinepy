@@ -33,14 +33,14 @@ struct HierarchyProximityOutput {
 /// from at most max_starts sampled basins per leaf.
 /// Derivatives use global parameter coordinates, in axis-major order.
 void HierarchyProximities(const HierarchicalSplineView& spline,
-                     const ThbCacheData& extraction,
-                     const HierarchyProximityData& data,
-                     Span<const double> queries,
-                     Span<const int32_t> resolutions,
-                     double tolerance,
-                     int32_t max_iterations,
-                     int32_t max_starts,
-                     const HierarchyProximityOutput& out,
-                     const Options& options = {});
+                          const ThbCacheData& extraction,
+                          const HierarchyProximityData& data,
+                          Span<const double> queries,
+                          Span<const int32_t> resolutions,
+                          double tolerance,
+                          int32_t max_iterations,
+                          int32_t max_starts,
+                          const HierarchyProximityOutput& out,
+                          const Options& options = {});
 
 } // namespace splinepy::core

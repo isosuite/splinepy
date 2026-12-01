@@ -22,6 +22,8 @@ def show(*objs, **kwargs):
       Default is None. Black for curves, else green.
     alpha: float
     lighting: str
+      "default" (soft gloss), "glossy", "shiny", "metallic", "plastic",
+      "ambient" or "off". 2D is "off" by default.
     control_point_ids: bool
     cmap: str
     data, arrow_data, arrow_data_on, arrow_data_scale:

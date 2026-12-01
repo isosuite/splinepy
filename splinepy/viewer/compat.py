@@ -147,6 +147,9 @@ def follow_control_points(options):
     return options
 
 
+_CAMERA_KEYS = {"focal_point": "target", "viewup": "up", "pos": "position"}
+
+
 def translate(kwargs):
     """Returns viewer keyword arguments for short style ``kwargs``.
 
@@ -192,6 +195,13 @@ def translate(kwargs):
             value = "plasma"
         elif key == "axes" and not isinstance(value, bool):
             value = True  # a dict of axes options
+        elif key == "camera" and isinstance(value, dict):
+            # vedo names of a camera dict; roll, distance etc. are dropped
+            value = {
+                _CAMERA_KEYS.get(k, k): v
+                for k, v in value.items()
+                if _CAMERA_KEYS.get(k, k) in ("position", "target", "up")
+            }
         elif key == "lighting" and value not in (None, *LIGHTING):
             _log.warning(f"Viewer: lighting '{value}' unknown, using default.")
             value = "default"

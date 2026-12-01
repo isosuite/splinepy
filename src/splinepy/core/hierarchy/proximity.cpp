@@ -52,15 +52,15 @@ BuildHierarchyProximity(const HierarchicalSplineView& spline,
 }
 
 void HierarchyProximities(const HierarchicalSplineView& spline,
-                     const ThbCacheData& extraction,
-                     const HierarchyProximityData& data,
-                     Span<const double> queries,
-                     Span<const int32_t> resolutions,
-                     double tolerance,
-                     int32_t max_iterations,
-                     int32_t max_starts,
-                     const HierarchyProximityOutput& out,
-                     const Options& options) {
+                          const ThbCacheData& extraction,
+                          const HierarchyProximityData& data,
+                          Span<const double> queries,
+                          Span<const int32_t> resolutions,
+                          double tolerance,
+                          int32_t max_iterations,
+                          int32_t max_starts,
+                          const HierarchyProximityOutput& out,
+                          const Options& options) {
   if (!data.bvh.IsValid() || spline.tensor.para_dim <= 0
       || spline.tensor.dim <= 0 || data.bvh.ParaDim() != spline.tensor.para_dim
       || data.bvh.Dim() != spline.tensor.dim || !std::isfinite(tolerance)

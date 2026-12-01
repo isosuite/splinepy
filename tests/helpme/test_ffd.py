@@ -23,5 +23,3 @@ def test_ffd_deforms_mesh_dicts_and_vertex_arrays():
     ffd = FFD(vertices)
     ffd.spline.cps += [3, 4]
     np.testing.assert_allclose(ffd.mesh, vertices + [3, 4])
-
-
