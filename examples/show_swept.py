@@ -3,7 +3,6 @@ import numpy as np
 import splinepy
 
 if __name__ == "__main__":
-
     ### TRAJECTORY ###
 
     # define a hook-trajectory

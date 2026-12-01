@@ -35,9 +35,7 @@ def isophotes_to_direction(normal=None, interval=0.02):
         v1 = data.derivative(on, [1, 0])
         v2 = data.derivative(on, [0, 1])
         normals = np.cross(v1, v2)
-        test = np.arccos(
-            np.matmul(normals, normal) / np.linalg.norm(normals, axis=1)
-        )
+        test = np.arccos(np.matmul(normals, normal) / np.linalg.norm(normals, axis=1))
         return np.floor(test / interval) % 2
 
     return isophotes_scalars
@@ -83,9 +81,7 @@ def mean_curvature(data, on=None):
 
 
 # Spline Adaptor to plot function
-isophotes = sp.SplineDataAdaptor(
-    a, function=isophotes_to_direction(normal=[0, 0, 1])
-)
+isophotes = sp.SplineDataAdaptor(a, function=isophotes_to_direction(normal=[0, 0, 1]))
 mean_curvature = sp.SplineDataAdaptor(a, function=mean_curvature)
 gaussian_curvature = sp.SplineDataAdaptor(a, function=gaussian_curvature)
 

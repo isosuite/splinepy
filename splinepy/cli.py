@@ -90,40 +90,19 @@ def entry():
     None
     """
     print()
+    print("                    %%\\ %%\\                                         ")
+    print("                    %% |\\__|                                        ")
     print(
-        "                    %%\\ %%\\                                         "
+        " %%%%%%%\\  %%%%%%\\  %% |%%\\ %%%%%%%\\   %%%%%%\\   %%%%%%\\  %%\\   %%\\ "
     )
-    print(
-        "                    %% |\\__|                                        "
-    )
-    print(
-        " %%%%%%%\\  %%%%%%\\  %% |%%\\ %%%%%%%\\   %%%%%%\\   %%%%%%\\  %%\\ "
-        "  %%\\ "
-    )
-    print(
-        "%%  _____|%%  __%%\\ %% |%% |%%  __%%\\ %%  __%%\\ %%  __%%\\ %% |  %% |"
-    )
-    print(
-        "\\%%%%%%\\  %% /  %% |%% |%% |%% |  %% |%%%%%%%% |%% /  %% |%% |  %% |"
-    )
-    print(
-        " \\____%%\\ %% |  %% |%% |%% |%% |  %% |%%   ____|%% |  %% |%% |  %% |"
-    )
-    print(
-        "%%%%%%%  |%%%%%%%  |%% |%% |%% |  %% |\\%%%%%%%\\ %%%%%%%  |\\%%%%%%% |"
-    )
-    print(
-        "\\_______/ %%  ____/ \\__|\\__|\\__|  \\__| \\_______|%%  ____/  \\____%% |"
-    )
-    print(
-        "          %% |                                  %% |      %%\\   %% |"
-    )
-    print(
-        "          %% |                                  %% |      \\%%%%%%  |"
-    )
-    print(
-        "          \\__|                                  \\__|       \\______/"
-    )
+    print("%%  _____|%%  __%%\\ %% |%% |%%  __%%\\ %%  __%%\\ %%  __%%\\ %% |  %% |")
+    print("\\%%%%%%\\  %% /  %% |%% |%% |%% |  %% |%%%%%%%% |%% /  %% |%% |  %% |")
+    print(" \\____%%\\ %% |  %% |%% |%% |%% |  %% |%%   ____|%% |  %% |%% |  %% |")
+    print("%%%%%%%  |%%%%%%%  |%% |%% |%% |  %% |\\%%%%%%%\\ %%%%%%%  |\\%%%%%%% |")
+    print("\\_______/ %%  ____/ \\__|\\__|\\__|  \\__| \\_______|%%  ____/  \\____%% |")
+    print("          %% |                                  %% |      %%\\   %% |")
+    print("          %% |                                  %% |      \\%%%%%%  |")
+    print("          \\__|                                  \\__|       \\______/")
     print()
     parser = _argparse.ArgumentParser()
     subparsers = parser.add_subparsers(help="sub-command help", dest="command")
@@ -181,9 +160,7 @@ def entry():
         action="store",
         help="Resolution if the spline. Number of interpolated points.",
     )
-    parser_convert = subparsers.add_parser(
-        "convert", help="Convert the given spline."
-    )
+    parser_convert = subparsers.add_parser("convert", help="Convert the given spline.")
     parser_convert.add_argument(
         "-i", "--input-file", type=str, help="Input file name.", required=True
     )

@@ -28,9 +28,7 @@ def test_threaded_queries_match_serial_for_uneven_chunks(
     orders = [[1, 0], [0, 1], [1, 1]]
 
     serial = bspline_2p2d.basis_derivative(queries, orders, nthreads=1)
-    threaded = bspline_2p2d.basis_derivative(
-        queries, orders, nthreads=nthreads
-    )
+    threaded = bspline_2p2d.basis_derivative(queries, orders, nthreads=nthreads)
     np.testing.assert_array_equal(threaded, serial)
 
     points = bspline_2p2d.evaluate(queries)

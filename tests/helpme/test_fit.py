@@ -44,8 +44,11 @@ def test_tensor_fit_4d_grid_and_reports_residual():
     u, v, w, t = splinepy.utils.data.cartesian_product(axes).T
     points = (u * v + w**2 + 2 * t)[:, None]
     fit = splinepy.helpme.fit.tensor(
-        points, size, degrees=[1, 1, 2, 1],
-        n_control_points=[2, 2, 3, 2], associated_queries=axes,
+        points,
+        size,
+        degrees=[1, 1, 2, 1],
+        n_control_points=[2, 2, 3, 2],
+        associated_queries=axes,
         verbose_output=True,
     )
     assert fit["control_points"].shape == (24, 1)

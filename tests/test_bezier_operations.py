@@ -170,9 +170,7 @@ def test_composition_sensitivities_on_bsplines(bspline_2p2d):
     beziers = []
     for bez, mat in zip(extract_beziers, extraction_matrices, strict=True):
         # Composition
-        composed, derivatives = bez.compose(
-            inner_function, compute_sensitivities=True
-        )
+        composed, derivatives = bez.compose(inner_function, compute_sensitivities=True)
         # Form matrix
         deriv_points = np.hstack([der.cps for der in derivatives])
 
@@ -320,15 +318,11 @@ def test_compose_batch_matches_single_compositions():
                 ders = splinepy.Bezier.composition_derivative_batch(
                     outers, inners, inner_ders, nthreads=nthreads
                 )
-                plain = splinepy.Bezier.compose_batch(
-                    outers, inners, nthreads=nthreads
-                )
+                plain = splinepy.Bezier.compose_batch(outers, inners, nthreads=nthreads)
                 assert len(plain) == 3 and all(len(row) == 2 for row in plain)
                 for o, outer in enumerate(outers):
                     for i, inner in enumerate(inners):
-                        exp_c, exp_s = outer.compose(
-                            inner, compute_sensitivities=True
-                        )
+                        exp_c, exp_s = outer.compose(inner, compute_sensitivities=True)
                         for got in (composed[o][i], plain[o][i]):
                             assert np.allclose(got.cps, exp_c.cps)
                             assert np.array_equal(got.degrees, exp_c.degrees)
@@ -337,9 +331,7 @@ def test_compose_batch_matches_single_compositions():
                         assert len(sens[o][i]) == len(exp_s)
                         for got, exp in zip(sens[o][i], exp_s, strict=True):
                             assert np.allclose(got.cps, exp.cps)
-                        exp_d = outer.composition_derivative(
-                            inner, inner_ders[i]
-                        )
+                        exp_d = outer.composition_derivative(inner, inner_ders[i])
                         assert np.allclose(ders[o][i].cps, exp_d.cps)
 
 

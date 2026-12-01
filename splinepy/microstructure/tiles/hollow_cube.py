@@ -67,7 +67,6 @@ class HollowCube(_TileBase):
 
         parameters = self._parameters(parameters)
 
-
         spline_list = []
         # Constant auxiliary values
         [

@@ -56,8 +56,6 @@ def test_greville_with_duplicate_points():
     )
 
     assert np.allclose(
-        a.greville_abscissae(
-            duplicate_tolerance=splinepy.settings.TOLERANCE
-        ).ravel(),
+        a.greville_abscissae(duplicate_tolerance=splinepy.settings.TOLERANCE).ravel(),
         [0, 0.125, 0.375, 0.4375, 0.5625, 0.625, 0.875, 1.0],
     )

@@ -41,8 +41,15 @@ class _ImplicitZeroPatch:
         if patch is not None:
             return getattr(patch, name)
         if name in {
-            "name", "dim", "para_dim", "is_rational", "has_knot_vectors",
-            "degrees", "knot_vectors", "weights", "control_mesh_resolutions",
+            "name",
+            "dim",
+            "para_dim",
+            "is_rational",
+            "has_knot_vectors",
+            "degrees",
+            "knot_vectors",
+            "weights",
+            "control_mesh_resolutions",
             "parametric_bounds",
         }:
             value = getattr(self._layout, name)
@@ -553,9 +560,7 @@ class Multipatch(_SplinepyBase):
                 for i in self.boundary_patch_ids(bid).tolist()
             ]
         )
-        b_patches.n_default_threads = _default_if_none(
-            nthreads, self.n_default_threads
-        )
+        b_patches.n_default_threads = _default_if_none(nthreads, self.n_default_threads)
         b_patches.same_parametric_bounds = self.same_parametric_bounds
 
         if bid < 0:
@@ -610,9 +615,7 @@ class Multipatch(_SplinepyBase):
                 sub_splines.extend(_core.extract_boundaries(patch, []))
             self._sub_multipatch = type(self)(sub_splines)
             self._sub_multipatch.n_default_threads = self.n_default_threads
-            self._sub_multipatch.same_parametric_bounds = (
-                self.same_parametric_bounds
-            )
+            self._sub_multipatch.same_parametric_bounds = self.same_parametric_bounds
         return self._sub_multipatch
 
     def set_boundary(
@@ -930,15 +933,12 @@ class Multipatch(_SplinepyBase):
         # Check if there is a boundary
         if not boundary_ids.any():
             self._logd(
-                "No boundary elements could be identified that match "
-                "requirements"
+                "No boundary elements could be identified that match requirements"
             )
             return None
 
         # Check all face centers
-        relevant_boundary_centers = self.sub_patch_centers[
-            boundary_ids.flatten(), :
-        ]
+        relevant_boundary_centers = self.sub_patch_centers[boundary_ids.flatten(), :]
 
         # Cols and Rows
         row_ids, col_ids = _np.where(boundary_ids)
@@ -1158,9 +1158,7 @@ class Multipatch(_SplinepyBase):
                     f"and field at patch {i}: {geo.name} vs {fld.name}"
                 )
 
-            if check_degrees and not _np.array_equal(
-                geo.degrees, fld.degrees
-            ):
+            if check_degrees and not _np.array_equal(geo.degrees, fld.degrees):
                 raise RuntimeError(
                     "SPLINEPY ERROR - Degree mismatch between geometry and "
                     f"field at patch {i}: {geo.degrees} vs {fld.degrees}"

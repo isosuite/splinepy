@@ -182,9 +182,7 @@ boundary_evaluation_point_ids_u = np.concatenate(
         solution_field_velocity_u.multi_index[1:-1, -1],
     )
 )
-boundary_evaluation_points_u = greville_points_u[
-    boundary_evaluation_point_ids_u
-]
+boundary_evaluation_points_u = greville_points_u[boundary_evaluation_point_ids_u]
 
 # Create matrices and RHS
 A_u_tpbcu = sp.utils.data.make_matrix(
@@ -205,9 +203,7 @@ boundary_evaluation_point_ids_v = np.concatenate(
         solution_field_velocity_v.multi_index[1:-1, -1],
     )
 )
-boundary_evaluation_points_v = greville_points_v[
-    boundary_evaluation_point_ids_v
-]
+boundary_evaluation_points_v = greville_points_v[boundary_evaluation_point_ids_v]
 
 # Create matrices and RHS
 A_u_tpbcv = None
@@ -229,17 +225,13 @@ if impose_pressure_bcs:
             solution_field_pressure.multi_index[-1, :],
         )
     )
-    boundary_evaluation_points_p = greville_points_p[
-        boundary_evaluation_point_ids_p
-    ]
+    boundary_evaluation_points_p = greville_points_p[boundary_evaluation_point_ids_p]
 
     # Create matrices and RHS
     A_u_tpbcp = None
     A_v_tpbcp = None
     A_p_tpbcp = sp.utils.data.make_matrix(
-        *solution_field_pressure.basis_and_support(
-            boundary_evaluation_points_p
-        ),
+        *solution_field_pressure.basis_and_support(boundary_evaluation_points_p),
         solution_field_pressure.cps.shape[0],
         as_array=False,
     )
@@ -288,9 +280,7 @@ solution_field_velocity_u.control_points = np.reshape(
 )
 solution_field_velocity_v.control_points = np.reshape(
     solution_vector[
-        solution_field_velocity_u.cps.shape[0] : -(
-            solution_field_pressure.cps.shape[0]
-        )
+        solution_field_velocity_u.cps.shape[0] : -(solution_field_pressure.cps.shape[0])
     ],
     (-1, 1),
 )
@@ -351,9 +341,7 @@ pressure_error_offset = 0.0
 if not impose_pressure_bcs:
     # we choose the offset as the minimum value of the computed pressure field
     # such that the computed pressure field is (theoretically) non-negative
-    pressure_error_offset = solution_field_pressure.evaluate(
-        greville_points_p
-    ).min()
+    pressure_error_offset = solution_field_pressure.evaluate(greville_points_p).min()
 
 
 def error_p(solution_p):
@@ -420,22 +408,15 @@ def loss_function_v(data, on):
 
 def loss_function_p(_data, on):
     return np.abs(
-        mass_factor
-        * (mapper_u.gradient(on)[:, 0, 0] + mapper_v.gradient(on)[:, 0, 1])
+        mass_factor * (mapper_u.gradient(on)[:, 0, 0] + mapper_v.gradient(on)[:, 0, 1])
     )
 
 
-geometry.spline_data["field"] = sp.SplineDataAdaptor(
-    geometry, function=loss_function_u
-)
+geometry.spline_data["field"] = sp.SplineDataAdaptor(geometry, function=loss_function_u)
 loss_u = geometry.copy()
-geometry.spline_data["field"] = sp.SplineDataAdaptor(
-    geometry, function=loss_function_v
-)
+geometry.spline_data["field"] = sp.SplineDataAdaptor(geometry, function=loss_function_v)
 loss_v = geometry.copy()
-geometry.spline_data["field"] = sp.SplineDataAdaptor(
-    geometry, function=loss_function_p
-)
+geometry.spline_data["field"] = sp.SplineDataAdaptor(geometry, function=loss_function_p)
 loss_p = geometry.copy()
 sp.show(
     ["U-Velocity", solution_u],

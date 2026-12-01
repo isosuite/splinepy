@@ -95,9 +95,7 @@ if has_scipy:
         -laplacian, rhs
     ).reshape(-1, 1)
 else:
-    solution_field.control_points = np.linalg.solve(-laplacian, rhs).reshape(
-        -1, 1
-    )
+    solution_field.control_points = np.linalg.solve(-laplacian, rhs).reshape(-1, 1)
 
 
 # Plot geometry and field

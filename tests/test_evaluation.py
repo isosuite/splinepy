@@ -121,8 +121,7 @@ def test_basis_function_derivatives(
     bspline_c = splinepy.BSpline(
         **bezier_2p2d.todict(),
         knot_vectors=[
-            [0] * (bezier_2p2d.degrees[i] + 1)
-            + [1] * (bezier_2p2d.degrees[i] + 1)
+            [0] * (bezier_2p2d.degrees[i] + 1) + [1] * (bezier_2p2d.degrees[i] + 1)
             for i in range(bezier_2p2d.para_dim)
         ],
     )
@@ -241,9 +240,7 @@ def test_basis_function_matrix(request, splinetype, np_rng):
     spline = request.getfixturevalue(splinetype)
 
     # Trivial evaluation
-    matrix = make_matrix(
-        *spline.basis_and_support(q2D), spline.cps.shape[0]
-    )
+    matrix = make_matrix(*spline.basis_and_support(q2D), spline.cps.shape[0])
     assert np.allclose(
         matrix @ spline.cps,
         spline.evaluate(q2D),
@@ -356,9 +353,7 @@ def test_proximities_far_queries_find_global_minimum():
     curve = splinepy.Bezier(
         degrees=[3], control_points=[[0, 0], [1, 2], [2, -2], [3, 0]]
     )
-    queries = np.array(
-        [[-20.0, -20.0], [30.0, -15.0], [10.0, 40.0], [-5.0, 12.0]]
-    )
+    queries = np.array([[-20.0, -20.0], [30.0, -15.0], [10.0, 40.0], [-5.0, 12.0]])
     found = curve.evaluate(curve.proximities(queries))
 
     dense = curve.evaluate(np.linspace(0, 1, 20001).reshape(-1, 1))
@@ -424,9 +419,7 @@ def test_proximities_many_elements_bvh_matches_grid(np_rng):
     spline.elevate_degrees([0, 1])
     spline.insert_knots(0, np.linspace(0, 1, 12)[1:-1])
     spline.insert_knots(1, np.linspace(0, 1, 9)[1:-1])
-    spline.control_points[:] += 0.03 * np.sin(
-        9 * spline.control_points[:, ::-1]
-    )
+    spline.control_points[:] += 0.03 * np.sin(9 * spline.control_points[:, ::-1])
 
     queries = np_rng.uniform(-0.3, 1.3, (200, 2))
     results = {}
@@ -453,9 +446,7 @@ def test_proximities_collapsed_edge_cone(np_rng):
     grid = cone.evaluate(
         np.stack(np.meshgrid(*[np.linspace(0, 1, 400)] * 2), -1).reshape(-1, 2)
     )
-    reference = np.linalg.norm(
-        grid[None] - queries[:, None], axis=-1
-    ).min(axis=1)
+    reference = np.linalg.norm(grid[None] - queries[:, None], axis=-1).min(axis=1)
     assert np.all(distance <= reference + 1e-6)
 
 

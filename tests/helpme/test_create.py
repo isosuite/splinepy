@@ -207,7 +207,9 @@ def test_swept_solid_keeps_the_bases_of_section_and_trajectory():
 
 def test_swept_along_a_straight_line_is_an_extrusion():
     cross_section = splinepy.NURBS(
-        [2], [[0, 0, 0, 1, 1, 1]], [[-0.5, -1 / 3], [0, 2 / 3], [0.5, -1 / 3]],
+        [2],
+        [[0, 0, 0, 1, 1, 1]],
+        [[-0.5, -1 / 3], [0, 2 / 3], [0.5, -1 / 3]],
         [1, 0.5, 1],
     )
     trajectory = splinepy.NURBS([1], [[0, 0, 1, 1]], [[0, 0, 0], [0, 0, 3]], [1, 1])
@@ -366,9 +368,7 @@ def test_swept_closed_nonplanar_trajectory_closes():
     bounds = trajectory.parametric_bounds.ravel().reshape(-1, 1)
     start_end_tangents = trajectory.derivative(bounds, [1])
     assert np.allclose(*trajectory.evaluate(bounds))
-    assert np.allclose(
-        np.cross(start_end_tangents[0], start_end_tangents[1]), 0.0
-    )
+    assert np.allclose(np.cross(start_end_tangents[0], start_end_tangents[1]), 0.0)
 
     cross_section = splinepy.BSpline(
         degrees=[1],
@@ -407,9 +407,7 @@ def test_swept_accepts_bezier_types():
     trajectory = splinepy.Bezier(
         degrees=[2], control_points=[[0, 0, 0], [1, 1, 0], [2, 0, 1]]
     )
-    reference = splinepy.helpme.create.swept(
-        cross_section, trajectory.bspline
-    )
+    reference = splinepy.helpme.create.swept(cross_section, trajectory.bspline)
     assert np.allclose(
         splinepy.helpme.create.swept(cross_section, trajectory).control_points,
         reference.control_points,
@@ -426,9 +424,7 @@ def test_swept_accepts_bezier_types():
     assert result.is_rational
     assert np.allclose(
         result.control_points,
-        splinepy.helpme.create.swept(
-            cross_section, rational_trajectory
-        ).control_points,
+        splinepy.helpme.create.swept(cross_section, rational_trajectory).control_points,
     )
 
 
@@ -543,9 +539,7 @@ def test_line_interpolates_its_points():
 
 
 def test_from_bounds_maps_parametric_onto_physical_bounds():
-    spline = splinepy.helpme.create.from_bounds(
-        [[1, -2], [3, 0]], [[0, 10], [4, 20]]
-    )
+    spline = splinepy.helpme.create.from_bounds([[1, -2], [3, 0]], [[0, 10], [4, 20]])
     np.testing.assert_array_equal(spline.parametric_bounds, [[1, -2], [3, 0]])
     np.testing.assert_allclose(
         spline.evaluate([[1, -2], [3, 0], [2, -1.5]]),
@@ -565,17 +559,11 @@ def test_round_shapes_keep_their_radii(np_rng):
 
     sphere = create.sphere(2.0, inner_radius=1.0)
     assert sphere.degrees.tolist() == [1, 2, 2]
-    np.testing.assert_allclose(
-        np.linalg.norm(sphere.evaluate(queries), axis=1), 1 + u
-    )
+    np.testing.assert_allclose(np.linalg.norm(sphere.evaluate(queries), axis=1), 1 + u)
 
     circle = create.surface_circle(3.0)
-    sides = np.vstack(
-        [np.column_stack([u, 0 * u]), np.column_stack([1 + 0 * u, u])]
-    )
-    np.testing.assert_allclose(
-        np.linalg.norm(circle.evaluate(sides), axis=1), 3.0
-    )
+    sides = np.vstack([np.column_stack([u, 0 * u]), np.column_stack([1 + 0 * u, u])])
+    np.testing.assert_allclose(np.linalg.norm(circle.evaluate(sides), axis=1), 3.0)
     np.testing.assert_allclose(circle.evaluate([[0.5, 0.5]]), [[0, 0]], atol=1e-15)
 
     # radius u at the base, shrinking linearly to the apex

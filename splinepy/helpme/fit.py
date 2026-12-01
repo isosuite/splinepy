@@ -103,9 +103,9 @@ def compute_knot_vector(degree, n_control_points, u_k, n_fitting_points):
         for j in range(1, n_control_points - degree):
             i = int(j * d)
             alpha = (j * d) - i
-            knot_vector[j + degree] = (1 - alpha) * u_k_flat[
-                i - 1
-            ] + alpha * u_k_flat[i]
+            knot_vector[j + degree] = (1 - alpha) * u_k_flat[i - 1] + alpha * u_k_flat[
+                i
+            ]
     return knot_vector
 
 
@@ -155,9 +155,7 @@ def _validate_specifications(n_query, degree, n_control_points, knot_vector):
     if degree is not None and knot_vector is not None:
         expected_ncps = len(knot_vector) - degree - 1
         if n_control_points is not None and n_control_points != expected_ncps:
-            _log.error(
-                f"n_control_points should be {expected_ncps}. Overwriting."
-            )
+            _log.error(f"n_control_points should be {expected_ncps}. Overwriting.")
 
         n_control_points = expected_ncps
 
@@ -170,9 +168,7 @@ def _validate_specifications(n_query, degree, n_control_points, knot_vector):
 
     # we need degree
     if degree is None:
-        raise ValueError(
-            "Not enough input to determine degree. Please set degree."
-        )
+        raise ValueError("Not enough input to determine degree. Please set degree.")
 
     # no n_control point -> same as query and this will be interpolation
     if n_control_points is None:
@@ -298,9 +294,7 @@ def curve(
             raise TypeError("fitting_spline must be a tensor spline.")
         # spline dimension check
         if fitting_spline.para_dim != 1:
-            raise ValueError(
-                "parametric dimension of fitting_spline must be 1!"
-            )
+            raise ValueError("parametric dimension of fitting_spline must be 1!")
 
         # some values maybe ignored.
         _log.debug(
@@ -388,9 +382,16 @@ def surface(
     if len(size) != 2:
         raise ValueError("surface() expects two sample counts; use tensor() for n-D")
     return tensor(
-        fitting_points, size, degrees, n_control_points, knot_vectors,
-        fitting_spline, associated_queries, centripetal,
-        interpolate_endpoints, verbose_output,
+        fitting_points,
+        size,
+        degrees,
+        n_control_points,
+        knot_vectors,
+        fitting_spline,
+        associated_queries,
+        centripetal,
+        interpolate_endpoints,
+        verbose_output,
     )
 
 
@@ -450,8 +451,10 @@ def tensor(
     points = _np.asarray(fitting_points, dtype=float)
     counts = _np.asarray(size)
     if (
-        counts.ndim != 1 or not counts.size
-        or counts.dtype.kind not in "iu" or (counts < 1).any()
+        counts.ndim != 1
+        or not counts.size
+        or counts.dtype.kind not in "iu"
+        or (counts < 1).any()
     ):
         raise ValueError("size must contain positive integer sample counts")
     size = tuple(map(int, counts))
@@ -547,12 +550,13 @@ def tensor(
             matrix = _make_matrix(*axis.basis_and_support(query), count, as_array=True)
             lines = _np.moveaxis(grid, i, 0)
             coefficients = _fit_coefficients(
-                matrix, lines.reshape(len(query), -1), interpolate_endpoints,
-                [0, len(query) - 1], [0, count - 1],
+                matrix,
+                lines.reshape(len(query), -1),
+                interpolate_endpoints,
+                [0, len(query) - 1],
+                [0, count - 1],
             )
-            grid = _np.moveaxis(
-                coefficients.reshape((count, *lines.shape[1:])), 0, i
-            )
+            grid = _np.moveaxis(coefficients.reshape((count, *lines.shape[1:])), 0, i)
         fitted.control_points = grid.reshape(-1, dim, order="F")
 
     residual = _np.linalg.norm(fitted.evaluate(grid_queries) - points)

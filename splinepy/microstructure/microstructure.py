@@ -546,9 +546,7 @@ class Microstructure(_SplinepyBase):
             "boundary_spline",
             "knot_span_wise",
         }
-        show_kwargs = {
-            k: v for k, v in kwargs.items() if k not in creation_keys
-        }
+        show_kwargs = {k: v for k, v in kwargs.items() if k not in creation_keys}
 
         from splinepy.helpme import visualize as _visualize
 
@@ -749,9 +747,7 @@ def _tile_points(tile, closure, kwargs, parameters, sensitivities):
         bounds = _bounds(tile)
         if not _np.isfinite(flat).all():
             raise ValueError("Tile parameters must be finite.")
-        if bounds is not None and not (
-            (flat > bounds[0]) & (flat < bounds[1])
-        ).all():
+        if bounds is not None and not ((flat > bounds[0]) & (flat < bounds[1])).all():
             raise ValueError("Tile parameters are out of bounds.")
         base, center, jacobian = _affine_map(create, tile, parameters[0])
         jacobians = jacobian[None]
@@ -767,8 +763,7 @@ def _tile_points(tile, closure, kwargs, parameters, sensitivities):
                 template, template_layout, shape = patches, layout, cell.shape
             elif layout != template_layout:
                 raise ValueError(
-                    "The patch layout of a tile must not depend on its "
-                    "parameters"
+                    "The patch layout of a tile must not depend on its parameters"
                 )
             rows.append(cell.ravel())
             jacobians.append(jacobian)

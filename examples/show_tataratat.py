@@ -7,8 +7,7 @@ import splinepy
 if __name__ == "__main__":
     arg_parser = argparse.ArgumentParser(
         description=(
-            "Creates a fanfare. Default option corresponds to "
-            "the tataratat logo."
+            "Creates a fanfare. Default option corresponds to the tataratat logo."
         )
     )
     arg_parser.add_argument(

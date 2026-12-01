@@ -118,9 +118,7 @@ def export(fname, list_of_splines):
     # Loop through the list of splines and add their properties to the dictionary
     for i, spline in enumerate(list_of_splines):
         if not isinstance(spline, _Spline):
-            raise TypeError(
-                "Only tensor splines can be saved in .npz format."
-            )
+            raise TypeError("Only tensor splines can be saved in .npz format.")
         # Use a prefix to distinguish different splines
         prefix = f"spline_{i}_"
 
@@ -135,9 +133,7 @@ def export(fname, list_of_splines):
         # Add the knot vectors if the spline has them
         if spline.has_knot_vectors:
             for j in range(spline.para_dim):
-                property_dicts[f"{prefix}knot_vectors_{j}"] = (
-                    spline.knot_vectors[j]
-                )
+                property_dicts[f"{prefix}knot_vectors_{j}"] = spline.knot_vectors[j]
 
     # numpy appends ".npz" to names that do not end with it in lower case
     if str(fname).lower().endswith(".npz"):

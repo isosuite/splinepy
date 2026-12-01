@@ -192,17 +192,10 @@ class FFD(_SplinepyBase):
             return None
 
         if not isinstance(spline, _Spline):
-            raise TypeError(
-                "spline should be an instance of splinepy.Spline class"
-            )
+            raise TypeError("spline should be an instance of splinepy.Spline class")
 
-        if (
-            self._mesh is not None
-            and spline.para_dim != self._q_vertices.shape[1]
-        ):
-            raise ValueError(
-                "Spline's para_dim should match mesh vertices' dim."
-            )
+        if self._mesh is not None and spline.para_dim != self._q_vertices.shape[1]:
+            raise ValueError("Spline's para_dim should match mesh vertices' dim.")
 
         # copy input
         self._spline = spline.copy()

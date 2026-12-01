@@ -205,9 +205,7 @@ def test_interfaces_and_boundaries(are_splines_equal):
     assert len(bmp_1.patches) == 2
     boundary_1 = []
     for i_patch, i_face in zip(*multipatch.boundaries[0], strict=True):
-        boundary_1.append(
-            *multipatch.patches[i_patch].extract.boundaries([i_face])
-        )
+        boundary_1.append(*multipatch.patches[i_patch].extract.boundaries([i_face]))
     for patch_0, patch_1 in zip(boundary_1, bmp_1.patches, strict=True):
         assert are_splines_equal(patch_0, patch_1)
 
@@ -673,8 +671,8 @@ def test_sparse_sensitivity_shared_queries_match_dense():
 @pytest.mark.parametrize("method", ["evaluate", "derivative", "jacobian", "sample"])
 def test_multipatch_output_cannot_overlap_patch_storage(method):
     # One contiguous backing allocation, with intersecting and adjacent slices.
-    storage = np.array([7., 1., 2., 7., 7.])
-    patch = splinepy.RationalBezier([1], storage[1:3, None], [1., 2.])
+    storage = np.array([7.0, 1.0, 2.0, 7.0, 7.0])
+    patch = splinepy.RationalBezier([1], storage[1:3, None], [1.0, 2.0])
     mp = splinepy.Multipatch([patch])
     args = {
         "evaluate": ([[0.25], [0.75]],),
@@ -687,8 +685,8 @@ def test_multipatch_output_cannot_overlap_patch_storage(method):
     for buffer in (storage[:2], patch.weights):
         with pytest.raises(ValueError, match="property arrays"):
             call(*args, out=buffer.reshape(expected.shape))
-    np.testing.assert_array_equal(storage, [7., 1., 2., 7., 7.])
-    np.testing.assert_array_equal(patch.weights.ravel(), [1., 2.])
+    np.testing.assert_array_equal(storage, [7.0, 1.0, 2.0, 7.0, 7.0])
+    np.testing.assert_array_equal(patch.weights.ravel(), [1.0, 2.0])
     out = storage[3:].reshape(expected.shape)
     assert call(*args, out=out) is out
     np.testing.assert_allclose(out, expected)
@@ -734,7 +732,7 @@ def test_sparse_bezier_metadata_and_json_round_trip(tmp_path):
     splinepy.io.json.export(path, field.patches)
     assert field.patches[0].todict()["control_points"].shape == (2, 1)
     assert field._patch_entries == [None]
-    restored, = splinepy.io.json.load(path)
+    (restored,) = splinepy.io.json.load(path)
     assert isinstance(restored, splinepy.Bezier)
     np.testing.assert_array_equal(restored.degrees, [1])
     np.testing.assert_array_equal(restored.control_points, [[0.0], [0.0]])
@@ -744,7 +742,7 @@ def test_sparse_bezier_metadata_and_json_round_trip(tmp_path):
 @pytest.mark.parametrize("property_name", ["weights", "control_points"])
 def test_warm_query_checks_current_local_coefficients(routed, property_name):
     knots = [[0, 0, 0.25, 0.5, 0.75, 1, 1]]
-    patch = splinepy.NURBS([1], knots, np.arange(5.)[:, None], np.ones(5))
+    patch = splinepy.NURBS([1], knots, np.arange(5.0)[:, None], np.ones(5))
     other = patch.copy()
     other.control_points += 10
     mp = splinepy.Multipatch([other, patch])
@@ -764,7 +762,8 @@ def test_warm_query_checks_current_local_coefficients(routed, property_name):
 def test_unvalidated_patch_keeps_full_query_validation():
     # Without its weights, this staged NURBS has no validated layout.
     patch = splinepy.NURBS(
-        degrees=[1], knot_vectors=[[0, 0, 0.5, 1, 1]],
+        degrees=[1],
+        knot_vectors=[[0, 0, 0.5, 1, 1]],
         control_points=[[np.nan], [1], [2]],
     )
     mp = splinepy.Multipatch([patch])
@@ -775,7 +774,7 @@ def test_unvalidated_patch_keeps_full_query_validation():
 
 def test_multipatch_sampling_checks_sampled_supports():
     patch = splinepy.BSpline(
-        [1], [[0, 0, 0.25, 0.5, 0.75, 1, 1]], np.arange(5.)[:, None]
+        [1], [[0, 0, 0.25, 0.5, 0.75, 1, 1]], np.arange(5.0)[:, None]
     )
     mp = splinepy.Multipatch([patch])
     np.testing.assert_array_equal(mp.sample(2), [[0], [4]])

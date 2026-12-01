@@ -11,9 +11,7 @@ all_2D_splinetypes = (
 
 
 @pytest.mark.parametrize("splinetype", all_2D_splinetypes)
-def test_f_contiguous_control_points_are_stored_c_contiguous(
-    splinetype, request
-):
+def test_f_contiguous_control_points_are_stored_c_contiguous(splinetype, request):
     """An F-contiguous array given to the setter is stored C-contiguous and
     used by the core with the right values"""
     spl = request.getfixturevalue(splinetype)

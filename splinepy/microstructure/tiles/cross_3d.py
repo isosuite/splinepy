@@ -113,16 +113,13 @@ class Cross3D(_TileBase):
                     [boundary_width, boundary_width, filling_height],
                 ]
             )
-            spline_list.append(
-                _Bezier(degrees=[1, 1, 1], control_points=ctps_corner)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1, 1], control_points=ctps_corner))
 
             spline_list.append(
                 _Bezier(
                     degrees=[1, 1, 1],
                     control_points=(
-                        ctps_corner
-                        + _np.array([0.0, inv_boundary_width, 0.0])
+                        ctps_corner + _np.array([0.0, inv_boundary_width, 0.0])
                     ),
                 )
             )
@@ -131,8 +128,7 @@ class Cross3D(_TileBase):
                 _Bezier(
                     degrees=[1, 1, 1],
                     control_points=(
-                        ctps_corner
-                        + _np.array([inv_boundary_width, 0.0, 0.0])
+                        ctps_corner + _np.array([inv_boundary_width, 0.0, 0.0])
                     ),
                 )
             )
@@ -165,17 +161,14 @@ class Cross3D(_TileBase):
                     [inv_boundary_width, inv_boundary_width, filling_height],
                 ]
             )
-            spline_list.append(
-                _Bezier(degrees=[1, 1, 1], control_points=center_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1, 1], control_points=center_ctps))
 
             spline_list.append(
                 _Bezier(
                     degrees=[1, 1, 1],
                     control_points=(
                         _np.maximum(
-                            center_ctps
-                            - _np.array([center_width, 0.0, 0.0]),
+                            center_ctps - _np.array([center_width, 0.0, 0.0]),
                             0.0,
                         )
                     ),
@@ -187,8 +180,7 @@ class Cross3D(_TileBase):
                     degrees=[1, 1, 1],
                     control_points=(
                         _np.maximum(
-                            center_ctps
-                            - _np.array([0.0, center_width, 0.0]),
+                            center_ctps - _np.array([0.0, center_width, 0.0]),
                             0.0,
                         )
                     ),
@@ -200,8 +192,7 @@ class Cross3D(_TileBase):
                     degrees=[1, 1, 1],
                     control_points=(
                         _np.minimum(
-                            center_ctps
-                            + _np.array([center_width, 0.0, 0.0]),
+                            center_ctps + _np.array([center_width, 0.0, 0.0]),
                             1.0,
                         )
                     ),
@@ -213,8 +204,7 @@ class Cross3D(_TileBase):
                     degrees=[1, 1, 1],
                     control_points=(
                         _np.minimum(
-                            center_ctps
-                            + _np.array([0.0, center_width, 0.0]),
+                            center_ctps + _np.array([0.0, center_width, 0.0]),
                             1.0,
                         )
                     ),
@@ -253,9 +243,7 @@ class Cross3D(_TileBase):
                     [branch_thickness, branch_thickness, 1.0],
                 ]
             ) + _np.array([0.5, 0.5, 0.0])
-            spline_list.append(
-                _Bezier(degrees=[1, 1, 2], control_points=branch_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1, 2], control_points=branch_ctps))
         elif closure == "z_max":
             branch_thickness = parameters[4, 0]
             ctps_corner = _np.array(
@@ -271,16 +259,13 @@ class Cross3D(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1, 1], control_points=ctps_corner)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1, 1], control_points=ctps_corner))
 
             spline_list.append(
                 _Bezier(
                     degrees=[1, 1, 1],
                     control_points=(
-                        ctps_corner
-                        + _np.array([0.0, inv_boundary_width, 0.0])
+                        ctps_corner + _np.array([0.0, inv_boundary_width, 0.0])
                     ),
                 )
             )
@@ -289,8 +274,7 @@ class Cross3D(_TileBase):
                 _Bezier(
                     degrees=[1, 1, 1],
                     control_points=(
-                        ctps_corner
-                        + _np.array([inv_boundary_width, 0.0, 0.0])
+                        ctps_corner + _np.array([inv_boundary_width, 0.0, 0.0])
                     ),
                 )
             )
@@ -327,17 +311,14 @@ class Cross3D(_TileBase):
                     [inv_boundary_width, inv_boundary_width, 1.0],
                 ]
             )
-            spline_list.append(
-                _Bezier(degrees=[1, 1, 1], control_points=center_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1, 1], control_points=center_ctps))
 
             spline_list.append(
                 _Bezier(
                     degrees=[1, 1, 1],
                     control_points=(
                         _np.maximum(
-                            center_ctps
-                            - _np.array([center_width, 0.0, 0.0]),
+                            center_ctps - _np.array([center_width, 0.0, 0.0]),
                             0.0,
                         )
                     ),
@@ -349,8 +330,7 @@ class Cross3D(_TileBase):
                     degrees=[1, 1, 1],
                     control_points=(
                         _np.maximum(
-                            center_ctps
-                            - _np.array([0.0, center_width, 0.0]),
+                            center_ctps - _np.array([0.0, center_width, 0.0]),
                             0.0,
                         )
                     ),
@@ -362,8 +342,7 @@ class Cross3D(_TileBase):
                     degrees=[1, 1, 1],
                     control_points=(
                         _np.minimum(
-                            center_ctps
-                            + _np.array([center_width, 0.0, 0.0]),
+                            center_ctps + _np.array([center_width, 0.0, 0.0]),
                             1.0,
                         )
                     ),
@@ -375,8 +354,7 @@ class Cross3D(_TileBase):
                     degrees=[1, 1, 1],
                     control_points=(
                         _np.minimum(
-                            center_ctps
-                            + _np.array([0.0, center_width, 0.0]),
+                            center_ctps + _np.array([0.0, center_width, 0.0]),
                             1.0,
                         )
                     ),
@@ -415,14 +393,9 @@ class Cross3D(_TileBase):
                     [r_center, r_center, inv_filling_height],
                 ]
             ) + _np.array([0.5, 0.5, 0.0])
-            spline_list.append(
-                _Bezier(degrees=[1, 1, 2], control_points=branch_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1, 2], control_points=branch_ctps))
         else:
-            raise NotImplementedError(
-                "Requested closing dimension is not supported"
-            )
-
+            raise NotImplementedError("Requested closing dimension is not supported")
 
         return (spline_list, None)
 
@@ -473,7 +446,6 @@ class Cross3D(_TileBase):
                 **kwargs,
             )
 
-
         self._check_custom_parameter(
             center_expansion, "center expansion", self._CENTER_EXPANSION_BOUNDS
         )
@@ -495,9 +467,7 @@ class Cross3D(_TileBase):
             )
 
             # Constant auxiliary values
-        [x_min_r, x_max_r, y_min_r, y_max_r, z_min_r, z_max_r] = (
-            parameters[:, 0]
-        )
+        [x_min_r, x_max_r, y_min_r, y_max_r, z_min_r, z_max_r] = parameters[:, 0]
         center_r = center_expansion * _np.mean(parameters[:, 0])
         hd_center = 0.5 * (0.5 + center_r)
 
@@ -517,9 +487,7 @@ class Cross3D(_TileBase):
             ]
         )
         spline_list.append(
-            _Bezier(
-                degrees=[1, 1, 1], control_points=center_points + center
-            )
+            _Bezier(degrees=[1, 1, 1], control_points=center_points + center)
         )
 
         # X-Axis branches
@@ -650,6 +618,5 @@ class Cross3D(_TileBase):
         spline_list.append(
             _Bezier(degrees=[1, 1, 2], control_points=z_max_ctps + center)
         )
-
 
         return (spline_list, None)

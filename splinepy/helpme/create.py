@@ -247,9 +247,7 @@ def revolved(
     factor = 1 / weight
 
     # Determine rotation matrix
-    rotation_matrix = _rotation_matrix(
-        axis=axis, rotation=rot_a
-    ).T
+    rotation_matrix = _rotation_matrix(axis=axis, rotation=rot_a).T
 
     # Start Extrusion
     spline_dict = {}
@@ -1095,22 +1093,19 @@ def plate(radius=1.0):
     plate: RationalBezier
     """
     degrees = [2, 2]
-    control_points = (
-        _np.array(
-            [
-                [-0.5, -0.5],
-                [0.0, -1.0],
-                [0.5, -0.5],
-                [-1.0, 0.0],
-                [0.0, 0.0],
-                [1.0, 0.0],
-                [-0.5, 0.5],
-                [0.0, 1.0],
-                [0.5, 0.5],
-            ]
-        )
-        * (radius * _np.sqrt(2))
-    )
+    control_points = _np.array(
+        [
+            [-0.5, -0.5],
+            [0.0, -1.0],
+            [0.5, -0.5],
+            [-1.0, 0.0],
+            [0.0, 0.0],
+            [1.0, 0.0],
+            [-0.5, 0.5],
+            [0.0, 1.0],
+            [0.5, 0.5],
+        ]
+    ) * (radius * _np.sqrt(2))
     weights = _np.tile([1.0, 1 / _np.sqrt(2)], 5)[:-1]
 
     return _settings.NAME_TO_TYPE["RationalBezier"](

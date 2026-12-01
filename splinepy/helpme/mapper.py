@@ -137,9 +137,7 @@ class Mapper(_SplinepyBase):
         queries = _np.ascontiguousarray(queries, dtype="float64")
 
         # Precompute required values
-        invjacs = _np.linalg.inv(
-            self._geometry_reference.jacobian(queries, nthreads)
-        )
+        invjacs = _np.linalg.inv(self._geometry_reference.jacobian(queries, nthreads))
         results = {}
 
         derivatives, support = self._field_reference.basis_derivative_and_support(
@@ -168,13 +166,11 @@ class Mapper(_SplinepyBase):
             )
             for i in range(self._para_dim):
                 for j in range(i, self._para_dim):
-                    bf_hessians[:, :, i, j] = (
-                        self._field_reference.basis_derivative(
-                            queries=queries,
-                            orders=_np.eye(1, M=self._para_dim, k=i, dtype=int)
-                            + _np.eye(1, M=self._para_dim, k=j, dtype=int),
-                            nthreads=nthreads,
-                        )
+                    bf_hessians[:, :, i, j] = self._field_reference.basis_derivative(
+                        queries=queries,
+                        orders=_np.eye(1, M=self._para_dim, k=i, dtype=int)
+                        + _np.eye(1, M=self._para_dim, k=j, dtype=int),
+                        nthreads=nthreads,
                     )
                     if i != j:
                         bf_hessians[:, :, j, i] = bf_hessians[:, :, i, j]
@@ -190,13 +186,11 @@ class Mapper(_SplinepyBase):
             )
             for i in range(self._para_dim):
                 for j in range(i, self._geometry_reference.para_dim):
-                    geo_hessians[:, :, i, j] = (
-                        self._geometry_reference.derivative(
-                            queries=queries,
-                            orders=_np.eye(1, M=self._para_dim, k=i, dtype=int)
-                            + _np.eye(1, M=self._para_dim, k=j, dtype=int),
-                            nthreads=nthreads,
-                        )
+                    geo_hessians[:, :, i, j] = self._geometry_reference.derivative(
+                        queries=queries,
+                        orders=_np.eye(1, M=self._para_dim, k=i, dtype=int)
+                        + _np.eye(1, M=self._para_dim, k=j, dtype=int),
+                        nthreads=nthreads,
                     )
                     if i != j:
                         geo_hessians[:, :, j, i] = geo_hessians[:, :, i, j]
@@ -273,7 +267,12 @@ class Mapper(_SplinepyBase):
           arguments (basis function derivatives as dictionary in dictionary)
         """
         return self._field_derivatives(
-            queries, gradient, divergence, hessian, laplacian, basis_function_values,
+            queries,
+            gradient,
+            divergence,
+            hessian,
+            laplacian,
+            basis_function_values,
             nthreads=nthreads,
         )
 
@@ -454,8 +453,7 @@ class Mapper(_SplinepyBase):
         """
         if self._field_reference.para_dim != self._field_reference.dim:
             raise ValueError(
-                "Divergence can only be performed on vector fields with "
-                "para_dim = dim"
+                "Divergence can only be performed on vector fields with para_dim = dim"
             )
         return self._field_derivatives(
             queries, divergence=True, nthreads=nthreads, out=out

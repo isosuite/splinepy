@@ -94,9 +94,7 @@ class Snappy(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=spline_1)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=spline_1))
             spline_2 = _np.array(
                 [
                     [cl_2_inv, v_zero],
@@ -106,9 +104,7 @@ class Snappy(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=spline_2)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=spline_2))
             spline_3 = _np.array(
                 [
                     [v_zero, a_inv],
@@ -118,9 +114,7 @@ class Snappy(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=spline_3)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=spline_3))
             spline_4 = _np.array(
                 [
                     [cl_2_inv, a_inv],
@@ -130,9 +124,7 @@ class Snappy(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=spline_4)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=spline_4))
 
             spline_5 = _np.array(
                 [
@@ -143,9 +135,7 @@ class Snappy(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=spline_5)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=spline_5))
 
             spline_6 = _np.array(
                 [
@@ -156,9 +146,7 @@ class Snappy(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=spline_6)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=spline_6))
 
             spline_7 = _np.array(
                 [
@@ -173,9 +161,7 @@ class Snappy(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[3, 1], control_points=spline_7)
-            )
+            spline_list.append(_Bezier(degrees=[3, 1], control_points=spline_7))
 
             spline_8 = _np.array(
                 [
@@ -190,9 +176,7 @@ class Snappy(_TileBase):
                 ]
             ) + [v_one_half, v_zero]
 
-            spline_list.append(
-                _Bezier(degrees=[3, 1], control_points=spline_8)
-            )
+            spline_list.append(_Bezier(degrees=[3, 1], control_points=spline_8))
 
             spline_9 = _np.array(
                 [
@@ -207,9 +191,7 @@ class Snappy(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[3, 1], control_points=spline_9)
-            )
+            spline_list.append(_Bezier(degrees=[3, 1], control_points=spline_9))
 
             spline_10 = _np.array(
                 [
@@ -224,9 +206,7 @@ class Snappy(_TileBase):
                 ]
             ) + [v_one_half, v_zero]
 
-            spline_list.append(
-                _Bezier(degrees=[3, 1], control_points=spline_10)
-            )
+            spline_list.append(_Bezier(degrees=[3, 1], control_points=spline_10))
         elif closure == "y_max":
             spline_1 = _np.array(
                 [
@@ -236,9 +216,7 @@ class Snappy(_TileBase):
                     [cl_2, v_one],
                 ]
             )
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=spline_1)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=spline_1))
             spline_2 = _np.array(
                 [
                     [cl_2_inv, v_zero],
@@ -247,9 +225,7 @@ class Snappy(_TileBase):
                     [v_one, v_one],
                 ]
             )
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=spline_2)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=spline_2))
             spline_3 = _np.array(
                 [
                     [v_one_half - cl_2, v_one_half - b],
@@ -258,9 +234,7 @@ class Snappy(_TileBase):
                     [v_one_half + cl_2, v_one],
                 ]
             )
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=spline_3)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=spline_3))
             spline_4 = _np.array(
                 [
                     [cl_2, v_zero],
@@ -273,9 +247,7 @@ class Snappy(_TileBase):
                     [v_one_half - cl_2, v_one],
                 ]
             )
-            spline_list.append(
-                _Bezier(degrees=[3, 1], control_points=spline_4)
-            )
+            spline_list.append(_Bezier(degrees=[3, 1], control_points=spline_4))
             spline_5 = _np.array(
                 [
                     [cl_2, v_one_half - b],
@@ -289,9 +261,7 @@ class Snappy(_TileBase):
                 ]
             ) + [v_one_half, v_zero]
 
-            spline_list.append(
-                _Bezier(degrees=[3, 1], control_points=spline_5)
-            )
+            spline_list.append(_Bezier(degrees=[3, 1], control_points=spline_5))
         else:
             raise NotImplementedError(
                 "Closing tile is only implemented for y-enclosure"
@@ -347,9 +317,7 @@ class Snappy(_TileBase):
 
         for param in [a, b, c, r, contact_length]:
             if not isinstance(param, (int, float)):
-                raise TypeError(
-                    f"Invalid Type, {param} is neither int nor float"
-                )
+                raise TypeError(f"Invalid Type, {param} is neither int nor float")
             if param < 0:
                 raise ValueError("Invalid parameter, must be > 0.")
 
@@ -360,15 +328,12 @@ class Snappy(_TileBase):
         # Check horizontal parameters
         if not ((2 * r + contact_length) < 0.5):
             raise ValueError(
-                "Inconsistent parameters, must fulfill : 2*r + contact_length"
-                " < 0.5"
+                "Inconsistent parameters, must fulfill : 2*r + contact_length < 0.5"
             )
 
         # Check vertical parameters
         if not ((2 * c + b) < 1.0) or a > c:
-            raise ValueError(
-                "Inconsistent parameters, must be 2*c<1-c and a<c"
-            )
+            raise ValueError("Inconsistent parameters, must be 2*c<1-c and a<c")
 
         if parameters is not None:
             raise NotImplementedError(

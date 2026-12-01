@@ -92,9 +92,7 @@ def test_bezier_extraction_splits_at_jump():
     patches = spline.extract.beziers()
     assert len(patches) == 4
     # discontinuous: neighbouring patches do not share their end point
-    assert not np.allclose(
-        patches[1].control_points[-1], patches[2].control_points[0]
-    )
+    assert not np.allclose(patches[1].control_points[-1], patches[2].control_points[0])
     # continuous: they do
     assert np.allclose(patches[0].control_points[-1], patches[1].control_points[0])
 

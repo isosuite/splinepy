@@ -85,9 +85,7 @@ def _export_spline_field(spline, svg_element, box_min_x, box_max_y, **kwargs):
     """
     data = spline.show_options.get("data", None)
     if data is None:
-        raise ValueError(
-            "There is no data provided, although data plot is requested"
-        )
+        raise ValueError("There is no data provided, although data plot is requested")
 
     # pixel grid over the bounds of the spline, row 0 at the top
     (x_min, y_min), (x_max, y_max) = spline.control_point_bounds
@@ -150,9 +148,7 @@ def _export_spline_field(spline, svg_element, box_min_x, box_max_y, **kwargs):
     ).decode("utf-8")
 
 
-def _export_control_mesh(
-    spline, svg_spline_element, box_min_x, box_max_y, **kwargs
-):
+def _export_control_mesh(spline, svg_spline_element, box_min_x, box_max_y, **kwargs):
     """
     Export a spline's control mesh in svg format using polylines for the mesh
     lines, circles for the control points.
@@ -291,9 +287,7 @@ def _export_control_mesh(
         # Set text options
         if kwargs.get("font_family") is not None:
             svg_control_point_ids.attrib["font-family"] = kwargs["font_family"]
-        svg_control_point_ids.attrib["font-size"] = str(
-            kwargs.get("font_size", 0.1)
-        )
+        svg_control_point_ids.attrib["font-size"] = str(kwargs.get("font_size", 0.1))
         svg_control_point_ids.attrib["text-anchor"] = kwargs.get(
             "text_anchor", "middle"
         )
@@ -507,9 +501,7 @@ def _quiver_plot(
             points=" ".join(
                 [
                     str(xx - box_min_x) + "," + str(box_max_y - xy)
-                    for (xx, xy) in (
-                        arrow_control_points_[i, :, :] + positions[i, :]
-                    )
+                    for (xx, xy) in (arrow_control_points_[i, :, :] + positions[i, :])
                 ]
             ),
             style=(f"fill:{colors[i]};stroke:none"),
@@ -705,8 +697,7 @@ def _export_spline(
     # Set tolerance for export to default if no user data
     if tolerance is None:
         tolerance = 0.01 * _np.linalg.norm(
-            spline.control_point_bounds[0, :]
-            - spline.control_point_bounds[1, :]
+            spline.control_point_bounds[0, :] - spline.control_point_bounds[1, :]
         )
 
     # Sanity check
@@ -732,9 +723,7 @@ def _export_spline(
             original_spline.is_rational and original_spline.degrees[0] > 1
         ):
             spline_approximation = original_spline.copy()
-            spline_approximation.elevate_degrees(
-                [0] * (3 - original_spline.degrees[0])
-            )
+            spline_approximation.elevate_degrees([0] * (3 - original_spline.degrees[0]))
         else:
             # Use fit tool to approximate curve
             _debug(
@@ -748,9 +737,7 @@ def _export_spline(
             )
 
             # For rational splines this might be insufficient
-            if original_spline.is_rational and (
-                original_spline.degrees[0] < 3
-            ):
+            if original_spline.is_rational and (original_spline.degrees[0] < 3):
                 para_queries = _np.sort(
                     _np.vstack(
                         (
@@ -767,9 +754,7 @@ def _export_spline(
 
             # Create knot-vector
             k_mult = original_spline.knot_multiplicities[0]
-            k_mult[1:-1] = _np.maximum(
-                1, 3 - original_spline.degrees[0] + k_mult[1:-1]
-            )
+            k_mult[1:-1] = _np.maximum(1, 3 - original_spline.degrees[0] + k_mult[1:-1])
             k_mult[0] = 4
             k_mult[-1] = 4
             new_knot_vector = _np.repeat(original_spline.unique_knots, k_mult)
@@ -844,9 +829,7 @@ def _export_spline(
     # Check if a field is to be plotted
     if spline.show_options.get("data", None) is not None:
         # spline.show()
-        _export_spline_field(
-            spline, svg_spline, box_min_x, box_max_y, **kwargs
-        )
+        _export_spline_field(spline, svg_spline, box_min_x, box_max_y, **kwargs)
 
     else:
         # Export is done in 2 stages
@@ -897,9 +880,7 @@ def _export_spline(
 
             bezier_elements = []
             for i in [2, 1, 3, 0]:
-                spline_copy = _approximate_curve(
-                    spline_boundaries[i], tolerance
-                )
+                spline_copy = _approximate_curve(spline_boundaries[i], tolerance)
                 bezier_elements += spline_copy.extract.beziers()
 
             path_d = (
@@ -956,9 +937,7 @@ def _export_spline(
                     y=str(box_max_y - y - 0.5 * lw),
                     height=str(lw),
                     width=str(lw),
-                    style=(
-                        f"fill:{color};stroke:none;fill-opacity:{a};"
-                    ),
+                    style=(f"fill:{color};stroke:none;fill-opacity:{a};"),
                 )
 
         else:
@@ -1167,9 +1146,7 @@ def export(
     kwargs["scalarbar_offset"] = kwargs.get("scalarbar_offset", 0.1)
     scalarbar_offset = kwargs["scalarbar_offset"]
     # Check if required arguments have been passed
-    if scalarbar and (
-        (kwargs.get("vmin") is None) or (kwargs.get("vmax") is None)
-    ):
+    if scalarbar and ((kwargs.get("vmin") is None) or (kwargs.get("vmax") is None)):
         raise ValueError(
             "`vmin` and `vmax` must be passed alon with scalarbar to ensure"
             " same color scheme for all splines"
@@ -1181,9 +1158,7 @@ def export(
     # licked it so its ours
     svg_data.insert(
         1,
-        _ET.Comment(
-            "generated by splinepy https://github.com/tataratat/splinepy"
-        ),
+        _ET.Comment("generated by splinepy https://github.com/tataratat/splinepy"),
     )
 
     # Set the box margins and svg options globally
@@ -1242,9 +1217,7 @@ def export(
 
         # Put every spline and its dedicated information into a new
         # dedicated group
-        spline_group = _ET.SubElement(
-            splines_group, "g", id="spline" + str(i)
-        )
+        spline_group = _ET.SubElement(splines_group, "g", id="spline" + str(i))
         _export_spline(
             object,
             spline_group,
@@ -1253,9 +1226,7 @@ def export(
             tolerance=tolerance,
             **kwargs,
         )
-        _export_control_mesh(
-            object, spline_group, box_min_x, box_max_y, **kwargs
-        )
+        _export_control_mesh(object, spline_group, box_min_x, box_max_y, **kwargs)
         _quiver_plot(
             spline=object,
             svg_spline_element=quiver_list,

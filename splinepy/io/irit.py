@@ -32,6 +32,7 @@ def load(fname, expand_tabs=True, strip_comments=False):
     splines: list
       Spline Type defined in NAME_TO_TYPE
     """
+
     # Delete lines not containing brackets in the beginning
     def extract_relevant_text(lines):
         """Extract the spline entries from an IRIT block."""
@@ -61,9 +62,7 @@ def load(fname, expand_tabs=True, strip_comments=False):
         spline_list = []
 
         # Loop over text file data
-        for type, data in zip(
-            spline_strings[1::2], spline_strings[2::2], strict=True
-        ):
+        for type, data in zip(spline_strings[1::2], spline_strings[2::2], strict=True):
             # Dictionary of current spline
             spline = {}
 
@@ -88,9 +87,7 @@ def load(fname, expand_tabs=True, strip_comments=False):
             is_rational = dim_and_deg[1][0] == "p"
 
             # Extract degrees (and control point dimensions)
-            deg_info = [
-                int(s) for s in _re.split(r"\s+", dim_and_deg[0]) if len(s) > 0
-            ]
+            deg_info = [int(s) for s in _re.split(r"\s+", dim_and_deg[0]) if len(s) > 0]
 
             # IRIT uses orders instead of degrees
             if type == "bezier":
@@ -154,8 +151,7 @@ def load(fname, expand_tabs=True, strip_comments=False):
                         + str(len(knot_v_strings))
                     )
                 spline["knot_vectors"] = [
-                    _np.fromstring(kv, dtype=float, sep=" ")
-                    for kv in knot_v_strings
+                    _np.fromstring(kv, dtype=float, sep=" ") for kv in knot_v_strings
                 ]
 
             # Append dictionary to list
@@ -206,12 +202,7 @@ def export(fname, splines):
             if isinstance(spline, _BSplineBase):
                 f.write(" BSPLINE ")
                 f.write(
-                    " ".join(
-                        [
-                            str(s)
-                            for s in spline.control_mesh_resolutions.tolist()
-                        ]
-                    )
+                    " ".join([str(s) for s in spline.control_mesh_resolutions.tolist()])
                     + " "
                 )
             # Orders

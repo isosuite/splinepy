@@ -88,7 +88,7 @@ class Cross2D(_TileBase):
             filling_height, "filling height", self._FILLING_HEIGHT_BOUNDS
         )
 
-            # Constant auxiliary values
+        # Constant auxiliary values
         inv_bound_width = 1.0 - boundary_width
         inv_fill_height = 1.0 - filling_height
         ctps_mid_height_top = (1 + filling_height) * 0.5
@@ -138,21 +138,13 @@ class Cross2D(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block0_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block0_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block1_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block1_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block2_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block2_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[2, 1], control_points=branch_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[2, 1], control_points=branch_ctps))
         elif closure == "x_max":
             # Maximum x position
             branch_thickness = parameters[0]
@@ -201,21 +193,13 @@ class Cross2D(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block0_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block0_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block1_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block1_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block2_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block2_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[2, 1], control_points=branch_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[2, 1], control_points=branch_ctps))
         elif closure == "y_min":
             # Minimum y position
             branch_thickness = parameters[3]
@@ -258,21 +242,13 @@ class Cross2D(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block0_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block0_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block1_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block1_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block2_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block2_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 2], control_points=branch_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 2], control_points=branch_ctps))
         elif closure == "y_max":
             # Maximum y position
             branch_thickness = parameters[2]
@@ -321,25 +297,15 @@ class Cross2D(_TileBase):
                 ]
             )
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block0_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block0_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block1_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block1_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=block2_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=block2_ctps))
 
-            spline_list.append(
-                _Bezier(degrees=[1, 2], control_points=branch_ctps)
-            )
+            spline_list.append(_Bezier(degrees=[1, 2], control_points=branch_ctps))
         else:
-            raise NotImplementedError(
-                "Requested closing dimension is not supported"
-            )
+            raise NotImplementedError("Requested closing dimension is not supported")
 
         # Return results
         return (spline_list, None)
@@ -389,7 +355,6 @@ class Cross2D(_TileBase):
                 **kwargs,
             )
 
-
         self._check_custom_parameter(
             center_expansion, "center expansion", self._CENTER_EXPANSION_BOUNDS
         )
@@ -410,9 +375,7 @@ class Cross2D(_TileBase):
         [x_min_r, x_max_r, y_min_r, y_max_r] = parameters[:, 0]
         # center radius
         center_r = (
-            (x_min_r + x_max_r + y_min_r + y_max_r)
-            / 4.0
-            * center_expansion
+            (x_min_r + x_max_r + y_min_r + y_max_r) / 4.0 * center_expansion
         ).item()
         hd_center = 0.5 * (0.5 + center_r)
 
@@ -473,25 +436,15 @@ class Cross2D(_TileBase):
             ]
         ) + _np.array([0.5, 0.5])
 
-        spline_list.append(
-            _Bezier(degrees=[1, 1], control_points=center_points)
-        )
+        spline_list.append(_Bezier(degrees=[1, 1], control_points=center_points))
 
-        spline_list.append(
-            _Bezier(degrees=[2, 1], control_points=x_min_ctps)
-        )
+        spline_list.append(_Bezier(degrees=[2, 1], control_points=x_min_ctps))
 
-        spline_list.append(
-            _Bezier(degrees=[2, 1], control_points=x_max_ctps)
-        )
+        spline_list.append(_Bezier(degrees=[2, 1], control_points=x_max_ctps))
 
-        spline_list.append(
-            _Bezier(degrees=[1, 2], control_points=y_min_ctps)
-        )
+        spline_list.append(_Bezier(degrees=[1, 2], control_points=y_min_ctps))
 
-        spline_list.append(
-            _Bezier(degrees=[1, 2], control_points=y_max_ctps)
-        )
+        spline_list.append(_Bezier(degrees=[1, 2], control_points=y_max_ctps))
 
         # Pass to output
         # Return results

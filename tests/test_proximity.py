@@ -15,9 +15,7 @@ all_splines = (
 
 
 @pytest.mark.parametrize("splinetype", all_splines)
-def test_queries_inside_spline_initial_guess_with_kdt(
-    request, splinetype, np_rng
-):
+def test_queries_inside_spline_initial_guess_with_kdt(request, splinetype, np_rng):
     """
     Initial guess made with kdt.
     """
@@ -37,9 +35,7 @@ def test_queries_inside_spline_initial_guess_with_kdt(
         return_verbose=True,
     )
 
-    assert np.allclose(
-        para_q, prox_r[0]
-    ), f"WRONG proximity query for {spline.name}"
+    assert np.allclose(para_q, prox_r[0]), f"WRONG proximity query for {spline.name}"
 
 
 def test_queries_off_a_curve_reach_a_stationary_point(np_rng):

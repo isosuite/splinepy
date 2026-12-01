@@ -74,9 +74,7 @@ def test_extract_faces_of_a_surface():
     multipatch = splinepy.Multipatch([bspline, shifted])
     loose = multipatch.extract.faces(resolution=6, watertight=False)
     assert np.allclose(loose["vertices"], multipatch.sample(6))
-    assert np.allclose(
-        centers(loose), np.vstack([cell_centers, cell_centers + [1, 1]])
-    )
+    assert np.allclose(centers(loose), np.vstack([cell_centers, cell_centers + [1, 1]]))
     # the two patches share one side of six vertices
     merged = multipatch.extract.faces(resolution=6, watertight=True)
     assert len(loose["vertices"]) - len(merged["vertices"]) == 6
@@ -196,9 +194,7 @@ def test_extract_boundaries_2D(are_splines_equal):
 
 def test_extract_boundaries_3D(are_splines_equal):
     boundary = splinepy.helpme.create.box(1, 1, 1).extract.boundaries()[0]
-    expected = splinepy.Bezier(
-        [1, 1], [[0, 0, 0], [0, 1, 0], [0, 0, 1], [0, 1, 1]]
-    )
+    expected = splinepy.Bezier([1, 1], [[0, 0, 0], [0, 1, 0], [0, 0, 1], [0, 1, 1]])
     assert are_splines_equal(boundary, expected)
 
 

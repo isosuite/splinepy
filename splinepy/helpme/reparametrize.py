@@ -53,19 +53,14 @@ def permute_parametric_axes(spline, permutation_list, inplace=False):
     # Update knot_vectors where applicable
     if spline.has_knot_vectors:
         dict_spline["knot_vectors"] = [
-            spline.knot_vectors[perm[i]]
-            for i in range(spline.para_dim)
+            spline.knot_vectors[perm[i]] for i in range(spline.para_dim)
         ]
     # Update degrees
-    dict_spline["degrees"] = [
-        spline.degrees[perm[i]] for i in range(spline.para_dim)
-    ]
+    dict_spline["degrees"] = [spline.degrees[perm[i]] for i in range(spline.para_dim)]
 
     # Retrieve control mesh resolutions
     ctps_dims = spline.control_mesh_resolutions
-    new_ctps_dims = [
-        ctps_dims[perm[i]] for i in range(spline.para_dim)
-    ]
+    new_ctps_dims = [ctps_dims[perm[i]] for i in range(spline.para_dim)]
     n_ctps = spline.control_points.shape[0]
 
     # Map global to local index
@@ -81,9 +76,7 @@ def permute_parametric_axes(spline, permutation_list, inplace=False):
     local_indices[:] = local_indices[:, perm]
 
     # Rearange global to local
-    global_indices = _np.matmul(
-        local_indices, _np.cumprod([1] + new_ctps_dims)[0:-1]
-    )
+    global_indices = _np.matmul(local_indices, _np.cumprod([1] + new_ctps_dims)[0:-1])
     # Get inverse mapping
     global_indices = _np.argsort(global_indices)
     if spline.is_rational:

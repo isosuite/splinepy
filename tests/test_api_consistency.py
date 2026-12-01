@@ -80,9 +80,7 @@ def test_hierarchy_weights_shape_and_guards():
     with pytest.raises(TypeError):
         splinepy.helpme.reparametrize.permute_parametric_axes(thb, [1, 0])
     with pytest.raises(TypeError):
-        splinepy.helpme.fit.tensor(
-            np.zeros((4, 2)), [2, 2], fitting_spline=thb
-        )
+        splinepy.helpme.fit.tensor(np.zeros((4, 2)), [2, 2], fitting_spline=thb)
 
 
 def test_reparametrize_validation_and_return():
@@ -110,9 +108,7 @@ def test_show_options_type_validation():
 
 
 def test_create_cone_surface_angle_and_iges_multipatch(tmp_path):
-    half_cone = splinepy.helpme.create.cone(
-        1.0, 2.0, volumetric=False, angle=180.0
-    )
+    half_cone = splinepy.helpme.create.cone(1.0, 2.0, volumetric=False, angle=180.0)
     assert half_cone.para_dim == 2
     pts = half_cone.sample([11, 3])
     assert pts[:, 1].min() >= -1e-12

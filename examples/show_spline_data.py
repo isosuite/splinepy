@@ -73,9 +73,7 @@ if __name__ == "__main__":
     b.show_options["data"] = "me"
     b.show_options["arrow_data"] = "me"
     b.show_options["arrow_data_on"] = np_rng.random((100, 2))  # para_coords
-    splinepy.show(
-        ["3. Show coordinates norm and as arrows on 100 random points.", b]
-    )
+    splinepy.show(["3. Show coordinates norm and as arrows on 100 random points.", b])
 
     # 4. see 3. with parametric_view
     b = bspline2p3d()
@@ -121,8 +119,7 @@ if __name__ == "__main__":
     b.show_options["arrow_data_color"] = "gold"
     splinepy.show(
         [
-            "5.1. Same data as 5. However, on 100 random places with gold "
-            "arrows",
+            "5.1. Same data as 5. However, on 100 random places with gold arrows",
             b,
         ]
     )
@@ -213,18 +210,14 @@ if __name__ == "__main__":
 
     # 8. fixed location data that uses callback
     # predefind some locations
-    bottom = splinepy.helpme.create.arc(
-        radius=0.5, angle=-180
-    )  # zero centered
+    bottom = splinepy.helpme.create.arc(radius=0.5, angle=-180)  # zero centered
     bottom.cps += [0.5, 0.55]
     circle1 = splinepy.helpme.create.circle(radius=0.1)
     circle2 = circle1.copy()
     circle1.cps += [0.25, 0.75]
     circle2.cps += [0.75, 0.75]
     n = 30
-    locations = np.vstack(
-        (bottom.sample(n), circle1.sample(n), circle2.sample(n))
-    )
+    locations = np.vstack((bottom.sample(n), circle1.sample(n), circle2.sample(n)))
 
     # callback
     def heights(bot_c1_c2_n):
