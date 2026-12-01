@@ -103,9 +103,7 @@ def load(fname):
     # ws
     weights = [float(w) for w in nurbs_dict["weights"]]
     # cps
-    control_points = [
-        [float(x) for x in cp.split()] for cp in nurbs_dict["Ordering"]
-    ]
+    control_points = [[float(x) for x in cp.split()] for cp in nurbs_dict["Ordering"]]
 
     # double check
     # maybe separate them
@@ -510,10 +508,7 @@ def export_cartesian(
 
     # Create a list of all corner vertices ordered by spline patch number
     corner_vertices = _np.vstack(
-        [
-            spline.cps[_corner_vertex_ids(spline), :]
-            for spline in spline_list.patches
-        ]
+        [spline.cps[_corner_vertex_ids(spline), :] for spline in spline_list.patches]
     )
 
     # Retrieve patch connectivity
@@ -548,9 +543,7 @@ def export_cartesian(
         f.write(
             "\n".join(
                 f"1 {geometry_type} " + " ".join(str(id) for id in row)
-                for row in vertex_ids.reshape(
-                    -1, n_vertex_per_element
-                ).tolist()
+                for row in vertex_ids.reshape(-1, n_vertex_per_element).tolist()
             )
         )
 
@@ -560,8 +553,7 @@ def export_cartesian(
         # Here currently all boundaries are set to 1
         f.write(
             "\n".join(
-                f"{boundary_id} {boundary_type} "
-                + " ".join(str(id) for id in row)
+                f"{boundary_id} {boundary_type} " + " ".join(str(id) for id in row)
                 for row, boundary_id in zip(
                     boundaries.reshape(-1, n_vertex_per_boundary).tolist(),
                     boundary_ids.tolist(),
@@ -587,14 +579,9 @@ def export_cartesian(
                 f.write(f"{cmr[i_para_dim]} ")
                 if not spline.has_knot_vectors:
                     f.write("0.0 " * int(spline.degrees[i_para_dim] + 1))
-                    f.write(
-                        "1.0 " * int(spline.degrees[i_para_dim] + 1) + "\n"
-                    )
+                    f.write("1.0 " * int(spline.degrees[i_para_dim] + 1) + "\n")
                 else:
-                    f.write(
-                        " ".join(str(kvi) for kvi in spline.kvs[i_para_dim])
-                        + "\n"
-                    )
+                    f.write(" ".join(str(kvi) for kvi in spline.kvs[i_para_dim]) + "\n")
             f.write(f"dimension\n{dim}\n")
             f.write("controlpoints_cartesian\n")
             if not spline.is_rational:
@@ -608,11 +595,7 @@ def export_cartesian(
             else:
                 f.write(
                     "\n".join(
-                        (
-                            " ".join(str(x_i) for x_i in coords)
-                            + " "
-                            + str(weight[0])
-                        )
+                        (" ".join(str(x_i) for x_i in coords) + " " + str(weight[0]))
                         for (coords, weight) in zip(
                             spline.control_points.tolist(),
                             spline.weights.tolist(),

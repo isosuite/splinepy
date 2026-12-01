@@ -172,9 +172,7 @@ def raster():
         pts = np.meshgrid(
             *[
                 np.linspace(lo, up, re)
-                for lo, up, re in zip(
-                    l_bounds, u_bounds, resolutions, strict=True
-                )
+                for lo, up, re in zip(l_bounds, u_bounds, resolutions, strict=True)
             ],
             indexing="ij",
         )

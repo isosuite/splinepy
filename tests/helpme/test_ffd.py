@@ -1,4 +1,3 @@
-
 import numpy as np
 
 from splinepy import FFD

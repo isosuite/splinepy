@@ -75,9 +75,7 @@ view3 = modified.copy()
 
 save(
     "readme_modifications",
-    splinepy.show(
-        ["1", view1], ["2", view2], ["3", view3], background=bg, open=False
-    ),
+    splinepy.show(["1", view1], ["2", view2], ["3", view3], background=bg, open=False),
 )
 
 # local refinement with hierarchical splines
@@ -112,10 +110,7 @@ save(
         [
             "Physical",
             nurbs,
-            *(
-                points(p, c)
-                for p, c in zip(physical_coordinates, colors, strict=True)
-            ),
+            *(points(p, c) for p, c in zip(physical_coordinates, colors, strict=True)),
         ],
         background=bg,
         open=False,
@@ -140,9 +135,7 @@ def gaussian_curvature(s, on):
     du, dv = s.derivative(on, [1, 0]), s.derivative(on, [0, 1])
     n = np.cross(du, dv)
     n /= np.linalg.norm(n, axis=1, keepdims=True)
-    L, M, N = (
-        dot(s.derivative(on, o), n) for o in ([2, 0], [1, 1], [0, 2])
-    )
+    L, M, N = (dot(s.derivative(on, o), n) for o in ([2, 0], [1, 1], [0, 2]))
     return (L * N - M**2) / (dot(du, du) * dot(dv, dv) - dot(du, dv) ** 2)
 
 
@@ -156,9 +149,7 @@ curvature.spline_data["K"] = splinepy.SplineDataAdaptor(
     surface, function=gaussian_curvature
 )
 curvature.show_options.update(data="K", cmap="coolwarm", vmin=-1.5, vmax=1.5)
-zebra.spline_data["zebra"] = splinepy.SplineDataAdaptor(
-    surface, function=isophotes
-)
+zebra.spline_data["zebra"] = splinepy.SplineDataAdaptor(surface, function=isophotes)
 zebra.show_options.update(
     data="zebra", cmap="gray", lighting="off", knots=False, resolutions=300
 )
@@ -254,9 +245,7 @@ save(
 
 boundaries = nurbs.extract.boundaries()
 partial = nurbs.extract.spline(0, [0.5, 0.78])
-partial_partial = nurbs.extract.spline(0, [0.1, 0.3]).extract.spline(
-    1, [0.65, 0.9]
-)
+partial_partial = nurbs.extract.spline(0, [0.1, 0.3]).extract.spline(1, [0.65, 0.9])
 bases = nurbs.extract.bases()
 inserted = nurbs.copy()
 inserted.insert_knots(0, [0.13, 0.87])
@@ -309,9 +298,7 @@ save(
 ### 5. Microstructure
 save(
     "readme_tiles",
-    splinepy.microstructure.tiles.show(
-        ncols=5, alpha=0.5, background=bg, open=False
-    ),
+    splinepy.microstructure.tiles.show(ncols=5, alpha=0.5, background=bg, open=False),
     1440,
     864,
 )

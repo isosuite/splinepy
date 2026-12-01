@@ -6,8 +6,10 @@ import splinepy
 
 def test_local_queries_validate_live_values_and_full_validation_is_explicit():
     spline = splinepy.NURBS(
-        [1], [[0, 0, 0.25, 0.5, 0.75, 1, 1]],
-        np.arange(5.0).reshape(-1, 1), np.ones(5),
+        [1],
+        [[0, 0, 0.25, 0.5, 0.75, 1, 1]],
+        np.arange(5.0).reshape(-1, 1),
+        np.ones(5),
     )
     assert spline.validate()
     expected = spline.evaluate([[0.9]])
@@ -84,9 +86,7 @@ def test_inplace_change_knot_vectors(nd_box, raster):
         modified_query = raster_query.copy()
         factor = 2
         for kid in knot_insert_dims:
-            s.knot_vectors[kid][:] = np.multiply(
-                s.knot_vectors[kid], factor
-            ).tolist()
+            s.knot_vectors[kid][:] = np.multiply(s.knot_vectors[kid], factor).tolist()
             modified_query[:, kid] *= factor
 
         # evaluation check
@@ -111,17 +111,13 @@ def test_inplace_change_control_points(nd_box):
         orig = s.copy()
 
         # check if we are good to start
-        assert np.allclose(
-            orig.sample(res), s.sample(res)
-        ), f"{s.name} failed"
+        assert np.allclose(orig.sample(res), s.sample(res)), f"{s.name} failed"
 
         # hold reference to control points
         s_cps = s.control_points
         # modify cps
         s.control_points /= 2
-        assert np.allclose(
-            orig.sample(res) / 2, s.sample(res)
-        ), f"{s.name} failed"
+        assert np.allclose(orig.sample(res) / 2, s.sample(res)), f"{s.name} failed"
         # check if they are still the same array
         assert s_cps is s.control_points, f"{s.name} failed"
 

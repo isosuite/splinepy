@@ -259,9 +259,7 @@ def uniform_query(bounds, resolutions):
     lower_b, upper_b = bounds
 
     if not (len(lower_b) == len(upper_b) == len(resolutions)):
-        raise ValueError(
-            "lower and upper bounds should have same len as resolutions"
-        )
+        raise ValueError("lower and upper bounds should have same len as resolutions")
 
     # create per-dimension queries
     queries_per_dim = []
@@ -310,9 +308,7 @@ class SplineDataAdaptor(_SplinepyBase):
         "_user_created",
     )
 
-    def __init__(
-        self, data, locations=None, function=None, parametric_bounds=None
-    ):
+    def __init__(self, data, locations=None, function=None, parametric_bounds=None):
         """ """
         from splinepy import Multipatch as _Multipatch
         from splinepy import Spline as _Spline
@@ -387,9 +383,7 @@ class SplineDataAdaptor(_SplinepyBase):
         vertex_data: (m, r) array-like
         """
         if resolutions is not None and on is not None:
-            raise ValueError(
-                "Please only specify either `resolutions` or `on`"
-            )
+            raise ValueError("Please only specify either `resolutions` or `on`")
 
         if self.has_locations and (resolutions is not None or on is not None):
             raise ValueError(

@@ -25,8 +25,6 @@ def test_entry_prints_the_version(monkeypatch, capsys):
 def test_entry_show_writes_a_viewer_file(monkeypatch, tmp_path):
     source, page = str(tmp_path / "box.json"), tmp_path / "box.html"
     splinepy.io.export(source, [splinepy.helpme.create.box(1, 1).bspline])
-    monkeypatch.setattr(
-        "sys.argv", ["splinepy", "show", "-i", source, "-o", str(page)]
-    )
+    monkeypatch.setattr("sys.argv", ["splinepy", "show", "-i", source, "-o", str(page)])
     cli.entry()
     assert "<html" in page.read_text()[:200].lower()

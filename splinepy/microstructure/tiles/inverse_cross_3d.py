@@ -124,13 +124,9 @@ class InverseCross3D(_TileBase):
                 aux_column_width = 0.0
                 v_zero, v_one_half, v_one = [0.0] * 3
                 if closure == "z_min":
-                    branch_thickness = parameter_sensitivities[
-                        5, 0, i_derivative - 1
-                    ]
+                    branch_thickness = parameter_sensitivities[5, 0, i_derivative - 1]
                 elif closure == "z_max":
-                    branch_thickness = parameter_sensitivities[
-                        4, 0, i_derivative - 1
-                    ]
+                    branch_thickness = parameter_sensitivities[4, 0, i_derivative - 1]
             spline_list = []
             if closure == "z_min":
                 branch_neighbor_x_min_ctps = _np.array(
@@ -1072,9 +1068,7 @@ class InverseCross3D(_TileBase):
             parameter_sensitivities=parameter_sensitivities,
         )
 
-        if _np.any(parameters < min_radius) or _np.any(
-            parameters > max_radius
-        ):
+        if _np.any(parameters < min_radius) or _np.any(parameters > max_radius):
             raise ValueError(
                 f"Radii must be in ({min_radius},{max_radius}) for "
                 f"center_expansion {center_expansion}"
@@ -1122,9 +1116,7 @@ class InverseCross3D(_TileBase):
 
                 sep_distance = separator_distance
             else:
-                sensitivities_i = parameter_sensitivities[
-                    :, 0, i_derivative - 1
-                ]
+                sensitivities_i = parameter_sensitivities[:, 0, i_derivative - 1]
                 [
                     x_min_r,
                     x_max_r,

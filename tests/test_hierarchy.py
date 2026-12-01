@@ -563,9 +563,7 @@ def test_volume_visualization_has_only_external_faces():
     shown = hierarchy.show(open=False, resolutions=4)
     vertices = np.asarray(shown.scene["layers"][0]["positions"])
     assert np.all(np.any(np.isclose(vertices, 0) | np.isclose(vertices, 1), axis=1))
-    parametric = hierarchy.show(
-        open=False, resolutions=4, parametric_space=True
-    )
+    parametric = hierarchy.show(open=False, resolutions=4, parametric_space=True)
     assert parametric.scene is not None
 
 
@@ -734,8 +732,11 @@ def test_thb_coarsen_iteration_limit_can_be_retried(method):
 
 def test_rational_thb_coarsen_rejects_nonpositive_projected_weights_atomically():
     hierarchy = splinepy.RationalTHBSpline.from_hierarchy(
-        [1], [[[0, 0, 1, 1]], [[0, 0, 0.5, 1, 1]]],
-        [[1, 0], [1, 1]], [[0], [1], [2]], weights=[1, 0.01, 0.01],
+        [1],
+        [[[0, 0, 1, 1]], [[0, 0, 0.5, 1, 1]]],
+        [[1, 0], [1, 1]],
+        [[0], [1], [2]],
+        weights=[1, 0.01, 0.01],
     )
     leaves = hierarchy.leaves
     controls = hierarchy.control_points
@@ -945,9 +946,7 @@ def test_spline_declares_the_queries_both_families_answer():
         if getattr(member, "__code__", None) is not None
         and "NotImplementedError" in member.__code__.co_names
     ]
-    assert {"evaluate", "derivative", "basis", "support", "proximities"} <= set(
-        queries
-    )
+    assert {"evaluate", "derivative", "basis", "support", "proximities"} <= set(queries)
     for family in (splinepy.TensorSpline, splinepy.HierarchySpline):
         assert "parametric_bounds" in vars(family)
         for name in queries:

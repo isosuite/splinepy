@@ -87,14 +87,12 @@ def test_tile_class(tile_class):
     }
 
     # Get tile class' objects
-    members = [
-        attr for attr in dir(tile_instance) if not attr.startswith("__")
-    ]
+    members = [attr for attr in dir(tile_instance) if not attr.startswith("__")]
 
     # Class must have function create_tile()
-    assert hasattr(
-        tile_instance, "create_tile"
-    ), f"Tile class {tile_name} must have create_tile() method"
+    assert hasattr(tile_instance, "create_tile"), (
+        f"Tile class {tile_name} must have create_tile() method"
+    )
 
     # Tile must be able to take parameters and sensitivities as input
     create_parameters = getfullargspec(tile_instance.create_tile).args
@@ -110,18 +108,18 @@ def test_tile_class(tile_class):
             f"Tile class {tile_name} has closure ability. The available closure "
             + "directions are missing"
         )
-        assert hasattr(
-            tile_instance, "_closing_tile"
-        ), f"Tile class {tile_name} has closure ability but no _closing_tile() function"
+        assert hasattr(tile_instance, "_closing_tile"), (
+            f"Tile class {tile_name} has closure ability but no _closing_tile() "
+            "function"
+        )
 
     # Check if tile class has all required variables and they are the correct type
     for required_variable, var_type in required_class_variables.items():
-        assert (
-            required_variable in members
-        ), f"Tile class {tile_name} needs to have member variable '{required_variable}'"
-        assert isinstance(
-            getattr(tile_instance, required_variable), var_type
-        ), (
+        assert required_variable in members, (
+            f"Tile class {tile_name} needs to have member variable "
+            f"'{required_variable}'"
+        )
+        assert isinstance(getattr(tile_instance, required_variable), var_type), (
             f"Variable {required_variable} must be of type {var_type.__name__}, "
             f"but found type {type(getattr(tile_instance, required_variable)).__name__}"
         )
@@ -129,9 +127,9 @@ def test_tile_class(tile_class):
     # Check default parameter value if there is one
     if tile_instance._parameters_shape != ():
         # Assert that there is a default value
-        assert hasattr(
-            tile_instance, "_default_parameter_value"
-        ), f'{tile_name} must have "_default_parameter_value" as a class  attribute.'
+        assert hasattr(tile_instance, "_default_parameter_value"), (
+            f'{tile_name} must have "_default_parameter_value" as a class  attribute.'
+        )
         # Check the default value's type
         default_value = tile_instance._default_parameter_value
         if isinstance(default_value, np.ndarray):
@@ -181,15 +179,11 @@ def test_tile_bounds(tile_class):
 
     # Go through all extremes of parameters and ensure that also they create
     # tiles within unit square/cube
-    feasible_parameter_bounds = make_bounds_feasible(
-        tile_creator._parameter_bounds
-    )
+    feasible_parameter_bounds = make_bounds_feasible(tile_creator._parameter_bounds)
     all_parameter_bounds = _cartesian_product(feasible_parameter_bounds)
     for parameter_extremes in all_parameter_bounds:
         tile_patches, _ = tile_creator.create_tile(
-            parameters=parameter_extremes.reshape(
-                tile_creator._parameters_shape
-            )
+            parameters=parameter_extremes.reshape(tile_creator._parameters_shape)
         )
         check_control_points(tile_patches)
 
@@ -228,17 +222,13 @@ def test_tile_closure(tile_class):
 
     # Go through all extremes of parameters and ensure that also they create
     # tiles within unit square/cube
-    feasible_parameter_bounds = make_bounds_feasible(
-        tile_creator._parameter_bounds
-    )
+    feasible_parameter_bounds = make_bounds_feasible(tile_creator._parameter_bounds)
     all_parameter_bounds = _cartesian_product(feasible_parameter_bounds)
     # Go through all implemented closure directions
     for closure_direction in tile_creator._closure_directions:
         for parameter_extremes in all_parameter_bounds:
             tile_patches, _ = tile_creator.create_tile(
-                parameters=parameter_extremes.reshape(
-                    tile_creator._parameters_shape
-                ),
+                parameters=parameter_extremes.reshape(tile_creator._parameters_shape),
                 closure=closure_direction,
             )
             check_control_points(tile_patches)
@@ -310,9 +300,7 @@ def test_invalid_parameter_values(tile_class, big_perturbation):
     with raises(ValueError) as exc_info_low:
         tile_creator.create_tile(parameters=parameters_too_low)
     # Check if the exception message calls TileBase.check_params()
-    assert "The following parameters are out of bounds: " in str(
-        exc_info_low.value
-    ), (
+    assert "The following parameters are out of bounds: " in str(exc_info_low.value), (
         f"Tile class {tile_class.__name__} must call TileBase.check_params() and raise",
         " a ValueError if parameters values are too low",
     )
@@ -325,9 +313,7 @@ def test_invalid_parameter_values(tile_class, big_perturbation):
     with raises(ValueError) as exc_info_high:
         tile_creator.create_tile(parameters=parameters_too_high)
     # Check if the exception message calls TileBase.check_params()
-    assert "The following parameters are out of bounds: " in str(
-        exc_info_high.value
-    ), (
+    assert "The following parameters are out of bounds: " in str(exc_info_high.value), (
         f"Tile class {tile_class.__name__} must call TileBase.check_params() and raise",
         " a ValueError if parameters values are too high",
     )
@@ -341,9 +327,7 @@ def test_invalid_parameter_values(tile_class, big_perturbation):
     # Check if the error is correctly raised
     with raises(TypeError) as exc_info_size:
         tile_creator.create_tile(parameters=parameters_middle)
-    assert "Mismatch in parameter size, expected" in str(
-        exc_info_size.value
-    ), (
+    assert "Mismatch in parameter size, expected" in str(exc_info_size.value), (
         f"Tile class {tile_class.__name__} must call TileBase.check_params() and raise",
         " a TypeError if the given parameters have the wrong shape",
     )

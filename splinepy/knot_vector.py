@@ -7,6 +7,7 @@ import numpy as _np
 
 __all__ = ["KnotVector"]
 
+
 class KnotVector(_np.ndarray):
     """
     One dimensional, non-decreasing array of float64 knots.
@@ -118,9 +119,7 @@ class KnotVector(_np.ndarray):
         a = _np.asarray(self)
         if len(a) == 0:
             return _np.empty(0, dtype="int32")
-        starts = _np.flatnonzero(
-            _np.concatenate(([True], a[1:] != a[:-1]))
-        )
+        starts = _np.flatnonzero(_np.concatenate(([True], a[1:] != a[:-1])))
         return _np.diff(_np.append(starts, len(a))).astype("int32")
 
     def scale(self, minimum, maximum):

@@ -71,7 +71,7 @@ class DoubleLattice(_TileBase):
 
         parameters = self._parameters(parameters)
 
-            # Constant auxiliary values
+        # Constant auxiliary values
         cl = contact_length
         thick_vert_hor = parameters[0, 0]  # parameters.shape == [1]
         thick_diagonal = parameters[0, 1]

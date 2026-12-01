@@ -14,7 +14,7 @@ def test_sparse_axis_maps_match_geometry_insertion(
         monkeypatch.setattr(splinepy.bspline, "has_scipy", False)
     knots = [0] * (degree + 1) + [0.25, 0.5, 0.75] + [1] * (degree + 1)
     n = len(knots) - degree - 1
-    spline = splinepy.BSpline([degree], [knots], np.arange(n * 2.).reshape(n, 2))
+    spline = splinepy.BSpline([degree], [knots], np.arange(n * 2.0).reshape(n, 2))
     matrix = spline.knot_insertion_matrix(0, inserted)
     expected = matrix @ spline.control_points
     spline.insert_knots(0, inserted)
@@ -64,8 +64,7 @@ def test_insert_knot_with_matrix(np_rng, bspline_2p2d, nurbs_2p2d):
         b_spline_knots_0,
     )
     matrix_bspline = (
-        bspline_2p2d.knot_insertion_matrix(1, b_spline_knots_1)
-        @ matrix_bspline
+        bspline_2p2d.knot_insertion_matrix(1, b_spline_knots_1) @ matrix_bspline
     )
     bspline_2p2d.insert_knots(1, b_spline_knots_1)
 
@@ -74,9 +73,7 @@ def test_insert_knot_with_matrix(np_rng, bspline_2p2d, nurbs_2p2d):
     nurbs_knots_1 = np_rng.random(11)
     matrix_nurbs = nurbs_2p2d.knot_insertion_matrix(0, nurbs_knots_0)
     nurbs_2p2d.insert_knots(0, nurbs_knots_0)
-    matrix_nurbs = (
-        nurbs_2p2d.knot_insertion_matrix(1, nurbs_knots_1) @ matrix_nurbs
-    )
+    matrix_nurbs = nurbs_2p2d.knot_insertion_matrix(1, nurbs_knots_1) @ matrix_nurbs
     nurbs_2p2d.insert_knots(1, nurbs_knots_1)
 
     # the new knots are merged into the old ones
@@ -90,9 +87,7 @@ def test_insert_knot_with_matrix(np_rng, bspline_2p2d, nurbs_2p2d):
     q2D = np_rng.random((50, 2))
 
     # test evaluation
-    assert np.allclose(
-        bspline_2p2d.evaluate(q2D), bspline_original.evaluate(q2D)
-    )
+    assert np.allclose(bspline_2p2d.evaluate(q2D), bspline_original.evaluate(q2D))
 
     assert np.allclose(nurbs_2p2d.evaluate(q2D), nurbs_original.evaluate(q2D))
 
@@ -102,9 +97,7 @@ def test_insert_knot_with_matrix(np_rng, bspline_2p2d, nurbs_2p2d):
         matrix_bspline @ bspline_original.control_points,
     )
 
-    assert np.allclose(
-        nurbs_2p2d.weights, matrix_nurbs @ nurbs_original.weights
-    )
+    assert np.allclose(nurbs_2p2d.weights, matrix_nurbs @ nurbs_original.weights)
 
     assert np.allclose(
         nurbs_2p2d.control_points,
@@ -124,9 +117,7 @@ def test_remove_knot_undoes_an_insertion(splinetype, request, np_rng):
     spline.remove_knots(0, [0.2, 0.7])
     spline.remove_knots(1, [0.2, 0.5, 0.7])
 
-    for knots, expected in zip(
-        spline.knot_vectors, original.knot_vectors, strict=True
-    ):
+    for knots, expected in zip(spline.knot_vectors, original.knot_vectors, strict=True):
         np.testing.assert_allclose(knots, expected)
     queries = np_rng.random((10, 2))
     np.testing.assert_allclose(spline.evaluate(queries), original.evaluate(queries))

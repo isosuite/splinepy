@@ -166,16 +166,12 @@ class BezierBase(_spline.TensorSpline):
         composed = _core.compose(self, inner_function)
 
         if compute_sensitivities:
-            sensitivities = _core.compose_sensitivities(
-                self, inner_function
-            )
+            sensitivities = _core.compose_sensitivities(self, inner_function)
             return composed, sensitivities
         return composed
 
     @staticmethod
-    def compose_batch(
-        outers, inners, compute_sensitivities=False, nthreads=None
-    ):
+    def compose_batch(outers, inners, compute_sensitivities=False, nthreads=None):
         r"""
         Composes every outer spline with every inner spline, see
         :meth:`compose` for a single pair.
@@ -214,15 +210,11 @@ class BezierBase(_spline.TensorSpline):
         if not compute_sensitivities:
             return composed
 
-        sensitivities = _core.compose_sensitivities_batch(
-            outers, inners, nthreads
-        )
+        sensitivities = _core.compose_sensitivities_batch(outers, inners, nthreads)
         return composed, sensitivities
 
     @staticmethod
-    def composition_derivative_batch(
-        outers, inners, inner_derivatives, nthreads=None
-    ):
+    def composition_derivative_batch(outers, inners, inner_derivatives, nthreads=None):
         r"""
         Batched :meth:`composition_derivative`: pairs every outer with every
         inner, with the derivative ``inner_derivatives[i]`` of ``inners[i]``.
@@ -282,9 +274,7 @@ class BezierBase(_spline.TensorSpline):
         composition_der: BezierBase
         """
         # compatibility check is done in cpp
-        return _core.composition_derivative(
-            self, inner, inner_derivative
-        )
+        return _core.composition_derivative(self, inner, inner_derivative)
 
     def split(self, para_dim, locations):
         """

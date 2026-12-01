@@ -669,7 +669,11 @@ class THBSpline(HierarchySpline):
         if not marked.size:
             return self
         self._coarsen(
-            marked, grade, method == "exact", tolerance, max_iterations,
+            marked,
+            grade,
+            method == "exact",
+            tolerance,
+            max_iterations,
             _thread_count(nthreads),
         )
         return self

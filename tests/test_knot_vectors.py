@@ -18,13 +18,9 @@ def test_knot_vectors(splinetype, request):
         assert np.allclose(uk, uk_fct)
 
     # test knot_multiplicities
-    multiplicity = [
-        np.unique(ckvs, return_counts=True) for ckvs in copy_knot_vectors
-    ]
+    multiplicity = [np.unique(ckvs, return_counts=True) for ckvs in copy_knot_vectors]
 
-    for m_u, m_fct in zip(
-        multiplicity, spline.knot_multiplicities, strict=True
-    ):
+    for m_u, m_fct in zip(multiplicity, spline.knot_multiplicities, strict=True):
         assert np.allclose(m_u[1], m_fct)
 
     # test knot_vector creation

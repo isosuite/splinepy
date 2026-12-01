@@ -51,9 +51,7 @@ def _get_integral_measure(spline):
         def measure(spline_patch, positions):
             """Compute the geometry measure at the requested points."""
             jacs = spline_patch.jacobian(positions)
-            return _np.sqrt(
-                _np.linalg.det(_np.einsum("oji,ojk->oik", jacs, jacs))
-            )
+            return _np.sqrt(_np.linalg.det(_np.einsum("oji,ojk->oik", jacs, jacs)))
 
         return measure
 
@@ -119,9 +117,7 @@ def _get_quadrature_information(spline, orders=None):
     else:
         quad_orders = _np.ascontiguousarray(orders, dtype=int).flatten()
         if quad_orders.size != spline.para_dim:
-            raise ValueError(
-                "Integration order must be array of size para_dim"
-            )
+            raise ValueError("Integration order must be array of size para_dim")
 
     for order in quad_orders:
         # Get legendre quadratuer points
@@ -466,9 +462,7 @@ class Transformation:
             The grid ID of the element.
         """
         if self._para_dim == 3:
-            raise NotImplementedError(
-                "Element grid ID not yet implemented for 3D"
-            )
+            raise NotImplementedError("Element grid ID not yet implemented for 3D")
 
         return self._grid_ids[element_id, :]
 
@@ -495,9 +489,7 @@ class Transformation:
         element_corner_points = _np.vstack(
             [
                 ukv_dim[e_dim_id : (e_dim_id + 2)]
-                for ukv_dim, e_dim_id in zip(
-                    self._ukv, element_grid_id, strict=True
-                )
+                for ukv_dim, e_dim_id in zip(self._ukv, element_grid_id, strict=True)
             ]
         )
         element_lengths = _np.diff(element_corner_points, axis=1).ravel()
@@ -642,9 +634,7 @@ class Transformation:
 
         self.compute_all_element_quad_points(recompute=recompute)
         relevant_spline = (
-            self._spline
-            if self._solution_field is None
-            else self._solution_field
+            self._spline if self._solution_field is None else self._solution_field
         )
         self._all_supports = [
             relevant_spline.support(quad_points[:1, :]).ravel()
@@ -775,9 +765,7 @@ class FieldIntegrator:
         self._helpee = geometry
         if solution_field is None:
             self._solution_field = geometry.copy()
-            self._solution_field.control_points = _np.zeros(
-                (geometry.cps.shape[0], 1)
-            )
+            self._solution_field.control_points = _np.zeros((geometry.cps.shape[0], 1))
         else:
             self._solution_field = solution_field
         self._mapper = self._solution_field.mapper(reference=self._helpee)
@@ -797,9 +785,7 @@ class FieldIntegrator:
         -------
         None
         """
-        self._trafo = Transformation(
-            self._helpee, self._solution_field, orders
-        )
+        self._trafo = Transformation(self._helpee, self._solution_field, orders)
         self.precompute_transformation()
 
         self._ndofs = len(self._solution_field.control_points)
@@ -869,14 +855,12 @@ class FieldIntegrator:
         # If other matrix is used, check if it compatible
         if matrixout is not None:
             types = (_np.ndarray, _dok_matrix) if _has_scipy else _np.ndarray
-            assert isinstance(
-                matrixout, types
-            ), "matrixout must be a numpy array or a scipy sparse dok matrix"
+            assert isinstance(matrixout, types), (
+                "matrixout must be a numpy array or a scipy sparse dok matrix"
+            )
             assert matrixout.shape == (self._ndofs, self._ndofs)
 
-        system_matrix = (
-            self._global_system_matrix if matrixout is None else matrixout
-        )
+        system_matrix = self._global_system_matrix if matrixout is None else matrixout
 
         quad_weights = self._trafo.quadrature_weights
 
@@ -984,15 +968,13 @@ class FieldIntegrator:
         # If other matrix is used, check if it compatible
         if matrixout is not None:
             types = (_np.ndarray, _dok_matrix) if _has_scipy else _np.ndarray
-            assert isinstance(
-                matrixout, types
-            ), "matrixout must be a numpy array or a scipy sparse dok matrix"
+            assert isinstance(matrixout, types), (
+                "matrixout must be a numpy array or a scipy sparse dok matrix"
+            )
             assert matrixout.shape == (self._ndofs, self._ndofs)
 
         # Set matrix accordingly
-        system_matrix = (
-            self._global_system_matrix if matrixout is None else matrixout
-        )
+        system_matrix = self._global_system_matrix if matrixout is None else matrixout
 
         # Initialize rhs vector
         if self._global_rhs is None:
@@ -1050,9 +1032,7 @@ class FieldIntegrator:
             L2-projected values for Dofs
         """
 
-        def dirichlet_lhs_and_rhs(
-            mapper, quad_points, quad_weights, jacobian_det
-        ):
+        def dirichlet_lhs_and_rhs(mapper, quad_points, quad_weights, jacobian_det):
             # Assemble system matrix
             """Assemble the local mass matrix and right-hand side."""
             bf_values = mapper._field_reference.basis(quad_points)
@@ -1066,9 +1046,7 @@ class FieldIntegrator:
             )
 
             # Assemble rhs
-            quad_points_forward = mapper._geometry_reference.evaluate(
-                quad_points
-            )
+            quad_points_forward = mapper._geometry_reference.evaluate(quad_points)
             function_values = _np.reshape(function(quad_points_forward), -1)
             element_vector = _np.einsum(
                 "qj,q,q,q->j",
@@ -1083,9 +1061,7 @@ class FieldIntegrator:
 
         # Initialiye mass matrix and rhs
         global_size = (self._ndofs, self._ndofs)
-        mass_matrix = (
-            _dok_matrix(global_size) if _has_scipy else _np.zeros(global_size)
-        )
+        mass_matrix = _dok_matrix(global_size) if _has_scipy else _np.zeros(global_size)
         rhs_vector = _np.zeros(self._ndofs)
         # Assemble lhs and rhs
         self.assemble_matrix_and_vector(
@@ -1147,9 +1123,7 @@ class FieldIntegrator:
             Indices of relevant boundary dofs
         """
         relevant_spline = (
-            self._helpee
-            if self._solution_field is None
-            else self._solution_field
+            self._helpee if self._solution_field is None else self._solution_field
         )
 
         multi_index = relevant_spline.multi_index
@@ -1174,9 +1148,7 @@ class FieldIntegrator:
             _np.hstack(
                 [
                     index
-                    for index, boundary in zip(
-                        multi_indices, boundaries, strict=True
-                    )
+                    for index, boundary in zip(multi_indices, boundaries, strict=True)
                     if boundary
                 ]
             )
@@ -1211,9 +1183,7 @@ class FieldIntegrator:
         """
         self.check_if_assembled()
 
-        indices = self.get_boundary_dofs(
-            all_boundaries, north, east, south, west
-        )
+        indices = self.get_boundary_dofs(all_boundaries, north, east, south, west)
 
         self._global_system_matrix[indices, :] = 0
         self._global_system_matrix[indices, indices] = 1
@@ -1261,9 +1231,7 @@ class FieldIntegrator:
         dof_vector = self.L2_projection(function)
 
         # Get relevant dofs
-        indices = self.get_boundary_dofs(
-            all_boundaries, north, east, south, west
-        )
+        indices = self.get_boundary_dofs(all_boundaries, north, east, south, west)
 
         if return_values:
             return dof_vector[indices], indices
@@ -1337,9 +1305,7 @@ class FieldIntegrator:
         # Integrate error
         quad_weights = self._trafo._quad_weights
         n_weights = quad_weights.shape[0]
-        quad_weights = _np.tile(
-            quad_weights, len(solution_values) // len(quad_weights)
-        )
+        quad_weights = _np.tile(quad_weights, len(solution_values) // len(quad_weights))
         self._trafo.compute_all_element_measures()
 
         error_integration = _np.einsum(

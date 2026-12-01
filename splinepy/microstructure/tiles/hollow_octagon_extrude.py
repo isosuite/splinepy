@@ -67,7 +67,6 @@ class HollowOctagonExtrude(_TileBase):
                 **kwargs,
             )
 
-
         self._check_custom_parameter(
             contact_length, "contact length", self._CONTACT_LENGTH_BOUNDS
         )
@@ -223,7 +222,6 @@ class HollowOctagonExtrude(_TileBase):
             spline_list.append(
                 _Bezier(degrees=[1, 1, 1], control_points=control_points)
             )
-
 
         return (spline_list, None)
 
@@ -1223,6 +1221,5 @@ class HollowOctagonExtrude(_TileBase):
             spline_list.append(
                 _Bezier(degrees=[1, 1, 1], control_points=control_points)
             )
-
 
         return (spline_list, None)

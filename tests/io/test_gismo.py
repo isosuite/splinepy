@@ -73,19 +73,13 @@ def test_gismo_export_content(multipatch, tmp_path, indent, labels):
         assert coefs.attrib == {"format": "ASCII", "geoDim": str(patch.dim)}
         np.testing.assert_array_equal(_numbers(coefs), patch.cps.ravel())
         knot_vectors = list(geometry.iter("KnotVector"))
-        assert [int(kv.attrib["degree"]) for kv in knot_vectors] == list(
-            patch.degrees
-        )
-        for element, knots in zip(
-            knot_vectors, patch.nurbs.knot_vectors, strict=True
-        ):
+        assert [int(kv.attrib["degree"]) for kv in knot_vectors] == list(patch.degrees)
+        for element, knots in zip(knot_vectors, patch.nurbs.knot_vectors, strict=True):
             np.testing.assert_array_equal(_numbers(element), knots)
         weights = geometry.find("Basis/weights")
         assert (weights is not None) == patch.is_rational
         if patch.is_rational:
-            np.testing.assert_array_equal(
-                _numbers(weights), patch.weights.ravel()
-            )
+            np.testing.assert_array_equal(_numbers(weights), patch.weights.ravel())
 
 
 def _assert_same_multipatch(loaded, multipatch, are_splines_equal):
@@ -194,9 +188,7 @@ def test_gismo_import_with_options(four_patches, tmp_path, are_splines_equal):
         }
     ]
     fname = str(tmp_path / "options.xml")
-    splinepy.io.gismo.export(
-        fname, multipatch, indent=False, additional_blocks=options
-    )
+    splinepy.io.gismo.export(fname, multipatch, indent=False, additional_blocks=options)
 
     loaded, loaded_options = splinepy.io.gismo.load(fname, load_options=True)
 

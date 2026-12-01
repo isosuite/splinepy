@@ -72,18 +72,12 @@ def test_complex_geometry(np_rng):
 
 def test_assertions(np_rng):
     """Test the assertions in volume function"""
-    bezier = splinepy.Bezier(
-        degrees=[1, 2], control_points=np_rng.random((6, 1))
-    )
+    bezier = splinepy.Bezier(degrees=[1, 2], control_points=np_rng.random((6, 1)))
 
-    with pytest.raises(
-        ValueError, match=r"`Volume` not supported if para_dim > dim"
-    ):
+    with pytest.raises(ValueError, match=r"`Volume` not supported if para_dim > dim"):
         bezier.integrate.volume()
 
-    bezier = splinepy.Bezier(
-        degrees=[2, 2], control_points=np_rng.random((9, 2))
-    )
+    bezier = splinepy.Bezier(degrees=[2, 2], control_points=np_rng.random((9, 2)))
 
     with pytest.raises(
         ValueError, match=r"Integration order must be array of size para_dim"
@@ -101,9 +95,7 @@ def test_function_integration(np_rng):
         vf[:, 1] = col1_factor
         return vf
 
-    bezier = splinepy.Bezier(
-        degrees=[1, 2], control_points=np_rng.random((6, 2))
-    )
+    bezier = splinepy.Bezier(degrees=[1, 2], control_points=np_rng.random((6, 2)))
     # Test function integration for constant functions
     assert np.allclose(
         [bezier.integrate.volume(), col1_factor * bezier.integrate.volume()],
@@ -149,8 +141,7 @@ def test_transformation_class(np_rng):
         # Check if quadrature points lie within element
         for dim, corners in enumerate(element_corners):
             assert np.all(
-                (quad_points[:, dim] > corners[0])
-                & (quad_points[:, dim] < corners[1])
+                (quad_points[:, dim] > corners[0]) & (quad_points[:, dim] < corners[1])
             ), f"Quadrature points do not lie within element for dimension {dim}"
 
     # For given spline, all Jacobians should be identity matrix
@@ -158,9 +149,9 @@ def test_transformation_class(np_rng):
     trafo.compute_all_element_jacobian_inverses()
     for element_jacobians in trafo.all_jacobians:
         for jacobian_at_quad_point in element_jacobians:
-            assert np.allclose(
-                eye, jacobian_at_quad_point
-            ), "All Jacobians should be identity matrix"
+            assert np.allclose(eye, jacobian_at_quad_point), (
+                "All Jacobians should be identity matrix"
+            )
 
     # For created spline, all determinants should equal one
     trafo.compute_all_element_jacobian_determinants()
@@ -185,9 +176,7 @@ def test_physical_function_integration(np_rng):
 
     # Create rectangle domain
     xlin, ylin = np.linspace(0, 1, 3), np.linspace(0, 5, 3)
-    control_points = np.vstack(
-        [array.ravel() for array in np.meshgrid(xlin, ylin)]
-    ).T
+    control_points = np.vstack([array.ravel() for array in np.meshgrid(xlin, ylin)]).T
     rectangle = splinepy.BSpline(
         degrees=[2, 2],
         knot_vectors=[[0, 0, 0, 1, 1, 1], [0, 0, 0, 1, 1, 1]],
@@ -205,7 +194,6 @@ def test_physical_function_integration(np_rng):
     assert np.allclose(integral, integral_analytical)
 
 
-
 def test_function_integrals_on_nonuniform_spans():
     spline = splinepy.BSpline([1], [[2, 2, 3, 5, 5]], [[0, 0], [1, 2], [3, 6]])
     scale = np.sqrt(5)
@@ -213,9 +201,7 @@ def test_function_integrals_on_nonuniform_spans():
     assert np.isclose(
         spline.integrate.parametric_function(lambda q: q[:, 0]), 10.5 * scale
     )
-    assert np.isclose(
-        spline.integrate.physical_function(lambda x: x[:, 1]), 9 * scale
-    )
+    assert np.isclose(spline.integrate.physical_function(lambda x: x[:, 1]), 9 * scale)
 
 
 def test_volume_preserves_orientation():

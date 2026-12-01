@@ -239,15 +239,17 @@ GUESSES = {
 }
 
 
-def default_solver(
-    spline, queries, resolutions, chain="default", guess="bvh4"
-):
+def default_solver(spline, queries, resolutions, chain="default", guess="bvh4"):
     """The library's own pipeline (initial guess -> solver chain)."""
     solvers, guard = CHAINS[chain]
     strategy, max_starts = GUESSES[guess]
     handle = splinepy.splinepy_core.ProximityHandle(
-        spline, resolutions, guess=strategy, chain=solvers,
-        guard=guard, max_starts=max_starts,
+        spline,
+        resolutions,
+        guess=strategy,
+        chain=solvers,
+        guard=guard,
+        max_starts=max_starts,
     )
     out = np.empty((len(queries), spline.para_dim))
     residuals = np.empty((len(queries), 1))

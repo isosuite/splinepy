@@ -4978,7 +4978,6 @@ class Armadillo(_TileBase):
                 _Bezier(degrees=[1, 1, 1], control_points=control_points)
             )
 
-
         return (spline_list, None)
 
     def create_tile(
@@ -5025,7 +5024,6 @@ class Armadillo(_TileBase):
                 closure=closure,
                 **kwargs,
             )
-
 
         self._check_custom_parameter(
             contact_length, "contact length", self._CONTACT_LENGTH_BOUNDS
@@ -5881,6 +5879,5 @@ class Armadillo(_TileBase):
             spline_list.append(
                 _Bezier(degrees=[1, 1, 1], control_points=control_points)
             )
-
 
         return (spline_list, None)

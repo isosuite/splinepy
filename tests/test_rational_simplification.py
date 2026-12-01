@@ -14,9 +14,7 @@ def test_reduction_rejects_geometric_error_independently_of_weight_scale(scale):
 
 @pytest.mark.parametrize("scale", [1e-14, 1.0, 1e14])
 def test_removal_rejects_geometric_error_independently_of_weight_scale(scale):
-    spline = splinepy.NURBS(
-        [1], [[0, 0, 0.5, 1, 1]], [[0], [1], [0]], [scale] * 3
-    )
+    spline = splinepy.NURBS([1], [[0, 0, 0.5, 1, 1]], [[0], [1], [0]], [scale] * 3)
     before = spline.evaluate([[0], [0.5], [1]])
     assert spline.remove_knots(0, [0.5], tolerance=1e-8) == [False]
     np.testing.assert_array_equal(spline.evaluate([[0], [0.5], [1]]), before)
@@ -26,8 +24,10 @@ def test_removal_rejects_geometric_error_independently_of_weight_scale(scale):
 def test_rational_tensor_roundtrips_remain_reducible(scale):
     rng = np.random.default_rng(85)
     spline = splinepy.NURBS(
-        [2, 1], [[0, 0, 0, 0.4, 1, 1, 1], [0, 0, 1, 1]],
-        rng.random((8, 3)), scale * rng.uniform(0.5, 2, 8),
+        [2, 1],
+        [[0, 0, 0, 0.4, 1, 1, 1], [0, 0, 1, 1]],
+        rng.random((8, 3)),
+        scale * rng.uniform(0.5, 2, 8),
     )
     queries = rng.random((41, 2))
     expected = spline.evaluate(queries)

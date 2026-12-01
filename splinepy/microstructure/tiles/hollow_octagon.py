@@ -375,10 +375,7 @@ class HollowOctagon(_TileBase):
             top,
             bottom_right,
         ]:
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=control_points)
-            )
-
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=control_points))
 
         return (spline_list, None)
 
@@ -528,9 +525,6 @@ class HollowOctagon(_TileBase):
             top,
             bottom_right,
         ]:
-            spline_list.append(
-                _Bezier(degrees=[1, 1], control_points=control_points)
-            )
-
+            spline_list.append(_Bezier(degrees=[1, 1], control_points=control_points))
 
         return (spline_list, None)

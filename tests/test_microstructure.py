@@ -22,11 +22,14 @@ EPS = 1e-7
 
 def test_affine_tile_checks_parameters_in_every_cell():
     generator = ms.Microstructure(
-        box(1, 1), [3, 1], ms.tiles.Cross2D(),
+        box(1, 1),
+        [3, 1],
+        ms.tiles.Cross2D(),
         lambda points: np.where(points[:, :1] > 0.4, 0.8, 0.1),
     )
     with pytest.raises(ValueError, match="out of bounds"):
         generator.create()
+
 
 # TODO(#458): the following tiles fail the closure test
 CLOSURE_FAILS = {
@@ -71,10 +74,7 @@ def test_closing_face(tile_class):
             return points[:, direction_index] < EPS
 
         def max_identifier(points):
-            return (
-                points[:, direction_index]
-                > BOX_DIMENSIONS[direction_index] - EPS
-            )
+            return points[:, direction_index] > BOX_DIMENSIONS[direction_index] - EPS
 
         # create min- and max-boundaries of the multipatch using the identifiers
         multipatch.boundary_from_function(min_identifier, boundary_id=2)
@@ -155,8 +155,7 @@ def test_macro_sensitivities(tile_class, np_rng, h_eps, n_test_points):
         generator.deformation_function = deformation_function_perturbed
         multipatch_perturbed = generator.create()
         microstructure_perturbed_evaluations = [
-            patch.evaluate(eval_points)
-            for patch in multipatch_perturbed.patches
+            patch.evaluate(eval_points) for patch in multipatch_perturbed.patches
         ]
         # Evaluate finite difference gradient
         fd_sensitivity = [
@@ -182,8 +181,7 @@ def test_macro_sensitivities(tile_class, np_rng, h_eps, n_test_points):
             ):
                 # Verify derivative shapes
                 assert patch_deriv_implemented.shape[1] == dim, (
-                    "The derivative at "
-                    + f"patch {k_patch} has the wrong dimensions."
+                    "The derivative at " + f"patch {k_patch} has the wrong dimensions."
                 )
                 # Assert correctness of sensitivity
                 assert np.allclose(
@@ -340,8 +338,7 @@ def test_closure_groups_and_reused_tile_objects():
         deformation_function=box(1.0, 1.0).bspline,
         tiling=[3, 1],
         microtile=ReusedTile(),
-        parametrization_function=lambda positions: positions[:, :1]
-        + parameter_shift,
+        parametrization_function=lambda positions: positions[:, :1] + parameter_shift,
     )
 
     def starts():

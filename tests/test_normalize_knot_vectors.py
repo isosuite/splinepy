@@ -14,7 +14,5 @@ def test_normalize_knot_vectors(splinetype, request):
 
     spline.normalize_knot_vectors()
 
-    for i, (ref_kv, kv) in enumerate(
-        zip(ref, spline.knot_vectors, strict=True)
-    ):
+    for i, (ref_kv, kv) in enumerate(zip(ref, spline.knot_vectors, strict=True)):
         assert np.allclose(ref_kv, kv), f"{i}. para dim failed to normalize"

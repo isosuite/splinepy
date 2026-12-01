@@ -12,8 +12,7 @@ if __name__ == "__main__":
         # Calculate proximities between the spline and the given points
         prox_r = spline.proximities(
             queries=points,
-            initial_guess_sample_resolutions=[n_initial_guess]
-            * spline.para_dim,
+            initial_guess_sample_resolutions=[n_initial_guess] * spline.para_dim,
             return_verbose=True,
             nthreads=1,
         )
@@ -70,9 +69,7 @@ if __name__ == "__main__":
         max_error, mean_error = evaluate_approximation(
             approximated_curve, fitting_points
         )
-        approximated_curves.append(
-            [n_cps, approximated_curve, [max_error, mean_error]]
-        )
+        approximated_curves.append([n_cps, approximated_curve, [max_error, mean_error]])
 
     items = [
         [
@@ -90,9 +87,7 @@ if __name__ == "__main__":
     resolution = [3 * n for n in n_sample]
 
     # Create dataset
-    queries = splinepy.cartesian_product(
-        [np.linspace(-1, 1, n) for n in n_sample]
-    )
+    queries = splinepy.cartesian_product([np.linspace(-1, 1, n) for n in n_sample])
 
     def target_function(x):
         return np.hstack(
@@ -130,9 +125,7 @@ if __name__ == "__main__":
     )
 
     n_cps = approximated_surface.control_mesh_resolutions
-    max_error, mean_error = evaluate_approximation(
-        approximated_surface, fitting_points
-    )
+    max_error, mean_error = evaluate_approximation(approximated_surface, fitting_points)
 
     pts = splinepy.mesh.make_mesh(
         "vertex", fitting_points, show_options={"c": "blue", "r": 10}

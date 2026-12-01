@@ -64,8 +64,7 @@ def edges(
     resolution = [int(r) for r in _enforce_len(resolution, spline.para_dim)]
     if spline.name.startswith("Multi"):
         return _mesh.merge(
-            edges(p, resolution=resolution, all_knots=all_knots)
-            for p in spline.patches
+            edges(p, resolution=resolution, all_knots=all_knots) for p in spline.patches
         )
 
     if all_knots:
@@ -276,9 +275,7 @@ def control_mesh(spline):
       "line", "quad" or "hexa" mesh, see :mod:`splinepy.mesh`.
     """
     if spline.para_dim not in (1, 2, 3):
-        raise ValueError(
-            "Invalid para_dim to extract control_mesh. Supports 1 to 3."
-        )
+        raise ValueError("Invalid para_dim to extract control_mesh. Supports 1 to 3.")
     return _control_grid(spline, spline.para_dim)
 
 
@@ -385,9 +382,9 @@ def spline(spline, para_dim, split_plane):
         if not is_interval:
             spline_info["knot_vectors"].pop(para_dim)
         else:
-            spline_info["knot_vectors"][para_dim] = spline_copy.knot_vectors[
-                para_dim
-            ][start_id : (end_id + spline_copy.degrees[para_dim] + 1)]
+            spline_info["knot_vectors"][para_dim] = spline_copy.knot_vectors[para_dim][
+                start_id : (end_id + spline_copy.degrees[para_dim] + 1)
+            ]
 
     if spline.is_rational:
         spline_info["weights"] = spline_copy.weights[indices]
@@ -520,9 +517,7 @@ def bases(spline, ids=None, parametric_view=True):
 
     # first, create conforming parametric view
     if parametric_view:
-        conform_para_view = spline.create.parametric_view(
-            axes=False, conform=True
-        )
+        conform_para_view = spline.create.parametric_view(axes=False, conform=True)
         base_basis = conform_para_view.create.embedded(spline.para_dim + 1)
     else:
         base_basis = spline.create.embedded(spline.dim + 1)
@@ -786,10 +781,17 @@ class HierarchyExtractor:
         for i in ids:
             points.fill(0)
             points[i, 0] = 1
-            field = type(hierarchy).from_hierarchy(
-                hierarchy.degrees, hierarchy.levels, hierarchy.leaf_cells,
-                points, weights=hierarchy.weights,
-            ).create.converted()
+            field = (
+                type(hierarchy)
+                .from_hierarchy(
+                    hierarchy.degrees,
+                    hierarchy.levels,
+                    hierarchy.leaf_cells,
+                    points,
+                    weights=hierarchy.weights,
+                )
+                .create.converted()
+            )
             graph = geometry.copy()
             graph.control_points = _np.column_stack(
                 (geometry.control_points, field.control_points)

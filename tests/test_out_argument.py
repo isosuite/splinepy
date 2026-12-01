@@ -12,8 +12,13 @@ import splinepy
 @pytest.mark.parametrize("hierarchical", [False, True])
 @pytest.mark.parametrize(
     "method,args",
-    [("evaluate", ()), ("derivative", ([1],)), ("jacobian", ()),
-     ("basis", ()), ("basis_derivative", ([1],))],
+    [
+        ("evaluate", ()),
+        ("derivative", ([1],)),
+        ("jacobian", ()),
+        ("basis", ()),
+        ("basis_derivative", ([1],)),
+    ],
 )
 def test_outputs_may_overlap_query_storage(hierarchical, method, args):
     spline = splinepy.Bezier([2], [[0], [1], [3]])
@@ -66,9 +71,7 @@ def queries():
 def _check(spline, name, args, queries):
     expected = getattr(spline, name)(queries, *args)
     shapes = (
-        [e.shape for e in expected]
-        if isinstance(expected, tuple)
-        else expected.shape
+        [e.shape for e in expected] if isinstance(expected, tuple) else expected.shape
     )
     if isinstance(expected, tuple):
         out = tuple(np.empty(e.shape, dtype=e.dtype) for e in expected)

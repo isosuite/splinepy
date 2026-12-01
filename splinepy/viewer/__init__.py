@@ -25,11 +25,7 @@ def _is_spline(obj):
 
 
 def _is_showable(obj):
-    return (
-        _is_spline(obj)
-        or isinstance(obj, (dict, _np.ndarray))
-        or _is_group(obj)
-    )
+    return _is_spline(obj) or isinstance(obj, (dict, _np.ndarray)) or _is_group(obj)
 
 
 def _is_group(obj):

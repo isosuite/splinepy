@@ -49,9 +49,7 @@ def test_calls_agree_with_each_other(askew, np_rng):
     )
     for name in ("gradient", "divergence", "hessian", "laplacian"):
         assert np.allclose(results[name], getattr(mapper, name)(queries))
-    assert np.allclose(
-        results["basis_function_values"]["gradient"], basis["gradient"]
-    )
+    assert np.allclose(results["basis_function_values"]["gradient"], basis["gradient"])
     # the field is the basis times its coefficients
     coefficients = field.cps[basis["support"]]
     assert np.allclose(
@@ -98,9 +96,7 @@ def test_basis_derivatives_on_affine_geometries(matrix, np_rng):
     )
     hessian = np.stack(
         [
-            np.stack(
-                [field.basis_derivative(queries, a + b) for b in eye], axis=-1
-            )
+            np.stack([field.basis_derivative(queries, a + b) for b in eye], axis=-1)
             for a in eye
         ],
         axis=-2,

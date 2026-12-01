@@ -5,9 +5,9 @@ import splinepy as sp
 if __name__ == "__main__":
     # 1.
     # create mesh 2d - extracted from bspline
-    mesh_2d = sp.helpme.create.disk(
-        outer_radius=3, inner_radius=2
-    ).extract.faces([50, 30])
+    mesh_2d = sp.helpme.create.disk(outer_radius=3, inner_radius=2).extract.faces(
+        [50, 30]
+    )
     spline_2d = sp.BSpline(
         [2, 2],
         [[0, 0, 0, 4, 4, 4], [2, 2, 2, 3, 3, 3]],
