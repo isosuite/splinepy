@@ -48,6 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: python docs/source/handle_markdown.py -b # absolute links for PyPI
       - run: pipx run build --sdist
       - uses: actions/upload-artifact@v7
         with:
