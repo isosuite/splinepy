@@ -70,8 +70,9 @@ build = ["cp*"]
 [tool.cibuildwheel.linux]
 # Use a compatible NumPy wheel in the manylinux test environment.
 environment = { PIP_ONLY_BINARY = "numpy" }
-archs = ["x86_64"]
-build = ["cp*-many*"]
+# x86_64 and aarch64, each on its own runner; glibc and musl (Alpine)
+archs = ["native"]
+build = ["cp*"]
 
 [tool.cibuildwheel.windows]
 archs = ["AMD64"]
