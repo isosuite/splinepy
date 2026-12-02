@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-02
 
 ### Added
 - Hierarchical control-point assignment and `edit_control_points()` for batched edits in active basis order. FFD accepts hierarchical deformation splines in their original parameter domain.
@@ -63,6 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `helpme.create.revolved()` always returns the exact revolution: a `Bezier` gives a `RationalBezier`, a `BSpline` a `NURBS`.
 - `KnotVector.find_span()` clips queries at the ends to the first and last span that is not empty.
 - macOS wheels are built for arm64 only.
+- Installing needs `numpy` and `funi` only; gustaf is no longer a dependency. `requires-python` is `>=3.10`.
 - `Microstructure.create()` composes all cells in one native call and shares composed bases between identical tile patches; against 0.2.1, a parametrized structure builds 30x (2D) to 50x (3D) faster, and 300x with macro sensitivities. The parametrization functions are called once, on the evaluation points of all cells.
 - The derivatives of the affine built-in tiles come from their control point map instead of hand-written derivative code.
 - Splines have at most 8 parametric dimensions (0.2.1 wheels allowed 10); compile with `-DSPLINEPY_MAX_PARA_DIM=N` for more.
