@@ -147,10 +147,8 @@ class NURBS(_BSplineBase):
         knot_vectors=None,
         control_points=None,
         weights=None,
-        spline=None,
     ):
         super().__init__(
-            spline=spline,
             degrees=degrees,
             knot_vectors=knot_vectors,
             control_points=control_points,
@@ -158,5 +156,31 @@ class NURBS(_BSplineBase):
         )
 
     @property
+    def rationalthb(self):
+        """Return a single-level rational THB spline with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : RationalTHBSpline
+        """
+        from splinepy.hierarchy import RationalTHBSpline
+
+        return RationalTHBSpline.from_bspline(self)
+
+    @property
     def nurbs(self):
+        """Return a NURBS with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : NURBS
+        """
         return self.copy(saved_data=False)

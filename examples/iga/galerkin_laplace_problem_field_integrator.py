@@ -50,9 +50,7 @@ def prepare_geometry_and_solution_field():
     # Define the solution field
     solution_field = geometry.copy()
     # Initialize solution vector
-    solution_field.control_points = np.ones(
-        (geometry.control_points.shape[0], 1)
-    )
+    solution_field.control_points = np.ones((geometry.control_points.shape[0], 1))
 
     # Apply p-refinement
     solution_field.elevate_degrees([0, 1, 0, 1])
@@ -166,9 +164,7 @@ if __name__ == "__main__":
 
     # Apply boundary conditions on 3 boundaries (west, south and north boundary)
     fi.apply_homogeneous_dirichlet_boundary_conditions(west=True)
-    fi.apply_dirichlet_boundary_conditions(
-        dirichlet_function, south=True, north=True
-    )
+    fi.apply_dirichlet_boundary_conditions(dirichlet_function, south=True, north=True)
     # For zero Neumann boundary conditions we can keep the matrix and rhs as they are
 
     # Solve linear system

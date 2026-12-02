@@ -1,11 +1,19 @@
 from functools import wraps as _wraps
 
 import numpy as _np
-from gustaf.utils import arr as _arr
 
 from splinepy import settings as _settings
 from splinepy.utils import log as _log
 from splinepy.utils.data import make_matrix as _make_matrix
+
+
+def _rotation_matrix(axis, rotation):
+    sine, cosine = _np.sin(rotation), _np.cos(rotation)
+    if axis is None:
+        return _np.array([[cosine, -sine], [sine, cosine]])
+    x, y, z = _np.asarray(axis).ravel()
+    cross = _np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+    return _np.eye(3) + sine * cross + (1 - cosine) * (cross @ cross)
 
 
 def embedded(spline, new_dimension):
@@ -25,11 +33,11 @@ def embedded(spline, new_dimension):
     -------
     embedded_spline : Spline
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     # Check input type
     if not isinstance(spline, _Spline):
-        raise NotImplementedError("Embedded only works for splines")
+        raise NotImplementedError("Embedding requires a tensor spline.")
 
     if new_dimension < 1:
         raise ValueError("Cannot reduce dimension below 1")
@@ -70,11 +78,11 @@ def extruded(spline, extrusion_vector=None):
     -------
     extruded_spline : Spline
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     # Check input type
     if not isinstance(spline, _Spline):
-        raise NotImplementedError("Extrude only works for splines")
+        raise NotImplementedError("Extrusion requires a tensor spline.")
 
     # Check extrusion_vector
     if extrusion_vector is not None:
@@ -123,6 +131,9 @@ def revolved(
 ):
     """Revolve spline around an axis and extend its parametric dimension.
 
+    The revolution is exact, so the result is always rational: a Bezier
+    gives a RationalBezier and a BSpline gives a NURBS.
+
     Parameters
     ----------
     spline: Spline
@@ -140,13 +151,16 @@ def revolved(
 
     Returns
     -------
-    spline : Spline
+    spline : RationalBezier or NURBS
     """
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     # Check input type
     if not isinstance(spline, _Spline):
-        raise NotImplementedError("Revolutions only works for splines")
+        raise NotImplementedError("Revolution requires a tensor spline.")
+    # an arc needs weights
+    if not spline.is_rational:
+        spline = spline.nurbs if spline.has_knot_vectors else spline.rationalbezier
 
     # Check axis
     if axis is not None:
@@ -233,9 +247,7 @@ def revolved(
     factor = 1 / weight
 
     # Determine rotation matrix
-    rotation_matrix = _arr.rotation_matrix_around_axis(
-        axis=axis, rotation=rot_a, degree=False
-    ).T
+    rotation_matrix = _rotation_matrix(axis=axis, rotation=rot_a).T
 
     # Start Extrusion
     spline_dict = {}
@@ -262,18 +274,9 @@ def revolved(
         kv = [0, 0, 0]
         [kv.extend([i + 1, i + 1]) for i in range(n_knot_spans - 1)]
         spline_dict["knot_vectors"] = spline.knot_vectors + [kv + [n_knot_spans] * 3]
-    if spline.is_rational:
-        mid_weights = spline.weights * weight
-        spline_dict["weights"] = spline.weights
-        for _i_segment in range(n_knot_spans):
-            spline_dict["weights"] = _np.concatenate(
-                (spline_dict["weights"], mid_weights, spline.weights)
-            )
-    else:
-        _log.debug(
-            "True revolutions are only possible for rational spline types.",
-            "Creating Approximation.",
-        )
+    spline_dict["weights"] = _np.concatenate(
+        [spline.weights] + [spline.weights * weight, spline.weights] * n_knot_spans
+    )
 
     if center is not None:
         spline_dict["control_points"] += center
@@ -288,13 +291,15 @@ def swept(
     anchor="auto",
     set_on_trajectory=False,
     rotation_adaption=None,
+    twist=None,
 ):
     """
     Sweeps a cross-section along a trajectory. The cross-section
     receives rotation into the direction of the trajectory tangent
-    vector and is then placed either at the evaluation points of the
-    trajectory's knots or at the trajectory's control points. This
-    depends on the value of the set_on_trajectory parameter. It can
+    vector at the trajectory's greville abscissae and is then placed
+    either at the trajectory evaluated there or at the trajectory's
+    control points. This depends on the value of the set_on_trajectory
+    parameter. It can
     create both a surface or a solid, depending on the dimension of
     the cross-section.
 
@@ -308,18 +313,23 @@ def swept(
 
     The cross-section orientation is determined using the projection
     normal method of Siltanen and Woodward, as described in chapter
-    10.4, Eq. (10.27). For closed trajectories, the orientation is
-    corrected as described on p. 483.
+    10.4, Eq. (10.27). For closed trajectories with matching start and
+    end tangents, the remaining twist between the first and last
+    section is distributed along the trajectory by arc length, so that
+    the sweep closes.
 
     Parameters
     ----------
     cross_section : Spline
-      Cross-section to be swept. Requires parametric dimension 1 or 2
+      Cross-section to be swept. Requires parametric dimension 1 or 2.
+      Bezier types are converted to BSpline / NURBS.
     trajectory : Spline
       Trajectory along which the cross-section is swept.
-      Requires parametric dimension 1
+      Requires parametric dimension 1.
+      Bezier types are converted to BSpline / NURBS.
     cross_section_normal : np.array
-      Normal vector of the cross-section
+      Normal vector of the cross-section. It is rotated onto the
+      trajectory tangent.
       Default is [0, 0, 1]
     anchor : str
       Defines which reference point of the cross-section is placed on the
@@ -332,9 +342,12 @@ def swept(
       ``"auto"`` uses ``"geometry_box"`` for curve cross-sections and
       ``"parametric"`` for surface cross-sections.
     set_on_trajectory : bool
-      If True, the cross-section will be placed at the evaluation
-      points of the trajectory. If False, the cross-section will be
-      placed at the control points of the trajectory.
+      If True, the cross-section will be placed at the trajectory
+      evaluated at its greville abscissae. These points become control
+      points, so the result does not follow the trajectory exactly.
+      If False, the cross-section will be placed at the control points
+      of the trajectory. With ``anchor="parametric"``, the parametric
+      center of the cross-section then follows the trajectory exactly.
       Default is False.
     rotation_adaption : float
       Angle in radians by which the cross-section is rotated around
@@ -348,6 +361,19 @@ def swept(
       .     x       x                                    x       x
       .       x   x                                      x x x x x
       .         x
+      The same rotation is applied at every section. For a rotation
+      that grows along the trajectory, use ``twist``.
+    twist : float
+      Total angle in radians by which the cross-section turns around
+      the trajectory tangent from the first to the last section. The
+      angle grows linearly with the arc length along the trajectory,
+      starting at 0, and adds to ``rotation_adaption``. Positive values
+      follow the right-hand rule around the direction of travel.
+      Since the twist is applied at the trajectory's control points,
+      large angles need a trajectory with enough control points, e.g.
+      after knot insertion. For closed trajectories, use multiples of
+      2 pi to keep the sweep closed.
+      Default is None (no twist).
 
     Returns
     -------
@@ -361,17 +387,27 @@ def swept(
 
     from splinepy import NURBS as _NURBS
     from splinepy import BSpline as _BSpline
-    from splinepy import Spline
+    from splinepy import TensorSpline
 
     ### INPUT CHECKS ###
 
-    if isinstance(cross_section, Spline) and isinstance(trajectory, Spline):
-        if not isinstance(cross_section, (_BSpline, _NURBS)):
-            raise TypeError("cross_section must be an instance of BSpline or NURBS")
-        if not isinstance(trajectory, (_BSpline, _NURBS)):
-            raise TypeError("trajectory must be an instance of BSpline or NURBS")
-    else:
-        raise TypeError("cross_section and trajectory must be instances of Spline")
+    if not (
+        isinstance(cross_section, TensorSpline) and isinstance(trajectory, TensorSpline)
+    ):
+        raise TypeError("cross_section and trajectory must be tensor splines")
+
+    def as_knot_vector_spline(spline):
+        """Converts (rational) Bezier splines to BSpline / NURBS."""
+        if spline.has_knot_vectors:
+            return spline
+        return spline.nurbs if spline.is_rational else spline.bspline
+
+    cross_section = as_knot_vector_spline(cross_section)
+    trajectory = as_knot_vector_spline(trajectory)
+    if not isinstance(cross_section, (_BSpline, _NURBS)):
+        raise TypeError("cross_section must be convertible to BSpline or NURBS")
+    if not isinstance(trajectory, (_BSpline, _NURBS)):
+        raise TypeError("trajectory must be convertible to BSpline or NURBS")
     if not trajectory.para_dim == 1:
         raise ValueError("trajectory must have a parametric dimension of 1")
 
@@ -384,8 +420,14 @@ def swept(
     if rotation_adaption is not None:
         try:
             rotation_adaption = float(rotation_adaption)
-        except TypeError:
+        except (TypeError, ValueError):
             raise TypeError("rotation_adaption must be a number (float, int) or None")
+
+    if twist is not None:
+        try:
+            twist = float(twist)
+        except (TypeError, ValueError):
+            raise TypeError("twist must be a number (float, int) or None")
 
     if cross_section_normal is None:
         cross_section_normal = _np.array([0, 0, 1])
@@ -398,6 +440,8 @@ def swept(
             raise TypeError("cross_section_normal must be array-like and a 3D vector")
         if cross_section_normal.shape != (3,):
             raise ValueError("cross_section_normal must be array-like and a 3D vector")
+        if _np.linalg.norm(cross_section_normal) < _settings.TOLERANCE:
+            raise ValueError("cross_section_normal must not be a zero vector")
 
     if not isinstance(anchor, str):
         raise TypeError("anchor must be a string")
@@ -416,179 +460,135 @@ def swept(
     trajectory = trajectory.create.embedded(3)
     cross_section = cross_section.create.embedded(3)
 
-    # initialize parameter values
-    par_value = trajectory.greville_abscissae()
-    par_value = par_value.reshape(-1, 1)
+    # one cross-section instance per trajectory control point, located at
+    # the greville abscissae
+    par_value = trajectory.greville_abscissae().reshape(-1, 1)
+    n_sections = len(par_value)
 
-    ### TRANSFORMATION MATRICES ###
+    if set_on_trajectory:
+        section_origins = trajectory.evaluate(par_value)
+    else:
+        section_origins = _np.asarray(trajectory.control_points)
 
-    # tangent vector 'e1' of trajectory at parameter value 0
-    e1 = trajectory.derivative([par_value[0]], [1])
-    e1_norm = _np.linalg.norm(e1)
-    if e1_norm < _settings.TOLERANCE:
+    ### SECTION FRAMES ###
+    # Each section gets a local frame (e1, e2, e3): e1 is the unit tangent of
+    # the trajectory and e3 is obtained with the projection normal method of
+    # Siltanen and Woodward, NURBS Book, eq. (10.27).
+
+    tangents = _np.asarray(trajectory.derivative(par_value, [1]), dtype=float)
+    tangent_norms = _np.linalg.norm(tangents, axis=1)
+    if tangent_norms[0] < _settings.TOLERANCE:
         raise ValueError(
             "Cannot determine initial sweep direction from trajectory "
             "because the first tangent is too small."
         )
-    e1 = (e1 / e1_norm).ravel()
+    for i in range(1, n_sections):
+        if tangent_norms[i] < _settings.TOLERANCE:
+            _log.debug(
+                "The trajectory tangent is too small at parametric value "
+                f"{par_value[i]}. Reusing the previous tangent direction "
+                "to continue the sweep frame construction."
+            )
+            tangents[i] = tangents[i - 1]
+            tangent_norms[i] = tangent_norms[i - 1]
+    tangents /= tangent_norms.reshape(-1, 1)
 
-    # evaluating a vector normal to e1
-    vec = [-e1[1], e1[0], -e1[2]]
-    B = []
-    # avoid dividing by zero
-    temp_cross = _np.cross(e1, vec)
-    if _np.linalg.norm(temp_cross) > _settings.TOLERANCE:
-        B.append(temp_cross / _np.linalg.norm(temp_cross))
-    else:
-        vec = [e1[2], -e1[1], e1[0]]
-        temp_cross = _np.cross(e1, vec)
-        B.append(temp_cross / _np.linalg.norm(temp_cross))
-        # add debug message
+    # initial vector normal to the first tangent
+    e1 = tangents[0]
+    temp_cross = _np.cross(e1, [-e1[1], e1[0], -e1[2]])
+    if _np.linalg.norm(temp_cross) < _settings.TOLERANCE:
         _log.debug(
             "The initial trajectory direction led to an ambiguous sweep "
             "orientation. Using an alternative internal reference direction."
         )
+        temp_cross = _np.cross(e1, [e1[2], -e1[1], e1[0]])
+    b = temp_cross / _np.linalg.norm(temp_cross)
 
-    # initialize transformation matrices and tangent-vector-collection
-    T = []
-    A = []
-    tang_collection = [e1]
-
-    # evaluating transformation matrices for each trajectory point
-    for i in range(len(par_value)):
-        # calculation according to NURBS Book, eq. 10.27
-        # tangent vector e1 on trajectory at parameter value i
-        if i > 0:
-            e1 = trajectory.derivative([par_value[i]], [1])
-            e1_norm = _np.linalg.norm(e1)
-            if e1_norm < _settings.TOLERANCE:
-                e1 = tang_collection[-1]
-                e1_norm = _np.linalg.norm(e1)
-                # add debug message
-                _log.debug(
-                    "The trajectory tangent is too small at parametric value "
-                    f"{par_value[i]}. Reusing the previous tangent direction "
-                    "to continue the sweep frame construction."
-                )
-            e1 = (e1 / e1_norm).ravel()
-            # collecting tangent vectors for later use
-            tang_collection.append(e1)
-
-        # projecting B_(i) onto the plane normal to e1
-        B.append(B[i] - _np.dot(B[i], e1) * e1)
-        if _np.linalg.norm(B[i + 1]) < _settings.TOLERANCE:
+    # propagate e3 along the trajectory by projecting the previous one onto
+    # the plane normal to the current tangent
+    e3_axes = _np.empty((n_sections, 3))
+    for i, e1 in enumerate(tangents):
+        projected = b - _np.dot(b, e1) * e1
+        projected_norm = _np.linalg.norm(projected)
+        if projected_norm < _settings.TOLERANCE:
+            # the tangent turned onto the previous e3 axis; continue with the
+            # previous e2 axis, which is orthogonal to it
             _log.warning(
                 "The automatically constructed sweep orientation became "
-                f"degenerate at parametric value {par_value[i]}. Applying a "
-                "small numerical adjustment to continue."
+                f"degenerate at parametric value {par_value[i]}. Continuing "
+                "with the previous in-plane direction."
             )
-            B[i + 1] += _settings.TOLERANCE
-        B[i + 1] /= _np.linalg.norm(B[i + 1])
+            previous_e2 = _np.cross(b, tangents[i - 1])
+            projected = previous_e2 - _np.dot(previous_e2, e1) * e1
+            projected_norm = _np.linalg.norm(projected)
+        b = projected / projected_norm
+        e3_axes[i] = b
 
-        # defining e2 and e3 vectors
-        e3 = B[i + 1]
-        e2 = _np.cross(e3, e1)
+    # position of each section along the trajectory in [0, 1], measured by
+    # the arc length of the polygon through the section origins
+    distances = _np.linalg.norm(_np.diff(section_origins, axis=0), axis=1)
+    if distances.sum() > _settings.TOLERANCE:
+        fractions = _np.concatenate(([0.0], _np.cumsum(distances)))
+        fractions /= fractions[-1]
+    else:
+        fractions = _np.linspace(0.0, 1.0, n_sections)
 
-        # array of transformation matrices from global to local coordinates
-        T.append(_np.vstack((e1, e2, e3)))
+    def rotate_about_tangents(angles):
+        """Rotates each section's e3 axis around its tangent."""
+        for i in range(n_sections):
+            e3_axes[i] = _rotation_matrix(tangents[i], angles[i]) @ e3_axes[i]
 
-        # array of transformation matrices from local to global coordinates
-        A.append(T[i].T)
-
-    # separate procedure, if trajectory is closed and B[0] != B[-1]
-    # recalculate B-vector and middle the values between B and B_rec
-    # according to NURBS Book, Piegl & Tiller, 2nd edition, p. 483
-    is_trajectory_closed = _np.allclose(
-        trajectory.evaluate([[0]]),
-        trajectory.evaluate([par_value[-1]]),
+    # Closed trajectory: the propagated frame generally comes back twisted.
+    # Measure the remaining twist around the closing tangent and distribute
+    # it along the trajectory so the last section matches the first one.
+    is_trajectory_closed = n_sections > 1 and _np.allclose(
+        section_origins[0],
+        section_origins[-1],
         atol=_settings.TOLERANCE,
         rtol=1e-8,
     )
-    is_B_start_equal_B_end = _np.allclose(
-        B[0], B[-1], atol=_settings.TOLERANCE, rtol=1e-8
-    )
-
-    if is_trajectory_closed and not is_B_start_equal_B_end:
-        # reset transformation matrices
-        T = []
-        A = []
-        # preallocate B_rec
-        B_rec = [None] * len(B)
-        # make sure start of B_rec is equal to the end of B
-        B_rec[0] = B[-1]
-        # redo the calculation of B using tang_collection from before
-        # in order to avoid recalculating the tangent vectors;
-        # calculation according to NURBS Book, eq. 10.27
-        for i in range(len(par_value)):
-            B_rec[i + 1] = (
-                B_rec[i] - _np.dot(B_rec[i], tang_collection[i]) * tang_collection[i]
-            )
-            if _np.linalg.norm(B_rec[i + 1]) < _settings.TOLERANCE:
-                _log.warning(
-                    "The corrected sweep orientation for the closed "
-                    f"trajectory became degenerate at parametric value "
-                    f"{par_value[i]}. Applying a small numerical adjustment "
-                    "to continue."
-                )
-                B_rec[i + 1] += _settings.TOLERANCE
-            B_rec[i + 1] /= _np.linalg.norm(B_rec[i + 1])
-            # middle point between B and B_rec
-            B_rec[i + 1] = (B[i + 1] + B_rec[i + 1]) * 0.5
-            # normalizing B_rec
-            B_rec[i + 1] /= _np.linalg.norm(B_rec[i + 1])
-            # defining e2 and e3 axis-vectors
-            e3 = B_rec[i + 1]
-            e2 = _np.cross(e3, tang_collection[i])
-
-            # array of transformation matrices from global to local coordinates
-            T.append(_np.vstack((tang_collection[i], e2, e3)))
-
-            # array of transformation matrices from local to global coordinates
-            A.append(T[i].T)
-
-        # check if the beginning and the end of the B-vector are the same
-        if not _np.allclose(B_rec[0], B_rec[-1], rtol=1e-3):
+    if is_trajectory_closed:
+        if not _np.allclose(tangents[0], tangents[-1], atol=1e-6):
             _log.warning(
-                "The sweep orientation could only be matched approximately "
-                "because the closed trajectory has non-matching tangent "
-                "directions at its start and end."
+                "The sweep orientation could not be matched at the start and "
+                "end of the closed trajectory because its tangent directions "
+                "differ there."
             )
+        else:
+            closing_twist = _np.arctan2(
+                _np.dot(_np.cross(e3_axes[-1], e3_axes[0]), tangents[-1]),
+                _np.dot(e3_axes[-1], e3_axes[0]),
+            )
+            if abs(closing_twist) > _settings.TOLERANCE:
+                rotate_about_tangents(closing_twist * fractions)
+
+    # user-defined twist, growing linearly with arc length from 0 at the
+    # first section to `twist` at the last one
+    if twist is not None:
+        rotate_about_tangents(twist * fractions)
+
+    # local to global transformation matrices with columns (e1, e2, e3)
+    e2_axes = _np.cross(e3_axes, tangents)
+    A = _np.stack((tangents, e2_axes, e3_axes), axis=-1)
 
     ### ROTATION MATRIX ###
-    # rotates cross-section normal vector into global e1 direction
-
-    # skip calculation if cross-section normal vector is default
-    if _np.array_equal(cross_section_normal, _np.array([0, 0, 1])):
-        R = _np.array([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]])
-    # else, calculate rotation matrix for given cross-section normal vector
+    # shortest rotation taking the cross-section normal onto the local e1 axis.
+    # For the default normal [0, 0, 1], this is a rotation by pi/2 around y.
+    normal = cross_section_normal / _np.linalg.norm(cross_section_normal)
+    local_e1 = _np.array([1.0, 0.0, 0.0])
+    rotation_axis = _np.cross(normal, local_e1)
+    sine = _np.linalg.norm(rotation_axis)
+    cosine = _np.dot(normal, local_e1)
+    if sine > _settings.TOLERANCE:
+        R = _rotation_matrix(rotation_axis / sine, _np.arctan2(sine, cosine))
+    elif cosine > 0:
+        R = _np.eye(3)
     else:
-        # calculate angle of cross-section normal vector around e2-axis
-        angle_of_cs_normal_1 = _np.arctan2(
-            cross_section_normal[2], cross_section_normal[0]
-        )
-
-        # calculate angle of cross-section normal vector around e3-axis
-        angle_of_cs_normal_2 = _np.arctan2(
-            cross_section_normal[1], cross_section_normal[2]
-        )
-
-        # calculate rotation matrix for cross-section normal vector
-        R1 = _arr.rotation_matrix_around_axis(
-            axis=[0, 1, 0], rotation=angle_of_cs_normal_1, degree=False
-        )
-        R2 = _arr.rotation_matrix_around_axis(
-            axis=[0, 0, 1], rotation=angle_of_cs_normal_2, degree=False
-        )
-        R = _np.matmul(R2, R1)
+        R = _rotation_matrix([0.0, 1.0, 0.0], _np.pi)
 
     # rotate cross-section around trajectory tangent vector (e1) if wanted
     if rotation_adaption is not None:
-        R = _np.matmul(
-            _arr.rotation_matrix_around_axis(
-                axis=[1, 0, 0], rotation=rotation_adaption, degree=False
-            ),
-            R,
-        )
+        R = _rotation_matrix([1.0, 0.0, 0.0], rotation_adaption) @ R
 
     # remove numerical noise
     R = _np.where(_np.abs(R) < _settings.TOLERANCE, 0, R)
@@ -632,16 +632,11 @@ def swept(
     centered_cross_section_cps = cross_section.control_points - cs_center
 
     # set cross-section control points along trajectory
-    swept_spline_cps = []
     rotated_cross_section_cps = centered_cross_section_cps @ R.T
-    for i, par_val in enumerate(par_value):
-        # evaluate trajectory if user wants to set cross-section on trajectory.
-        if set_on_trajectory:
-            section_origin = trajectory.evaluate([par_val]).ravel()
-        else:
-            section_origin = trajectory.control_points[i]
-
-        swept_spline_cps.append(rotated_cross_section_cps @ A[i].T + section_origin)
+    swept_spline_cps = [
+        rotated_cross_section_cps @ A[i].T + section_origins[i]
+        for i in range(n_sections)
+    ]
 
     # create spline dictionary
     dict_swept_spline = {
@@ -657,6 +652,7 @@ def swept(
     if cross_section.is_rational or trajectory.is_rational:
 
         def weights(spline):
+            """Compute homogeneous control weights for this parameter."""
             if spline.is_rational:
                 return spline.weights
             return _np.ones(spline.control_points.shape[0])
@@ -741,6 +737,10 @@ def determinant_spline(spline):
       Spline which represents the jacobian determinant of the
       given spline object.
     """
+    from splinepy.spline import TensorSpline
+
+    if not isinstance(spline, TensorSpline):
+        raise TypeError("Determinant projection requires a tensor spline.")
     from splinepy.utils.data import has_scipy as _has_scipy
 
     # choose solver (numpy/scipy)
@@ -756,7 +756,7 @@ def determinant_spline(spline):
     if spline.dim != spline.para_dim:
         raise ValueError(
             "Dimension of parameter space and physical space"
-            "are not the same ({spline.whatami})!"
+            f"are not the same ({spline.name})!"
         )
 
     # checks if spline is rational and if weights differ
@@ -766,7 +766,7 @@ def determinant_spline(spline):
         spline.weights, spline.weights.ravel()[0]
     ):
         _log.warning(
-            f"Spline is rational ({spline.whatami}) with unequal weights!"
+            f"Spline is rational ({spline.name}) with unequal weights!"
             "Result is only an approximation."
         )
 
@@ -780,17 +780,18 @@ def determinant_spline(spline):
         # initialize lists for knot vectors
         knot_vectors_determinant_spline = []
 
-        for u_kv, kn_m, m in zip(
+        for u_kv, kn_m, m, degree in zip(
             spline.unique_knots,
             spline.knot_multiplicities,
             multiplicity_increase,
+            degrees_determinant_spline,
             strict=True,
         ):
             # increase knot multiplicities:
-            #   @ each inner knot -> mult_inc + 1
+            #   @ each inner knot -> mult_inc + 1, up to a discontinuity
             #   @ begin & end -> mult_inc
             # since continuity at inner knots further decreases by 1
-            kn_m[1:-1] += 1
+            kn_m[1:-1] = _np.minimum(kn_m[1:-1] + 1, degree + 1 - m)
             temp_knot_vector = _np.repeat(u_kv, kn_m + m)
             knot_vectors_determinant_spline.append(temp_knot_vector)
 
@@ -808,7 +809,7 @@ def determinant_spline(spline):
         determinant_projection = _settings.NAME_TO_TYPE["BSpline"](
             degrees=degrees_determinant_spline,
             knot_vectors=knot_vectors_determinant_spline,
-            control_points=_np.empty((n_control_points, 1)),
+            control_points=_np.zeros((n_control_points, 1)),
         )
 
     else:
@@ -816,7 +817,7 @@ def determinant_spline(spline):
         n_control_points = _np.prod(degrees_determinant_spline + 1)
         determinant_projection = _settings.NAME_TO_TYPE["Bezier"](
             degrees=degrees_determinant_spline,
-            control_points=_np.empty((n_control_points, 1)),
+            control_points=_np.zeros((n_control_points, 1)),
         )
 
     # get det(J) of spline at greville pts
@@ -858,6 +859,10 @@ def parametric_view(spline, axes=True, conform=False):
     --------
     para_spline: BSpline
     """
+    from splinepy.spline import TensorSpline
+
+    if not isinstance(spline, TensorSpline):
+        raise TypeError("A tensor parametric view requires a tensor spline.")
     p_bounds = spline.parametric_bounds
     para_spline = from_bounds(parametric_bounds=p_bounds, physical_bounds=p_bounds)
 
@@ -920,7 +925,7 @@ def parametric_view(spline, axes=True, conform=False):
             "xminor_ticks": 3,
             "xygrid": False,
         }
-        if spline.para_dim == 2:
+        if spline.para_dim >= 2:
             axes_config.update(
                 ytitle="v",
                 yrange=[lower_b[1], upper_b[1]],
@@ -1088,22 +1093,19 @@ def plate(radius=1.0):
     plate: RationalBezier
     """
     degrees = [2, 2]
-    control_points = (
-        _np.array(
-            [
-                [-0.5, -0.5],
-                [0.0, -1.0],
-                [0.5, -0.5],
-                [-1.0, 0.0],
-                [0.0, 0.0],
-                [1.0, 0.0],
-                [-0.5, 0.5],
-                [0.0, 1.0],
-                [0.5, 0.5],
-            ]
-        )
-        * radius
-    )
+    control_points = _np.array(
+        [
+            [-0.5, -0.5],
+            [0.0, -1.0],
+            [0.5, -0.5],
+            [-1.0, 0.0],
+            [0.0, 0.0],
+            [1.0, 0.0],
+            [-0.5, 0.5],
+            [0.0, 1.0],
+            [0.5, 0.5],
+        ]
+    ) * (radius * _np.sqrt(2))
     weights = _np.tile([1.0, 1 / _np.sqrt(2)], 5)[:-1]
 
     return _settings.NAME_TO_TYPE["RationalBezier"](
@@ -1188,14 +1190,16 @@ def torus(
       Volumetric spline in the shape of a torus with degrees (1,2,2)
     """
 
+    torus_degree = degree
     if torus_angle is None:
         torus_angle = 2 * _np.pi
-        degree = False
+        torus_degree = False
 
+    section_degree = degree
     if section_angle is None:
         section_angle = 2 * _np.pi
         section_angle_flag = False
-        degree = False
+        section_degree = False
     else:
         section_angle_flag = True
 
@@ -1209,7 +1213,8 @@ def torus(
     if not section_angle_flag and not section_inner_radius_flag:
         cross_section = plate(section_outer_radius)
         # For more than 180 degree only NURBS can be used
-        if abs(torus_angle) >= _np.pi:
+        torus_rad = _np.deg2rad(torus_angle) if torus_degree else torus_angle
+        if abs(torus_rad) >= _np.pi or torus_n_knot_spans > 1:
             cross_section = cross_section.nurbs
     else:
         cross_section = disk(
@@ -1217,7 +1222,7 @@ def torus(
             inner_radius=section_inner_radius,
             n_knot_spans=section_n_knot_spans,
             angle=section_angle,
-            degree=degree,
+            degree=section_degree,
         )
 
     # Create a surface spline representing a disk and move it from the origin
@@ -1228,7 +1233,7 @@ def torus(
         center=_np.zeros(3),
         angle=torus_angle,
         n_knot_spans=torus_n_knot_spans,
-        degree=degree,
+        degree=torus_degree,
     )
 
 
@@ -1275,36 +1280,21 @@ def sphere(
 
 def surface_circle(outer_radius):
     """
-    Create a circle consisting of a single surface patch
+    Create a circle consisting of a single surface patch.
+
+    Alias for :func:`plate`.
 
     Parameters
     ----------
-    outer_rarius : float
-      radius
+    outer_radius : float
+      Radius of the circular plate.
 
     Returns
     -------
-    patch : spline
-      Circle spline
+    patch : RationalBezier
+      Circle spline.
     """
-    aux_0_w = 2**-0.5
-    aux_0 = outer_radius * aux_0_w
-
-    return _settings.NAME_TO_TYPE["RationalBezier"](
-        degrees=[2, 2],
-        control_points=[
-            [-aux_0, -aux_0],
-            [0, -2 * aux_0],
-            [aux_0, -aux_0],
-            [-2 * aux_0, 0],
-            [0, 0],
-            [2 * aux_0, 0],
-            [-aux_0, aux_0],
-            [0, 2 * aux_0],
-            [aux_0, aux_0],
-        ],
-        weights=[1, aux_0_w, 1, aux_0_w, 1, aux_0_w, 1, aux_0_w, 1],
-    )
+    return plate(radius=outer_radius)
 
 
 def cone(
@@ -1319,19 +1309,23 @@ def cone(
 
     Parameters
     ----------
-    radius : float
+    outer_radius : float
       Radius of the base
     height : float
       Height of the cone
+    inner_radius : float, optional
+      Inner radius of the base when ``volumetric=True``.
     volumetric : bool, optional
       Parameter whether surface or volume spline, by default True
-    angle : float
-      Rotation angle in degrees, only used for solid model
+    angle : float, optional
+      Rotation angle, defaults to 360.
+    degree : bool, optional
+      Whether ``angle`` is given in degrees, defaults to True.
 
     Returns
     -------
-    cone: NURBS
-      Volumetric or surface NURBS describing a cone
+    cone: NURBS or RationalBezier
+      Volumetric or surface spline describing a cone
     """
 
     if volumetric:
@@ -1339,7 +1333,7 @@ def cone(
             outer_radius, inner_radius=inner_radius, angle=angle, degree=degree
         )
     else:
-        ground = circle(outer_radius)
+        ground = arc(radius=outer_radius, angle=angle, degree=degree)
 
     # Extrude in z
     cone = ground.create.extruded([0, 0, height])
@@ -1368,7 +1362,7 @@ def pyramid(width, length, height):
 
     Returns
     -------
-    pyramid: BSpline
+    pyramid: Bezier
       Volumetric linear spline in the shape of a pyramid
     """
 
@@ -1381,18 +1375,87 @@ def pyramid(width, length, height):
     return p
 
 
+def converted(spline, target=None, *, nthreads=None):
+    """Convert an ordinary or hierarchical spline to a tensor representation.
+
+    Defaults to BSpline for polynomial geometry and NURBS for rational
+    geometry. Hierarchical inputs are flattened onto the finest knot grid
+    for these targets. The geometry is preserved and the refinement
+    hierarchy is discarded.
+
+    Targets "bezier" and "rationalbezier" always return a Multipatch of
+    elements. Hierarchical inputs use leaf elements. Each element has its
+    own local parameter domain.
+
+    Parameters
+    ----------
+    spline : TensorSpline or HierarchySpline
+        Geometry to convert.
+    target : {"bspline", "nurbs", "bezier", "rationalbezier"}, optional
+        Target representation.
+    nthreads : int, optional
+        Number of worker threads.
+
+    Returns
+    -------
+    geometry : BSpline, NURBS or Multipatch
+        Tensor spline or collection of Bezier elements.
+    """
+    from splinepy import NURBS, BSpline, Multipatch
+    from splinepy.hierarchy import HierarchySpline
+
+    if target is None:
+        target = "nurbs" if spline.is_rational else "bspline"
+    if target not in ("bspline", "nurbs", "bezier", "rationalbezier"):
+        raise ValueError(f"Unknown conversion target: {target!r}")
+    if spline.is_rational and target in ("bspline", "bezier"):
+        raise ValueError("Cannot convert a rational spline to a polynomial family")
+
+    hierarchical = isinstance(spline, HierarchySpline)
+    if target in ("bezier", "rationalbezier"):
+        patches = (
+            spline.extract.beziers(nthreads=nthreads)
+            if hierarchical
+            else spline.extract.beziers()
+        )
+        patches = [getattr(patch, target) for patch in patches]
+        return Multipatch(patches)
+
+    if not hierarchical:
+        return getattr(spline, target)
+
+    threads = _settings.NTHREADS if nthreads is None else nthreads
+    knots, points, weights = spline._to_bspline(threads)
+    degrees = spline.degrees.copy()
+    if target == "bspline":
+        return BSpline(degrees, knots, points)
+    if weights is None:
+        weights = _np.ones(len(points))
+    return NURBS(degrees, knots, points, weights)
+
+
 class Creator:
     """Helper class to build new splines from existing geometries.
 
     Examples
     ---------
-    >>> spline_faces = my_spline.create.extrude(vector=[3, 1, 3])
+    >>> tensor = my_spline.create.converted()
     """
 
     __slots__ = ("_helpee",)
 
     def __init__(self, spl):
         self._helpee = spl
+
+    @_wraps(converted)
+    def converted(self, target=None, *, nthreads=None):
+        return converted(self._helpee, target, nthreads=nthreads)
+
+
+class TensorCreator(Creator):
+    """Geometry constructors that operate on a tensor control mesh."""
+
+    __slots__ = ()
 
     @_wraps(extruded)
     def extruded(self, *args, **kwargs):

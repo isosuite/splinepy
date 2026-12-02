@@ -23,7 +23,7 @@ def load(fname, expand_tabs=True, strip_comments=False):
     fname: str
       Path to the irit file to read in.
     expand_tabs: bool
-      Replace all tabs in the irit file. Defaults to True.
+      Read tabs as spaces. Defaults to True. The file is not changed.
     strip_comments: bool
       (BETA) tries to identify comments and strips them from file
 
@@ -32,12 +32,10 @@ def load(fname, expand_tabs=True, strip_comments=False):
     splines: list
       Spline Type defined in NAME_TO_TYPE
     """
-    # Expand taps to spaces
-    if expand_tabs:
-        _ioutils.expand_tabs(fname)
 
     # Delete lines not containing brackets in the beginning
     def extract_relevant_text(lines):
+        """Extract the spline entries from an IRIT block."""
         if strip_comments:
             return " ".join(
                 [
@@ -52,6 +50,8 @@ def load(fname, expand_tabs=True, strip_comments=False):
     with open(fname) as f:
         # Strip commentaries
         lines = f.readlines()
+        if expand_tabs:
+            lines = [line.replace("\t", " ") for line in lines]
         relevant_text = extract_relevant_text(lines)
 
         # At this point we ignore all non-spline related data and do a keyword
@@ -62,17 +62,15 @@ def load(fname, expand_tabs=True, strip_comments=False):
         spline_list = []
 
         # Loop over text file data
-        for type, data in zip(
-            spline_strings[1::2], spline_strings[2::2], strict=True
-        ):
+        for type, data in zip(spline_strings[1::2], spline_strings[2::2], strict=True):
             # Dictionary of current spline
             spline = {}
 
             # Extract data from data
             extracted_data = _re.split(r"\]\s*\]", data)[0] + "]"
 
-            # Split dimensions and degrees from data
-            dim_and_deg = _re.split(r"(e\d|p\d)", extracted_data)
+            # Split dimensions and degrees from data (bounded so 1.5e2 isn't split)
+            dim_and_deg = _re.split(r"\b([ep]\d+)\b", extracted_data, maxsplit=1)
 
             # must contain ctps/degs rational/poly dimension control points
             if len(dim_and_deg) != 3:
@@ -89,9 +87,7 @@ def load(fname, expand_tabs=True, strip_comments=False):
             is_rational = dim_and_deg[1][0] == "p"
 
             # Extract degrees (and control point dimensions)
-            deg_info = [
-                int(s) for s in _re.split(r"\s+", dim_and_deg[0]) if len(s) > 0
-            ]
+            deg_info = [int(s) for s in _re.split(r"\s+", dim_and_deg[0]) if len(s) > 0]
 
             # IRIT uses orders instead of degrees
             if type == "bezier":
@@ -155,8 +151,7 @@ def load(fname, expand_tabs=True, strip_comments=False):
                         + str(len(knot_v_strings))
                     )
                 spline["knot_vectors"] = [
-                    _np.fromstring(kv, dtype=float, sep=" ")
-                    for kv in knot_v_strings
+                    _np.fromstring(kv, dtype=float, sep=" ") for kv in knot_v_strings
                 ]
 
             # Append dictionary to list
@@ -181,7 +176,7 @@ def export(fname, splines):
     from splinepy.bezier import BezierBase as _BezierBase
     from splinepy.bspline import BSplineBase as _BSplineBase
     from splinepy.multipatch import Multipatch as _Multipatch
-    from splinepy.spline import Spline as _Spline
+    from splinepy.spline import TensorSpline as _Spline
 
     if isinstance(splines, _Multipatch):
         splines = splines.patches
@@ -207,12 +202,7 @@ def export(fname, splines):
             if isinstance(spline, _BSplineBase):
                 f.write(" BSPLINE ")
                 f.write(
-                    " ".join(
-                        [
-                            str(s)
-                            for s in spline.control_mesh_resolutions.tolist()
-                        ]
-                    )
+                    " ".join([str(s) for s in spline.control_mesh_resolutions.tolist()])
                     + " "
                 )
             # Orders

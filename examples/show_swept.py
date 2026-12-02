@@ -1,10 +1,8 @@
-import gustaf as gus
 import numpy as np
 
 import splinepy
 
 if __name__ == "__main__":
-
     ### TRAJECTORY ###
 
     # define a hook-trajectory
@@ -129,6 +127,17 @@ if __name__ == "__main__":
         rotation_adaption=45 * np.pi / 180,
     )
 
+    # create swept solid (rectangular nr. 3)
+    # twist: the cross-section turns by 180 degrees from start to end
+    swept_solid_plate_3 = splinepy.helpme.create.swept(
+        trajectory=trajectory,
+        cross_section=cross_section_plate,
+        cross_section_normal=None,
+        anchor="auto",
+        set_on_trajectory=False,
+        twist=np.pi,
+    )
+
     # create swept surfaces to compare anchor placement strategies
     swept_surface_rectangle_parametric = splinepy.helpme.create.swept(
         trajectory=trajectory,
@@ -169,7 +178,7 @@ if __name__ == "__main__":
     ### VISUALIZATION ###
 
     # first window: swept surface
-    gus.show(
+    splinepy.show(
         ["Trajectory", trajectory],
         ["1D Cross Section", cross_section_circle],
         ["Swept Surface", swept_surface_circle],
@@ -184,7 +193,7 @@ if __name__ == "__main__":
     trajectory.show_options["control_points"] = False
 
     # second window: swept solids (circular)
-    gus.show(
+    splinepy.show(
         ["2D Cross Section", cross_section_disk],
         ["Swept Solid - Crooked Sweeping", swept_solid_disk_1],
         [
@@ -203,17 +212,18 @@ if __name__ == "__main__":
     )
 
     # third window: swept solids (rectangular)
-    gus.show(
+    splinepy.show(
         ["New Cross Section", cross_section_plate],
         ["Swept Solid without Rotation", swept_solid_plate_1],
         ["Swept Solid with 45° Rotation", swept_solid_plate_2],
+        ["Swept Solid with 180° Twist", swept_solid_plate_3],
         resolution=51,
         control_mesh=False,
         control_point_ids=False,
     )
 
     # fourth window: anchor placement for line cross-sections
-    gus.show(
+    splinepy.show(
         ["Rectangle Line Cross Section", cross_section_rectangle_line],
         [
             "Anchor: parametric",

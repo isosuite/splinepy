@@ -46,14 +46,11 @@ def create_geometry():
 
     # Initialize Multipatch object
     multipatch = spp.Multipatch(splines=[arc_inner, arc_outer])
-    multipatch.determine_interfaces()
 
     # Identify the patches' boundaries which correspond to the Dirichlet BCs
     # Points with y=0 or (x=0 and y=2) are identified as Dirichlet boundaries
     def dirichlet_identifier(points):
-        return (points[:, 1] < EPS) | (
-            (points[:, 0] < EPS) & (points[:, 1] > 2 - EPS)
-        )
+        return (points[:, 1] < EPS) | ((points[:, 0] < EPS) & (points[:, 1] > 2 - EPS))
 
     # Set Dirichlet boundaries to "BID2", Neumann BCs correspond to "BID1"
     multipatch.boundary_from_function(dirichlet_identifier, boundary_id=2)
@@ -110,9 +107,7 @@ def generate_additional_xml_blocks():
     )
 
     # Create dictionary for assembly options
-    additional_blocks.add_assembly_options(
-        block_id=4, comment="Assembler options"
-    )
+    additional_blocks.add_assembly_options(block_id=4, comment="Assembler options")
 
     return additional_blocks.to_list()
 

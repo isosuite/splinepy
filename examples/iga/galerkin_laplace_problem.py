@@ -71,9 +71,7 @@ positions, weights = np.polynomial.legendre.leggauss(deg=max_order)
 positions = sp.utils.data.cartesian_product(
     [positions for _ in range(geometry.para_dim)]
 )
-weights = sp.utils.data.cartesian_product(
-    [weights for _ in range(geometry.para_dim)]
-)
+weights = sp.utils.data.cartesian_product([weights for _ in range(geometry.para_dim)])
 weights = np.prod(weights, axis=1)
 
 # Assemble individual elements
@@ -107,9 +105,7 @@ for i in range(len(ukv[0]) - 1):
         )
 
         # LHS
-        bf_jacobian, support = mapper.basis_gradient_and_support(
-            mapped_positions
-        )
+        bf_jacobian, support = mapper.basis_gradient_and_support(mapped_positions)
         assert np.all(support[0, :] == support)
         local_matrix = np.einsum(
             "qid,qjd,q,q->ij",
@@ -119,9 +115,7 @@ for i in range(len(ukv[0]) - 1):
             det_jacs,
             optimize=True,
         )
-        support = sp.utils.data.cartesian_product(
-            (support[0, :], support[0, :])
-        )
+        support = sp.utils.data.cartesian_product((support[0, :], support[0, :]))
         system_matrix[support[:, 0], support[:, 1]] += local_matrix.flatten()
 
 # Set dirichlet values (identify boundary nodes and set matrix to identity rhs
@@ -139,9 +133,9 @@ system_matrix[indices, indices] = 1
 system_rhs[indices] = 0
 
 # Solve linear system
-solution_field.control_points = np.linalg.solve(
-    system_matrix, system_rhs
-).reshape(-1, 1)
+solution_field.control_points = np.linalg.solve(system_matrix, system_rhs).reshape(
+    -1, 1
+)
 
 # Plot geometry and field
 geometry.spline_data["field"] = solution_field

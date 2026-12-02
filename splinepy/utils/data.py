@@ -8,10 +8,7 @@ from itertools import chain as _chain
 from itertools import repeat as _repeat
 
 import numpy as _np
-from gustaf.helpers.data import DataHolder as _DataHolder
-from gustaf.utils.arr import enforce_len as _enforce_len
 
-from splinepy import splinepy_core as _splinepy_core
 from splinepy._base import SplinepyBase as _SplinepyBase
 
 try:
@@ -22,256 +19,91 @@ except ImportError:
     has_scipy = False
 
 __all__ = [
-    "PhysicalSpaceArray",
-    "_DataHolder",
-    "enforce_contiguous_values",
     "cartesian_product",
+    "make_matrix",
+    "uniform_query",
     "SplineDataAdaptor",
     "SplineData",
+    "MultipatchData",
 ]
 
 
-class PhysicalSpaceArray(_np.ndarray):
-    """numpy array object that keeps mirroring inplace changes to the source.
-    Meant to help control_points.
-    """
-
-    __slots__ = (
-        "_source_ptr",
-        "_row_indices",
-        "_full_row_indices",
-        "_super_arr",
+def _is_int(value):
+    """True for Python or NumPy integers, excluding booleans."""
+    return isinstance(value, (int, _np.integer)) and not isinstance(
+        value, (bool, _np.bool_)
     )
 
-    def __array_finalize__(self, obj):
-        """Sets default flags for any arrays that maybe generated based on
-        physical space array. For more information,
-        see https://numpy.org/doc/stable/user/basics.subclassing.html"""
-        self._source_ptr = None
-        self._super_arr = None
 
-        # for arrays created based on this subclass
-        if isinstance(obj, type(self)):
-            # this is copy. nothing to worry here
-            if self.base is None:
-                return None
+def _is_number(value):
+    """True for real Python or NumPy numbers, excluding booleans."""
+    return isinstance(value, (int, float, _np.integer, _np.floating)) and not (
+        isinstance(value, (bool, _np.bool_))
+    )
 
-            # first child array
-            if self.base is obj:
-                # make sure this is not a recursively born child
-                # for example, `arr[[1,2]][:,2]`
-                if obj._source_ptr is not None:
-                    self._super_arr = obj
-                return None
 
-            # multi generation child array
-            if obj._super_arr is not None and self.base is obj.base:
-                self._super_arr = obj._super_arr
-                return None
+def _enforce_len(value, length):
+    array = _np.asarray(value)
+    if array.ndim == 0:
+        return _np.repeat(array, length)
+    if len(array) != length:
+        raise ValueError(f"Expected {length} entries, got {len(array)}.")
+    return array
 
-            return None
 
-    def _sync_source_ptr(self):
-        # this is super arr. super arr only has _source_ptr because we should've
-        # set it manually
-        if self._source_ptr is not None:  # and self._super_arr is None
-            self._source_ptr.sync(self)
-            return None
+def _sample_grid(spline, resolutions):
+    from splinepy.multipatch import Multipatch
 
-        # this is a sub arr viewing super arr
-        # this will perform a full sync
-        if self._super_arr is not None and self._source_ptr is None:
-            self._super_arr._source_ptr.sync(self._super_arr)
-            return None
+    if isinstance(spline, Multipatch):
+        counts = _enforce_len(resolutions, spline.para_dim)
+        if _np.all(counts == counts[0]):
+            return spline.sample(counts[0])
+        return _np.vstack([patch.sample(counts) for patch in spline.patches])
+    return spline.sample(resolutions)
 
-    def copy(self, *args, **kwargs):
-        """copy creates regular numpy array"""
-        return _np.array(self, *args, copy=True, **kwargs)
 
-    def view(self, *args, **kwargs):
-        """Set writeable flags to False for the view."""
-        v = super(self.__class__, self).view(*args, **kwargs)
-        v.flags.writeable = False
-        return v
+class _DataHolder:
+    """Storage shared by spline and multipatch data adaptors."""
 
-    def __iadd__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__iadd__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    __slots__ = ("_helpee", "_saved")
 
-    def __isub__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__isub__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def __init__(self, helpee):
+        self._helpee = helpee
+        self._saved = {}
 
-    def __imul__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__imul__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def __getitem__(self, key):
+        return self._saved[key]
 
-    def __idiv__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__idiv__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def __contains__(self, key):
+        return key in self._saved
 
-    def __itruediv__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__itruediv__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def __len__(self):
+        return len(self._saved)
 
-    def __imatmul__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__imatmul__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def get(self, key, default_values=None):
+        try:
+            return self[key]
+        except (KeyError, IndexError):
+            return default_values
 
-    def __ipow__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__ipow__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def pop(self, key, default=None):
+        return self._saved.pop(key, default)
 
-    def __imod__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__imod__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def clear(self):
+        self._saved.clear()
 
-    def __ifloordiv__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__ifloordiv__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def keys(self):
+        return self._saved.keys()
 
-    def __ilshift__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__ilshift__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def values(self):
+        return self._saved.values()
 
-    def __irshift__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__irshift__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
+    def items(self):
+        return self._saved.items()
 
-    def __iand__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__iand__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
-
-    def __ixor__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__ixor__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
-
-    def __ior__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__ior__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
-
-    def __array_wrap__(self, *args, **kwargs):
-        sr = super(self.__class__, self).__array_wrap__(*args, **kwargs)
-        self._sync_source_ptr()
-        return sr
-
-    def __setitem__(self, key, value):
-        # set first. invalid setting will cause error
-        sr = super(self.__class__, self).__setitem__(key, value)
-
-        # for child array, we will just sync and exit.
-        if self._source_ptr is None:
-            self._sync_source_ptr()
-            return sr
-
-        # if set item above worked.
-        # then, mirror / copy rowwise
-        # if this was called due to inplace operations of subset of entries
-        # this would be redundant
-        #
-        # here, we will try to parse very simple, yet, quite often used
-        # indexings
-        contig = _np.ascontiguousarray  # frequently used
-        if isinstance(key, int) or (
-            isinstance(key, _np.ndarray) and key.ndim == 0
-        ):
-            # single get item is always contiguous
-            self._source_ptr.set_row(key, self[key])
-
-        elif isinstance(key, _np.ndarray) and key.ndim == 1:
-            if key.dtype.kind.startswith("b"):
-                key = contig(self.row_indices()[key])
-
-            self._source_ptr.sync_rows(contig(key), self)
-
-        elif isinstance(key, list):
-            if isinstance(key[0], bool):
-                key = contig(self.row_indices()[key])
-            self._source_ptr.sync_rows(key, self)
-
-        # tuple is a bit tricky
-        elif isinstance(key, tuple) and (
-            isinstance(key[0], int)
-            or (isinstance(key[0], _np.ndarray) and key[0].ndim == 0)
-        ):
-            self._source_ptr.set_row(key[0], self[key[0]])
-
-        elif isinstance(key, tuple) and (
-            isinstance(key[0], (list, _np.ndarray))
-        ):
-            if isinstance(key[0][0], (_np.bool_, bool)):
-                key = (contig(self.row_indices()[key[0]]),)
-
-            self._source_ptr.sync_rows(key[0], self)
-
-        elif isinstance(key, slice) or (
-            isinstance(key, tuple) and isinstance(key[0], slice)
-        ):
-            key = key if isinstance(key, slice) else key[0]
-
-            start = 0 if key.start is None else key.start
-            # flip negatives
-            start = start + len(self) if start < 0 else start
-            stop = len(self) if key.stop is None else key.stop
-            # flip negatives
-            stop = stop + len(self) if stop < 0 else stop
-            step = 1 if key.step is None else key.step
-
-            ids = _np.arange(
-                start, stop, step, dtype="int32"
-            )  # should be contig
-            self._source_ptr.sync_rows(ids, self)
-
-        elif isinstance(key, type(Ellipsis)) or (
-            isinstance(key, tuple) and isinstance(key[0], type(Ellipsis))
-        ):
-            self._source_ptr.sync(self)
-
-        else:
-            # even more complex? then
-            # TODO - just sync if this seems to take too long
-            ids = _np.unique(self.full_row_indices()[key])
-            self._source_ptr.sync_rows(contig(ids), self)
-
-        return sr
-
-    def row_indices(self):
-        """
-        Returns row_indices. Same results as np.arange(len(arr))
-        """
-        if hasattr(self, "_row_indices"):
-            return self._row_indices
-
-        len_, d = self._source_ptr.len(), self._source_ptr.dim()
-        self._row_indices = _np.arange(len_, dtype="int32")
-        self._full_row_indices = self._row_indices.repeat(d).reshape(len_, d)
-        return self._row_indices
-
-    def full_row_indices(self):
-        """
-        Returns full_row_indices. Same results as np.indices(arr.shape)[0]
-        """
-        if hasattr(self, "_full_row_indices"):
-            return self._full_row_indices
-
-        len_, d = self._source_ptr.len(), self._source_ptr.dim()
-        self._row_indices = _np.arange(len_, dtype="int32")
-        self._full_row_indices = self._row_indices.repeat(d).reshape(len_, d)
-        return self._full_row_indices
+    def update(self, **kwargs):
+        for key, value in kwargs.items():
+            self[key] = value
 
 
 def enforce_contiguous(array, dtype=None, asarray=False):
@@ -300,47 +132,10 @@ def enforce_contiguous(array, dtype=None, asarray=False):
             return array
         return _np.ascontiguousarray(array, dtype=dtype)
 
-    if asarray and isinstance(array, (list, tuple, _splinepy_core.KnotVector)):
+    if asarray and isinstance(array, (list, tuple)):
         return _np.ascontiguousarray(array, dtype=dtype)
 
     return array
-
-
-def enforce_contiguous_values(dict_):
-    """
-    Returns a new dict where values are contiguous. If the value is
-    an array, enforces contiguous elements for one recursive level.
-    This also removes None values.
-
-    Parameters
-    ----------
-    dict_: dict
-
-    Returns
-    -------
-    dict_with_contiguous: dict
-    """
-    dict_with_contiguous = {}
-    for key, value in dict_.items():
-        # most likely will be asking about np.ndarray
-        if isinstance(value, _np.ndarray):
-            contig_value = enforce_contiguous(value)
-
-        # or, list. only check if the first element is np.ndarray
-        elif isinstance(value, list) and isinstance(value[0], _np.ndarray):
-            contig_value = [enforce_contiguous(v) for v in value]
-
-        # abandon Nones
-        elif value is None:
-            continue
-
-        else:
-            contig_value = value
-
-        # set item
-        dict_with_contiguous[key] = contig_value
-
-    return dict_with_contiguous
 
 
 def cartesian_product(arrays, reverse=True):
@@ -428,28 +223,25 @@ def make_matrix(values, supports, n_cols, as_array=False):
     matrix : np.ndarray / scipy.sparse.csr_array
       Matrix
     """
-    # Return in Matrix shape (scipy if available)
+    # Return in Matrix shape (scipy if available); ignore negative padding
+    rows = _np.arange(values.shape[0]).repeat(values.shape[1])
+    cols = supports.ravel()
+    vals = values.ravel()
+    valid = cols >= 0
+    if not _np.all(valid):
+        rows, cols, vals = rows[valid], cols[valid], vals[valid]
     if has_scipy and not as_array:
         return _scipy.sparse.csr_array(
-            (
-                values.ravel(),
-                (
-                    _np.arange(values.shape[0]).repeat(values.shape[1]),
-                    supports.ravel(),
-                ),
-            ),
+            (vals, (rows, cols)),
             shape=(values.shape[0], n_cols),
         )
-    else:
-        matrix = _np.zeros((values.shape[0], n_cols))
-        _np.put_along_axis(matrix, supports, values, axis=1)
-        return matrix
+    matrix = _np.zeros((values.shape[0], n_cols))
+    matrix[rows, cols] = vals
+    return matrix
 
 
 def uniform_query(bounds, resolutions):
-    """
-    Creates uniform query within the given bounds and resolutions.
-    Same as `gus.create.vertices.raster(bounds, resolution).vertices`.
+    """Creates uniform query within the given bounds and resolutions.
 
     Parameters
     ----------
@@ -457,14 +249,17 @@ def uniform_query(bounds, resolutions):
       [[lower_1, lower_2, ...], [upper_1, upper_2, ...]]
     resolutions: 1D array-like
       [resolution_1, resolution_2, ...]
+
+    Returns
+    -------
+    queries : numpy.ndarray
+        Uniform grid of parametric points.
     """
     # unpack bounds
     lower_b, upper_b = bounds
 
     if not (len(lower_b) == len(upper_b) == len(resolutions)):
-        raise ValueError(
-            "lower and upper bounds should have same len as resolutions"
-        )
+        raise ValueError("lower and upper bounds should have same len as resolutions")
 
     # create per-dimension queries
     queries_per_dim = []
@@ -492,6 +287,8 @@ class SplineDataAdaptor(_SplinepyBase):
     function: callable
       Optional. A callable used to evaluate values using data at query points.
       function(data, queries) -> values
+      On a multipatch it is called once per patch, with the queries of
+      that patch.
     parametric_bounds: 2D array-like
       Optional. Parametric bounds of supporting spline. Required for stand-alone
       use. Otherwise, set by helping spline. Used to compute query points for
@@ -511,9 +308,7 @@ class SplineDataAdaptor(_SplinepyBase):
         "_user_created",
     )
 
-    def __init__(
-        self, data, locations=None, function=None, parametric_bounds=None
-    ):
+    def __init__(self, data, locations=None, function=None, parametric_bounds=None):
         """ """
         from splinepy import Multipatch as _Multipatch
         from splinepy import Spline as _Spline
@@ -588,9 +383,7 @@ class SplineDataAdaptor(_SplinepyBase):
         vertex_data: (m, r) array-like
         """
         if resolutions is not None and on is not None:
-            raise ValueError(
-                "Please only specify either `resolutions` or `on`"
-            )
+            raise ValueError("Please only specify either `resolutions` or `on`")
 
         if self.has_locations and (resolutions is not None or on is not None):
             raise ValueError(
@@ -612,11 +405,11 @@ class SplineDataAdaptor(_SplinepyBase):
                 )
             elif self.is_spline and self.data.para_dim > 2:
                 # TODO: replace this with generalized query helpers.
-                return self.data.extract.faces(
-                    resolutions, watertight=False
-                ).vertices
+                return self.data.extract.faces(resolutions, watertight=False)[
+                    "vertices"
+                ]
             else:
-                return self.data.sample(resolutions)
+                return _sample_grid(self.data, resolutions)
 
         # runtime location query
         if on is not None:
@@ -656,8 +449,10 @@ class SplineData(_DataHolder):
 
     def __init__(self, helpee):
         """ """
-        if "Spline" not in str(type(helpee).__mro__):
-            raise AttributeError("Helpee is not a Spline")
+        from splinepy.spline import Spline as _Spline
+
+        if not isinstance(helpee, _Spline):
+            raise TypeError("Expected a Spline.")
 
         super().__init__(helpee)
 
@@ -725,8 +520,7 @@ class SplineData(_DataHolder):
         return saved.as_vertex_data(resolutions=resolutions)
 
     def as_arrow(self, key, resolutions=None, on=None, default=None):
-        """
-        Returns as-arrow-representable data on certain places, with given
+        """Returns as-arrow-representable data on certain places, with given
         resolution, or on predefined places.
 
         Parameters
@@ -734,6 +528,13 @@ class SplineData(_DataHolder):
         key: str
         resolutions: list or tuple
         on: array-like
+        default : object, optional
+            Value returned when the key is absent.
+
+        Returns
+        -------
+        values : numpy.ndarray or object
+            Sampled vector data, or default if the key is absent.
         """
         if key not in self._saved:
             return default
@@ -743,7 +544,7 @@ class SplineData(_DataHolder):
         return saved.as_vertex_data(resolutions=resolutions, on=on)
 
 
-class MultipatchData(SplineData):
+class MultipatchData(_DataHolder):
     """
     Data manager for multipatch
     """
@@ -751,17 +552,11 @@ class MultipatchData(SplineData):
     __slots__ = ()
 
     def __init__(self, helpee):
-        """
-        Strictly, we don't need to inherit from SplineData and only implement
-        interfaces, since _saved equivalent is managed in multipatch.
-        However, it's an index based holder and we want to support the same
-        syntax.
-        Here, we will use _saved as key_to_id lookup
-        """
-        if "Multipatch" not in str(type(helpee).__mro__):
-            raise AttributeError("Helpee is not a multipatch")
+        from splinepy.multipatch import Multipatch
 
-        _DataHolder.__init__(self, helpee)
+        if not isinstance(helpee, Multipatch):
+            raise TypeError("Expected a Multipatch.")
+        super().__init__(helpee)
 
     def __setitem__(self, key, value):
         """
@@ -774,51 +569,25 @@ class MultipatchData(SplineData):
         -------
         None
         """
+        from splinepy.multipatch import Multipatch
+
         if isinstance(value, SplineDataAdaptor):
-            self._saved[key] = value
-            # set parametric_bounds of the first patch
+            if not self._helpee.patches:
+                raise ValueError("Cannot attach data adaptor to an empty Multipatch.")
             value.parametric_bounds = self._helpee.patches[0].parametric_bounds
-        elif "PyMultipatch" in str(type(value).__mro__):
-            # get id of this field that's about to be added
-            self._saved[key] = len(self._helpee.fields)
-            # add fields expects list of list
-            # TODO @jzwar add type check to except both?
+        elif isinstance(value, Multipatch):
             self._helpee.add_fields([value.patches], value.dim)
-        elif isinstance(value, int):
-            # also accept integers as a reference to the field
-            self._saved[key] = value
+            value = self._helpee.fields[-1]
+        elif _is_int(value):
+            value = self._helpee.fields[int(value)]
         else:
-            raise TypeError(
-                "MultipatchData supports SplineDataAdapter or Multipatch."
-                f"given type: {type(value)}"
-            )
+            raise TypeError("Expected a data adaptor, multipatch or field index.")
+        self._saved[key] = value
 
     def __getitem__(self, key):
-        """
-        Returns value from __setitem__
-
-        Parameters
-        ----------
-        key: str
-
-        Returns
-        -------
-        value: object
-        """
-
-        # integer input refers to saved field's number
-        if isinstance(key, int):
-            return self._helpee.fields[key]
-        elif isinstance(key, str):
-            saved = _DataHolder.__getitem__(self, key)  # will raise KeyError
-            if isinstance(saved, int):
-                return self._helpee.fields[saved]
-            elif isinstance(saved, SplineDataAdaptor):
-                return saved
-        raise RuntimeError(
-            "Invalid saved data / key type. Please help us by writing an "
-            "issue at github.com/tataratat/splinepy. Thank you!"
-        )
+        if _is_int(key):
+            return self._helpee.fields[int(key)]
+        return super().__getitem__(key)
 
     def as_scalar(self, key, resolutions, default=None):
         """
@@ -849,8 +618,7 @@ class MultipatchData(SplineData):
         return saved.as_vertex_data(resolutions=resolutions)
 
     def as_arrow(self, key, resolutions=None, on=None, default=None):
-        """
-        Returns as-arrow-representable data on certain places, with given
+        """Returns as-arrow-representable data on certain places, with given
         resolution, or on predefined places.
 
         Parameters
@@ -858,6 +626,13 @@ class MultipatchData(SplineData):
         key: str
         resolutions: list or tuple
         on: array-like
+        default : object, optional
+            Value returned when the key is absent.
+
+        Returns
+        -------
+        values : numpy.ndarray or object
+            Sampled vector data, or default if the key is absent.
         """
         if key not in self._saved:
             return default

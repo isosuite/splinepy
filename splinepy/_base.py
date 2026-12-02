@@ -16,8 +16,5 @@ class SplinepyBase:
         super().__init_subclass__(*args, **kwargs)
         cls._logi = _log.prepend_log("<" + cls.__qualname__ + ">", _log.info)
         cls._logd = _log.prepend_log("<" + cls.__qualname__ + ">", _log.debug)
-        cls._logw = _log.prepend_log(
-            "<" + cls.__qualname__ + ">", _log.warning
-        )
+        cls._logw = _log.prepend_log("<" + cls.__qualname__ + ">", _log.warning)
         cls._loge = _log.prepend_log("<" + cls.__qualname__ + ">", _log.error)
-        return super().__new__(cls)

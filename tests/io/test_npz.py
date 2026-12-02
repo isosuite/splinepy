@@ -1,49 +1,32 @@
-import tempfile
+import numpy as np
 
 import splinepy
 
 
-def test_npz_io(to_tmpf, are_splines_equal):
-    """
-    Test npz export-import routine
-    """
-    bez_el0 = splinepy.Bezier(
-        degrees=[1, 1], control_points=[[0, 0], [1, 0], [0, 1], [1, 1]]
-    )
-    rbz_el1 = splinepy.RationalBezier(
-        degrees=[1, 1],
-        control_points=[[1, 0], [2, 0], [1, 1], [2, 1]],
-        weights=[1, 1, 1, 1],
-    )
-    bsp_el2 = splinepy.BSpline(
-        degrees=[1, 1],
-        control_points=[[0, 1], [1, 1], [0, 2], [1, 2]],
-        knot_vectors=[[0, 0, 1, 1], [0, 0, 1, 1]],
-    )
-    nur_el3 = splinepy.NURBS(
-        degrees=[1, 1],
-        control_points=[[1, 1], [2, 1], [1, 2], [2, 2]],
-        weights=[1, 1, 1, 1],
-        knot_vectors=[[0, 0, 1, 1], [0, 0, 1, 1]],
-    )
+def test_npz_roundtrip(four_patches, tmp_path, are_splines_equal):
+    # numpy appends the extension to a name without one
+    fname = str(tmp_path / "patches")
+    splinepy.io.npz.export(fname, four_patches)
+    loaded = splinepy.io.npz.load(fname + ".npz")
+    for spline, read in zip(four_patches, loaded, strict=True):
+        assert are_splines_equal(spline, read)
 
-    # Make it more tricky
-    bsp_el2.elevate_degrees(0)
-    bsp_el2.elevate_degrees(1)
-    nur_el3.elevate_degrees(0)
-    nur_el3.elevate_degrees(1)
-    bsp_el2.insert_knots(1, [0.5])
-    nur_el3.insert_knots(1, [0.5])
 
-    # Test output against input
-    list_of_splines = [bez_el0, rbz_el1, bsp_el2, nur_el3]
-    with tempfile.TemporaryDirectory() as tmpd:
-        tmpf = to_tmpf(tmpd)
-        splinepy.io.npz.export(tmpf, list_of_splines)
-        list_of_splines_loaded = splinepy.io.npz.load(tmpf + ".npz")
-        assert all(
-            are_splines_equal(a, b)
-            for a, b in zip(
-                list_of_splines, list_of_splines_loaded, strict=True
-            )
-        )
+def test_npz_multipatch_roundtrip(four_patches, tmp_path, are_splines_equal):
+    mp = splinepy.Multipatch(four_patches)
+    _ = mp.interfaces
+    mp.add_fields([[p.copy() for p in four_patches]], four_patches[0].dim)
+
+    fname = tmp_path / "mp.npz"
+    splinepy.io.export(fname, mp)
+    loaded = splinepy.io.load(fname)
+
+    assert isinstance(loaded, splinepy.Multipatch)
+    np.testing.assert_array_equal(loaded.interfaces, mp.interfaces)
+    assert len(loaded.fields) == 1
+    for expected, actual in zip(mp.patches, loaded.patches, strict=True):
+        assert are_splines_equal(expected, actual)
+    for expected, actual in zip(
+        mp.fields[0].patches, loaded.fields[0].patches, strict=True
+    ):
+        assert are_splines_equal(expected, actual)

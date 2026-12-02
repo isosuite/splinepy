@@ -24,8 +24,7 @@ class MultiIndex:
         """
         if not isinstance(grid_resolutions, (tuple, list, _np.ndarray)):
             raise TypeError(
-                "grid_resolutions must be array-like type, not"
-                f"{type(grid_resolutions)}"
+                f"grid_resolutions must be array-like type, not{type(grid_resolutions)}"
             )
 
         # create raveled indices

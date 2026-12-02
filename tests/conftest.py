@@ -1,16 +1,9 @@
-import contextlib
 import os
-import re
 
 import numpy as np
 import pytest
 
 import splinepy
-
-
-def error_log(*args):
-    """used instead of print within the test"""
-    splinepy.utils.log.error(*args)
 
 
 @pytest.fixture
@@ -75,18 +68,6 @@ def big_perturbation():
     return 0.1
 
 
-@pytest.fixture
-def fd_derivative_stepsizes_and_weights():
-    """Stepsizes and weights for the calculation of the derivative using finite
-    differences. Using fourth-order accurate centered scheme.
-
-    Returns
-    -------
-    stepsizes_and_weights, denominator: dict<int:int>
-    """
-    return {-2: 1 / 12, -1: -8 / 12, 1: 8 / 12, 2: -1 / 12}
-
-
 # initializing a spline should be a test itself, so provide `dict_spline`
 # this is "iga-book"'s fig 2.15.
 @pytest.fixture
@@ -114,104 +95,53 @@ def bspline_2p2d():
     )
 
 
-# half-half circle.
+# a quarter ring of inner radius 1 and outer radius 2
+RING_POINTS = [[-1, 0], [-1, 1], [0, 1], [-2, 0], [-2, 2], [0, 2]]
+RING_WEIGHTS = [1.0, 2**-0.5, 1.0, 1.0, 2**-0.5, 1.0]
+# a twisted trilinear block
+BLOCK_POINTS = [
+    [0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0],
+    [1.0, 1.0, 0.0],
+    [0.0, -1.0, 1.0],
+    [1.0, 0.0, 1.0],
+    [-1.0, 1.0, 2.0],
+    [2.0, 2.0, 2.0],
+]
+
+
 @pytest.fixture
 def nurbs_2p2d():
     return splinepy.NURBS(
         degrees=[2, 1],
-        knot_vectors=[
-            [0, 0, 0, 1, 1, 1],
-            [0, 0, 1, 1],
-        ],
-        control_points=[
-            [-1.0, 0.0],
-            [-1.0, 1.0],
-            [0.0, 1.0],
-            [-2.0, 0.0],
-            [-2.0, 2.0],
-            [0.0, 2.0],
-        ],
-        weights=[
-            [1.0],
-            [2**-0.5],
-            [1.0],
-            [1.0],
-            [2**-0.5],
-            [1.0],
-        ],
+        knot_vectors=[[0, 0, 0, 1, 1, 1], [0, 0, 1, 1]],
+        control_points=RING_POINTS,
+        weights=RING_WEIGHTS,
     )
 
 
 @pytest.fixture
 def bezier_2p2d():
-    return splinepy.Bezier(
-        degrees=[2, 1],
-        control_points=[
-            [-1.0, 0.0],
-            [-1.0, 1.0],
-            [0.0, 1.0],
-            [-2.0, 0.0],
-            [-2.0, 2.0],
-            [0.0, 2.0],
-        ],
-    )
+    return splinepy.Bezier(degrees=[2, 1], control_points=RING_POINTS)
 
 
 @pytest.fixture
 def rational_bezier_2p2d():
     return splinepy.RationalBezier(
-        degrees=[2, 1],
-        control_points=[
-            [-1.0, 0.0],
-            [-1.0, 1.0],
-            [0.0, 1.0],
-            [-2.0, 0.0],
-            [-2.0, 2.0],
-            [0.0, 2.0],
-        ],
-        weights=[
-            [1.0],
-            [2**-0.5],
-            [1.0],
-            [1.0],
-            [2**-0.5],
-            [1.0],
-        ],
+        degrees=[2, 1], control_points=RING_POINTS, weights=RING_WEIGHTS
     )
 
 
 @pytest.fixture
 def bezier_3p3d():
-    return splinepy.Bezier(
-        degrees=[1, 1, 1],
-        control_points=[
-            [0.0, 0.0, 0.0],
-            [1.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0],
-            [1.0, 1.0, 0.0],
-            [0.0, -1.0, 1.0],
-            [1.0, 0.0, 1.0],
-            [-1.0, 1.0, 2.0],
-            [2.0, 2.0, 2.0],
-        ],
-    )
+    return splinepy.Bezier(degrees=[1, 1, 1], control_points=BLOCK_POINTS)
 
 
 @pytest.fixture
 def rational_bezier_3p3d():
     return splinepy.RationalBezier(
-        degrees=[1, 1, 1],
-        control_points=[
-            [0.0, 0.0, 0.0],
-            [1.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0],
-            [1.0, 1.0, 0.0],
-            [0.0, -1.0, 1.0],
-            [1.0, 0.0, 1.0],
-            [-1.0, 1.0, 2.0],
-            [2.0, 2.0, 2.0],
-        ],
-        weights=[1.0] * 8,
+        degrees=[1, 1, 1], control_points=BLOCK_POINTS, weights=[1.0] * 8
     )
 
 
@@ -219,21 +149,8 @@ def rational_bezier_3p3d():
 def bspline_3p3d():
     return splinepy.BSpline(
         degrees=[1, 1, 1],
-        control_points=[
-            [0.0, 0.0, 0.0],
-            [1.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0],
-            [1.0, 1.0, 0.0],
-            [0.0, -1.0, 1.0],
-            [1.0, 0.0, 1.0],
-            [-1.0, 1.0, 2.0],
-            [2.0, 2.0, 2.0],
-        ],
-        knot_vectors=[
-            [0.0, 0.0, 1.0, 1.0],
-            [0.0, 0.0, 1.0, 1.0],
-            [0.0, 0.0, 1.0, 1.0],
-        ],
+        control_points=BLOCK_POINTS,
+        knot_vectors=[[0.0, 0.0, 1.0, 1.0]] * 3,
     )
 
 
@@ -241,22 +158,9 @@ def bspline_3p3d():
 def nurbs_3p3d():
     return splinepy.NURBS(
         degrees=[1, 1, 1],
-        control_points=[
-            [0.0, 0.0, 0.0],
-            [1.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0],
-            [1.0, 1.0, 0.0],
-            [0.0, -1.0, 1.0],
-            [1.0, 0.0, 1.0],
-            [-1.0, 1.0, 2.0],
-            [2.0, 2.0, 2.0],
-        ],
+        control_points=BLOCK_POINTS,
         weights=[1.0] * 8,
-        knot_vectors=[
-            [0.0, 0.0, 1.0, 1.0],
-            [0.0, 0.0, 1.0, 1.0],
-            [0.0, 0.0, 1.0, 1.0],
-        ],
+        knot_vectors=[[0.0, 0.0, 1.0, 1.0]] * 3,
     )
 
 
@@ -268,9 +172,7 @@ def raster():
         pts = np.meshgrid(
             *[
                 np.linspace(lo, up, re)
-                for lo, up, re in zip(
-                    l_bounds, u_bounds, resolutions, strict=True
-                )
+                for lo, up, re in zip(l_bounds, u_bounds, resolutions, strict=True)
             ],
             indexing="ij",
         )
@@ -312,131 +214,17 @@ def to_tmpf():
 
 @pytest.fixture
 def are_splines_equal():
-    def _are_splines_equal(a, b, print_=False):
+    def _are_splines_equal(a, b):
         """returns True if Splines are equivalent"""
-        if a.whatami != b.whatami:
+        if a.name != b.name:
             return False
-        for req_prop in a.required_properties:
-            if req_prop == "knot_vectors":
-                for aa, bb in zip(a.knot_vectors, b.knot_vectors, strict=True):
-                    if not np.allclose(aa.numpy(), bb.numpy()):
-                        if print_:
-                            error_log("a.kvs", a.kvs)
-                            error_log("b.kvs", b.kvs)
+        for key, value in a.todict().items():
+            if key == "knot_vectors":
+                for aa, bb in zip(value, b.knot_vectors, strict=True):
+                    if not np.allclose(aa, bb.numpy()):
                         return False
-            elif not np.allclose(getattr(a, req_prop), getattr(b, req_prop)):
-                if print_:
-                    error_log(f"a.{req_prop}", getattr(a, req_prop))
-                    error_log(f"b.{req_prop}", getattr(b, req_prop))
+            elif not np.allclose(value, getattr(b, key)):
                 return False
         return True
 
     return _are_splines_equal
-
-
-@pytest.fixture
-def are_items_close():
-    def _are_items_close(a, b):
-        """returns True if items in a and b are close"""
-        all_close = True
-
-        for i, (aa, bb) in enumerate(zip(a, b, strict=True)):
-            if not all(np.isclose(aa, bb)):
-                # print to inform
-                error_log(f"elements in index-{i} are not close")
-                error_log(f"  from first: {aa}")
-                error_log(f"  from second: {bb}")
-
-                all_close = False
-
-        return all_close
-
-    return _are_items_close
-
-
-@pytest.fixture
-def are_items_same():
-    def _are_items_same(a, b):
-        """returns True if items in a and b are same"""
-        all_same = True
-
-        for i, (aa, bb) in enumerate(zip(a, b, strict=True)):
-            if aa != bb:
-                # print to inform
-                error_log(f"element in index-{i} are not same")
-                error_log(f"  from first: {aa}")
-                error_log(f"  from second: {bb}")
-
-                all_same = False
-
-        return all_same
-
-    return _are_items_same
-
-
-@pytest.fixture
-def are_stripped_lines_same():
-    def _are_stripped_lines_same(a, b, ignore_order=False):
-        """returns True if items in a and b same, preceding and tailing whitespaces
-        are ignored and strings are joined"""
-        all_same = True
-        for i, (line_a, line_b) in enumerate(zip(a, b, strict=True)):
-            # check stripped string
-            stripped_a, stripped_b = line_a.strip(), line_b.strip()
-
-            # print general info
-            if stripped_a != stripped_b:
-                error_log(f"stripped line at index-{i} are not the same")
-                error_log(f"  from first: {line_a}")
-                error_log(f"  from second: {line_b}")
-
-            # give one more chance if ignore_order
-            if stripped_a != stripped_b and ignore_order:
-                error_log("  checking again, while ignoring word order:")
-
-                # This is meant for attributes
-                delimiters = r" |\>|\<|\t|,"
-                splitted_a = list(
-                    filter(None, re.split(delimiters, stripped_a))
-                )
-                splitted_b = list(
-                    filter(None, re.split(delimiters, stripped_b))
-                )
-                # first, len check
-                len_a, len_b = len(splitted_a), len(splitted_b)
-                if len(splitted_a) != len(splitted_b):
-                    error_log(
-                        f"    different word counts: a-{len_a}, b-{len_b}"
-                    )
-                    all_same = False
-                else:
-                    # word order
-                    a_to_b = []
-                    nums_b = None
-                    for word_a in splitted_a:
-                        try:
-                            a_to_b.append(splitted_b.index(word_a))
-                        except BaseException:
-                            try:
-                                num_a = float(word_a)
-                            except ValueError:
-                                pass
-                            else:
-                                if nums_b is None:
-                                    nums_b = []
-                                    for idx, num_b in enumerate(splitted_b):
-                                        with contextlib.suppress(ValueError):
-                                            nums_b.append((idx, float(num_b)))
-                                for idx, num_b in nums_b:
-                                    if np.isclose(num_a, num_b):
-                                        a_to_b.append(idx)
-                                        break
-                                else:
-                                    error_log(
-                                        f"    second does not contain ({word_a})"
-                                    )
-                                    all_same = False
-
-        return all_same
-
-    return _are_stripped_lines_same

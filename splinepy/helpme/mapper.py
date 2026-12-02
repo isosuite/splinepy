@@ -5,7 +5,6 @@ Helps you map derivatives of fields and basis function into the physical
 
 import numpy as _np
 
-from splinepy import utils as _utils
 from splinepy._base import SplinepyBase as _SplinepyBase
 
 
@@ -135,63 +134,43 @@ class Mapper(_SplinepyBase):
         # a : solution field shape_function
         # b : geometry field shape_function
         self._logd("Evaluating basis function gradients in physical space")
-        queries = _utils.data.enforce_contiguous(queries, dtype="float64")
+        queries = _np.ascontiguousarray(queries, dtype="float64")
 
         # Precompute required values
-        invjacs = _np.linalg.inv(
-            self._geometry_reference.jacobian(queries, nthreads)
-        )
+        invjacs = _np.linalg.inv(self._geometry_reference.jacobian(queries, nthreads))
         results = {}
 
-        bf_gradients = _np.empty(
-            (
-                queries.shape[0],
-                _np.prod(self._field_reference.degrees + 1),
-                self._para_dim,
-            )
+        derivatives, support = self._field_reference.basis_derivative_and_support(
+            queries, _np.eye(self._para_dim, dtype=int), nthreads=nthreads
         )
-        (
-            bf_gradients[:, :, 0],
-            support,
-        ) = self._field_reference.basis_derivative_and_support(
-            queries=queries,
-            # Array size M with [0, ..., 0, 1, 0, ..., 0] with 1 at position k
-            orders=_np.eye(1, M=self._para_dim, k=0),
-            nthreads=nthreads,
-        )
+        # A single order omits the order axis. The support width of a
+        # hierarchical field depends on the leaves touched by this batch.
+        bf_gradients = derivatives.reshape(
+            len(queries), self._para_dim, support.shape[1]
+        ).swapaxes(1, 2)
         results["support"] = support
-        for i in range(1, self._para_dim):
-            bf_gradients[:, :, i] = self._field_reference.basis_derivative(
-                queries=queries,
-                orders=_np.eye(1, M=self._para_dim, k=i),
-                nthreads=nthreads,
-            )
         if gradient:
             results["gradient"] = _np.einsum(
                 "qsi,qij->qsj", bf_gradients, invjacs, optimize=True
             )
-            results["support"] = support
 
         if hessian or laplacian:
             # Retrieve basis function hessians from both the geometry as from
             # the field
             bf_hessians = _np.empty(
                 (
-                    queries.shape[0],
-                    _np.prod(self._field_reference.degrees + 1),
+                    *support.shape,
                     self._para_dim,
                     self._para_dim,
                 )
             )
             for i in range(self._para_dim):
                 for j in range(i, self._para_dim):
-                    bf_hessians[:, :, i, j] = (
-                        self._field_reference.basis_derivative(
-                            queries=queries,
-                            orders=_np.eye(1, M=self._para_dim, k=i)
-                            + _np.eye(1, M=self._para_dim, k=j),
-                            nthreads=nthreads,
-                        )
+                    bf_hessians[:, :, i, j] = self._field_reference.basis_derivative(
+                        queries=queries,
+                        orders=_np.eye(1, M=self._para_dim, k=i, dtype=int)
+                        + _np.eye(1, M=self._para_dim, k=j, dtype=int),
+                        nthreads=nthreads,
                     )
                     if i != j:
                         bf_hessians[:, :, j, i] = bf_hessians[:, :, i, j]
@@ -207,13 +186,11 @@ class Mapper(_SplinepyBase):
             )
             for i in range(self._para_dim):
                 for j in range(i, self._geometry_reference.para_dim):
-                    geo_hessians[:, :, i, j] = (
-                        self._geometry_reference.derivative(
-                            queries=queries,
-                            orders=_np.eye(1, M=self._para_dim, k=i)
-                            + _np.eye(1, M=self._para_dim, k=j),
-                            nthreads=nthreads,
-                        )
+                    geo_hessians[:, :, i, j] = self._geometry_reference.derivative(
+                        queries=queries,
+                        orders=_np.eye(1, M=self._para_dim, k=i, dtype=int)
+                        + _np.eye(1, M=self._para_dim, k=j, dtype=int),
+                        nthreads=nthreads,
                     )
                     if i != j:
                         geo_hessians[:, :, j, i] = geo_hessians[:, :, i, j]
@@ -234,7 +211,6 @@ class Mapper(_SplinepyBase):
                 invjacs,
                 optimize=True,
             )
-            results["support"] = support
         if laplacian:
             if hessian:
                 results["laplacian"] = _np.einsum(
@@ -248,7 +224,6 @@ class Mapper(_SplinepyBase):
                     invjacs,
                     optimize=True,
                 )
-                results["support"] = support
 
         return results
 
@@ -291,13 +266,52 @@ class Mapper(_SplinepyBase):
           Dictionary with required values stored with same name as function
           arguments (basis function derivatives as dictionary in dictionary)
         """
-        # Remark : In terms of computations, it might actually be more
-        # efficient, to calculate the derivatives of the spline values
-        # directly, rather than to precompute al basis function derivatives, as
-        # more efficient methods might be implemented in both SplineLib and
-        # Bezman, however, for sake of simplicity, we will stick to the basis
-        # function based implementation here, as basis function derivatives are
-        # mostly required in IGA applications.
+        return self._field_derivatives(
+            queries,
+            gradient,
+            divergence,
+            hessian,
+            laplacian,
+            basis_function_values,
+            nthreads=nthreads,
+        )
+
+    def _field_derivatives(
+        self,
+        queries,
+        gradient=False,
+        divergence=False,
+        hessian=False,
+        laplacian=False,
+        basis_function_values=False,
+        nthreads=None,
+        out=None,
+    ):
+        if out is not None:
+            if not (
+                isinstance(out, _np.ndarray)
+                and out.dtype == _np.float64
+                and out.flags.writeable
+                and out.flags.c_contiguous
+            ):
+                raise ValueError("out must be a writable, C-contiguous float64 array.")
+            n = len(queries)
+            dim = self._field_reference.dim
+            if gradient:
+                shape = (n, dim, self._para_dim)
+            elif hessian:
+                shape = (n, dim, self._para_dim, self._para_dim)
+            elif laplacian:
+                shape = (n, dim)
+            else:
+                shape = (n,)
+            if out.shape != shape:
+                raise ValueError(f"out has the wrong shape, expected {shape}.")
+            for spline in (self._field_reference, self._geometry_reference):
+                if _np.shares_memory(out, spline.control_points) or (
+                    spline.is_rational and _np.shares_memory(out, spline.weights)
+                ):
+                    raise ValueError("out must not overlap spline property arrays.")
 
         # Compute required basis function values
         as_dictionary = self.basis_function_derivatives(
@@ -312,13 +326,15 @@ class Mapper(_SplinepyBase):
         supports = as_dictionary["support"]
         if basis_function_values:
             results["basis_function_values"] = as_dictionary
-        # Start computation
+        if gradient or divergence or hessian or laplacian:
+            coefficients = self._field_reference.control_points[supports, :]
         if gradient:
             results["gradient"] = _np.einsum(
                 "qsd,qsv->qvd",
                 as_dictionary["gradient"],
-                self._field_reference.control_points[supports, :],
+                coefficients,
                 optimize=True,
+                out=out,
             )
         if divergence:
             # Can only be performed on vector fields with para_dim=dim
@@ -331,8 +347,9 @@ class Mapper(_SplinepyBase):
                     results["divergence"] = _np.einsum(
                         "qsd,qsd->q",
                         as_dictionary["gradient"],
-                        self._field_reference.control_points[supports, :],
+                        coefficients,
                         optimize=True,
+                        out=out,
                     )
             else:
                 raise ValueError(
@@ -344,8 +361,9 @@ class Mapper(_SplinepyBase):
             results["hessian"] = _np.einsum(
                 "qsij,qsv->qvij",
                 as_dictionary["hessian"],
-                self._field_reference.control_points[supports, :],
+                coefficients,
                 optimize=True,
+                out=out,
             )
         if laplacian:
             if hessian:
@@ -356,8 +374,9 @@ class Mapper(_SplinepyBase):
                 results["laplacian"] = _np.einsum(
                     "qs,qsd->qd",
                     as_dictionary["laplacian"],
-                    self._field_reference.control_points[supports, :],
+                    coefficients,
                     optimize=True,
+                    out=out,
                 )
 
         return results
@@ -375,8 +394,8 @@ class Mapper(_SplinepyBase):
 
         Returns
         --------
-        gradient: (n, prod(degrees + 1), para_dim) np.ndarray
-        support: (n, prod(degrees + 1)) np.ndarray
+        gradient: (n, n_support, para_dim) np.ndarray
+        support: (n, n_support) np.ndarray
         """
         as_dict = self.basis_function_derivatives(
             queries,
@@ -387,7 +406,7 @@ class Mapper(_SplinepyBase):
         )
         return (as_dict["gradient"], as_dict["support"])
 
-    def gradient(self, queries, nthreads=None):
+    def gradient(self, queries, nthreads=None, *, out=None):
         r"""Map gradient field into the physical domain
 
         Gradient is in form
@@ -402,22 +421,18 @@ class Mapper(_SplinepyBase):
           Points for evaluation
         nthreads: int
           Threads used for calculation
+        out : ndarray, optional
+          Writable contiguous float64 result buffer, returned when supplied.
 
         Returns
         --------
         gradient: (n, dim, para_dim) np.ndarray
         """
-        return self.field_derivatives(
-            queries,
-            gradient=True,
-            divergence=False,
-            hessian=False,
-            laplacian=False,
-            basis_function_values=False,
-            nthreads=nthreads,
+        return self._field_derivatives(
+            queries, gradient=True, nthreads=nthreads, out=out
         )["gradient"]
 
-    def divergence(self, queries, nthreads=None):
+    def divergence(self, queries, nthreads=None, *, out=None):
         """Map field divergence (where applicable) into the physical domain
 
         Returns scalar values for each query. See class documentation for more
@@ -429,6 +444,8 @@ class Mapper(_SplinepyBase):
           Points for evaluation
         nthreads: int
           Threads used for calculation
+        out : ndarray, optional
+          Writable contiguous float64 result buffer, returned when supplied.
 
         Returns
         --------
@@ -436,17 +453,10 @@ class Mapper(_SplinepyBase):
         """
         if self._field_reference.para_dim != self._field_reference.dim:
             raise ValueError(
-                "Divergence can only be performed on vector fields with "
-                "para_dim = dim"
+                "Divergence can only be performed on vector fields with para_dim = dim"
             )
-        return self.field_derivatives(
-            queries,
-            gradient=False,
-            divergence=True,
-            hessian=False,
-            laplacian=False,
-            basis_function_values=False,
-            nthreads=nthreads,
+        return self._field_derivatives(
+            queries, divergence=True, nthreads=nthreads, out=out
         )["divergence"]
 
     def basis_hessian_and_support(self, queries, nthreads=None):
@@ -462,8 +472,8 @@ class Mapper(_SplinepyBase):
 
         Returns
         --------
-        hessians: (n, prod(degrees + 1), para_dim, para_dim) np.ndarray
-        support: (n, prod(degrees + 1)) np.ndarray
+        hessians: (n, n_support, para_dim, para_dim) np.ndarray
+        support: (n, n_support) np.ndarray
         """
         as_dict = self.basis_function_derivatives(
             queries,
@@ -474,7 +484,7 @@ class Mapper(_SplinepyBase):
         )
         return (as_dict["hessian"], as_dict["support"])
 
-    def hessian(self, queries, nthreads=None):
+    def hessian(self, queries, nthreads=None, *, out=None):
         r"""Map hessian field into the physical domain
 
         Hessian is in form
@@ -487,19 +497,15 @@ class Mapper(_SplinepyBase):
           Points for evaluation
         nthreads: int
           Threads used for calculation
+        out : ndarray, optional
+          Writable contiguous float64 result buffer, returned when supplied.
 
         Returns
         --------
-        gradient: (n, prod(degrees + 1), paradim) np.ndarray
+        hessian: (n, dim, para_dim, para_dim) np.ndarray
         """
-        return self.field_derivatives(
-            queries,
-            gradient=False,
-            divergence=False,
-            hessian=True,
-            laplacian=False,
-            basis_function_values=False,
-            nthreads=nthreads,
+        return self._field_derivatives(
+            queries, hessian=True, nthreads=nthreads, out=out
         )["hessian"]
 
     def basis_laplacian_and_support(self, queries, nthreads=None):
@@ -515,8 +521,8 @@ class Mapper(_SplinepyBase):
 
         Returns
         --------
-        laplacian: (n, prod(degrees + 1)) np.ndarray
-        support: (n, prod(degrees + 1)) np.ndarray
+        laplacian: (n, n_support) np.ndarray
+        support: (n, n_support) np.ndarray
         """
         as_dict = self.basis_function_derivatives(
             queries,
@@ -527,7 +533,7 @@ class Mapper(_SplinepyBase):
         )
         return (as_dict["laplacian"], as_dict["support"])
 
-    def laplacian(self, queries, nthreads=None):
+    def laplacian(self, queries, nthreads=None, *, out=None):
         """Map laplacian field into the physical domain
 
         Parameters
@@ -536,17 +542,13 @@ class Mapper(_SplinepyBase):
           Points for evaluation
         nthreads: int
           Threads used for calculation
+        out : ndarray, optional
+          Writable contiguous float64 result buffer, returned when supplied.
 
         Returns
         --------
-        laplacian: (n) np.ndarray
+        laplacian: (n, dim) np.ndarray
         """
-        return self.field_derivatives(
-            queries,
-            gradient=False,
-            divergence=False,
-            hessian=False,
-            laplacian=True,
-            basis_function_values=False,
-            nthreads=nthreads,
+        return self._field_derivatives(
+            queries, laplacian=True, nthreads=nthreads, out=out
         )["laplacian"]

@@ -10,7 +10,14 @@ calculations more efficient
 """
 
 import numpy as np
-from scipy.sparse import linalg
+
+try:
+    from scipy.sparse import linalg
+except ImportError:
+    print("scipy is required for this sparse example. Skipping.")
+    import sys
+
+    sys.exit(0)
 
 import splinepy as sp
 
@@ -85,9 +92,7 @@ sp_laplacian[boundary_dof_ids, boundary_dof_ids] = 1
 rhs[boundary_dof_ids] = 0.0
 
 # Solve linear system
-solution_field.control_points[:] = linalg.spsolve(-sp_laplacian, rhs).reshape(
-    -1, 1
-)
+solution_field.control_points[:] = linalg.spsolve(-sp_laplacian, rhs).reshape(-1, 1)
 
 
 # Plot geometry and field

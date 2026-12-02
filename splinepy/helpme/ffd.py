@@ -3,47 +3,34 @@
 Freeform Deformation!
 """
 
-import gustaf as _gus
+from copy import deepcopy as _deepcopy
 
+import numpy as _np
+
+from splinepy import mesh as _mesh_module
 from splinepy import settings as _settings
 from splinepy._base import SplinepyBase as _SplinepyBase
 from splinepy.helpme.create import from_bounds as _from_bounds
 from splinepy.spline import Spline as _Spline
-
-
-def _rescaled_vertices(vertices, scale, offset):
-    return (vertices * (1 / scale)) + offset
-
-
-def _spline_para_dim_and_mesh_dim_matches(spline, mesh):
-    return spline.para_dim == mesh.vertices.shape[1]
+from splinepy.spline import TensorSpline as _TensorSpline
 
 
 class FFD(_SplinepyBase):
     """
-    Free-form deformation is a method used to deform an object by a
-    deformation function. In our case the object is given via a mesh, the
-    currently supported mesh-types are gustaf.Vertices and its subclasses,
-    and the deformations function by a spline, supported splines are
-    splinepy.Spline and its subclasses.
-    The splines parametric dimension will be scaled in to a unit-hypercube
-    as well as the original meshes vertices.
-
-    The FFD class provides functions to modify the spline by completely
-    overwriting the spline whole spline or parts of it. To obtain the
-    deformed mesh mapped into the latest spline, retrieve the mesh
-    attribute.
+    Deform vertices by mapping their bounding box into a spline's
+    parametric space. Edit or replace the spline, then read :attr:`mesh`
+    to obtain the deformed geometry.
 
     Parameters
     ----------
-    mesh: gustaf.Vertices
-      Mesh used in the FFD. Defaults to None.
+    mesh: array-like or dict
+      An (n, dim) vertex array or a mesh dict (see :mod:`splinepy.mesh`).
+      Defaults to None.
     spline: splinepy.Spline
       Spline used in the FFD. Defaults to None.
     padding: float
-      Padding factor to scale mesh into spline's parametric space.
-      Ideally, this should be 0, but to avoid floating point issues during
-      evaluation, we apply default settings.TOLERANCE
+      Amount added on each side of the vertex bounds before normalization.
+      Defaults to settings.TOLERANCE.
 
     Returns
     -------
@@ -56,12 +43,26 @@ class FFD(_SplinepyBase):
         spline=None,
         padding=None,
     ):
+        """Initialize free-form deformation.
+
+        Parameters
+        ----------
+        mesh : array-like or dict, optional
+            Geometry to deform.
+        spline : splinepy.Spline, optional
+            Deformation spline. When omitted, a mesh defines a default spline.
+        padding : float, optional
+            Amount added on each side of the vertex bounds. Defaults to
+            settings.TOLERANCE.
+
+        Returns
+        -------
+        None
+        """
         # init variables
         self._mesh = None
         self._spline = None
         self._q_vertices = None
-        self._q_scale = None
-        self._q_offset = None
 
         # use setters for attr
         self.padding = _settings.TOLERANCE if padding is None else padding
@@ -72,110 +73,94 @@ class FFD(_SplinepyBase):
 
     @property
     def mesh(self):
-        """Returns copy of current mesh. Before copying, it applies
-        deformation.
+        """Return deformed geometry in the input format.
+
+        Parameters
+        ----------
+        None
 
         Returns
         -------
-        current_mesh: gustaf.Vertices or derived
-            Current Mesh with the deformation according to the current spline.
+        mesh : numpy.ndarray or dict
+            Deformed vertices in the input format. Mesh dictionaries retain
+            their connectivity.
         """
-        # is there mesh?
         if self._mesh is None:
             raise ValueError("Please set mesh first.")
+        if self._spline is None:
+            raise ValueError("Please set spline first.")
 
-        # evaluate new vertices
-        current_mesh = type(self._mesh)(
-            vertices=self._spline.evaluate(self._q_vertices)
-        )
-
-        # apply connectivity if applicable
-        if hasattr(self._mesh, "elements"):
-            current_mesh.elements = self._mesh.elements.copy()
-
-        return current_mesh
+        queries = self._q_vertices
+        if not isinstance(self._spline, _TensorSpline):
+            lo, hi = self._spline.parametric_bounds
+            queries = lo + queries * (hi - lo)
+        vertices = self._spline.evaluate(queries)
+        if isinstance(self._mesh, _np.ndarray):
+            return vertices
+        result = _deepcopy(self._mesh)
+        result["vertices"] = vertices
+        return result
 
     @mesh.setter
     def mesh(self, mesh):
-        """Sets mesh. If it is first time, the copy of it will be saved as
-        original mesh. If spline is already defined and in transformed status,
-        it applies transformation directly.
+        """Snapshot the mesh and fit its vertices to the spline's domain.
 
         Parameters
-        -----------
-        mesh: gustaf.Vertices
-            Mesh used for the FFD
+        ----------
+        mesh : array-like, dict or None
+            Geometry to deform. Use None to clear the mesh.
 
         Returns
-        --------
+        -------
         None
         """
         if mesh is None:
             self._mesh = None
             self._q_vertices = None
-            self._q_offset = None
-            self._q_scale = None
-            return None
+            return
 
-        # type check
-        if not isinstance(mesh, _gus.Vertices):
-            raise TypeError("mesh should be an instance of gus.Vertices")
-
-        # warn and erase existing spline if dimension doesn't match
+        vertices = _np.asarray(
+            mesh["vertices"] if isinstance(mesh, dict) else mesh, dtype=float
+        )
         if (
-            self._spline is not None
-            and not _spline_para_dim_and_mesh_dim_matches(self._spline, mesh)
+            vertices.ndim != 2
+            or not all(vertices.shape)
+            or not _np.isfinite(vertices).all()
         ):
-            self._logw(
-                "Mismatch between mesh vertices' dim and set spline's",
-                "para_dim.",
-                "Deleting existing spline",
-            )
+            raise ValueError("Mesh vertices must be a nonempty, finite (n, dim) array.")
 
+        if isinstance(mesh, dict):
+            mesh = _deepcopy(
+                _mesh_module.make_mesh(
+                    mesh["element_type"],
+                    vertices,
+                    mesh.get("connectivity"),
+                    mesh.get("vertex_data"),
+                )
+            )
+        else:
+            mesh = vertices.copy()
+
+        dim = vertices.shape[1]
+        if self._spline is not None and self._spline.para_dim != dim:
+            self._logw(
+                "Mismatch between mesh vertices' dim and set spline's "
+                "para_dim. Replacing existing spline."
+            )
             self._spline = None
 
-        # create a spline if there isn't one
+        bounds = _np.stack((vertices.min(axis=0), vertices.max(axis=0)))
         if self._spline is None:
-            # Define a default spline if mesh is given but no spline
-            par_dim = mesh.vertices.shape[1]
-            # try to expand bounds same ratio as
-            bounds = mesh.bounds().copy()
-            self.spline = _from_bounds([[0] * par_dim, [1] * par_dim], bounds)
-            self._logd("created default spline")
+            self._spline = _from_bounds([[0] * dim, [1] * dim], bounds)
 
-        self._logd("Setting mesh.")
-        self._logd("Mesh Info:")
-        self._logd(f"  Vertices: {mesh.vertices.shape}.")
-        self._logd(f"  Bounds: {mesh.bounds()}.")
-
-        # keep original copy
-        self._mesh = mesh.copy()
-
-        self._logd("Fitting mesh into spline's parametric space.")
-
-        self._q_vertices = self._mesh.vertices.copy()
-
-        # get mesh bound to scale
-        scaling_bounds = self._mesh.bounds().copy()
-
-        # apply padding
-        scaling_bounds[0] -= self.padding
-        scaling_bounds[1] += self.padding
-
-        # save mesh offset and scale
-        self._q_offset = scaling_bounds[0]
-        self._q_scale = 1 / (scaling_bounds[1] - scaling_bounds[0])
-
-        # scale and offset vertices coordinates
-        self._q_vertices -= self._q_offset
-        self._q_vertices *= self._q_scale
-
-        self._logd("Successfully scaled mesh vertices!")
+        self._mesh = mesh
+        self._q_vertices = (vertices - bounds[0] + self.padding) / (
+            bounds[1] - bounds[0] + 2 * self.padding
+        )
 
     @property
     def spline(self):
-        """Returns a copy of the spline. Please use the setter to explicitly
-        make changes to the spline.
+        """Get the current deformation spline.
 
         Parameters
         -----------
@@ -183,19 +168,20 @@ class FFD(_SplinepyBase):
 
         Returns
         --------
-        self._spline: Spline
+        spline : splinepy.Spline or None
+            Stored spline. Editing it in place changes the deformation.
         """
         return self._spline
 
     @spline.setter
     def spline(self, spline):
-        """Sets spline. The spline parametric range bounds will be converted
-        into the bounds [0,1]^para_dim.
+        """Copy the deformation spline. Tensor knot vectors are normalized;
+        hierarchical splines are evaluated in their own parametric domain.
 
         Parameters
         -----------
-        spline: Spline
-            New Spline for the next deformation
+        spline : splinepy.Spline or None
+            Spline to copy and use for deformation. Use None to clear it.
 
         Returns
         --------
@@ -206,30 +192,22 @@ class FFD(_SplinepyBase):
             return None
 
         if not isinstance(spline, _Spline):
-            raise TypeError(
-                "spline should be an instance of splinepy.Spline class"
-            )
+            raise TypeError("spline should be an instance of splinepy.Spline class")
 
-        if (
-            self._mesh is not None
-            and not _spline_para_dim_and_mesh_dim_matches(spline, self._mesh)
-        ):
-            raise ValueError(
-                "Spline's para_dim should match mesh vertices' dim."
-            )
+        if self._mesh is not None and spline.para_dim != self._q_vertices.shape[1]:
+            raise ValueError("Spline's para_dim should match mesh vertices' dim.")
 
         # copy input
         self._spline = spline.copy()
 
         # normalize if needed
-        if spline.has_knot_vectors:
+        if isinstance(spline, _TensorSpline) and spline.has_knot_vectors:
             self._spline.normalize_knot_vectors()
 
     @property
     def padding(self):
         """
-        Padding ratio for fitting mesh inside spline's parametric dimension.
-        It should be a positive number.
+        Get the padding applied to the vertex bounds.
 
         Parameters
         ----------
@@ -237,14 +215,24 @@ class FFD(_SplinepyBase):
 
         Returns
         -------
-        padding: float
+        padding : float
+            Amount added on each side of the vertex bounds.
         """
         return self._padding
 
     @padding.setter
     def padding(self, padding):
-        """
-        Padding Setter.
+        """Set the padding and recompute normalized vertex coordinates.
+
+        Parameters
+        ----------
+        padding : float
+            Amount added on each side of the vertex bounds. Must be at least
+            settings.TOLERANCE.
+
+        Returns
+        -------
+        None
         """
         if padding < 0:
             raise ValueError("Padding should be a positive number.")
@@ -252,7 +240,7 @@ class FFD(_SplinepyBase):
         if padding < _settings.TOLERANCE:
             raise ValueError(
                 "Padding is too small - "
-                "should be bigger than the tolerance ({settings.TOLERANCE})."
+                f"should be at least the tolerance ({_settings.TOLERANCE})."
             )
 
         self._padding = padding
@@ -262,98 +250,30 @@ class FFD(_SplinepyBase):
             self.mesh = self._mesh
 
     def show(self, **kwargs):
-        """Visualize. Shows the deformed mesh and the current spline. Currently
-        visualization is limited to vedo.
+        """Show the original mesh, spline, and deformed mesh.
 
         Parameters
         ----------
-        title: str
-            Title of the vedo window. Defaults to "gustaf - FFD".
-        return_showable: bool
-            If true returns a dict of the showable items. Defaults to False.
-        return_gustaf: bool
-            Return dict of gustaf discrete objects, for example,
-            {Vertices, Edges, Faces}, instead of opening a window.
-            Defaults to False.
+        title : str, optional
+            Viewer title. Defaults to "FFD".
         kwargs: Any
-            Arbitrary keyword arguments. These are passed onto the vedo
-            functions. Please be aware, that no checking of these are performed
-            in this function.
+            Passed to :func:`splinepy.show`.
 
         Returns
         -------
-        Any:
-            Returns, if applicable, the vedo plotter. 'close=False' as argument
-            to get the plotter.
+        viewer : Viewer
         """
-        if self._spline is None and self._mesh is None:
-            raise ValueError("Please set a mesh before calling show()")
-        return_showable = kwargs.pop("return_showable", False)
-        return_gustaf = kwargs.pop("return_gustaf", False)
-        title = kwargs.pop("title", "FFD")
-
-        if return_gustaf and return_showable:
+        if self._spline is None or self._mesh is None:
             raise ValueError(
-                "Either one of following params can be True: "
-                "{return_gustaf, return_showable} "
-                "You've set both True."
+                "Please set both a mesh and a spline before visualizing FFD."
             )
+        from splinepy.helpme import visualize as _visualize
 
-        things_to_show = self.showable(**kwargs)
-
-        if return_gustaf or return_showable:
-            return things_to_show
-
-        return _gus.show(
-            ["Original Mesh", things_to_show["original_mesh"]],
-            [
-                "Spline and Mesh",
-                *things_to_show["spline"].values(),
-                things_to_show["mesh"],
-            ],
-            ["Deformed Mesh", things_to_show["mesh"]],
-            title=title,
+        deformed = self.mesh
+        return _visualize.show(
+            ["Original Mesh", self._mesh],
+            ["Spline and Mesh", self._spline, deformed],
+            ["Deformed Mesh", deformed],
+            title=kwargs.pop("title", "FFD"),
             **kwargs,
         )
-
-    def showable(self, **kwargs):
-        """Returns a dictionary of showable items to describe the FFD at the
-        current state.
-
-        See show() for more information. This function redirects to it
-        directly with the return_showable keyword set to True.
-        """
-        if self._spline is None and self._mesh is None:
-            raise ValueError("Please set a mesh before calling show()")
-
-        return_gustaf = kwargs.get("return_gustaf", False)
-
-        things_to_show = {}
-
-        # let's show faces at most, since volumes can take awhile
-        mesh = self._mesh
-        if mesh.kind == "volume":
-            mesh = _gus.Faces(
-                mesh.const_vertices,
-                mesh.faces()[mesh.single_faces()],
-            )
-
-        # original mesh
-        things_to_show["original_mesh"] = mesh
-
-        # current spline
-        self._spline.show_options["alpha"] = 0.3
-        things_to_show["spline"] = self._spline
-
-        # deformed mesh
-        deformed = self.mesh
-        things_to_show["mesh"] = deformed
-
-        if return_gustaf:
-            return things_to_show
-
-        # let's turn everything into showable and return
-        for k, v in things_to_show.items():
-            things_to_show[k] = v.showable(**kwargs)
-
-        return things_to_show

@@ -1,4 +1,3 @@
-import gustaf as gus
 import numpy as np
 
 import splinepy
@@ -13,8 +12,7 @@ if __name__ == "__main__":
         # Calculate proximities between the spline and the given points
         prox_r = spline.proximities(
             queries=points,
-            initial_guess_sample_resolutions=[n_initial_guess]
-            * spline.para_dim,
+            initial_guess_sample_resolutions=[n_initial_guess] * spline.para_dim,
             return_verbose=True,
             nthreads=1,
         )
@@ -26,9 +24,9 @@ if __name__ == "__main__":
     n_resolution = 3 * n_sample
     x = np.linspace(-1, 1, n_sample)
     fitting_points = np.vstack([x, f(x)]).T.reshape(-1, 2)
-    pts = gus.create.vertices.Vertices(fitting_points)
-    pts.show_options["c"] = "blue"
-    pts.show_options["r"] = 10
+    pts = splinepy.mesh.make_mesh(
+        "vertex", fitting_points, show_options={"c": "blue", "r": 10}
+    )
 
     # fit_curve creates Bspline where the n_control_points = n_fitting_points
     # if no further information is given
@@ -45,7 +43,7 @@ if __name__ == "__main__":
     interp_errs = evaluate_approximation(interpolated_curve, fitting_points)
     approx_errs = evaluate_approximation(approximated_curve, fitting_points)
 
-    gus.show(
+    splinepy.show(
         [
             f"Interpolated curve \nMax. distance {interp_errs[0]:.3f}, "
             f"mean distance {interp_errs[1]:.3f}",
@@ -71,11 +69,9 @@ if __name__ == "__main__":
         max_error, mean_error = evaluate_approximation(
             approximated_curve, fitting_points
         )
-        approximated_curves.append(
-            [n_cps, approximated_curve, [max_error, mean_error]]
-        )
+        approximated_curves.append([n_cps, approximated_curve, [max_error, mean_error]])
 
-    gus_list = [
+    items = [
         [
             f"PY: Approximated curve with {cps} CPs \n Max. "
             f"distance {errs[0]:.2f}, mean distance {errs[1]:.2f}",
@@ -84,16 +80,14 @@ if __name__ == "__main__":
         ]
         for (cps, curve, errs) in approximated_curves
     ]
-    gus.show(*gus_list)
+    splinepy.show(*items)
 
     # 2. Surface fitting
     n_sample = [20, 20]
     resolution = [3 * n for n in n_sample]
 
     # Create dataset
-    queries = splinepy.cartesian_product(
-        [np.linspace(-1, 1, n) for n in n_sample]
-    )
+    queries = splinepy.cartesian_product([np.linspace(-1, 1, n) for n in n_sample])
 
     def target_function(x):
         return np.hstack(
@@ -131,15 +125,13 @@ if __name__ == "__main__":
     )
 
     n_cps = approximated_surface.control_mesh_resolutions
-    max_error, mean_error = evaluate_approximation(
-        approximated_surface, fitting_points
+    max_error, mean_error = evaluate_approximation(approximated_surface, fitting_points)
+
+    pts = splinepy.mesh.make_mesh(
+        "vertex", fitting_points, show_options={"c": "blue", "r": 10}
     )
 
-    pts = gus.create.vertices.Vertices(fitting_points)
-    pts.show_options["c"] = "blue"
-    pts.show_options["r"] = 10
-
-    gus.show(
+    splinepy.show(
         [
             f"Interpolated surface with ({n_cps_int}) CPs\n"
             f"Max. Distance {max_error_int:.3f},"
@@ -177,7 +169,7 @@ if __name__ == "__main__":
             [n_cps, approximated_surface, [max_error, mean_error]]
         )
 
-    gus_list = [
+    items = [
         [
             f"Approximated surface with {cps} CPs\n Max. distance "
             f"{errs[0]:.3f}, mean distance {errs[1]:.3f}",
@@ -186,7 +178,7 @@ if __name__ == "__main__":
         ]
         for (cps, surface, errs) in approximated_surfaces
     ]
-    gus.show(*gus_list)
+    splinepy.show(*items)
 
     # Unevenly spaced ctps
     uneven_queries = splinepy.cartesian_product(
@@ -200,7 +192,7 @@ if __name__ == "__main__":
         degrees=[3, 3],
         knot_vectors=[[0, 0, 0, 0, 1, 1, 1, 1], [0, 0, 0, 0, 1, 1, 1, 1]],
     )
-    pts = gus.create.vertices.Vertices(fitting_points)
-    pts.show_options["c"] = "blue"
-    pts.show_options["r"] = 10
+    pts = splinepy.mesh.make_mesh(
+        "vertex", fitting_points, show_options={"c": "blue", "r": 10}
+    )
     splinepy.show(interpolated_surface, pts)

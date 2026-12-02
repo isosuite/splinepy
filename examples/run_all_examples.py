@@ -21,8 +21,7 @@ if __name__ == "__main__":
             files_not_completed.append(file)
     if len(files_not_completed) > 0:
         print(
-            f"Failed to call {len(files_not_completed)} files: "
-            f"{files_not_completed}."
+            f"Failed to call {len(files_not_completed)} files: {files_not_completed}."
         )
         sys.exit(1)
 

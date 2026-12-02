@@ -1,61 +1,50 @@
-import tempfile
+import numpy as np
+import pytest
 
 import splinepy
 
 
-def test_json_import(to_tmpf, are_splines_equal):
-    """
-    Test json export-import routine
-    """
-    bez_el0 = splinepy.Bezier(
-        degrees=[1, 1], control_points=[[0, 0], [1, 0], [0, 1], [1, 1]]
-    )
-    rbz_el1 = splinepy.RationalBezier(
-        degrees=[1, 1],
-        control_points=[[1, 0], [2, 0], [1, 1], [2, 1]],
-        weights=[1, 1, 1, 1],
-    )
-    bsp_el2 = splinepy.BSpline(
-        degrees=[1, 1],
-        control_points=[[0, 1], [1, 1], [0, 2], [1, 2]],
-        knot_vectors=[[0, 0, 1, 1], [0, 0, 1, 1]],
-    )
-    nur_el3 = splinepy.NURBS(
-        degrees=[1, 1],
-        control_points=[[1, 1], [2, 1], [1, 2], [2, 2]],
-        weights=[1, 1, 1, 1],
-        knot_vectors=[[0, 0, 1, 1], [0, 0, 1, 1]],
-    )
+@pytest.mark.parametrize("base64encoding", [True, False])
+def test_json_roundtrip(four_patches, tmp_path, are_splines_equal, base64encoding):
+    fname = str(tmp_path / "patches.json")
+    splinepy.io.json.export(fname, four_patches, base64encoding=base64encoding)
+    loaded = splinepy.io.json.load(fname)
+    for spline, read in zip(four_patches, loaded, strict=True):
+        assert are_splines_equal(spline, read)
 
-    # Make it more tricky
-    bsp_el2.elevate_degrees(0)
-    bsp_el2.elevate_degrees(1)
-    nur_el3.elevate_degrees(0)
-    nur_el3.elevate_degrees(1)
-    bsp_el2.insert_knots(1, [0.5])
-    nur_el3.insert_knots(1, [0.5])
 
-    # Test Output against input using base64 encoding
-    list_of_splines = [bez_el0, rbz_el1, bsp_el2, nur_el3]
-    with tempfile.TemporaryDirectory() as tmpd:
-        tmpf = to_tmpf(tmpd)
-        splinepy.io.json.export(tmpf, list_of_splines, base64encoding=True)
-        list_of_splines_loaded = splinepy.io.json.load(tmpf)
-        assert all(
-            are_splines_equal(a, b)
-            for a, b in zip(
-                list_of_splines, list_of_splines_loaded, strict=True
-            )
-        )
+@pytest.mark.parametrize("base64encoding", [True, False])
+def test_json_multipatch_roundtrip(
+    four_patches, tmp_path, are_splines_equal, base64encoding
+):
+    mp = splinepy.Multipatch(four_patches)
+    _ = mp.interfaces  # populate interfaces
+    mp.add_fields([[p.copy() for p in four_patches]], four_patches[0].dim)
+    mp.show_options["c"] = "blue"
 
-    # Test Import export with non base64 encoding
-    with tempfile.TemporaryDirectory() as tmpd:
-        tmpf = to_tmpf(tmpd)
-        splinepy.io.json.export(tmpf, list_of_splines, base64encoding=False)
-        list_of_splines_loaded = splinepy.io.json.load(tmpf)
-        assert all(
-            are_splines_equal(a, b)
-            for a, b in zip(
-                list_of_splines, list_of_splines_loaded, strict=True
-            )
-        )
+    fname = tmp_path / "mp.json"
+    splinepy.io.json.export(fname, mp, base64encoding=base64encoding)
+    loaded = splinepy.io.load(fname)
+
+    assert isinstance(loaded, splinepy.Multipatch)
+    np.testing.assert_array_equal(loaded.interfaces, mp.interfaces)
+    assert len(loaded.patches) == len(mp.patches)
+    assert len(loaded.fields) == 1
+    assert loaded.show_options["c"] == "blue"
+    for expected, actual in zip(mp.patches, loaded.patches, strict=True):
+        assert are_splines_equal(expected, actual)
+    for expected, actual in zip(
+        mp.fields[0].patches, loaded.fields[0].patches, strict=True
+    ):
+        assert are_splines_equal(expected, actual)
+
+
+def test_json_hierarchy_show_options_roundtrip(tmp_path):
+    h = splinepy.helpme.create.box(1, 1).bspline.thb
+    h.refine(box=[[0, 0], [0.5, 0.5]])
+    h.show_options["c"] = "green"
+    fname = tmp_path / "thb.json"
+    splinepy.io.export(fname, h)
+    loaded = splinepy.io.load(fname)[0]
+    assert isinstance(loaded, splinepy.THBSpline)
+    assert loaded.show_options["c"] == "green"

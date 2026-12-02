@@ -90,7 +90,7 @@ if __name__ == "__main__":
     print(f"serial / threading = {stime / ttime}")
 
     # cool, but are they correct?
-    assert np.allclose(
-        np.vstack(res_mp), res_s
-    ), "Something went wrong during evaluation"
+    assert np.allclose(np.vstack(res_mp), res_s), (
+        "Something went wrong during evaluation"
+    )
     assert np.allclose(res_t, res_s), "Something went wrong during evaluation"

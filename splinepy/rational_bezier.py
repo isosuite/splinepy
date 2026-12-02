@@ -1,5 +1,5 @@
 from splinepy import settings as _settings
-from splinepy import splinepy_core as _splinepy_core
+from splinepy import splinepy_core as _core
 from splinepy.bezier import BezierBase as _BezierBase
 
 
@@ -108,7 +108,6 @@ class RationalBezier(_BezierBase):
     degrees: (para_dim,) array-like
     control_points: (m, dim) array-like
     weights: (m) array-like
-    spline: Spline
 
     Returns
     --------
@@ -117,22 +116,55 @@ class RationalBezier(_BezierBase):
 
     __slots__ = ()
 
-    def __init__(
-        self, degrees=None, control_points=None, weights=None, spline=None
-    ):
+    def __init__(self, degrees=None, control_points=None, weights=None):
         super().__init__(
-            spline=spline,
             degrees=degrees,
             control_points=control_points,
             weights=weights,
         )
 
     @property
+    def rationalthb(self):
+        """Return a single-level rational THB spline with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : RationalTHBSpline
+        """
+        from splinepy.hierarchy import RationalTHBSpline
+
+        return RationalTHBSpline.from_bspline(self.nurbs)
+
+    @property
     def rationalbezier(self):
+        """Return a RationalBezier with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : RationalBezier
+        """
         return self.copy(saved_data=False)
 
     @property
     def nurbs(self):
-        return _settings.NAME_TO_TYPE["NURBS"](
-            spline=_splinepy_core.same_spline_with_knot_vectors(self)
+        """Return a NURBS with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : NURBS
+        """
+        return _settings.NAME_TO_TYPE["NURBS"]._retyped(
+            _core.same_spline_with_knot_vectors(self)
         )

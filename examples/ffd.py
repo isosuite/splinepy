@@ -1,13 +1,13 @@
-import gustaf as gus
+import numpy as np
 
 import splinepy as sp
 
 if __name__ == "__main__":
     # 1.
     # create mesh 2d - extracted from bspline
-    mesh_2d = sp.helpme.create.disk(
-        outer_radius=3, inner_radius=2
-    ).extract.faces([50, 30])
+    mesh_2d = sp.helpme.create.disk(outer_radius=3, inner_radius=2).extract.faces(
+        [50, 30]
+    )
     spline_2d = sp.BSpline(
         [2, 2],
         [[0, 0, 0, 4, 4, 4], [2, 2, 2, 3, 3, 3]],
@@ -42,8 +42,11 @@ if __name__ == "__main__":
     # use multi_index to get mid slice ids
     z_slice_ids = spline_3d.multi_index[:, :, 1]
     # rotate
-    spline_3d.control_points[z_slice_ids] = gus.utils.arr.rotate(
-        spline_3d.control_points[z_slice_ids], [0, 0, 79]
+    rad = np.radians(79)
+    c, s = np.cos(rad), np.sin(rad)
+    R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+    spline_3d.control_points[z_slice_ids] = np.matmul(
+        spline_3d.control_points[z_slice_ids], R
     )
     # translate
     spline_3d.control_points[z_slice_ids] += [0, 0, 0]

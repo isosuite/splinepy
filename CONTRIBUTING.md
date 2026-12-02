@@ -2,17 +2,37 @@
 splinepy welcomes and appreciates discussions, issues and pull requests!
 
 ## Quick start
-Once the repo is forked, one possible starting point would be creating a new python environments, for example, using [conda](https://docs.conda.io/en/latest/miniconda.html) with, for example, `python=3.10`
+Fork and clone the repository, then create a branch for your changes. Use
+[uv](https://docs.astral.sh/uv/) to set up the development environment and
+install splinepy in editable mode.
+
 ```bash
-conda create -n splinepyenv python=3.10
-conda activate splinepyenv
 git clone git@github.com:<path-to-your-fork>
-cd splinepy  # or <forkname>
-git submodule update --init --recursive
-git checkout -b new-feature0
-pip install -e. -v --config-settings=cmake.args=-DSPLINEPY_MORE=OFF --config-settings=cmake.build-type="Debug"
+cd splinepy
+git switch -c my-feature
+uv sync --extra test
+uv run --no-sync pytest
 ```
-`--config-settings=cmake.args=-DSPLINEPY_MORE` build argument builds splines up to 3D (both parametric and physical dimensions if they are part of template parameters), and that way we can reduce compile time. `--config-settings=cmake.build-type="Debug"` build also reduces compile time. We are experimenting with ways to reduce compile time during development. Let us know if you have a good idea!
+
+For a C++ Debug build, add `--config-setting cmake.build-type=Debug` to
+`uv sync`.
+
+## Viewer (JavaScript)
+The viewer's front end lives in `splinepy/viewer/js` and is bundled into
+`splinepy/viewer/static/viewer.bundle.js`. The bundle is committed, so
+installing splinepy never needs Node. You only need Node (with npm) when you
+change `viewer.js` or its dependencies. Rebuild from the lockfile, then commit
+the bundle together with the source; CI checks that they match.
+
+```bash
+cd splinepy/viewer/js
+npm ci
+npm run build
+```
+
+To change a dependency, edit `package.json`, run `npm install` and commit
+`package-lock.json` as well. Pre-commit skips the bundle, so it stays exactly
+as built.
 
 ## Python style / implementation preferences
 - use [`PEP 8`](https://peps.python.org/pep-0008/) style guide
@@ -28,17 +48,45 @@ Here's another preference:
 - `#pragma once`
 
 ## Automatic formatting / style check
-To check the format and style of your code use the following commands:
+Run all formatting and lint checks from the repository root.
+
 ```bash
-pip install pre-commit
-precommit run -a
+uv run --no-sync --with pre-commit pre-commit run -a
 ```
 
 ## Local documentation build
+
+Install Doxygen and Graphviz, then run these commands from the repository root.
+
 ```bash
-pip install -r docs/requirements.txt
-python3 docs/source/handle_markdown.py
-python3 docs/markdown/extra_docs.py
-sphinx-build -b html docs/source docs/build -E
-# you can now open `docs/build/index.html` with your browser
+uv sync --extra viewer
+(cd docs && mkdir -p build && doxygen Doxyfile)
+uv run --no-sync python docs/source/handle_markdown.py
+uv run --no-sync python docs/markdown/extra_docs.py
+uv run --no-sync --with-requirements docs/requirements.txt sphinx-build -W --keep-going -b html docs/source docs/build
 ```
+
+Open `docs/build/index.html` for Sphinx or `docs/build/doxy/html/index.html`
+for the C++ reference.
+
+## Releasing
+
+Feature branches are squash-merged into `develop`; `develop` goes into `main`
+with a merge commit, so the two keep a shared history.
+
+1. On `develop`, set `splinepy/_version.py` to the new version and rename
+   `## [Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD`.
+2. Merge `develop` into `main` with a merge commit.
+3. Tag that merge commit and push the tag:
+
+   ```bash
+   git switch main && git pull
+   git tag vX.Y.Z && git push origin vX.Y.Z
+   ```
+
+The `release` workflow checks that the tag is on `main`, matches
+`__version__` and has a changelog section, then builds the wheels and the
+sdist, publishes them (after approval in the `pypi` environment) and creates
+a GitHub release with the changelog section as notes. Tags such as
+`vX.Y.Zrc1` publish pre-releases, which pip installs only with `--pre`.
+Running the workflow by hand only builds the wheels.

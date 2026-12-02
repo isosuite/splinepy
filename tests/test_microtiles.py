@@ -87,14 +87,12 @@ def test_tile_class(tile_class):
     }
 
     # Get tile class' objects
-    members = [
-        attr for attr in dir(tile_instance) if not attr.startswith("__")
-    ]
+    members = [attr for attr in dir(tile_instance) if not attr.startswith("__")]
 
     # Class must have function create_tile()
-    assert hasattr(
-        tile_instance, "create_tile"
-    ), f"Tile class {tile_name} must have create_tile() method"
+    assert hasattr(tile_instance, "create_tile"), (
+        f"Tile class {tile_name} must have create_tile() method"
+    )
 
     # Tile must be able to take parameters and sensitivities as input
     create_parameters = getfullargspec(tile_instance.create_tile).args
@@ -110,18 +108,18 @@ def test_tile_class(tile_class):
             f"Tile class {tile_name} has closure ability. The available closure "
             + "directions are missing"
         )
-        assert hasattr(
-            tile_instance, "_closing_tile"
-        ), f"Tile class {tile_name} has closure ability but no _closing_tile() function"
+        assert hasattr(tile_instance, "_closing_tile"), (
+            f"Tile class {tile_name} has closure ability but no _closing_tile() "
+            "function"
+        )
 
     # Check if tile class has all required variables and they are the correct type
     for required_variable, var_type in required_class_variables.items():
-        assert (
-            required_variable in members
-        ), f"Tile class {tile_name} needs to have member variable '{required_variable}'"
-        assert isinstance(
-            getattr(tile_instance, required_variable), var_type
-        ), (
+        assert required_variable in members, (
+            f"Tile class {tile_name} needs to have member variable "
+            f"'{required_variable}'"
+        )
+        assert isinstance(getattr(tile_instance, required_variable), var_type), (
             f"Variable {required_variable} must be of type {var_type.__name__}, "
             f"but found type {type(getattr(tile_instance, required_variable)).__name__}"
         )
@@ -129,9 +127,9 @@ def test_tile_class(tile_class):
     # Check default parameter value if there is one
     if tile_instance._parameters_shape != ():
         # Assert that there is a default value
-        assert hasattr(
-            tile_instance, "_default_parameter_value"
-        ), f'{tile_name} must have "_default_parameter_value" as a class  attribute.'
+        assert hasattr(tile_instance, "_default_parameter_value"), (
+            f'{tile_name} must have "_default_parameter_value" as a class  attribute.'
+        )
         # Check the default value's type
         default_value = tile_instance._default_parameter_value
         if isinstance(default_value, np.ndarray):
@@ -181,15 +179,11 @@ def test_tile_bounds(tile_class):
 
     # Go through all extremes of parameters and ensure that also they create
     # tiles within unit square/cube
-    feasible_parameter_bounds = make_bounds_feasible(
-        tile_creator._parameter_bounds
-    )
+    feasible_parameter_bounds = make_bounds_feasible(tile_creator._parameter_bounds)
     all_parameter_bounds = _cartesian_product(feasible_parameter_bounds)
     for parameter_extremes in all_parameter_bounds:
         tile_patches, _ = tile_creator.create_tile(
-            parameters=parameter_extremes.reshape(
-                tile_creator._parameters_shape
-            )
+            parameters=parameter_extremes.reshape(tile_creator._parameters_shape)
         )
         check_control_points(tile_patches)
 
@@ -205,9 +199,6 @@ def test_tile_closure(tile_class):
     """
     tile_name = tile_class.__name__
 
-    # Skip tile if if does not support closure
-    if tile_class._closure_directions is None:
-        skip(f"Tile {tile_name} does not have a closure implementation. Skip")
     tile_creator = tile_class()
     # Go through all implemented closure directions
     for closure_direction in tile_creator._closure_directions:
@@ -231,167 +222,53 @@ def test_tile_closure(tile_class):
 
     # Go through all extremes of parameters and ensure that also they create
     # tiles within unit square/cube
-    feasible_parameter_bounds = make_bounds_feasible(
-        tile_creator._parameter_bounds
-    )
+    feasible_parameter_bounds = make_bounds_feasible(tile_creator._parameter_bounds)
     all_parameter_bounds = _cartesian_product(feasible_parameter_bounds)
     # Go through all implemented closure directions
     for closure_direction in tile_creator._closure_directions:
         for parameter_extremes in all_parameter_bounds:
             tile_patches, _ = tile_creator.create_tile(
-                parameters=parameter_extremes.reshape(
-                    tile_creator._parameters_shape
-                ),
+                parameters=parameter_extremes.reshape(tile_creator._parameters_shape),
                 closure=closure_direction,
             )
             check_control_points(tile_patches)
 
 
 @mark.parametrize("tile_class", tile_classes_with_sensitivities)
-def test_tile_derivatives(
-    tile_class,
-    np_rng,
-    h_eps,
-    n_test_points,
-    fd_derivative_stepsizes_and_weights,
-):
-    """Testing the correctness of the tile derivatives using Finite Differences.
-    This includes every closure and no closure, every parameter and every patch
-    by evaluating at random points and for random parameters.
+def test_tile_derivatives(tile_class, np_rng):
+    """the derivative with respect to each parameter of each evaluation point,
+    for every closure, against central differences of the control points"""
+    tile = tile_class()
+    bounds = np.array(tile._parameter_bounds)
+    parameters = (
+        bounds[:, 0] + (0.1 + 0.8 * np_rng.random(len(bounds))) * np.ptp(bounds, 1)
+    ).reshape(tile._parameters_shape)
+    n_parameters = parameters.size
+    seed = np.eye(n_parameters).reshape(*parameters.shape, n_parameters)
+    step = 1e-6
 
-    Parameters
-    ---------
-    tile_class: tile class in splinepy.microstructure.tiles
-        Microtile
-    np_rng: numpy.random._generator.Generator
-        Default random number generator
-    h_eps: float
-        Perturbation size for finite difference evaluation. Defined in conftest.py
-    n_test_points: int
-        Number of testing points in the parametric domain. Defined in conftest.py
-    fd_derivative_stepsizes_and_weights: dict<int:int>
-        Stepsizes and weights for finite difference scheme. Defined in conftest.py
-    """
-    tile_creator = tile_class()
-    # Skip test if tile class has no implemented sensitivities
-    if not tile_creator._sensitivities_implemented:
-        skip(f"Tile {tile_class.__name__} has no sensitivities implemented")
+    def control_points(parameters, closure):
+        patches, _ = tile.create_tile(parameters=parameters, closure=closure)
+        return [patch.cps for patch in patches]
 
-    def generate_random_parameters(tile_creator, np_rng):
-        """Generate random parameters within bounds"""
-        parameter_bounds = np.array(tile_creator._parameter_bounds)
-        parameters = parameter_bounds[:, 0] + np_rng.random(
-            len(parameter_bounds)
-        ) * np.ptp(parameter_bounds, axis=1)
-        return parameters.reshape(tile_creator._parameters_shape)
-
-    parameters = generate_random_parameters(tile_creator, np_rng)
-
-    # Test no closure as well as ...
-    closure_directions = [None]
-    # ... every closure implemented
-    if tile_creator._closure_directions is not None:
-        closure_directions += tile_creator._closure_directions
-
-    # Retrieve shape values of parameters
-    n_eval_points = tile_creator._evaluation_points.shape[0]
-    n_info_per_eval_point = tile_creator._n_info_per_eval_point
-
-    def derivative_finite_difference_evaluation(
-        tile_creator, parameters, i_parameter, closure, eval_points, n_patches
-    ):
-        """Compute the derivative using fourth-order accurate centered finite
-        differences
-
-        Parameters
-        ------------
-        tile_creator: instance of microtile
-            Microtile class
-        parameters: np.ndarray
-            Tile parameter values
-        i_parameter: int
-            Index of parameter, on which the FD derivative calculation should be
-            performed on
-        closure: None/str
-            Closure direction of tile
-        eval_points: np.ndarray
-            Evaluation points on where to evaluate the derivative on
-        n_patches: int
-            Number of patches of tile
-        """
-        # Initialize array for FD evaluation
-        fd_sensitivities = np.zeros(
-            (n_patches, len(eval_points), tile_creator.dim)
+    for closure in [None, *(tile._closure_directions or [])]:
+        _, derivatives = tile.create_tile(
+            parameters=parameters, parameter_sensitivities=seed, closure=closure
         )
-
-        # Go through the
-        for stepsize, weighting in fd_derivative_stepsizes_and_weights.items():
-            # Perturb parameter with respective stepsize
-            parameters_perturbed = parameters.copy()
-            parameters_perturbed[:, i_parameter] += stepsize * h_eps
-            # Create patches with perturbed parameter value
-            splines_perturbed, _ = tile_creator.create_tile(
-                parameters=parameters_perturbed, closure=closure
-            )
-            fd_sensitivities += np.array(
-                [
-                    weighting / h_eps * spl.evaluate(eval_points)
-                    for spl in splines_perturbed
-                ]
-            )
-
-        return fd_sensitivities
-
-    # Test each closure direction
-    for closure in closure_directions:
-        # Evaluate tile with given parameter and closure configuration
-        splines_orig, _ = tile_creator.create_tile(
-            parameters=parameters, closure=closure
-        )
-        n_patches = len(splines_orig)
-        # Set evaluation points as random spots in the parametric space
-        eval_points = np_rng.random((n_test_points, splines_orig[0].para_dim))
-        # Go through all the parameters individually
-        for i_parameter in range(n_info_per_eval_point):
-            # Get implemented derivatives w.r.t. one parameter
-            parameter_sensitivities = np.zeros(
-                (n_eval_points, n_info_per_eval_point, 1)
-            )
-            parameter_sensitivities[:, i_parameter, :] = 1
-            _, derivatives = tile_creator.create_tile(
-                parameters=parameters,
-                parameter_sensitivities=parameter_sensitivities,
-                closure=closure,
-            )
-            deriv_evaluations = [
-                deriv.evaluate(eval_points) for deriv in derivatives[0]
-            ]
-            # Perform finite difference evaluation
-            fd_sensitivities = derivative_finite_difference_evaluation(
-                tile_creator,
-                parameters,
-                i_parameter,
-                closure,
-                eval_points,
-                n_patches,
-            )
-            # Check every patch
-            for i_patch, deriv_orig, deriv_fd in zip(
-                range(n_patches),
-                deriv_evaluations,
-                fd_sensitivities,
-                strict=True,
-            ):
-                message = (
-                    f"Implemented derivative calculation for tile class {tile_class} "
-                    f"with closure {closure}, parameter {i_parameter + 1}/"
-                    f"{n_info_per_eval_point} at patch {i_patch + 1}/{n_patches} does"
-                    " not match the derivative obtained using Finite Differences"
-                    f" at the following evaluation points:\n {eval_points}\n"
-                    "Implemented derivative:\n{deriv_orig}\n"
-                    f"Finite Difference derivative:\n{deriv_fd}"
+        assert len(derivatives) == n_parameters
+        for k in range(n_parameters):
+            offset = np.zeros(n_parameters)
+            offset[k] = step
+            offset = offset.reshape(parameters.shape)
+            above = control_points(parameters + offset, closure)
+            below = control_points(parameters - offset, closure)
+            for derivative, up, down in zip(derivatives[k], above, below, strict=True):
+                np.testing.assert_allclose(
+                    derivative.cps,
+                    (up - down) / (2 * step),
+                    atol=1e-7,
+                    err_msg=f"{tile_class.__name__}, {closure}, parameter {k}",
                 )
-                assert np.allclose(deriv_orig, deriv_fd), message
 
 
 @mark.parametrize("tile_class", all_tile_classes)
@@ -423,9 +300,7 @@ def test_invalid_parameter_values(tile_class, big_perturbation):
     with raises(ValueError) as exc_info_low:
         tile_creator.create_tile(parameters=parameters_too_low)
     # Check if the exception message calls TileBase.check_params()
-    assert "The following parameters are out of bounds: " in str(
-        exc_info_low.value
-    ), (
+    assert "The following parameters are out of bounds: " in str(exc_info_low.value), (
         f"Tile class {tile_class.__name__} must call TileBase.check_params() and raise",
         " a ValueError if parameters values are too low",
     )
@@ -438,9 +313,7 @@ def test_invalid_parameter_values(tile_class, big_perturbation):
     with raises(ValueError) as exc_info_high:
         tile_creator.create_tile(parameters=parameters_too_high)
     # Check if the exception message calls TileBase.check_params()
-    assert "The following parameters are out of bounds: " in str(
-        exc_info_high.value
-    ), (
+    assert "The following parameters are out of bounds: " in str(exc_info_high.value), (
         f"Tile class {tile_class.__name__} must call TileBase.check_params() and raise",
         " a ValueError if parameters values are too high",
     )
@@ -454,9 +327,35 @@ def test_invalid_parameter_values(tile_class, big_perturbation):
     # Check if the error is correctly raised
     with raises(TypeError) as exc_info_size:
         tile_creator.create_tile(parameters=parameters_middle)
-    assert "Mismatch in parameter size, expected" in str(
-        exc_info_size.value
-    ), (
+    assert "Mismatch in parameter size, expected" in str(exc_info_size.value), (
         f"Tile class {tile_class.__name__} must call TileBase.check_params() and raise",
         " a TypeError if the given parameters have the wrong shape",
     )
+
+
+@mark.parametrize("tile_class", all_tile_classes)
+def test_affine_flag(tile_class, np_rng):
+    """`_affine` tiles have control points b + A p at random parameters, for
+    every closure."""
+    tile_creator = tile_class()
+    bounds = make_bounds_feasible(tile_creator._parameter_bounds)
+    if not tile_creator._affine or len(bounds) == 0:
+        skip(f"{tile_class.__name__} is not affine")
+
+    def points(parameters, closure):
+        patches, _ = tile_creator.create_tile(
+            parameters=parameters.reshape(tile_creator._parameters_shape),
+            closure=closure,
+        )
+        return np.vstack([patch.control_points for patch in patches]).ravel()
+
+    samples = bounds[:, 0] + np_rng.random((len(bounds) + 3, len(bounds))) * (
+        np.ptp(bounds, axis=1)
+    )
+    design = np.hstack([samples, np.ones((len(samples), 1))])
+    for closure in [None, *(tile_creator._closure_directions or [])]:
+        values = np.array([points(sample, closure) for sample in samples])
+        coefficients, *_ = np.linalg.lstsq(design, values, rcond=None)
+        assert np.allclose(design @ coefficients, values, atol=1e-12), (
+            f"{tile_class.__name__} is not affine for closure {closure}"
+        )

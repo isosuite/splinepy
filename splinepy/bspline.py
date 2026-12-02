@@ -10,15 +10,49 @@ except ImportError:
 
 from splinepy import settings as _settings
 from splinepy import spline as _spline
-from splinepy import splinepy_core as _splinepy_core
+from splinepy import splinepy_core as _core
 from splinepy import utils as _utils
 
 
-class BSplineBase(_spline.Spline):
+def _kron(matrices):
+    """Kronecker product of matrices, the first one slowest. Sparse (csr) if
+    scipy is available."""
+    if has_scipy:
+        result = _scipy.sparse.csr_matrix(matrices[0])
+        for m in matrices[1:]:
+            result = _scipy.sparse.kron(result, m, format="csr")
+        return result
+    result = matrices[0]
+    for m in matrices[1:]:
+        result = _np.kron(result, m)
+    return result
+
+
+def _matrix(rows, columns, values, shape):
+    """Matrix of the given entries: sparse (csr) if scipy is available."""
+    if has_scipy:
+        return _scipy.sparse.csr_matrix((values, (rows, columns)), shape=shape)
+    matrix = _np.zeros(shape)
+    matrix[rows, columns] = values
+    return matrix
+
+
+def _axis_maps(knot_vector, degree, knots=(), beziers=False):
+    """Entries (rows, columns, values, shape) of the control point map of an
+    axis after knot insertion, or of each of its Bezier patches."""
+    maps = _core._knot_insertion_rows(
+        knot_vector, int(degree), _np.atleast_1d(knots).astype(float), beziers
+    )
+    for values, columns, offsets, n_new, n_old in maps:
+        rows = _np.repeat(_np.arange(n_new), _np.diff(offsets))
+        yield rows, columns, values, (n_new, n_old)
+
+
+class BSplineBase(_spline.TensorSpline):
     r"""BSpline base. Contains extra operations that are only available for
     bspline families, i.e., :class:`.BSpline` and :class:`.NURBS`.
 
-    Passes all arguments to :code:`super.__init__()`, see :class:`.Spline`.
+    Passes all arguments to :code:`super.__init__()`, see :class:`.TensorSpline`.
 
     All B-Spline-like splines feature knot vectors for each parametric
     dimension. A knot vector can be considered as a set of non-decreasing
@@ -69,8 +103,26 @@ class BSplineBase(_spline.Spline):
 
     __slots__ = ()
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def _knots_to_edit(self, parametric_dimension, knots, action):
+        """Checks the axis and the knots of an insertion or removal and returns
+        the knots as a contiguous array."""
+        if _settings.CHECK_BOUNDS:
+            self.check.clamped_knot_vectors(warning=True)
+        if not 0 <= parametric_dimension < self.para_dim:
+            raise ValueError(f"Invalid parametric dimension to {action} knots.")
+        knots = _utils.data.enforce_contiguous(_np.atleast_1d(knots), "float64")
+        if len(knots) == 0:
+            return knots
+        knot_vector = self.knot_vectors[parametric_dimension]
+        if knots.max() > knot_vector[-1]:
+            raise ValueError(
+                "One of the query knots not in valid knot range. (Too big)"
+            )
+        if knots.min() < knot_vector[0]:
+            raise ValueError(
+                "One of the query knots not in valid knot range. (Too small)"
+            )
+        return knots
 
     def insert_knots(self, parametric_dimension, knots):
         """
@@ -88,36 +140,14 @@ class BSplineBase(_spline.Spline):
         inserted: list
           List of bool. True if the knots are inserted. Otherwise, False
         """
-        if _settings.CHECK_BOUNDS:
-            self.check.clamped_knot_vectors(warning=True)
-
-        if parametric_dimension >= self.para_dim:
-            raise ValueError("Invalid parametric dimension to insert knots.")
-
-        if isinstance(knots, float):
-            knots = [knots]
-
+        knots = self._knots_to_edit(parametric_dimension, knots, "insert")
         if len(knots) == 0:
             self._logd("Requesting knot insertion for 0 knots, no computation")
             return []
 
-        if max(knots) > max(self.knot_vectors[parametric_dimension]):
-            raise ValueError(
-                "One of the query knots not in valid knot range. (Too big)"
-            )
-
-        if min(knots) < min(self.knot_vectors[parametric_dimension]):
-            raise ValueError(
-                "One of the query knots not in valid knot range. (Too small)"
-            )
-
-        inserted = _splinepy_core.insert_knots(
-            self, parametric_dimension, _utils.data.enforce_contiguous(knots)
-        )
+        inserted = _core.insert_knots(self, parametric_dimension, knots)
 
         self._logd(f"Inserted {len(knots)} knot(s).")
-
-        self._data = {}
 
         return inserted
 
@@ -143,13 +173,13 @@ class BSplineBase(_spline.Spline):
             para_dims = range(self.para_dim)
 
         # if an integer is given, make it a list
-        elif isinstance(para_dims, int):
-            para_dims = [para_dims]
+        elif _utils.data._is_int(para_dims):
+            para_dims = [int(para_dims)]
 
         # if an integer is given, assume that each given dimension should be
         # equally refined - make it a list and apply it to all para_dims
-        if isinstance(n_knots, int):
-            n_knots = [n_knots] * len(para_dims)
+        if _utils.data._is_int(n_knots):
+            n_knots = [int(n_knots)] * len(para_dims)
 
         # check if the lengths of both lists are equal
         if len(n_knots) != len(para_dims):
@@ -159,12 +189,14 @@ class BSplineBase(_spline.Spline):
             )
 
         def determine_new_knots(kv_unique, n_knots):
+            """Generate candidate knots for the requested split."""
+            if not _utils.data._is_int(n_knots) or n_knots < 0:
+                raise ValueError("n_knots must be a non-negative integer.")
             if n_knots == 0:
                 return []
             kv_diffs = _np.diff(kv_unique) / (n_knots + 1)
             new_knots = (
-                kv_diffs.reshape(-1, 1)
-                @ _np.arange(1, n_knots + 1).reshape(1, -1)
+                kv_diffs.reshape(-1, 1) @ _np.arange(1, n_knots + 1).reshape(1, -1)
                 + kv_unique[:-1].reshape(-1, 1)
             ).ravel()
             return new_knots
@@ -224,48 +256,52 @@ class BSplineBase(_spline.Spline):
         if _settings.CHECK_BOUNDS:
             self.check.clamped_knot_vectors(warning=True)
 
+        # control point indices run with axis 0 fastest, so the matrices of
+        # the axes are combined last axis first
+        n_cps = [
+            len(kv) - p - 1
+            for kv, p in zip(self.knot_vectors, self.degrees, strict=True)
+        ]
         if beziers:
-            indices, data = _splinepy_core.bezier_extraction_matrix(
-                self,
-                _settings.TOLERANCE,
-            )
-
-            # Indices represents the relevant ctps whereas data is a list of
-            # all matrix information
-            # 1. Create a list of matrices
+            # rows of every Bezier patch along every axis
+            per_axis = [
+                [_matrix(*m) for m in _axis_maps(kv, p, beziers=True)]
+                for kv, p in zip(self.knot_vectors, self.degrees, strict=True)
+            ]
+            # patches with axis 0 fastest, as extract.beziers() orders them
             matrices = []
-            for m_data in data:
-                if has_scipy:
-                    matrix = _scipy.sparse.csr_matrix(
-                        m_data[0], shape=m_data[1]
-                    )
-                else:
-                    matrix = _np.zeros(m_data[1])
-                    matrix[m_data[0][1][0], m_data[0][1][1]] = m_data[0][0]
-                matrices.append(matrix)
-            #  2. Create global matrix
-            matrix = matrices[0]
-            for n_mat in matrices[1:]:
-                matrix = n_mat @ matrix
-
-            # 3. Extract Bezier Extraction matrices
-            matrices = [matrix[ids, :] for ids in indices]
+            for index in _np.ndindex(*[len(m) for m in per_axis[::-1]]):
+                matrices.append(
+                    _kron([per_axis[-1 - i][e] for i, e in enumerate(index)])
+                )
             return matrices
 
-        data = _splinepy_core.global_knot_insertion_matrix(
-            self.knot_vectors,
-            self.degrees,
-            parametric_dimension,
-            _utils.data.enforce_contiguous(knots, dtype="float64"),
-            _settings.TOLERANCE,
-        )
-        if has_scipy:
-            matrix = _scipy.sparse.csr_matrix(data[0], shape=data[1])
-        else:
-            matrix = _np.zeros(data[1])
-            matrix[data[0][1][0], data[0][1][1]] = data[0][0]
+        if not 0 <= parametric_dimension < self.para_dim:
+            raise ValueError("Invalid parametric dimension to insert knots.")
 
-        return matrix
+        rows, cols, coefficients, (n_new, n_old) = next(
+            _axis_maps(
+                self.knot_vectors[parametric_dimension],
+                self.degrees[parametric_dimension],
+                knots,
+            )
+        )
+        # identity along the other axes: entry (r, c) of the curve's matrix
+        # for every index below (lo) and above (hi) the axis
+        lo = int(_np.prod(n_cps[:parametric_dimension]))
+        hi = _np.arange(int(_np.prod(n_cps[parametric_dimension + 1 :])))
+
+        def flat(index, n):
+            return (
+                (hi[:, None, None] * n + index[None, :, None]) * lo
+                + _np.arange(lo)[None, None, :]
+            ).ravel()
+
+        values = _np.broadcast_to(
+            coefficients[None, :, None], (len(hi), len(rows), lo)
+        ).ravel()
+        shape = (len(hi) * n_new * lo, len(hi) * n_old * lo)
+        return _matrix(flat(rows, n_new), flat(cols, n_old), values, shape)
 
     def remove_knots(self, parametric_dimension, knots, tolerance=None):
         """
@@ -282,38 +318,17 @@ class BSplineBase(_spline.Spline):
         removed: list<bool>
           List of bool. True if the knots are Removed. Otherwise, False
         """
-        if _settings.CHECK_BOUNDS:
-            self.check.clamped_knot_vectors(warning=True)
-
-        if parametric_dimension >= self.para_dim:
-            raise ValueError("Invalid parametric dimension to remove knots.")
-
-        if isinstance(knots, float):
-            knots = [knots]
-
+        knots = self._knots_to_edit(parametric_dimension, knots, "remove")
         if len(knots) == 0:
             self._logd("Requesting knot removal of 0 knots, no computation")
             return []
 
-        if max(knots) > max(self.knot_vectors[parametric_dimension]):
-            raise ValueError(
-                "One of the query knots not in valid knot range. (Too big)"
-            )
-
-        if min(knots) < min(self.knot_vectors[parametric_dimension]):
-            raise ValueError(
-                "One of the query knots not in valid knot range. (Too small)"
-            )
-
-        removed = _splinepy_core.remove_knots(
+        removed = _core.remove_knots(
             self,
             parametric_dimension,
-            _utils.data.enforce_contiguous(knots),
+            knots,
             tolerance=_spline._default_if_none(tolerance, _settings.TOLERANCE),
         )
-
-        if any(removed):
-            self._data = {}
 
         self._logd(f"Tried to remove {len(knots)} knot(s).")
         self._logd(f"Actually removed {sum(removed)} knot(s).")
@@ -331,15 +346,14 @@ class BSplineBase(_spline.Spline):
         -------
         None
         """
-        if not _splinepy_core.has_core(self):
+        if self.degrees is None or self.control_points is None:
             raise ValueError(
                 "spline is not fully initialized."
                 "Please, first initialize spline before normalize_knot_vectors."
             )
 
         for kv in self.knot_vectors:
-            if isinstance(kv, _splinepy_core.KnotVector):
-                kv.scale(0, 1)
+            kv.scale(0, 1)
 
     def extract_bezier_patches(self):
         """
@@ -358,7 +372,7 @@ class BSplineBase(_spline.Spline):
             self.check.clamped_knot_vectors(warning=True)
 
         # this core call makes copy of self and extracts bezier patches.
-        return _splinepy_core.extract_bezier_patches(self)
+        return _core.extract_bezier_patches(self)
 
 
 class BSpline(BSplineBase):
@@ -446,7 +460,6 @@ class BSpline(BSplineBase):
     knot_vectors: (para_dim) list
         list of array-like
     control_points: (n, dim) array-like
-    spline: Spline
 
     Returns
     -------
@@ -460,17 +473,57 @@ class BSpline(BSplineBase):
         degrees=None,
         knot_vectors=None,
         control_points=None,
-        spline=None,
     ):
         super().__init__(
-            spline=spline,
             degrees=degrees,
             knot_vectors=knot_vectors,
             control_points=control_points,
         )
 
     @property
+    def thb(self):
+        """Return a single-level THB spline with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : THBSpline
+        """
+        from splinepy.hierarchy import THBSpline
+
+        return THBSpline.from_bspline(self)
+
+    @property
+    def rationalthb(self):
+        """Return a single-level rational THB spline with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : RationalTHBSpline
+        """
+        from splinepy.hierarchy import RationalTHBSpline
+
+        return RationalTHBSpline.from_bspline(self.nurbs)
+
+    @property
     def bspline(self):
+        """Return a BSpline with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : BSpline
+        """
         return self.copy(saved_data=False)
 
     @property

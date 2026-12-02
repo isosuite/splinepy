@@ -2,15 +2,15 @@ import numpy as _np
 
 from splinepy import settings as _settings
 from splinepy import spline as _spline
-from splinepy import splinepy_core as _splinepy_core
+from splinepy import splinepy_core as _core
 from splinepy import utils as _utils
 
 
-class BezierBase(_spline.Spline):
+class BezierBase(_spline.TensorSpline):
     r"""Bezier Base. Contains extra operations that are only
     available for bezier families.
 
-    Passes all arguments to :code:`super.__init__()`, see :class:`.Spline`.
+    Passes all arguments to :code:`super.__init__()`, see :class:`.TensorSpline`.
 
     Beziers are a special type of spline where the basis functions have
     a global support. The basis functions are given by the so-called
@@ -36,9 +36,6 @@ class BezierBase(_spline.Spline):
 
     __slots__ = ()
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
     def __mul__(self, factor):
         """
         Overloads multiplication between splines with different types of
@@ -58,23 +55,20 @@ class BezierBase(_spline.Spline):
           New spline with updated types
         """
         # scalar
-        if isinstance(factor, float):
-            return type(self)(
-                control_points=self.control_points * factor,
-                degrees=self.degrees,
-            )
+        if isinstance(factor, (int, float, _np.number)) and not isinstance(
+            factor, bool
+        ):
+            result = self.copy(saved_data=False)
+            result.control_points *= float(factor)
+            return result
 
-        # Supports only Bezier families
-        if not isinstance(factor, BezierBase):
-            raise TypeError(
-                f"Multiplication with {type(factor)}-type is not supported."
-            )
+        # Only Bezier families, by real type: others (a proxy of a patch
+        # answers isinstance too) get to handle the reflected operation
+        if not issubclass(type(factor), BezierBase):
+            return NotImplemented
 
-        # multiply - dimension compatibility is checked in cpp side
-        multiplied = _splinepy_core.multiply(self, factor)
-
-        # return corresponding type
-        return _settings.NAME_TO_TYPE[multiplied.name](spline=multiplied)
+        # Dimension compatibility is checked in C++.
+        return _core.multiply(self, factor)
 
     def __add__(self, summand):
         """
@@ -94,10 +88,10 @@ class BezierBase(_spline.Spline):
         added: type(self)
           New spline that describes sum
         """
+        if not issubclass(type(summand), BezierBase):
+            return NotImplemented  # see __mul__
         # same type check, same para dim check, same dim check done in cpp
-        added = _splinepy_core.add(self, summand)
-
-        return type(self)(spline=added)
+        return _core.add(self, summand)
 
     def derivative_spline(self, orders):
         r"""
@@ -116,11 +110,7 @@ class BezierBase(_spline.Spline):
         # Ensure array-type
         orders = _utils.data.enforce_contiguous(orders, dtype="int32")
         # dimension compatibility checked in cpp
-        derivative_spline = _splinepy_core.derivative_spline(self, orders)
-
-        return _settings.NAME_TO_TYPE[derivative_spline.name](
-            spline=derivative_spline
-        )
+        return _core.derivative_spline(self, orders)
 
     def compose(self, inner_function, compute_sensitivities=False):
         r"""
@@ -173,22 +163,84 @@ class BezierBase(_spline.Spline):
           internal control points
         """
         # dimension compatibility checked in cpp
-        composed = _splinepy_core.compose(self, inner_function)
+        composed = _core.compose(self, inner_function)
 
         if compute_sensitivities:
-            composed_sensivities = _splinepy_core.compose_sensitivities(
-                self, inner_function
-            )
+            sensitivities = _core.compose_sensitivities(self, inner_function)
+            return composed, sensitivities
+        return composed
 
-            return (
-                _settings.NAME_TO_TYPE[composed.name](spline=composed),
-                [
-                    _settings.NAME_TO_TYPE[cc.name](spline=cc)
-                    for cc in composed_sensivities
-                ],
-            )
-        else:
-            return _settings.NAME_TO_TYPE[composed.name](spline=composed)
+    @staticmethod
+    def compose_batch(outers, inners, compute_sensitivities=False, nthreads=None):
+        r"""
+        Composes every outer spline with every inner spline, see
+        :meth:`compose` for a single pair.
+
+        The composed Bernstein basis depends on the outer degrees and the inner
+        spline, but not on the outer control points. It is built once per
+        inner spline and shared by all outers, which makes this much cheaper
+        than calling :meth:`compose` for each pair. A typical use is a refined
+        spline that is split into Bezier elements (``outers``), each filled
+        with the same microstructure patches (``inners``).
+
+        Parameters
+        ----------
+        outers : list
+          Bezier-Type splines with identical degrees, dim and rationality.
+        inners : list
+          Bezier-Type splines. ``inner.dim`` has to match ``outer.para_dim``.
+        compute_sensitivities : bool
+          If set, the sensitivities are returned as well, default False
+        nthreads : int, optional
+          Number of threads, defaults to ``settings.NTHREADS``.
+
+        Returns
+        -------
+        composed : list
+          ``composed[o][i]`` is the composition of ``outers[o]`` with
+          ``inners[i]``.
+        sensitivities : list (optional)
+          ``sensitivities[o][i]`` is the list of sensitivities of
+          ``composed[o][i]``, see :meth:`compose`.
+        """
+        outers, inners = list(outers), list(inners)
+        nthreads = int(_settings.NTHREADS if nthreads is None else nthreads)
+
+        composed = _core.compose_batch(outers, inners, nthreads)
+        if not compute_sensitivities:
+            return composed
+
+        sensitivities = _core.compose_sensitivities_batch(outers, inners, nthreads)
+        return composed, sensitivities
+
+    @staticmethod
+    def composition_derivative_batch(outers, inners, inner_derivatives, nthreads=None):
+        r"""
+        Batched :meth:`composition_derivative`: pairs every outer with every
+        inner, with the derivative ``inner_derivatives[i]`` of ``inners[i]``.
+        Shares the composed basis like :meth:`compose_batch`.
+
+        Parameters
+        ----------
+        outers : list
+          Bezier-Type splines with identical degrees, dim and rationality.
+        inners : list
+          Bezier-Type splines.
+        inner_derivatives : list
+          One derivative spline per inner.
+        nthreads : int, optional
+          Number of threads, defaults to ``settings.NTHREADS``.
+
+        Returns
+        -------
+        composition_ders : list
+          ``composition_ders[o][i]`` belongs to ``outers[o]`` and
+          ``inners[i]``.
+        """
+        nthreads = int(_settings.NTHREADS if nthreads is None else nthreads)
+        return _core.composition_derivative_batch(
+            list(outers), list(inners), list(inner_derivatives), nthreads
+        )
 
     def composition_derivative(self, inner, inner_derivative):
         r"""
@@ -222,13 +274,7 @@ class BezierBase(_spline.Spline):
         composition_der: BezierBase
         """
         # compatibility check is done in cpp
-        composition_der = _splinepy_core.composition_derivative(
-            self, inner, inner_derivative
-        )
-
-        return _settings.NAME_TO_TYPE[composition_der.name](
-            spline=composition_der
-        )
+        return _core.composition_derivative(self, inner, inner_derivative)
 
     def split(self, para_dim, locations):
         """
@@ -237,19 +283,26 @@ class BezierBase(_spline.Spline):
         Parameters
         ----------
         para_dim: int
-        locations: array-like
-          Should be in range of (0, 1)
+        locations: float or 1D array-like
+          Split coordinate(s) strictly inside (0, 1).
 
         Returns
         -------
         split: list
           list of split splines. Self stays intact.
         """
-        if max(locations) > 1 or min(locations) < 0:
+        locations = _np.atleast_1d(_np.asarray(locations, dtype="float64"))
+        if locations.ndim != 1:
+            raise ValueError("Split locations must be a scalar or 1D array-like.")
+        if locations.size == 0:
+            return [self.copy(saved_data=False)]
+        if (
+            not _np.isfinite(locations).all()
+            or (locations <= 0).any()
+            or (locations >= 1).any()
+        ):
             raise ValueError("Invalid split location. Should be in (0, 1).")
-        split = _splinepy_core.split(self, para_dim, locations)
-
-        return [type(self)(spline=s) for s in split]
+        return _core.split(self, para_dim, locations)
 
     def extract_dim(self, dim):
         """
@@ -264,9 +317,9 @@ class BezierBase(_spline.Spline):
         extracted: type(self)
         """
         if dim >= self.dim:
-            raise ValueError(f"Can't extract ({dim}) dim from {self.whatami}.")
+            raise ValueError(f"Can't extract ({dim}) dim from {self.name}.")
 
-        return type(self)(spline=_splinepy_core.extract_dim(self, dim))
+        return _core.extract_dim(self, dim)
 
 
 class Bezier(BezierBase):
@@ -353,33 +406,102 @@ class Bezier(BezierBase):
 
     __slots__ = ()
 
-    def __init__(self, degrees=None, control_points=None, spline=None):
+    def __init__(self, degrees=None, control_points=None):
         super().__init__(
-            spline=spline,
             degrees=degrees,
             control_points=control_points,
         )
 
     @property
+    def thb(self):
+        """Return a single-level THB spline with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : THBSpline
+        """
+        from splinepy.hierarchy import THBSpline
+
+        return THBSpline.from_bspline(self.bspline)
+
+    @property
+    def rationalthb(self):
+        """Return a single-level rational THB spline with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : RationalTHBSpline
+        """
+        from splinepy.hierarchy import RationalTHBSpline
+
+        return RationalTHBSpline.from_bspline(self.nurbs)
+
+    @property
     def bezier(self):
+        """Return a Bezier with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : Bezier
+        """
         return self.copy(saved_data=False)
 
     @property
     def rationalbezier(self):
+        """Return a RationalBezier with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : RationalBezier
+        """
         return _settings.NAME_TO_TYPE["RationalBezier"](
             **self.todict(), weights=_np.ones((self.cps.shape[0], 1))
         )
 
     @property
     def bspline(self):
-        return _settings.NAME_TO_TYPE["BSpline"](
-            spline=_splinepy_core.same_spline_with_knot_vectors(self)
+        """Return a BSpline with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : BSpline
+        """
+        return _settings.NAME_TO_TYPE["BSpline"]._retyped(
+            _core.same_spline_with_knot_vectors(self)
         )
 
     @property
     def nurbs(self):
-        return _settings.NAME_TO_TYPE["NURBS"](
-            spline=_splinepy_core.same_spline_with_knot_vectors(
-                self.rationalbezier
-            )
+        """Return a NURBS with the same geometry.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        spline : NURBS
+        """
+        return _settings.NAME_TO_TYPE["NURBS"]._retyped(
+            _core.same_spline_with_knot_vectors(self.rationalbezier)
         )

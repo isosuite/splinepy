@@ -1,4 +1,4 @@
-import pathlib
+import pathlib as _pathlib
 
 from splinepy.io import gismo as _gismo
 from splinepy.io import iges as _iges
@@ -37,17 +37,18 @@ def export(fname, splinepy_obj):
 
     Returns
     -------
-    output_dict : dict
-      Dictornay data written into file
+    output :
+      What the exporter of the format returns: the written dict for json,
+      None for the others.
 
     """
     # Determine file extension
-    extension = pathlib.Path(fname).suffix
+    extension = _pathlib.Path(fname).suffix.lower()
     if extension not in extension_to_io:
         raise ValueError("Extension not supported")
 
     # Export
-    extension_to_io[extension].export(fname, splinepy_obj)
+    return extension_to_io[extension].export(str(fname), splinepy_obj)
 
 
 def load(fname):
@@ -69,9 +70,10 @@ def load(fname):
 
     """
     # Determine file extension
-    extension = pathlib.Path(fname).suffix
-    if extension not in extension_to_io:
+    extension = _pathlib.Path(fname).suffix.lower()
+    module = extension_to_io.get(extension)
+    if module is None or not hasattr(module, "load"):
         raise ValueError("Extension not supported")
 
     # Load
-    return extension_to_io[extension].load(fname)
+    return module.load(str(fname))

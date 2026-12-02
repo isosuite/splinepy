@@ -23,3 +23,15 @@ docs/source/_generated
 
 #
 examples/not_upload/
+
+# Virtual environments
+.venv*
+
+# editor swap files
+*.swp
+
+# benchmark outputs
+benchmarks/*.json
+
+# lockfile of the local uv environment
+uv.lock

@@ -93,9 +93,7 @@ for i in range(0, len(ms.fields), 3):
         if i < 4
         else f"Derivative wrt C{ctps},{dim}"
     )
-    splinepy.show(
-        [title, ms], lighting="off", control_points=False, knots=False
-    )
+    splinepy.show([title, ms], lighting="off", control_points=False, knots=False)
 
 
 def foo(x):
@@ -279,9 +277,7 @@ generator.microtile = [
     ),
 ]
 generator.tiling = [1, 2, 3]
-generator.show(
-    knots=False, control_points=False, title="3D Lattice Microstructure"
-)
+generator.show(knots=False, control_points=False, title="3D Lattice Microstructure")
 
 # Cross tile 3D in a microstructure
 generator = splinepy.Microstructure()
@@ -290,9 +286,7 @@ generator.deformation_function = splinepy.Bezier(
 ).create.extruded(extrusion_vector=[0, 0, 1])
 generator.microtile = splinepy.microstructure.tiles.get("Cross3D")
 generator.tiling = [2, 2, 3]
-generator.show(
-    control_points=False, resolutions=2, title="3D Crosstile Microstructure"
-)
+generator.show(control_points=False, resolutions=2, title="3D Crosstile Microstructure")
 
 # Non-uniform tiling
 generator = splinepy.Microstructure()
@@ -331,9 +325,7 @@ def foo(x):
     """
     Parametrization Function (determines thickness)
     """
-    return (x[:, 0] * 0.05 + x[:, 1] * 0.05 + x[:, 2] * 0.1 + 0.1).reshape(
-        -1, 1
-    )
+    return (x[:, 0] * 0.025 + x[:, 1] * 0.025 + x[:, 2] * 0.05 + 0.2).reshape(-1, 1)
 
 
 # A Parametrized microstructure and its respective inverse structure
@@ -349,35 +341,17 @@ inverse_microstructure = generator.create(
     closing_face="z", separator_distance=0.4, center_expansion=1.3
 )
 
-# Plot the results
-_, showables_inverse = generator.show(
-    closing_face="z",
-    separator_distance=0.4,
-    center_expansion=1.3,
-    title="Parametrized Inverse Microstructure",
-    control_points=False,
-    knots=True,
-    return_showable_list=True,
-    resolutions=5,
-    c="hotpink",
-)
+inverse_microstructure.show_options["c"] = "hotpink"
 
 # Corresponding Structure
 generator.microtile = splinepy.microstructure.tiles.get("Cross3D")
 microstructure = generator.create(
     closing_face="z", separator_distance=0.4, center_expansion=1.3
 )
-_, showables = generator.show(
-    closing_face="z",
-    center_expansion=1.3,
-    title="Parametrized Microstructure",
+splinepy.show(
+    ["Parametrized Inverse Microstructure", inverse_microstructure],
+    ["Parametrized Microstructure", microstructure],
     control_points=False,
     knots=True,
-    return_showable_list=True,
     resolutions=5,
-)
-
-splinepy.show(
-    [*showables_inverse, *showables],
-    title="Parametrized Microstructure and its inverse",
 )

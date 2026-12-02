@@ -1,11 +1,11 @@
-import gustaf as _gus
 import numpy as _np
 
+from splinepy import settings as _settings
+from splinepy import splinepy_core as _core
 from splinepy._base import SplinepyBase as _SplinepyBase
-from splinepy.bspline import BSpline as _BSpline
+from splinepy.microstructure.tiles.tile_base import _affine_map, _bounds, _stack
 from splinepy.multipatch import Multipatch as _Multipatch
-from splinepy.splinepy_core import PySpline as _PySpline
-from splinepy.utils.data import cartesian_product as _cartesian_product
+from splinepy.spline import TensorSpline as _Spline
 
 
 class Microstructure(_SplinepyBase):
@@ -77,14 +77,15 @@ class Microstructure(_SplinepyBase):
         None
         """
 
-        if not isinstance(deformation_function, _PySpline):
+        if not isinstance(deformation_function, _Spline):
             raise ValueError(
                 "Deformation function must be splinepy-Spline. e.g. splinepy.NURBS"
             )
+        if (deformation_function.parametric_bounds != [[0.0], [1.0]]).any():
+            # the spline of the caller keeps its parametrization
+            deformation_function = deformation_function.copy()
+            deformation_function.normalize_knot_vectors()
         self._deformation_function = deformation_function
-
-        if self._deformation_function.has_knot_vectors:
-            self._deformation_function.normalize_knot_vectors()
 
         self._sanity_check()
 
@@ -128,7 +129,17 @@ class Microstructure(_SplinepyBase):
     @property
     def microtile(self):
         """Microtile that is either a spline, a list of splines, or a class
-        that provides a `create_tile` function."""
+        that provides a `create_tile` function.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        tile : object or None
+            Tile object, or None if no tile has been assigned.
+        """
         if hasattr(self, "_microtile"):
             return self._microtile
         else:
@@ -156,7 +167,7 @@ class Microstructure(_SplinepyBase):
         None
         """
         # place single tiles into a list to provide common interface
-        if isinstance(microtile, (_PySpline, list)):
+        if isinstance(microtile, (_Spline, list)):
             microtile = self._make_microtilable(microtile)
         # Assign Microtile object to member variable
         self._microtile = microtile
@@ -192,6 +203,17 @@ class Microstructure(_SplinepyBase):
 
     @parametrization_function.setter
     def parametrization_function(self, parametrization_function):
+        """Set the tile parametrization callback.
+
+        Parameters
+        ----------
+        parametrization_function : callable
+            Function supplying local tile parameters.
+
+        Returns
+        -------
+        None
+        """
         if not callable(parametrization_function):
             raise TypeError("parametrization_function must be callable")
         self._parametrization_function = parametrization_function
@@ -230,6 +252,17 @@ class Microstructure(_SplinepyBase):
 
     @parameter_sensitivity_function.setter
     def parameter_sensitivity_function(self, parameter_sensitivity_function):
+        """Set the tile sensitivity callback.
+
+        Parameters
+        ----------
+        parameter_sensitivity_function : callable or None
+            Function supplying tile sensitivities, or None to clear it.
+
+        Returns
+        -------
+        None
+        """
         if parameter_sensitivity_function is None:
             self._parameter_sensitivity_function = None
             self._sanity_check()
@@ -275,9 +308,8 @@ class Microstructure(_SplinepyBase):
             )
             for i_pd, (tt, ukv) in enumerate(zip(self.tiling, ukvs, strict=True)):
                 n_current_spans = len(ukv) - 1
-                if tt == n_current_spans:
-                    continue
-                elif tt < n_current_spans:
+                new_knots = []
+                if tt < n_current_spans:
                     self._logw(
                         f"The requested tiling can not be provided, as "
                         f"there are too many knotspans in the deformation"
@@ -285,7 +317,7 @@ class Microstructure(_SplinepyBase):
                         f"{i_pd} will be set to {n_current_spans}"
                     )
                     self.tiling[i_pd] = n_current_spans
-                else:
+                elif tt > n_current_spans:
                     # Determine new knots
                     n_k_span = _np.zeros(n_current_spans, dtype=int)
                     span_measure = _np.diff(ukv)
@@ -296,134 +328,52 @@ class Microstructure(_SplinepyBase):
                             n_k_span[add_knot] + 1
                         )
 
-                    new_knots = []
                     for i, nks in enumerate(n_k_span):
                         new_knots.extend(
                             _np.linspace(ukv[i], ukv[i + 1], nks + 2)[1:-1]
                         )
-                    additional_knots.append(new_knots)
+                additional_knots.append(new_knots)
 
         # Return all knots
         return additional_knots
 
-    def _compute_tiling_prerequisites(
-        self, knot_span_wise, is_parametrized, macro_sensitivity
-    ):
-        """
-        Prepare all required information to start the construction process. All
-        additional properties are returned None, to avoid argument dependent
-        return values
-
-        Parameters
-        ----------
-        knot_span_wise: bool
-          Decides if the number of tiles in tiling is supposed to be
-          interpreted as the total amount or per knot span
-        is_parametrized : bool
-          Decides if the microtiles are adapted before insertion into the
-          microstructure
-        macro_sensitivity :bool
-          Provides information required for the calculation of derivatives with
-          respect to the control points of the deformation function
-
-        Returns
-        -------
-        def_fun_patches: list<BezierBasis>
-          Extracted Bezier patches, that define the position of the individual
-          microtiles
-        bezier_matrices: list<numpy/scipy.sparse>
-          (None if `macro_sensitivity` is `False`) Matrices that can be used to
-          map from the original control points to the control points of the
-          extracted bezier patches
-        para_space_patches: list<BezierBasis>
-          (None if `is_parametrized` is `False`) Linear representation of the
-          parametric space that can be used to evaluate the parametrization
-          function on the individual elements
-        element_resolutions: list<int>
-          Number of elements in the respective parametric dimension
-        """
-
-        # Prepare the deformation function
-        # Transform into a non-uniform splinetype and make sure to work on copy
-        if self._deformation_function.is_rational:
-            deformation_function_copy = self._deformation_function.nurbs
-        else:
-            deformation_function_copy = self._deformation_function.bspline
-
-        additional_knots = self._additional_knots(knot_span_wise)
-
-        # First step : insert all required knots into the deformation function
-        # spline
-        if macro_sensitivity:
-            knot_insertion_matrix = deformation_function_copy.knot_insertion_matrix(
-                0, additional_knots[0]
-            )
-        deformation_function_copy.insert_knots(0, additional_knots[0])
-        for i_pd, akv in enumerate(additional_knots[1:], start=1):
-            if macro_sensitivity:
-                knot_insertion_matrix = (
-                    deformation_function_copy.knot_insertion_matrix(i_pd, akv)
-                    @ knot_insertion_matrix
-                )
-            deformation_function_copy.insert_knots(i_pd, akv)
-
-        # Second step (if MS is parametrized)
-        if is_parametrized:
-            para_bounds = self.deformation_function.parametric_bounds.T
-            def_fun_para_space = _BSpline(
-                degrees=[1] * self.deformation_function.para_dim,
-                knot_vectors=para_bounds.repeat(2, 1),
-                control_points=_cartesian_product(para_bounds),
-            )
-            for i_pd in range(deformation_function_copy.para_dim):
-                if len(deformation_function_copy.unique_knots[i_pd][1:-1]) > 0:
-                    def_fun_para_space.insert_knots(
-                        i_pd,
-                        deformation_function_copy.unique_knots[i_pd][1:-1],
-                    )
-
-        # Extract the bezier patches
-        def_fun_patches = deformation_function_copy.extract.beziers()
-
-        # Precompute the extraction matrices
-        if macro_sensitivity:
-            bezier_matrices = deformation_function_copy.knot_insertion_matrix(
-                beziers=True
-            )
-
-            # However, these refer to the macro spline that has knots already
-            # inserted into it, so we need to apply the matrix constructed
-            # earlier
-            for i_matrix in range(len(bezier_matrices)):
-                bezier_matrices[i_matrix] = (
-                    bezier_matrices[i_matrix] @ knot_insertion_matrix
-                )
-        else:
-            bezier_matrices = None
-
-        # Do the same for the parametric space representation
-        if is_parametrized:
-            para_space_patches = def_fun_para_space.extract.beziers()
-        else:
-            para_space_patches = None
-
-        # Determine element resolution
-        element_resolutions = [
-            len(c) - 1 for c in deformation_function_copy.unique_knots
+    def _plan(self, knot_span_wise, nthreads):
+        """The native Bézier cells of the deformation function, cached by
+        layout, and the cell boundaries per parametric axis."""
+        outer = self._deformation_function
+        if not outer.has_knot_vectors:
+            outer = outer.nurbs if outer.is_rational else outer.bspline
+        added = [
+            _np.asarray(knots, dtype=float)
+            for knots in self._additional_knots(knot_span_wise)
         ]
-
-        return (
-            def_fun_patches,
-            bezier_matrices,
-            para_space_patches,
-            element_resolutions,
+        key = (
+            outer.is_rational,
+            outer.control_points.shape,
+            outer.degrees.tobytes(),
+            tuple(knots.tobytes() for knots in outer.knot_vectors),
+            tuple(knots.tobytes() for knots in added),
+            _settings.TOLERANCE,
         )
+        cached = getattr(self, "_plan_cache", None)
+        if cached is None or cached[0] != key:
+            plan = _core._prepare_microstructure(
+                outer, added, _settings.TOLERANCE, nthreads
+            )
+            bounds = [
+                _np.sort(_np.concatenate([unique, more]))
+                for unique, more in zip(outer.unique_knots, added, strict=True)
+            ]
+            cached = self._plan_cache = (key, plan, bounds)
+        return cached[1], cached[2]
 
     def create(
         self,
         closing_face=None,
         knot_span_wise=True,
         macro_sensitivities=False,
+        *,
+        nthreads=None,
         **kwargs,
     ):
         """Create a Microstructure.
@@ -438,214 +388,127 @@ class Microstructure(_SplinepyBase):
         macro_sensitivities: bool
           Calculate the derivatives of the structure with respect to the outer
           control point variables
+        nthreads : int or None
+          Native composition threads. Defaults to splinepy.settings.NTHREADS.
         **kwargs
           will be passed to `create_tile` function
 
         Returns
         -------
-        Microstructure : list<spline>
+        Microstructure : Multipatch
           finished microstructure based on object requirements
         """
-        # Check if all information is gathered
         if not self._sanity_check():
             raise ValueError("Not enough information provided, abort")
-
-        if isinstance(knot_span_wise, bool) is False:
+        if not isinstance(knot_span_wise, bool):
             raise TypeError("knot_span_wise must be a bool")
-        if isinstance(macro_sensitivities, bool) is False:
+        if not isinstance(macro_sensitivities, bool):
             raise TypeError("macro_senstivities must be a bool")
 
-        # check if user wants closed structure
+        closing_axis = None
         if closing_face is not None:
             if not hasattr(self.microtile, "_closing_tile"):
                 raise ValueError("Microtile does not provide closing tile definition")
-            closing_face_dim = {"x": 0, "y": 1, "z": 2}.get(closing_face)
-            if closing_face is None:
+            closing_axis = {"x": 0, "y": 1, "z": 2}.get(closing_face)
+            if closing_axis is None:
                 raise ValueError(
                     "Invalid format for closing_face argument, (handed: "
-                    f"{closing_face}), must be one of"
-                    "{'x', 'y', 'z'}"
+                    f"{closing_face}), must be one of {{'x', 'y', 'z'}}"
                 )
-            if closing_face_dim >= self._deformation_function.para_dim:
+            if closing_axis >= self._deformation_function.para_dim:
                 raise ValueError(
                     "closing face must be smaller than the deformation "
                     "function's parametric dimension"
                 )
-            is_closed = True
-        else:
-            is_closed = False
 
-        # Check if parametrized
         is_parametrized = self.parametrization_function is not None
         parameter_sensitivities = self.parameter_sensitivity_function is not None
-
         if parameter_sensitivities and not is_parametrized:
             raise ValueError(
                 "Parameter sensitivities can not be interpreted without"
                 "parametrization function"
             )
 
-        # Using the additional knots and the bezier extraction operator, we can
-        # provide all necessary information on the construction process
-        (
-            bezier_patches,
-            knot_insertion_matrices,
-            para_space_patches,
-            element_resolutions,
-        ) = self._compute_tiling_prerequisites(
-            knot_span_wise=knot_span_wise,
-            is_parametrized=is_parametrized,
-            macro_sensitivity=macro_sensitivities,
+        nthreads = _settings.NTHREADS if nthreads is None else int(nthreads)
+        if nthreads < 1:
+            raise ValueError("nthreads must be positive")
+
+        outer = self._deformation_function
+        plan, bounds = self._plan(knot_span_wise, nthreads)
+        composition = _core._CellComposition(
+            plan,
+            outer.control_points,
+            outer.weights if outer.is_rational else None,
+            nthreads,
         )
+        # cell indices per axis, axis 0 fastest
+        shape = [len(axis) - 1 for axis in bounds]
+        index = _np.indices(shape[::-1]).reshape(len(shape), -1)[::-1]
 
-        # Use element_resolutions to get global indices of patches
-        local_indices = _cartesian_product(
-            [_np.arange(er) for er in element_resolutions]
-        )
+        parameters = sensitivities = None
+        n_design = 0
+        if is_parametrized:
+            lower = _np.column_stack(
+                [axis[i] for axis, i in zip(bounds, index, strict=True)]
+            )
+            width = _np.column_stack(
+                [_np.diff(axis)[i] for axis, i in zip(bounds, index, strict=True)]
+            )
+            points = _np.asarray(self._microtile.evaluation_points, dtype=float)
+            positions = lower[:, None] + points * width[:, None]
+            parameters = _at_points(self.parametrization_function, positions)
+            if parameter_sensitivities:
+                sensitivities = _at_points(
+                    self.parameter_sensitivity_function, positions
+                )
+                n_design = sensitivities.shape[-1]
 
-        # Determine the number of geometric derivatives with respect to the
-        # design variables
-        if parameter_sensitivities:
-            n_parameter_sensitivities = self.parameter_sensitivity_function(
-                self._microtile.evaluation_points
-            ).shape[2]
-        else:
-            n_parameter_sensitivities = 0
-
-        # Determine the number of geometric derivatives with respect to the
-        # deformation function's control points
-        if macro_sensitivities:
-            n_macro_sensitivities = self.deformation_function.cps.size
-        else:
-            n_macro_sensitivities = 0
-
-        # Prepare field for derivatives
-        if macro_sensitivities or parameter_sensitivities:
-            spline_list_derivs = [
-                [] for _ in range(n_parameter_sensitivities + n_macro_sensitivities)
+        cells = _np.arange(index.shape[1])
+        groups = [(None, cells)]
+        if closing_axis is not None:
+            position = index[closing_axis]
+            last = position == shape[closing_axis] - 1
+            if shape[closing_axis] == 1:
+                # a tile takes one closure; the single cell gets the min one
+                self._logw(
+                    f"One cell along {closing_face}: only the "
+                    f"{closing_face}_min face is closed."
+                )
+            groups = [
+                (closing_face + "_min", cells[position == 0]),
+                (closing_face + "_max", cells[last & (position != 0)]),
+                (None, cells[(position != 0) & ~last]),
             ]
-
-        spline_list_ms = []
-
-        # Start actual composition
-        for i_patch, def_fun in enumerate(bezier_patches):
-            # If the structure is parametrized, provide parameters for the tile
-            # construction
-            if is_parametrized:
-                # Retrieve position from the parametric space patches
-                positions = para_space_patches[i_patch].evaluate(
-                    self._microtile.evaluation_points
-                )
-                # Evaluate parametrization function
-                tile_parameters = self.parametrization_function(positions)
-            else:
-                tile_parameters = None
-
-            # If the sensitivities are requested, evaluate the sensitivity
-            # function, which must be provided by the user
-            if parameter_sensitivities:
-                tile_sensitivities = self.parameter_sensitivity_function(positions)
-                # To avoid unnecessary constructions (if a parameter
-                # sensitivity evaluates to zero), perform only those that are
-                # in the support of a specific design variable
-                support_mask = _np.any(tile_sensitivities != 0.0, axis=(0, 1))
-                support = support_mask.nonzero()[0]
-                anti_support = (~support_mask).nonzero()[0]
-
-                tile_sens_on_support = tile_sensitivities[:, :, support]
-            else:
-                tile_sens_on_support = None
-
-            # Check if center or closing tile
-            if is_closed:
-                # check index
-                index = local_indices[i_patch, closing_face_dim]
-                face_closure = (
-                    closing_face + "_min"
-                    if (index == 0)
-                    else (
-                        closing_face + "_max"
-                        if (index + 1) == element_resolutions[closing_face_dim]
-                        else None
-                    )
-                )
-            else:
-                face_closure = None
-
-            # Determine the microtile (prior to insertion) derivative is set to
-            # None if the parameter sensitivity is not requested
-            tile, derivatives = self._microtile.create_tile(
-                parameters=tile_parameters,
-                parameter_sensitivities=tile_sens_on_support,
-                closure=face_closure,
-                **kwargs,
+        for closure, members in groups:
+            if len(members) == 0:
+                continue
+            template, points, derivatives = _tile_points(
+                self._microtile,
+                closure,
+                kwargs,
+                None if parameters is None else parameters[members],
+                None if sensitivities is None else sensitivities[members],
             )
+            if derivatives is not None:
+                local, design, values = derivatives
+                derivatives = (members[local], design, values)
+            composition.set_cells(members, template, points, derivatives)
 
-            # Perform the composition
-            if macro_sensitivities:
-                basis_function_compositions = []
-                for tile_patch in tile:
-                    composed, basis_function_composition = def_fun.compose(
-                        tile_patch, compute_sensitivities=True
-                    )
-                    spline_list_ms.append(composed)
-                    basis_function_compositions.append(basis_function_composition)
-            else:
-                for tile_patch in tile:
-                    spline_list_ms.append(def_fun.compose(tile_patch))
-
-            # Determine the geometric sensitivities using the chain rule
-            if parameter_sensitivities:
-                n_splines_per_tile = len(tile)
-                empty_splines = [None] * n_splines_per_tile
-                for j in anti_support:
-                    spline_list_derivs[j].extend(empty_splines)
-                for j, deris in enumerate(derivatives):
-                    for tile_v, tile_deriv in zip(tile, deris, strict=True):
-                        spline_list_derivs[support[j]].append(
-                            def_fun.composition_derivative(tile_v, tile_deriv)
-                        )
-
-            # Compute the derivatives with respect to the deformation
-            # function's ctps
-            if macro_sensitivities:
-                for patch_info in basis_function_compositions:
-                    # patch_info is a list of splines all representing the
-                    # derivatives of the composed spline with respect to a
-                    # component of a control point within the bezier patch
-                    # of the deformation function.
-                    cps = _np.hstack([p.cps for p in patch_info])
-                    # We use the matrices to map the contributions of the
-                    # bezier ctps to the deformation functions
-                    mapped_cps = cps @ knot_insertion_matrices[i_patch]
-
-                    # Last step: create beziers to be added to the derivative
-                    # fields
-                    for j_cc in range(n_macro_sensitivities):
-                        control_points = _np.zeros(
-                            (cps.shape[0], self._deformation_function.dim)
-                        )
-                        ii_ctps, jj_dim = divmod(j_cc, self._deformation_function.dim)
-                        control_points[:, jj_dim] = mapped_cps[:, ii_ctps]
-                        spline_list_derivs[n_parameter_sensitivities + j_cc].append(
-                            type(patch_info[0])(patch_info[0].degrees, control_points)
-                        )
-
-        # Use a multipatch object to bundle all information
-        self._microstructure = _Multipatch(splines=spline_list_ms)
-
-        # Add fields if requested
-        if macro_sensitivities or parameter_sensitivities:
-            self._microstructure.add_fields(
-                spline_list_derivs, self.deformation_function.dim
+        if parameter_sensitivities or macro_sensitivities:
+            patches, fields = composition.finish_with_sensitivities(
+                nthreads, n_design, macro_sensitivities
             )
-
-        return self._microstructure
+            result = _Multipatch(splines=patches)
+            result._add_sensitivity_fields(fields)
+        else:
+            result = _Multipatch(splines=composition.finish(nthreads))
+        self._microstructure = result
+        return result
 
     def show(self, use_saved=False, **kwargs):
         """
         Shows microstructure. Consists of deformation_function, microtile, and
-        microstructure. Supported only by vedo.
+        microstructure.
 
         Parameters
         ----------
@@ -655,7 +518,7 @@ class Microstructure(_SplinepyBase):
 
         Returns
         -------
-        plt: vedo.Plotter
+        viewer: Viewer
         """
         if use_saved:
             if hasattr(self, "_microstructure"):
@@ -673,12 +536,25 @@ class Microstructure(_SplinepyBase):
         # turn off control points for clarity
         microstructure.show_options["control_points"] = False
 
-        # Show in vedo
-        return _gus.show(
+        creation_keys = {
+            "contact_length",
+            "center_expansion",
+            "closing_face",
+            "tiling",
+            "macro_sensitivities",
+            "tile_sensitivities",
+            "boundary_spline",
+            "knot_span_wise",
+        }
+        show_kwargs = {k: v for k, v in kwargs.items() if k not in creation_keys}
+
+        from splinepy.helpme import visualize as _visualize
+
+        return _visualize.show(
             ["Deformation Function", deformation_function],
             ["Microtile", microtile[0]],
             ["Composed Microstructure", microstructure],
-            **kwargs,
+            **show_kwargs,
         )
 
     def _sanity_check(self):
@@ -778,6 +654,134 @@ class Microstructure(_SplinepyBase):
         return _UserTile(microtile)
 
 
+def _at_points(function, positions):
+    """A function of points at the evaluation points of all cells: one call,
+    or one per cell if it does not return one row per point."""
+    n, m, d = positions.shape
+    values = function(positions.reshape(-1, d))
+    if _np.shape(values)[:1] == (n * m,):
+        values = _np.asarray(values, dtype=float)
+        return values.reshape(n, m, *values.shape[1:])
+    return _np.stack([_np.asarray(function(p), dtype=float) for p in positions])
+
+
+def _layout(patches):
+    return [
+        (
+            patch.degrees.tobytes(),
+            len(patch.control_points),
+            patch.weights.tobytes() if patch.is_rational else None,
+        )
+        for patch in patches
+    ]
+
+
+def _cell(create, tile, parameters, jacobian):
+    """Patches, layout and control points of one cell; with `jacobian` also
+    its control point Jacobian (n_cps * dim, n_params), from the tile's
+    derivatives if it has them, else central differences."""
+    n = parameters.size
+    seeds = None
+    if jacobian and getattr(tile, "_sensitivities_implemented", True):
+        seeds = _np.eye(n).reshape(*parameters.shape, n)
+    patches, derivatives = create(parameters, seeds)
+    layout, points = _layout(patches), _stack(patches)
+    if not jacobian:
+        return patches, layout, points, None
+    if derivatives is not None:
+        columns = [_stack(derivative).ravel() for derivative in derivatives]
+        return patches, layout, points, _np.column_stack(columns)
+
+    p = parameters.ravel()
+    bounds = _bounds(tile)
+    if bounds is None:
+        steps = 1e-6 * _np.maximum(1.0, _np.abs(p))
+    else:
+        room = _np.minimum(p - bounds[0], bounds[1] - p)
+        steps = _np.minimum(1e-6 * (bounds[1] - bounds[0]), 0.5 * room)
+    columns = []
+    for i, step in enumerate(steps):
+        moved = _np.zeros(n)
+        moved[i] = step
+        moved = moved.reshape(parameters.shape)
+        forward = _stack(create(parameters + moved)[0])
+        backward = _stack(create(parameters - moved)[0])
+        columns.append((forward - backward).ravel() / (2 * step))
+    return patches, layout, points, _np.column_stack(columns)
+
+
+def _tile_points(tile, closure, kwargs, parameters, sensitivities):
+    """Template, cell control points and their derivatives of one tile.
+
+    Parameters
+    ----------
+    parameters : (n, n_eval, n_info) np.ndarray or None
+    sensitivities : (n, n_eval, n_info, n_design) np.ndarray or None
+
+    Returns
+    -------
+    template : list<Bezier>
+      The patches of one cell; only their layout is used.
+    points : (n or 1, n_cps, dim) np.ndarray
+    derivatives : None or (cells, design variables, (m, n_cps, dim) array)
+      Derivatives of the cells' control points that are not zero.
+    """
+
+    def create(parameters, seeds=None):
+        return tile.create_tile(
+            parameters=parameters,
+            parameter_sensitivities=seeds,
+            closure=closure,
+            **kwargs,
+        )
+
+    if parameters is None:
+        template, _ = create(None)
+        return template, _stack(template)[None], None
+
+    flat = parameters.reshape(len(parameters), -1)
+    affine = getattr(tile, "_affine", False)
+    if affine:
+        # the first call also sets bounds that depend on kwargs
+        template, _ = create(parameters[0])
+        bounds = _bounds(tile)
+        if not _np.isfinite(flat).all():
+            raise ValueError("Tile parameters must be finite.")
+        if bounds is not None and not ((flat > bounds[0]) & (flat < bounds[1])).all():
+            raise ValueError("Tile parameters are out of bounds.")
+        base, center, jacobian = _affine_map(create, tile, parameters[0])
+        jacobians = jacobian[None]
+        points = base.ravel() + (flat - center) @ jacobian.T
+        shape = base.shape
+    else:
+        rows, jacobians = [], []
+        for p in parameters:
+            patches, layout, cell, jacobian = _cell(
+                create, tile, p, sensitivities is not None
+            )
+            if not rows:
+                template, template_layout, shape = patches, layout, cell.shape
+            elif layout != template_layout:
+                raise ValueError(
+                    "The patch layout of a tile must not depend on its parameters"
+                )
+            rows.append(cell.ravel())
+            jacobians.append(jacobian)
+        points = _np.array(rows)
+    points = points.reshape(-1, *shape)
+    if sensitivities is None:
+        return template, points, None
+
+    seeds = sensitivities.reshape(len(parameters), flat.shape[1], -1)
+    cells, design = seeds.any(axis=1).nonzero()
+    seeds = seeds[cells, :, design]
+    if affine:
+        values = seeds @ jacobians[0].T
+    else:
+        values = _np.einsum("mij,mj->mi", _np.asarray(jacobians)[cells], seeds)
+    return template, points, (cells, design, values.reshape(-1, *shape))
+
+
 class _UserTile(_SplinepyBase):
     def __init__(self, microtile):
         """
@@ -793,7 +797,7 @@ class _UserTile(_SplinepyBase):
             microtile = [microtile]
 
         for m in microtile:
-            if not isinstance(m, _PySpline):
+            if not isinstance(m, _Spline):
                 raise ValueError(
                     "Microtiles must be (list of) splinepy-Splines. e.g. splinepy.NURBS"
                 )

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["scikit-build-core"]
+requires = ["scikit-build-core", "nanobind>=2.4.0"]
 build-backend = "scikit_build_core.build"
 
 [project]
@@ -23,8 +23,8 @@ classifiers=[
     "Natural Language :: English",
     "Topic :: Scientific/Engineering",
 ]
-dependencies = ["numpy", "gustaf>=0.0.25"]
-requires-python = '>=3.8'
+dependencies = ["numpy", "funi>=0.2.1"]
+requires-python = '>=3.10'
 dynamic = ["version"]
 
 [project.readme]
@@ -32,25 +32,25 @@ file = "README.md"
 content-type = "text/markdown"
 
 [project.optional-dependencies]
-all = ["gustaf[all]>=0.0.25"]
-test = ["funi>=0.1.0", "pytest"]
+all = ["anywidget", "playwright"]
+viewer = ["anywidget"]
+viewer-export = ["playwright"]
+test = ["pytest", "scipy"]
 
 [project.scripts]
 splinepy = "splinepy.cli:entry"
 
 [tool.scikit-build]
-wheel.packages = [
-    "splinepy",
-    "splinepy.io",
-    "splinepy.utils",
-    "splinepy.helpme",
-    "splinepy.microstructure",
-    "splinepy.microstructure.tiles",
-]
+wheel.packages = ["splinepy"]
+# The viewer's JS sources build static/viewer.bundle.js (committed); only the
+# bundle ships.
+wheel.exclude = ["splinepy/viewer/js/"]
 
 build-dir = "build"
 
 install.strip = true
+# only the extension module, not the C++ library and headers
+install.components = ["PythonModule"]
 
 [tool.scikit-build.metadata.version]
 provider = "scikit_build_core.metadata.regex"
@@ -61,19 +61,23 @@ input = "splinepy/_version.py"
 test-extras = ["test"]
 test-command = "pytest {project}/tests"
 before-all = "python {project}/docs/source/handle_markdown.py -b"
+skip = ["cp314t-*"]  # no free-threaded wheels yet
 
 [tool.cibuildwheel.macos]
-archs = ["x86_64", "arm64"]
+archs = ["arm64"]
 build = ["cp*"]
 
 [tool.cibuildwheel.linux]
+# Use a compatible NumPy wheel in the manylinux test environment.
+environment = { PIP_ONLY_BINARY = "numpy" }
 archs = ["x86_64"]
 build = ["cp*-many*"]
 
 [tool.cibuildwheel.windows]
-skip = "pp*"
+archs = ["AMD64"]
 
 [tool.ruff]
+line-length = 88
 lint.select = [
   "E", "F", "W", # flake8
   "B",           # flake8-bugbear
@@ -103,15 +107,15 @@ lint.ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"setup.py" = ["T201"]
 "examples/*.py" = ["T201"]
-"tests/common.py" = ["T201"]
+"benchmarks/*.py" = ["T201"]
 "splinepy/cli.py" = ["T201"]
 "splinepy/io/**" = ["A001"]
+"splinepy/viewer/html.py" = ["E501"]  # Embedded HTML and JavaScript.
 
 [tool.codespell]
-ignore-words-list = "connec,tye,ned"
-skip="./docs/source/_generated/**,./docs/build/*,./build/*,./third_party/*,./tests/data/*.svg,*.html,*.js"
+ignore-words-list = "connec,tye,ned,nd"
+skip="./docs/source/_generated/**,./docs/build/*,./build/*,*.svg,*.html,*.js"
 
 
 [tool.blackdoc]

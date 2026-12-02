@@ -41,6 +41,7 @@ def _get_integral_measure(spline):
     if spline.dim == spline.para_dim:
 
         def measure(spline_patch, positions):
+            """Compute the geometry measure at the requested points."""
             return _np.linalg.det(spline_patch.jacobian(positions))
 
         return measure
@@ -48,10 +49,9 @@ def _get_integral_measure(spline):
     elif spline.dim > spline.para_dim:
 
         def measure(spline_patch, positions):
+            """Compute the geometry measure at the requested points."""
             jacs = spline_patch.jacobian(positions)
-            return _np.sqrt(
-                _np.linalg.det(_np.einsum("oji,ojk->oik", jacs, jacs))
-            )
+            return _np.sqrt(_np.linalg.det(_np.einsum("oji,ojk->oik", jacs, jacs)))
 
         return measure
 
@@ -117,9 +117,7 @@ def _get_quadrature_information(spline, orders=None):
     else:
         quad_orders = _np.ascontiguousarray(orders, dtype=int).flatten()
         if quad_orders.size != spline.para_dim:
-            raise ValueError(
-                "Integration order must be array of size para_dim"
-            )
+            raise ValueError("Integration order must be array of size para_dim")
 
     for order in quad_orders:
         # Get legendre quadratuer points
@@ -138,7 +136,7 @@ def _get_quadrature_information(spline, orders=None):
 def volume(spline, orders=None):
     r"""Compute volume of a given spline
 
-    Uses quadrature to compute volume. Can handle patches with multiple elements.
+    Uses quadrature over each knot span. Square Jacobians retain their sign.
 
     Parameters
     ----------
@@ -153,152 +151,76 @@ def volume(spline, orders=None):
     volume : float
       The computed volume of the spline
     """
-    from splinepy.spline import Spline as _Spline
-
-    # Check input type
-    if not isinstance(spline, _Spline):
-        raise NotImplementedError("integration only works for splines")
-
-    # Retrieve aux info
-    meas = _get_integral_measure(spline)
-    positions, weights = _get_quadrature_information(spline, orders)
-
-    # Calculate Volume
-    if spline.has_knot_vectors:
-        volume = _np.sum(
-            [
-                _np.sum(meas(b, positions) * weights)
-                for b in spline.extract.beziers()
-            ]
-        )
-    else:
-        volume = _np.sum(meas(spline, positions) * weights)
-    return volume
+    return _integrate(spline, orders)
 
 
-def parametric_function(
-    spline,
-    function,
-    orders=None,
-):
-    """Integrate a function defined within the parametric domain
+def parametric_function(spline, function, orders=None):
+    """Integrate callback values evaluated at parametric quadrature points.
+
+    The callback receives an array of shape (n, para_dim). Return one value
+    per point, with optional trailing component dimensions.
 
     Parameters
     ----------
     spline : Spline
-        The geometry over which the function is integrated
-    function : Callable
-        The user-defined function to integrate. It takes points in the parametric
-        dimension as input and outputs a scalar or an array of scalars.
-    orders : optional
-        Quadrature orders for numerical integration
+        Geometry to integrate over.
+    function : callable
+        Vectorized integrand evaluated at quadrature points.
+    orders : array-like, optional
+        Gaussian quadrature order per parametric axis.
 
     Returns
     -------
-    integral : np.ndarray
+    integral : float or numpy.ndarray
+        Integral of each component over the spline geometry.
     """
-    from splinepy.spline import Spline as _Spline
-
-    # Check input type
-    if not isinstance(spline, _Spline):
-        raise NotImplementedError("integration only works for splines")
-
-    # Retrieve aux info
-    meas = _get_integral_measure(spline)
-    positions, weights = _get_quadrature_information(spline, orders)
-
-    # Calculate Volume
-    if spline.has_knot_vectors:
-        # positions must be mapped into each knot-element
-        para_view = spline.create.parametric_view(axes=False)
-
-        # get initial shape
-        initial = function([positions[0]])
-        result = _np.zeros(initial.shape[1])
-        for bezier_element in para_view.extract.beziers():
-            quad_positions = bezier_element.evaluate(positions)
-            result += _np.einsum(
-                "i...,i,i->...",
-                function(quad_positions),
-                meas(spline, quad_positions),
-                weights,
-                optimize=True,
-            )
-
-    else:
-        result = _np.einsum(
-            "i...,i,i->...",
-            function(positions),
-            meas(spline, positions),
-            weights,
-        )
-    return result
+    return _integrate(spline, orders, function)
 
 
-def physical_function(
-    spline,
-    function,
-    orders=None,
-):
-    """Integrate a function defined within the selected domain
+def physical_function(spline, function, orders=None):
+    """Integrate callback values evaluated at physical quadrature points.
+
+    The callback receives an array of shape (n, dim). Return one value per
+    point, with optional trailing component dimensions.
 
     Parameters
     ----------
     spline : Spline
-        The geometry over which the function is integrated
-    function : Callable
-        The user-defined function to integrate.
-    orders : optional
-        Quadrature order in parametric domain for numerical integration
+        Geometry to integrate over.
+    function : callable
+        Vectorized integrand evaluated at quadrature points.
+    orders : array-like, optional
+        Gaussian quadrature order per parametric axis.
 
     Returns
     -------
-    integral : np.ndarray
+    integral : float or numpy.ndarray
+        Integral of each component over the spline geometry.
     """
-    from splinepy.spline import Spline as _Spline
+    return _integrate(spline, orders, function, physical=True)
 
-    # Check input type
-    if not isinstance(spline, _Spline):
-        raise NotImplementedError("integration only works for splines")
 
-    # Retrieve aux info
-    meas = _get_integral_measure(spline)
+def _integrate(spline, orders, function=None, *, physical=False):
+    from splinepy.spline import TensorSpline as _TensorSpline
+
+    if not isinstance(spline, _TensorSpline):
+        raise TypeError("Integration requires a tensor spline.")
+
+    measure = _get_integral_measure(spline)
     positions, weights = _get_quadrature_information(spline, orders)
-
-    # define function to integrate
-    def _function(position):
-        return function(spline.evaluate(position))
-
-    # Calculate Volume
-    if spline.has_knot_vectors:
-        # positions must be mapped into each knot-element
-        para_view = spline.create.parametric_view(axes=False)
-
-        # get initial shape
-        initial = function([positions[0]])
-        result = _np.zeros(initial.shape[1])
-        for bezier_element in para_view.extract.beziers():
-            # Get the bezier element scaling factor to get the correct
-            # element size from original knot element
-            knot_element_scaling_factor = _np.prod(
-                _np.diff(bezier_element.control_point_bounds, axis=0)
-            )
-            quad_positions = bezier_element.evaluate(positions)
-            result += _np.einsum(
-                "i...,i,i->...",
-                _function(quad_positions),
-                meas(spline, quad_positions) * knot_element_scaling_factor,
-                weights,
-                optimize=True,
-            )
-    else:
-        result = _np.einsum(
-            "i...,i,i->...",
-            _function(positions),
-            meas(spline, positions),
-            weights,
-            optimize=True,
-        )
+    knots = spline.unique_knots
+    lower = _cartesian_product([axis[:-1] for axis in knots])
+    lengths = _cartesian_product([_np.diff(axis) for axis in knots])
+    result = None
+    for start, length in zip(lower, lengths, strict=True):
+        queries = start + positions * length
+        weighted_measure = measure(spline, queries) * weights * length.prod()
+        if function is None:
+            contribution = weighted_measure.sum()
+        else:
+            values = function(spline.evaluate(queries) if physical else queries)
+            contribution = _np.einsum("i...,i->...", values, weighted_measure)
+        result = contribution if result is None else result + contribution
     return result
 
 
@@ -384,10 +306,15 @@ class Transformation:
         if self._para_dim == 3:
             raise NotImplementedError("Not yet tested for 3D")
 
-        if solution_field is None:
-            self._ukv = spline.unique_knots
-        else:
-            self._ukv = self._solution_field.unique_knots
+        self._ukv = spline.unique_knots
+        if solution_field is not None:
+            # both are polynomial only between the knots of either
+            self._ukv = [
+                _np.union1d(geometry, field)
+                for geometry, field in zip(
+                    self._ukv, solution_field.unique_knots, strict=True
+                )
+            ]
         n_elems_per_dim = [len(kv) - 1 for kv in self._ukv]
         self._n_elems = _np.prod(n_elems_per_dim)
 
@@ -395,27 +322,11 @@ class Transformation:
         spline_for_quad = spline if solution_field is None else solution_field
 
         if orders is None:
-            quad_positions = []
-            quad_weights = []
-            for dim_quadrature_order in _default_quadrature_orders(
-                spline_for_quad
-            ):
-                quad_position, quad_weight = _np.polynomial.legendre.leggauss(
-                    deg=dim_quadrature_order
-                )
-                # Make quadrature points go from [0,1] instead of [-1,1]
-                quad_positions.append((quad_position + 1) / 2)
-                # Adjust weights accordingly
-                quad_weights.append(quad_weight / 2)
-
-            self._quad_positions = _cartesian_product(quad_positions)
-            self._quad_weights = _np.prod(
-                _cartesian_product(quad_weights), axis=1
-            )
-        else:
-            self._quad_positions, self._quad_weights = (
-                _get_quadrature_information(spline_for_quad, orders)
-            )
+            # products of two basis functions (mass matrix) on affine elements
+            orders = spline_for_quad.degrees + 1
+        self._quad_positions, self._quad_weights = _get_quadrature_information(
+            spline_for_quad, orders
+        )
 
         # Precompute grid IDs
         self._grid_ids = _cartesian_product(
@@ -437,6 +348,10 @@ class Transformation:
         -----------
         element_id: int
             ID of element in spline's element. ID-array is 1D
+
+        Returns
+        -------
+        None
         """
         assert element_id >= 0
         assert element_id < self._n_elems
@@ -444,35 +359,90 @@ class Transformation:
     @property
     def all_supports(self):
         """Supports of all quadrature points.
-        List of <n_elements> entries of support"""
+        List of <n_elements> entries of support
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        supports : numpy.ndarray or None
+        """
         return self._all_supports
 
     @property
     def all_quad_points(self):
         """Quadrature points of all elements.
-        Dimensions [<n_elements>, <n_quad_pts>, 2]"""
+        Dimensions [<n_elements>, <n_quad_pts>, 2]
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        points : numpy.ndarray or None
+        """
         return self._all_element_quad_points
 
     @property
     def all_jacobians(self):
         """Jacobians of all elements.
-        Dimensions [<n_elements> <n_quad_pts>, <para_dim>, <para_dim>]"""
+        Dimensions [<n_elements> <n_quad_pts>, <para_dim>, <para_dim>]
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        jacobians : numpy.ndarray or None
+        """
         return self._all_jacobians
 
     @property
     def all_jacobian_inverses(self):
         """Inverses of Jacobians of all elements.
-        Dimensions [<n_elements> <n_quad_pts>, <para_dim>, <para_dim>]"""
+        Dimensions [<n_elements> <n_quad_pts>, <para_dim>, <para_dim>]
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        inverses : numpy.ndarray or None
+        """
         return self._all_jacobian_inverses
 
     @property
     def all_jacobian_determinants(self):
         """Determinants of Jacobians of all elements.
-        Dimensions [<n_elements> <n_quad_pts>]"""
+        Dimensions [<n_elements> <n_quad_pts>]
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        determinants : numpy.ndarray or None
+        """
         return self._all_jacobian_determinants
 
     @property
     def quadrature_weights(self):
+        """Return Gaussian quadrature weights on the reference element.
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        weights : numpy.ndarray
+        """
         return self._quad_weights
 
     def get_element_grid_id(self, element_id):
@@ -492,9 +462,7 @@ class Transformation:
             The grid ID of the element.
         """
         if self._para_dim == 3:
-            raise NotImplementedError(
-                "Element grid ID not yet implemented for 3D"
-            )
+            raise NotImplementedError("Element grid ID not yet implemented for 3D")
 
         return self._grid_ids[element_id, :]
 
@@ -521,9 +489,7 @@ class Transformation:
         element_corner_points = _np.vstack(
             [
                 ukv_dim[e_dim_id : (e_dim_id + 2)]
-                for ukv_dim, e_dim_id in zip(
-                    self._ukv, element_grid_id, strict=True
-                )
+                for ukv_dim, e_dim_id in zip(self._ukv, element_grid_id, strict=True)
             ]
         )
         element_lengths = _np.diff(element_corner_points, axis=1).ravel()
@@ -553,7 +519,7 @@ class Transformation:
 
         # All quad points in element have same support, therefore take arbitrary
         # one
-        relevant_quad_point = element_quad_points[0, :]
+        relevant_quad_point = element_quad_points[:1, :]
 
         if self._solution_field is None:
             return self._spline.support(relevant_quad_point)
@@ -596,15 +562,7 @@ class Transformation:
         if self._all_jacobian_inverses is not None:
             return self._all_jacobian_inverses[element_id]
 
-        element_jacobians = self.jacobian(element_id)
-        element_jacobian_inverse = _np.stack(
-            [
-                _np.linalg.inv(element_jacobian)
-                for element_jacobian in element_jacobians
-            ]
-        )
-
-        return element_jacobian_inverse
+        return _np.linalg.inv(self.jacobian(element_id))
 
     def jacobian_determinant(self, element_id):
         """Return determinant of Jacobian of single element, evaluated at
@@ -623,13 +581,7 @@ class Transformation:
         if self._all_jacobian_determinants is not None:
             return self._all_jacobian_determinants[element_id]
 
-        element_jacobians = self.jacobian(element_id)
-        return _np.array(
-            [
-                _np.linalg.det(element_jacobian)
-                for element_jacobian in element_jacobians
-            ]
-        )
+        return _np.linalg.det(self.jacobian(element_id))
 
     def compute_all_element_quad_points(self, recompute=False):
         """Compute the quadrature points of all elements
@@ -638,6 +590,10 @@ class Transformation:
         ----------
         recompute: bool (optional)
             If True, recompute the qudrature points. Default is no recomputation
+
+        Returns
+        -------
+        None
         """
         if self._all_element_quad_points is not None and not recompute:
             return
@@ -668,15 +624,17 @@ class Transformation:
         --------------
         recompute: bool (optional)
             If True, recomputes the supports. The default is no recomputation
+
+        Returns
+        -------
+        None
         """
         if self._all_supports is not None and not recompute:
             return
 
         self.compute_all_element_quad_points(recompute=recompute)
         relevant_spline = (
-            self._spline
-            if self._solution_field is None
-            else self._solution_field
+            self._spline if self._solution_field is None else self._solution_field
         )
         self._all_supports = [
             relevant_spline.support(quad_points[:1, :]).ravel()
@@ -690,17 +648,19 @@ class Transformation:
         ----------
         recompute: bool (optional)
             If True, recomputes the Jacobians. Default option is no recomputation
+
+        Returns
+        -------
+        None
         """
         if self._all_jacobians is not None and not recompute:
             return
 
         self.compute_all_element_quad_points(recompute=recompute)
-        self._all_jacobians = _np.stack(
-            [
-                self._spline.jacobian(quad_points)
-                for quad_points in self._all_element_quad_points
-            ]
-        )
+        n_elems, n_quad, para_dim = self._all_element_quad_points.shape
+        self._all_jacobians = self._spline.jacobian(
+            self._all_element_quad_points.reshape(-1, para_dim)
+        ).reshape(n_elems, n_quad, self._spline.dim, para_dim)
 
     def compute_all_element_jacobian_inverses(self, recompute=False):
         """Compute Jacobians' inverses of each element at each quadrature point
@@ -709,23 +669,16 @@ class Transformation:
         ----------
         recompute: bool (optional)
             If True, recompute Jacobians' inverses. Default is no recomputation
+
+        Returns
+        -------
+        None
         """
         if self._all_jacobian_inverses is not None and not recompute:
             return
 
         self.compute_all_element_jacobians(recompute=recompute)
-
-        self._all_jacobian_inverses = _np.stack(
-            [
-                _np.stack(
-                    [
-                        _np.linalg.inv(element_jacobian)
-                        for element_jacobian in element_jacobians
-                    ]
-                )
-                for element_jacobians in self._all_jacobians
-            ]
-        )
+        self._all_jacobian_inverses = _np.linalg.inv(self._all_jacobians)
 
     def compute_all_element_jacobian_determinants(self, recompute=False):
         """Compute Jacobians' determinants of each element at each quadrature point
@@ -734,27 +687,29 @@ class Transformation:
         ----------
         recompute: bool
             Recompute Jacobians' determinants
+
+        Returns
+        -------
+        None
         """
         if self._all_jacobian_determinants is not None and not recompute:
             return
 
         self.compute_all_element_jacobians(recompute=recompute)
-
-        self._all_jacobian_determinants = _np.stack(
-            [
-                _np.stack(
-                    [
-                        _np.linalg.det(element_jacobian)
-                        for element_jacobian in element_jacobians
-                    ]
-                )
-                for element_jacobians in self._all_jacobians
-            ]
-        )
+        self._all_jacobian_determinants = _np.linalg.det(self._all_jacobians)
 
     def compute_all_element_measures(self, recompute=False):
         """Computes the measures of all elements in parametric space. Assumes
         tensor-product-like structure.
+
+        Parameters
+        ----------
+        recompute : bool, optional
+            Refresh previously cached results when true.
+
+        Returns
+        -------
+        None
         """
         if self._all_element_measures is not None and not recompute:
             return
@@ -765,12 +720,21 @@ class Transformation:
         )
 
 
+def _add_element_matrix(system_matrix, support, element_matrix):
+    """Adds a row-major (flattened) element matrix to its global entries."""
+    rows = _np.repeat(support, len(support))
+    columns = _np.tile(support, len(support))
+    system_matrix[rows, columns] += _np.ravel(element_matrix)
+
+
 class FieldIntegrator:
     """
     Class for the numerical evaluation of a PDE on a single-patch geometry.
 
     On initialization it sets up solution field, its mapper, precomputes the
-    transformation and calculate the number of DoFs.
+    transformation and calculate the number of DoFs. Assembly callbacks receive
+    quadrature weights scaled to each parametric element and signed geometry
+    determinants.
 
 
 
@@ -801,23 +765,9 @@ class FieldIntegrator:
         self._helpee = geometry
         if solution_field is None:
             self._solution_field = geometry.copy()
-            self._solution_field.control_points = _np.zeros(
-                (geometry.cps.shape[0], 1)
-            )
+            self._solution_field.control_points = _np.zeros((geometry.cps.shape[0], 1))
         else:
             self._solution_field = solution_field
-        self._ndofs = int(
-            _np.prod(
-                [
-                    len(kv) - 1 - deg
-                    for deg, kv in zip(
-                        self._solution_field.degrees,
-                        self._solution_field.knot_vectors,
-                        strict=True,
-                    )
-                ]
-            )
-        )
         self._mapper = self._solution_field.mapper(reference=self._helpee)
 
         self.reset(orders)
@@ -830,26 +780,42 @@ class FieldIntegrator:
         orders: None or list<int>
             If given, these orders will be used for quadrature. Otherwise, default
             quadrature orders will be used.
+
+        Returns
+        -------
+        None
         """
-        self._trafo = Transformation(
-            self._helpee, self._solution_field, orders
-        )
+        self._trafo = Transformation(self._helpee, self._solution_field, orders)
         self.precompute_transformation()
 
+        self._ndofs = len(self._solution_field.control_points)
         self._supports = None
         self._global_rhs = None
         self._global_system_matrix = None
 
     def precompute_transformation(self):
         """Computes the quadrature points, jacobians and their determinants
-        of all elements in spline"""
+        of all elements in spline
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        None
+        """
         self._trafo.compute_all_supports()
         self._trafo.compute_all_element_jacobian_determinants()
+        self._trafo.compute_all_element_measures()
 
     @property
     def supports(self):
-        """
-        Get the quadrature points' supports.
+        """Get the quadrature points' supports.
+
+        Parameters
+        ----------
+        None
 
         Returns
         -------
@@ -857,7 +823,9 @@ class FieldIntegrator:
             The supports
         """
         if self._supports is None:
-            self._supports = self._helpee.supports(self._trafo.all_quad_points)
+            self._supports = self._solution_field.support(
+                self._trafo.all_quad_points.reshape(-1, self._helpee.para_dim)
+            )
 
         return self._supports
 
@@ -871,6 +839,10 @@ class FieldIntegrator:
             Function which defines how to assemble an element matrix
         matrixout: np.ndarray / scipy.sparse matrix
             Assembled matrix will be stored there. Default is global system matrix
+
+        Returns
+        -------
+        None
         """
         # Initialize system matrix if not already
         if self._global_system_matrix is None and matrixout is None:
@@ -882,39 +854,31 @@ class FieldIntegrator:
 
         # If other matrix is used, check if it compatible
         if matrixout is not None:
-            if _has_scipy:
-                assert isinstance(
-                    matrixout, _dok_matrix
-                ), "Matrixout must be scipy sparse dok matrix"
-            else:
-                assert isinstance(matrixout, _np.ndarray)
+            types = (_np.ndarray, _dok_matrix) if _has_scipy else _np.ndarray
+            assert isinstance(matrixout, types), (
+                "matrixout must be a numpy array or a scipy sparse dok matrix"
+            )
             assert matrixout.shape == (self._ndofs, self._ndofs)
 
-        system_matrix = (
-            self._global_system_matrix if matrixout is None else matrixout
-        )
+        system_matrix = self._global_system_matrix if matrixout is None else matrixout
 
         quad_weights = self._trafo.quadrature_weights
 
         # Element loop
-        for element_jacobian_det, element_support, element_quad_points in zip(
+        for element_jacobian_det, element_support, element_quad_points, measure in zip(
             self._trafo.all_jacobian_determinants,
             self._trafo.all_supports,
             self._trafo.all_quad_points,
+            self._trafo._all_element_measures,
             strict=True,
         ):
             element_matrix = function(
                 mapper=self._mapper,
                 quad_points=element_quad_points,
-                quad_weights=quad_weights,
+                quad_weights=quad_weights * measure,
                 jacobian_det=element_jacobian_det,
             )
-            matrix_element_support = _cartesian_product(
-                [element_support, element_support]
-            )
-            system_matrix[
-                matrix_element_support[:, 0], matrix_element_support[:, 1]
-            ] += element_matrix
+            _add_element_matrix(system_matrix, element_support, element_matrix)
 
     def assemble_vector(self, function, current_sol=None, vectorout=None):
         """Assemble the rhs for a given function. If rhs is already assembled,
@@ -928,6 +892,10 @@ class FieldIntegrator:
             Current solution vector. Needed for nonlinear forms
         vectorout: np.ndarray
             Assembled rhs vector will be stored there. Default is global rhs
+
+        Returns
+        -------
+        None
         """
         # Initialize rhs vector
         if self._global_rhs is None:
@@ -946,17 +914,18 @@ class FieldIntegrator:
         # Prepare function arguments, which stay the same for all elements
         function_args = {
             "mapper": self._mapper,
-            "quad_weights": self._trafo.quadrature_weights,
         }
 
         # Element loop
-        for element_jacobian_det, element_support, element_quad_points in zip(
+        for element_jacobian_det, element_support, element_quad_points, measure in zip(
             self._trafo.all_jacobian_determinants,
             self._trafo.all_supports,
             self._trafo.all_quad_points,
+            self._trafo._all_element_measures,
             strict=True,
         ):
             # Assemble element vector
+            function_args["quad_weights"] = self._trafo.quadrature_weights * measure
             function_args["quad_points"] = element_quad_points
             function_args["jacobian_det"] = element_jacobian_det
             if current_sol is not None:
@@ -983,6 +952,10 @@ class FieldIntegrator:
             Assembled matrix will be stored there. Default is global system matrix
         vectorout: np.ndarray
             Assembled rhs vector will be stored there. Default is global rhs
+
+        Returns
+        -------
+        None
         """
         # Initialize system matrix if not already
         if self._global_system_matrix is None and matrixout is None:
@@ -994,18 +967,14 @@ class FieldIntegrator:
 
         # If other matrix is used, check if it compatible
         if matrixout is not None:
-            if _has_scipy:
-                assert isinstance(
-                    matrixout, _dok_matrix
-                ), "Matrixout must be scipy sparse dok matrix"
-            else:
-                assert isinstance(matrixout, _np.ndarray)
+            types = (_np.ndarray, _dok_matrix) if _has_scipy else _np.ndarray
+            assert isinstance(matrixout, types), (
+                "matrixout must be a numpy array or a scipy sparse dok matrix"
+            )
             assert matrixout.shape == (self._ndofs, self._ndofs)
 
         # Set matrix accordingly
-        system_matrix = (
-            self._global_system_matrix if matrixout is None else matrixout
-        )
+        system_matrix = self._global_system_matrix if matrixout is None else matrixout
 
         # Initialize rhs vector
         if self._global_rhs is None:
@@ -1025,17 +994,18 @@ class FieldIntegrator:
         # Prepare function arguments, which stay the same for all elements
         function_args = {
             "mapper": self._mapper,
-            "quad_weights": self._trafo.quadrature_weights,
         }
 
         # Element loop
-        for element_jacobian_det, element_support, element_quad_points in zip(
+        for element_jacobian_det, element_support, element_quad_points, measure in zip(
             self._trafo.all_jacobian_determinants,
             self._trafo.all_supports,
             self._trafo.all_quad_points,
+            self._trafo._all_element_measures,
             strict=True,
         ):
             # Assemble element matrix and vector
+            function_args["quad_weights"] = self._trafo.quadrature_weights * measure
             function_args["quad_points"] = element_quad_points
             function_args["jacobian_det"] = element_jacobian_det
             if current_sol is not None:
@@ -1043,12 +1013,7 @@ class FieldIntegrator:
             element_matrix, element_vector = function(**function_args)
 
             # Add element vector to global system matrix
-            matrix_element_support = _cartesian_product(
-                [element_support, element_support]
-            )
-            system_matrix[
-                matrix_element_support[:, 0], matrix_element_support[:, 1]
-            ] += element_matrix
+            _add_element_matrix(system_matrix, element_support, element_matrix)
 
             # Add element vector to global rhs vector
             rhs_vector[element_support] += element_vector
@@ -1067,10 +1032,9 @@ class FieldIntegrator:
             L2-projected values for Dofs
         """
 
-        def dirichlet_lhs_and_rhs(
-            mapper, quad_points, quad_weights, jacobian_det
-        ):
+        def dirichlet_lhs_and_rhs(mapper, quad_points, quad_weights, jacobian_det):
             # Assemble system matrix
+            """Assemble the local mass matrix and right-hand side."""
             bf_values = mapper._field_reference.basis(quad_points)
             element_matrix = _np.einsum(
                 "qi,qj,q,q->ij",
@@ -1082,10 +1046,8 @@ class FieldIntegrator:
             )
 
             # Assemble rhs
-            quad_points_forward = mapper._geometry_reference.evaluate(
-                quad_points
-            )
-            function_values = function(quad_points_forward)
+            quad_points_forward = mapper._geometry_reference.evaluate(quad_points)
+            function_values = _np.reshape(function(quad_points_forward), -1)
             element_vector = _np.einsum(
                 "qj,q,q,q->j",
                 bf_values,
@@ -1099,9 +1061,7 @@ class FieldIntegrator:
 
         # Initialiye mass matrix and rhs
         global_size = (self._ndofs, self._ndofs)
-        mass_matrix = (
-            _dok_matrix(global_size) if _has_scipy else _np.zeros(global_size)
-        )
+        mass_matrix = _dok_matrix(global_size) if _has_scipy else _np.zeros(global_size)
         rhs_vector = _np.zeros(self._ndofs)
         # Assemble lhs and rhs
         self.assemble_matrix_and_vector(
@@ -1118,8 +1078,15 @@ class FieldIntegrator:
         return dof_values
 
     def check_if_assembled(self):
-        """
-        Check if system matrix and rhs are already assembled
+        """Check if system matrix and rhs are already assembled
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        None
         """
         if self._global_system_matrix is None or self._global_rhs is None:
             raise ValueError("System is not yet fully assembled")
@@ -1156,35 +1123,32 @@ class FieldIntegrator:
             Indices of relevant boundary dofs
         """
         relevant_spline = (
-            self._helpee
-            if self._solution_field is None
-            else self._solution_field
+            self._helpee if self._solution_field is None else self._solution_field
         )
 
         multi_index = relevant_spline.multi_index
 
-        multi_indices = [
-            multi_index[0, :],
-            multi_index[-1, :],
-            multi_index[:, 0],
-            multi_index[:, -1],
-        ]
+        # west, east, south, north: both ends of every axis
+        multi_indices = []
+        for axis in range(relevant_spline.para_dim):
+            for end in (0, -1):
+                face = [slice(None)] * relevant_spline.para_dim
+                face[axis] = end
+                multi_indices.append(multi_index[tuple(face)])
 
         # If at least one boundary is True, set all_boundaries to False
         if north or east or south or west:
             all_boundaries = False
 
-        boundaries = (
-            [True] * 4 if all_boundaries else [west, east, south, north]
-        )
+        boundaries = [west, east, south, north][: len(multi_indices)]
+        if all_boundaries:
+            boundaries = [True] * len(multi_indices)
 
         indices = _np.unique(
             _np.hstack(
                 [
                     index
-                    for index, boundary in zip(
-                        multi_indices, boundaries, strict=True
-                    )
+                    for index, boundary in zip(multi_indices, boundaries, strict=True)
                     if boundary
                 ]
             )
@@ -1200,8 +1164,7 @@ class FieldIntegrator:
         south=False,
         west=False,
     ):
-        """
-        Assembles homogeneous Dirichlet boundary conditions
+        """Assembles homogeneous Dirichlet boundary conditions
 
         Parameters
         -------------
@@ -1213,12 +1176,14 @@ class FieldIntegrator:
         east: bool
         south: bool
         west: bool
+
+        Returns
+        -------
+        None
         """
         self.check_if_assembled()
 
-        indices = self.get_boundary_dofs(
-            all_boundaries, north, east, south, west
-        )
+        indices = self.get_boundary_dofs(all_boundaries, north, east, south, west)
 
         self._global_system_matrix[indices, :] = 0
         self._global_system_matrix[indices, indices] = 1
@@ -1234,8 +1199,7 @@ class FieldIntegrator:
         south=False,
         west=False,
     ):
-        """
-        Applies Dirichlet boundary conditions via L2-projection.
+        """Applies Dirichlet boundary conditions via L2-projection.
 
         Firstly, the function is L2-projected on the whole domain, but only the DoFs
         corresponding to the boundaries are taken into account.
@@ -1256,6 +1220,10 @@ class FieldIntegrator:
         east: bool
         south: bool
         west: bool
+
+        Returns
+        -------
+        None
         """
         if not return_values:
             self.check_if_assembled()
@@ -1263,9 +1231,7 @@ class FieldIntegrator:
         dof_vector = self.L2_projection(function)
 
         # Get relevant dofs
-        indices = self.get_boundary_dofs(
-            all_boundaries, north, east, south, west
-        )
+        indices = self.get_boundary_dofs(all_boundaries, north, east, south, west)
 
         if return_values:
             return dof_vector[indices], indices
@@ -1276,8 +1242,15 @@ class FieldIntegrator:
             self._global_rhs[indices] = dof_vector[indices]
 
     def solve_linear_system(self):
-        """
-        Solve linear system for system matrix and rhs
+        """Solve linear system for system matrix and rhs
+
+        Parameters
+        ----------
+        None
+
+        Returns
+        -------
+        None
         """
         self.check_if_assembled()
 
@@ -1314,8 +1287,10 @@ class FieldIntegrator:
             -1, self._helpee.para_dim
         )
         all_physical_points = self._helpee.evaluate(all_quad_points)
-        all_function_values = function(all_physical_points)
+        all_function_values = _np.asarray(function(all_physical_points))
         solution_values = self._solution_field.evaluate(all_quad_points)
+        if all_function_values.ndim == 1 and solution_values.shape[1] == 1:
+            all_function_values = all_function_values[:, None]
         error_values = all_function_values - solution_values
         # Take the norm into consideration
         if norm == "l1":
@@ -1330,15 +1305,13 @@ class FieldIntegrator:
         # Integrate error
         quad_weights = self._trafo._quad_weights
         n_weights = quad_weights.shape[0]
-        quad_weights = _np.tile(
-            quad_weights, len(solution_values) // len(quad_weights)
-        )
+        quad_weights = _np.tile(quad_weights, len(solution_values) // len(quad_weights))
         self._trafo.compute_all_element_measures()
 
         error_integration = _np.einsum(
             "i...,i,i->...",
             error_norm_values,
-            self._trafo._all_jacobian_determinants.ravel()
+            _np.abs(self._trafo._all_jacobian_determinants.ravel())
             * _np.repeat(self._trafo._all_element_measures, n_weights),
             quad_weights,
             optimize=True,

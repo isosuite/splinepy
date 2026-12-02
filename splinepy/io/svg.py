@@ -2,22 +2,20 @@ import xml.etree.ElementTree as _ET
 
 import numpy as _np
 
-try:
-    from vedo import Plotter as _Plotter
-    from vedo import color_map as _color_map
-    from vedo.colors import get_color as _get_color
-except ImportError as err:
-    from gustaf.helpers.raise_if import ModuleImportRaiser
-
-    _error_message_vedo_import = "Vedo library required for svg export"
-    _Plotter = ModuleImportRaiser(_error_message_vedo_import, err)
-    _color_map = ModuleImportRaiser(_error_message_vedo_import, err)
-    _get_color = ModuleImportRaiser(_error_message_vedo_import, err)
-
-from gustaf import Vertices as _Vertices
-
+from splinepy import settings as _settings
+from splinepy.mesh import make_mesh as _make_mesh
 from splinepy.utils.log import debug as _debug
 from splinepy.utils.log import warning as _warning
+from splinepy.viewer.compat import colormap as _colormap
+from splinepy.viewer.compat import to_css as _to_css
+
+
+def _css(color):
+    """Color option (name, hex, RGB or palette index) as an svg color."""
+    css = _to_css(color)
+    if css is None:
+        raise ValueError(f"Can't use {color!r} as a color.")
+    return css
 
 
 def _rgb_2_hex(r, g, b):
@@ -41,107 +39,28 @@ def _rgb_2_hex(r, g, b):
 
 
 def _write_png(bitmap, as_base64=True):
-    """
-    Write PNG data from a buffer.
-
-    This function is taken from
-    https://stackoverflow.com/questions/56564977/
-
-    Nitesh Menon's answer with some comments added to it
-
-    Replacing this by an external library like PIL or imageio is a @todo
-    still.
-
-    Parameters
-    ----------
-    bitmap : np.ndarray
-        Picture with dimensions (width, height, 4) as RGBA image
-    as_base64 : bool
-        Write into readable base64 format
-
-    Returns
-    -------
-    png : string
-        Base64 encoded String with png data
-    """
+    """Encode an (h, w, 4) uint8 RGBA bitmap as PNG (optionally base64)."""
     import base64
-    import struct  # Packing data
-    import zlib  # Compression
 
-    # Extract data
-    buf = bytearray(bitmap)
+    from splinepy.viewer.texture import _png
+
     if (
         (bitmap.ndim != 3)
         or (bitmap.shape[2] != 4)
         or (bitmap.dtype is not _np.dtype("uint8"))
     ):
         raise ValueError("Was expecting bitmap in RGBA format")
-    width = bitmap.shape[1]
-    height = bitmap.shape[0]
-
-    # Reverse the vertical line order and add null bytes at the start
-    width_byte_4 = width * 4
-
-    # Note: Contrary to the original post, the array is not concatenated in
-    # reverse but in the original order (modified by jzwar)
-    raw_data = b"".join(
-        # Add a null byte and concatenate the raw data
-        b"\x00" + buf[span : (span + width_byte_4)]
-        # Iterate over the buffer
-        for span in range(0, (height - 1) * width_byte_4 + 1, width_byte_4)
-    )
-
-    def png_pack(png_tag, data):
-        """
-        Pack PNG data into a chunk according to png standard.
-
-        Parameters:
-        png_tag : bytes
-            PNG tag identifier.
-        data : bytes
-            Data to be packed.
-
-        Returns
-        -------
-        bytes
-            Packed PNG chunk.
-        """
-        chunk_head = png_tag + data  # Concatenate the tag and data
-        return (
-            # Pack the length of chunk
-            struct.pack("!I", len(data))
-            +
-            # Concatenate the chunk header
-            chunk_head
-            +
-            # Pack CRC-32 checksum
-            struct.pack("!I", 0xFFFFFFFF & zlib.crc32(chunk_head))
-        )
-
-    pure_data = b"".join(
-        [
-            b"\x89PNG\r\n\x1a\n",  # PNG file signature
-            png_pack(
-                b"IHDR", struct.pack("!2I5B", width, height, 8, 6, 0, 0, 0)
-            ),  # PNG header chunk
-            # PNG data chunk (compressed)
-            png_pack(b"IDAT", zlib.compress(raw_data, 9)),
-            png_pack(b"IEND", b""),  # PNG end chunk
-        ]
-    )
-
-    # Return encoded
-    if as_base64:
-        return base64.b64encode(pure_data)
-    else:
-        return pure_data
+    pure_data = _png(bitmap, level=9)
+    return base64.b64encode(pure_data) if as_base64 else pure_data
 
 
 def _export_spline_field(spline, svg_element, box_min_x, box_max_y, **kwargs):
     """
-    Export a spline's data-field as a pixel-bitmap. The pixel density is based
-    on the sample resolution, (10 * resolution). The image is embedded in b64
-    format
+    Export a spline's data-field as a pixel-bitmap, embedded in b64 format.
+    No renderer is involved: every pixel center is mapped back to the
+    parametric domain with the proximity search, and the field is evaluated
+    there. Pixels farther than half a pixel from the spline stay transparent;
+    the ones in between are blended, which anti-aliases the outline.
 
     Parameters
     ----------
@@ -156,191 +75,80 @@ def _export_spline_field(spline, svg_element, box_min_x, box_max_y, **kwargs):
     box_max_y : float/int
       maximum y coordinate of the surrounding box (pictures use LHS coordinate
       system in top left corner)
+    kwargs :
+      ``field_pixels`` (pixels along the longer side, default 600),
+      ``n_colors``, ``vmin``, ``vmax`` and ``nthreads``.
 
     Returns
     -------
     None
     """
-
-    from splinepy.helpme.visualize import _process_scalar_field, _sample_spline
-
-    # Sample the spline
-    resolution = spline.show_options.get("resolutions", 100)
-    sampled_spline = _sample_spline(spline, resolution)
     data = spline.show_options.get("data", None)
-
-    # Check
     if data is None:
-        raise ValueError(
-            "There is no data provided, although data plot is requested"
-        )
+        raise ValueError("There is no data provided, although data plot is requested")
 
-    # Process the scalar field
-    _process_scalar_field(spline, data, sampled_spline, res=resolution)
-    # scalar bar distorts the dimensions of spline bitmap image
-    sampled_spline.show_options["scalarbar"] = False
-    # Set a resolution (This needs to be improved still)
-    pixel_size = (resolution * 10, resolution * 10)
+    # pixel grid over the bounds of the spline, row 0 at the top
+    (x_min, y_min), (x_max, y_max) = spline.control_point_bounds
+    n_long = int(kwargs.get("field_pixels", 600))
+    span = max(x_max - x_min, y_max - y_min)
+    if span <= 0:
+        return
+    pixel = span / n_long
+    width = max(int(_np.ceil((x_max - x_min) / pixel)), 1)
+    height = max(int(_np.ceil((y_max - y_min) / pixel)), 1)
+    x = x_min + (_np.arange(width) + 0.5) * pixel
+    y = y_max - (_np.arange(height) + 0.5) * pixel
+    centers = _np.stack(_np.meshgrid(x, y), axis=-1).reshape(-1, 2)
 
-    # Create a Plotter
-    plotter = _Plotter(
-        shape=(1, 1),  # Only one field
-        N=1,  # Number of things to plot
-        size=pixel_size,  # Resolution, i.e. pixel density
-        sharecam=True,
-        offscreen=True,
-        title="",
-        bg=(255, 255, 255),
-        axes=0,
+    # pixel centers -> nearest parametric points
+    para, _, _, distance, *_ = spline.proximities(
+        centers,
+        tolerance=1e-3 * pixel,
+        nthreads=kwargs.get("nthreads", _settings.NTHREADS),
+        return_verbose=True,
     )
-    showable = sampled_spline.showable()
+    distance = distance.ravel()
+    alpha = _np.where(distance < 1e-2 * pixel, 1.0, 0.5 - distance / pixel)
+    covered = alpha > 0
 
-    # Discretize colors
-    if kwargs.get("n_colors") is not None:
-        n_colors = kwargs.get("n_colors")
-        cmap_key = spline.show_options.get("cmap", "jet")
-        vmin = kwargs.get("vmin", spline.show_options.get("vmin", None))
-        vmax = kwargs.get("vmax", spline.show_options.get("vmax", None))
-        showable.cmap(cmap_key, vmin=vmin, vmax=vmax, n_colors=n_colors)
-
-    plotter.show(showable, zoom="tightest")
-
-    # Extract bounding box
-    x_min, y_min, x_max, y_max = sampled_spline.bounds().ravel()
-
-    # Extract the bitmap and transform to RGBA
-    bitmap = plotter.screenshot(asarray=True)
-
-    if bitmap.shape[2] == 3:
-        alpha_layer = (
-            _np.ones((bitmap.shape[0], bitmap.shape[1]), dtype=bitmap.dtype)
-            * 255
-        )
-        alpha_layer[_np.all(bitmap == 255, axis=-1)] = 0
-        bitmap = _np.concatenate(
-            (bitmap, alpha_layer.reshape(*alpha_layer.shape, 1)), axis=-1
-        )
-    elif bitmap.shape[2] == 4:
-        alpha_layer = bitmap[:, :, -1]
+    # field at the covered pixels
+    source = spline.spline_data[data]
+    if getattr(source, "has_locations", False):
+        raise ValueError(f"Data '{data}' has fixed locations; it can't be a field.")
+    if hasattr(source, "as_vertex_data"):
+        values = source.as_vertex_data(on=para[covered])
     else:
-        raise RuntimeError("Failed to extract field bitmap")
+        values = source.evaluate(para[covered])
+    values = _np.asarray(values, dtype=float)
+    if values.ndim == 2 and values.shape[1] > 1:
+        values = _np.linalg.norm(values, axis=1)
+    rgb = _colormap(
+        values,
+        spline.show_options.get("cmap", "plasma"),
+        vmin=kwargs.get("vmin", spline.show_options.get("vmin", None)),
+        vmax=kwargs.get("vmax", spline.show_options.get("vmax", None)),
+        n_colors=kwargs.get("n_colors"),
+    )
 
-    # Crop image
-    pixel_layer = alpha_layer != 0
-    has_pixels = _np.where(_np.any(pixel_layer, axis=1))[0]
-    min_x_pixel = has_pixels.min()
-    max_x_pixel = has_pixels.max()
-    has_pixels = _np.where(_np.any(pixel_layer, axis=0))[0]
-    min_y_pixel = has_pixels.min()
-    max_y_pixel = has_pixels.max()
-    bitmap = bitmap[min_x_pixel:max_x_pixel, min_y_pixel:max_y_pixel, :]
+    bitmap = _np.zeros((height * width, 4), dtype=_np.uint8)
+    bitmap[covered, :3] = _np.round(rgb * 255)
+    bitmap[covered, 3] = _np.round(alpha[covered] * 255)
 
     # Write Bitmap into svg
     image_svg = _ET.SubElement(
         svg_element,
         "image",
-        x=str(x_min - box_min_x),  # str(box_max_y - xy)
+        x=str(x_min - box_min_x),
         y=str(box_max_y - y_max),
-        width=str(x_max - x_min),
-        height=str(y_max - y_min),
+        width=str(width * pixel),
+        height=str(height * pixel),
     )
     image_svg.attrib["xlink:href"] = "data:image/png;base64," + _write_png(
-        bitmap=bitmap, as_base64=True
+        bitmap=bitmap.reshape(height, width, 4), as_base64=True
     ).decode("utf-8")
 
 
-def _export_gustaf_object(
-    gus_object, svg_spline_element, box_min_x, box_max_y, **kwargs
-):
-    """
-    Exports gustaf-type objects in svg format
-
-    Parameters
-    """
-    r, g, b = _get_color(gus_object.show_options.get("c", "red"))
-    a = gus_object.show_options.get("alpha", 1.0)
-    radius = gus_object.show_options.get("r", 0.1)
-
-    if isinstance(gus_object, _Vertices):
-        data_name = gus_object.show_options.get("data", None)
-        if data_name is not None:
-            # Retrieve information on colors and values
-            values = gus_object.vertex_data[data_name]
-            v_min = gus_object.show_options.get("vmin", _np.min(values))
-            v_max = gus_object.show_options.get("vmax", _np.max(values))
-            cmap_style = gus_object.show_options.get("cmap", "jet")
-            colors = [
-                _rgb_2_hex(r, g, b)
-                for r, g, b in _color_map(
-                    values.ravel(), name=cmap_style, vmin=v_min, vmax=v_max
-                )
-            ]
-        else:
-            colors = [_rgb_2_hex(r, g, b)] * gus_object.vertices.shape[0]
-
-        svg_control_points = _ET.SubElement(
-            svg_spline_element,
-            "g",
-            id="control_points",
-        )
-
-        for vertex, color in zip(gus_object.vertices, colors, strict=True):
-            _ET.SubElement(
-                svg_control_points,
-                "circle",
-                cx=str(vertex[0] - box_min_x),
-                cy=str(box_max_y - vertex[1]),
-                r=str(radius),
-                style=f"fill:{color};fill-opacity:{a}",
-            )
-
-        labels = gus_object.show_options.get("labels", None)
-        if (labels is None) and (
-            gus_object.show_options.get("vertex_ids", None) is not None
-        ):
-            labels = [str(i) for i in range(gus_object.vertices.shape[0])]
-        if labels is not None:
-            svg_labels = _ET.SubElement(
-                svg_spline_element,
-                "g",
-                id="labels",
-            )
-
-            # Set text options
-            if kwargs.get("font_family") is not None:
-                svg_labels.attrib["font-family"] = kwargs["font_family"]
-
-            svg_labels.attrib["font-size"] = str(kwargs.get("font_size", 0.1))
-            svg_labels.attrib["text-anchor"] = kwargs.get(
-                "text_anchor", "middle"
-            )
-            svg_labels.attrib["fill"] = _rgb_2_hex(
-                *_get_color(kwargs.get("text_color", "k"))
-            )
-            svg_labels.attrib["stroke"] = "none"
-            dx = radius
-
-            for ctp, label in zip(gus_object.vertices, labels, strict=True):
-                text_element = _ET.SubElement(
-                    svg_labels,
-                    "text",
-                    x=str(ctp[0] - box_min_x),
-                    y=str(box_max_y - ctp[1]),
-                    dx=str(dx),
-                    dy=str(dx),
-                )
-                text_element.text = label
-
-    else:
-        raise NotImplementedError(
-            "Sorry, this feature is still being worked on. So far, svg_export "
-            "is limited to vertices"
-        )
-
-
-def _export_control_mesh(
-    spline, svg_spline_element, box_min_x, box_max_y, **kwargs
-):
+def _export_control_mesh(spline, svg_spline_element, box_min_x, box_max_y, **kwargs):
     """
     Export a spline's control mesh in svg format using polylines for the mesh
     lines, circles for the control points.
@@ -382,7 +190,7 @@ def _export_control_mesh(
         # - control_mesh_c
         # - control_mesh_lw
         # - control_mesh_alpha (tbd)
-        r, g, b = _get_color(spline.show_options.get("control_mesh_c", "red"))
+        color = _css(spline.show_options.get("control_mesh_c", "red"))
         a = spline.show_options.get("control_mesh_alpha", 1.0)
         stroke_width = spline.show_options.get(
             "control_mesh_lw",
@@ -395,7 +203,7 @@ def _export_control_mesh(
             "g",
             id="mesh",
             style=(
-                f"fill:none;stroke:{_rgb_2_hex(r, g, b)};stroke-opacity:{a};"
+                f"fill:none;stroke:{color};stroke-opacity:{a};"
                 f"stroke-width:{stroke_width};stroke-linecap:round"
             ),
         )
@@ -448,15 +256,14 @@ def _export_control_mesh(
         # - control_point_c
         # - control_point_r
 
-        # transform color into (relative) rgb using vedo helper function
-        r, g, b = _get_color(spline.show_options.get("control_point_c", "red"))
+        color = _css(spline.show_options.get("control_point_c", "red"))
         a = spline.show_options.get("control_point_alpha", 1.0)
 
         svg_control_points = _ET.SubElement(
             svg_mesh,
             "g",
             id="control_points",
-            style=f"fill:{_rgb_2_hex(r, g, b)};fill-opacity:{a}",
+            style=f"fill:{color};fill-opacity:{a}",
         )
 
         for ctp in spline.control_points:
@@ -480,15 +287,11 @@ def _export_control_mesh(
         # Set text options
         if kwargs.get("font_family") is not None:
             svg_control_point_ids.attrib["font-family"] = kwargs["font_family"]
-        svg_control_point_ids.attrib["font-size"] = str(
-            kwargs.get("font_size", 0.1)
-        )
+        svg_control_point_ids.attrib["font-size"] = str(kwargs.get("font_size", 0.1))
         svg_control_point_ids.attrib["text-anchor"] = kwargs.get(
             "text_anchor", "middle"
         )
-        svg_control_point_ids.attrib["fill"] = _rgb_2_hex(
-            *_get_color(kwargs.get("text_color", "k"))
-        )
+        svg_control_point_ids.attrib["fill"] = _css(kwargs.get("text_color", "k"))
         svg_control_point_ids.attrib["stroke"] = "none"
 
         # Text offset
@@ -504,6 +307,60 @@ def _export_control_mesh(
                 dy=str(dx),
             )
             text_element.text = str(i)
+
+
+def _export_points(mesh, svg_element, box_min_x, box_max_y, **kwargs):
+    """
+    Exports a vertex mesh as circles.
+
+    Parameters
+    ----------
+    mesh : dict
+      Vertex mesh, see :func:`splinepy.mesh.make_mesh`
+    svg_element : xml.etree.ElementTree.Element
+      Parent element of the circles
+    box_min_x : float
+      Minimum coordinate of the box
+    box_max_y : float
+      Maximum coordinate of the box
+    kwargs :
+      Options that override the ``show_options`` of the mesh: ``c``,
+      ``alpha``, ``r`` (in the units of the vertices), ``data`` (a key of
+      ``vertex_data``), ``cmap``, ``vmin`` and ``vmax``
+
+    Returns
+    -------
+    None
+    """
+    options = {**mesh.get("show_options", {}), **kwargs}
+    vertices = mesh["vertices"]
+    data = options.get("data")
+    if data is None:
+        colors = [_css(options.get("c", "red"))] * len(vertices)
+    else:
+        values = _np.asarray(mesh["vertex_data"][data]).reshape(len(vertices), -1)
+        if values.shape[1] > 1:
+            values = _np.linalg.norm(values, axis=1)
+        colors = [
+            _rgb_2_hex(*rgb)
+            for rgb in _colormap(
+                values,
+                options.get("cmap", "plasma"),
+                vmin=options.get("vmin"),
+                vmax=options.get("vmax"),
+            )
+        ]
+    alpha = options.get("alpha", 1.0)
+    radius = str(options.get("r", 0.1))
+    for vertex, color in zip(vertices, colors, strict=True):
+        _ET.SubElement(
+            svg_element,
+            "circle",
+            cx=str(vertex[0] - box_min_x),
+            cy=str(box_max_y - vertex[1]),
+            r=radius,
+            style=f"fill:{color};fill-opacity:{alpha}",
+        )
 
 
 def _quiver_plot(
@@ -575,14 +432,18 @@ def _quiver_plot(
 
     # Use Arrow Data to retrieve spline data (prevent from scaling)
     arrow_data = spline.extract.arrow_data(arrow_data_field)
-    positions = arrow_data.vertices[arrow_data.edges[:, 0]]
-    directions = arrow_data.vertices[arrow_data.edges[:, 1]] - positions
 
     # Set back data to original options
     if original_scale is None:
         spline.show_options.pop("arrow_data_scale")
     else:
         spline.show_options["arrow_data_scale"] = original_scale
+
+    if arrow_data["element_type"] != "line":
+        raise ValueError("arrow_data needs one component per spline dimension.")
+    ends = arrow_data["vertices"][arrow_data["connectivity"]]
+    positions = ends[:, 0]
+    directions = ends[:, 1] - positions
 
     # Retrieve scaling
     arrow_data_scale = spline.show_options.get("arrow_data_scale", 1)
@@ -605,17 +466,15 @@ def _quiver_plot(
     # Retrieve information on colors and values
     arrow_color = spline.show_options.get("arrow_data_color", None)
     if arrow_color is not None:
-        colors = [_get_color(arrow_color)] * arrow_length.size
+        colors = [_css(arrow_color)] * arrow_length.size
     else:
         v_min = spline.show_options.get("vmin", _np.min(arrow_length))
         v_max = spline.show_options.get("vmax", _np.max(arrow_length))
-        cmap_style = spline.show_options.get("cmap", "jet")
-        colors = _color_map(
-            arrow_length,
-            name=cmap_style,
-            vmin=v_min,
-            vmax=v_max,
-        )
+        cmap_style = spline.show_options.get("cmap", "plasma")
+        colors = [
+            _rgb_2_hex(*rgb)
+            for rgb in _colormap(arrow_length, cmap_style, vmin=v_min, vmax=v_max)
+        ]
 
     # Map arrow control points
     arrow_control_points_ = _np.einsum(
@@ -642,12 +501,10 @@ def _quiver_plot(
             points=" ".join(
                 [
                     str(xx - box_min_x) + "," + str(box_max_y - xy)
-                    for (xx, xy) in (
-                        arrow_control_points_[i, :, :] + positions[i, :]
-                    )
+                    for (xx, xy) in (arrow_control_points_[i, :, :] + positions[i, :])
                 ]
             ),
-            style=(f"fill:{_rgb_2_hex(*colors[i])};stroke:none"),
+            style=(f"fill:{colors[i]};stroke:none"),
         )
 
     return None
@@ -671,7 +528,7 @@ def _add_scalar_bar(svg_element, box_size, **kwargs):
       - n_ticks : (int) Number of Tick mars
       - vmin : (float) Minimum Value - Required for colorbar
       - vmax : (float) Maximum Value - Required for colorbar
-      - cmap : (color map string) Defaults to "jet"
+      - cmap : (color map string) Defaults to "plasma"
       - scalarbar_width : (float) Width of the colorbar relative to picture
       - scalarbar_aspect_ratio : (float) Aspect ratio of colorbar
       - scalarbar_offset : (float) reserved space below picture
@@ -695,14 +552,14 @@ def _add_scalar_bar(svg_element, box_size, **kwargs):
     number_of_ticks = kwargs.get("n_ticks", 3)
     vmin = kwargs["vmin"]
     vmax = kwargs["vmax"]
-    cmap = kwargs.get("cmap", "jet")
+    cmap = kwargs.get("cmap", "plasma")
 
     scalarbar_width = kwargs.get("scalarbar_width", 0.4)
     scalarbar_aspect_ratio = kwargs.get("scalarbar_aspect_ratio", 10)
     scalarbar_offset = kwargs["scalarbar_offset"]
 
     # Temporary
-    r, g, b = _get_color(kwargs.get("scalarbar_c", "k"))
+    color = _css(kwargs.get("scalarbar_c", "k"))
     a = 1.0
     stroke_width = kwargs.get("scalarbar_stroke_width", box_size[0] * 0.002)
 
@@ -734,7 +591,7 @@ def _add_scalar_bar(svg_element, box_size, **kwargs):
         "g",
         id="tick_mark_lines",
         style=(
-            f"fill:none;stroke:{_rgb_2_hex(r, g, b)};stroke-opacity:{a};"
+            f"fill:none;stroke:{color};stroke-opacity:{a};"
             f"stroke-width:{stroke_width};stroke-linecap:round"
         ),
     )
@@ -751,9 +608,7 @@ def _add_scalar_bar(svg_element, box_size, **kwargs):
         kwargs.get("scalarbar_font_size", stroke_width * 20)
     )
     svg_tick_labels.attrib["text-anchor"] = kwargs.get("text_anchor", "middle")
-    svg_tick_labels.attrib["fill"] = _rgb_2_hex(
-        *_get_color(kwargs.get("text_color", "k"))
-    )
+    svg_tick_labels.attrib["fill"] = _css(kwargs.get("text_color", "k"))
     svg_tick_labels.attrib["stroke"] = "none"
     # Text offset
     dx = kwargs.get("scalarbar_tick_distance", stroke_width * 10)
@@ -842,8 +697,7 @@ def _export_spline(
     # Set tolerance for export to default if no user data
     if tolerance is None:
         tolerance = 0.01 * _np.linalg.norm(
-            spline.control_point_bounds[0, :]
-            - spline.control_point_bounds[1, :]
+            spline.control_point_bounds[0, :] - spline.control_point_bounds[1, :]
         )
 
     # Sanity check
@@ -869,9 +723,7 @@ def _export_spline(
             original_spline.is_rational and original_spline.degrees[0] > 1
         ):
             spline_approximation = original_spline.copy()
-            spline_approximation.elevate_degrees(
-                [0] * (3 - original_spline.degrees[0])
-            )
+            spline_approximation.elevate_degrees([0] * (3 - original_spline.degrees[0]))
         else:
             # Use fit tool to approximate curve
             _debug(
@@ -885,9 +737,7 @@ def _export_spline(
             )
 
             # For rational splines this might be insufficient
-            if original_spline.is_rational and (
-                original_spline.degrees[0] < 3
-            ):
+            if original_spline.is_rational and (original_spline.degrees[0] < 3):
                 para_queries = _np.sort(
                     _np.vstack(
                         (
@@ -904,9 +754,7 @@ def _export_spline(
 
             # Create knot-vector
             k_mult = original_spline.knot_multiplicities[0]
-            k_mult[1:-1] = _np.maximum(
-                1, 3 - original_spline.degrees[0] + k_mult[1:-1]
-            )
+            k_mult[1:-1] = _np.maximum(1, 3 - original_spline.degrees[0] + k_mult[1:-1])
             k_mult[0] = 4
             k_mult[-1] = 4
             new_knot_vector = _np.repeat(original_spline.unique_knots, k_mult)
@@ -963,13 +811,7 @@ def _export_spline(
                 )
 
         # Sanity check
-        if not (
-            (spline_approximation.degrees[0] == 3)
-            or (not spline_approximation.is_rational)
-            or (
-                original_spline.is_rational and original_spline.degrees[0] <= 1
-            )
-        ):
+        if spline_approximation.degrees[0] != 3:
             raise RuntimeError(
                 "Spline Approximation returned unexpected result that is "
                 "non-compliant to svg standard. Expected cubic bezier spline."
@@ -987,9 +829,7 @@ def _export_spline(
     # Check if a field is to be plotted
     if spline.show_options.get("data", None) is not None:
         # spline.show()
-        _export_spline_field(
-            spline, svg_spline, box_min_x, box_max_y, **kwargs
-        )
+        _export_spline_field(spline, svg_spline, box_min_x, box_max_y, **kwargs)
 
     else:
         # Export is done in 2 stages
@@ -997,7 +837,7 @@ def _export_spline(
         # (2) Export
 
         # First : Retrieve export options
-        r, g, b = _get_color(spline.show_options.get("c", "green"))
+        color = _css(spline.show_options.get("c", "green"))
         a = spline.show_options.get("alpha", 1.0)
 
         # check if the parametric dimension is 2, if the case, extract boundary
@@ -1025,7 +865,7 @@ def _export_spline(
                 # draw path
                 d=path_d,
                 style=(
-                    f"fill:none;stroke:{_rgb_2_hex(r, g, b)};stroke-opacity:{a};"
+                    f"fill:none;stroke:{color};stroke-opacity:{a};"
                     f"stroke-width:{spline.show_options.get('lw', 0.01)};"
                     "stroke-linecap:round"
                 ),
@@ -1040,9 +880,7 @@ def _export_spline(
 
             bezier_elements = []
             for i in [2, 1, 3, 0]:
-                spline_copy = _approximate_curve(
-                    spline_boundaries[i], tolerance
-                )
+                spline_copy = _approximate_curve(spline_boundaries[i], tolerance)
                 bezier_elements += spline_copy.extract.beziers()
 
             path_d = (
@@ -1067,7 +905,7 @@ def _export_spline(
                 # draw path
                 d=path_d,
                 style=(
-                    f"fill:{_rgb_2_hex(r, g, b)};fill-opacity:{a};stroke:none;"
+                    f"fill:{color};fill-opacity:{a};stroke:none;"
                     f"stroke-linecap:{kwargs.get('linecap', 'round')}"
                 ),
             )
@@ -1085,7 +923,7 @@ def _export_spline(
         # - knot_alpha
         # - knot_c
         # - knot_lw
-        r, g, b = _get_color(spline.show_options.get("knot_c", "blue"))
+        color = _css(spline.show_options.get("knot_c", "blue"))
         a = spline.show_options.get("knot_alpha", 1.0)
         lw = spline.show_options.get("knot_lw", 0.02)
         if spline.para_dim == 1:
@@ -1099,9 +937,7 @@ def _export_spline(
                     y=str(box_max_y - y - 0.5 * lw),
                     height=str(lw),
                     width=str(lw),
-                    style=(
-                        f"fill:{_rgb_2_hex(r, g, b)};stroke:none;fill-opacity:{a};"
-                    ),
+                    style=(f"fill:{color};stroke:none;fill-opacity:{a};"),
                 )
 
         else:
@@ -1138,7 +974,7 @@ def _export_spline(
                     # draw path
                     d=path_d,
                     style=(
-                        f"fill:none;stroke:{_rgb_2_hex(r, g, b)};"
+                        f"fill:none;stroke:{color};"
                         f"stroke-opacity:{a};"
                         f"stroke-width:{lw};"
                         f"stroke-linecap:{kwargs.get('linecap', 'round')}"
@@ -1157,8 +993,9 @@ def export(
     """
     Exports a number of splines into an svg plot
 
-    Graphics are built to resemble vedo plots as close as possible by relying
-    on spline show_options
+    Graphics are styled by the spline show_options, with the colors and
+    colormaps of the viewer. Data fields are embedded as images computed
+    without a renderer.
 
     Example
     -------
@@ -1209,8 +1046,10 @@ def export(
     ----------
     fname : string
         name of the output file
-    splines : Spline-Type, list, Gustaf-type
-        Splines to be exported
+    splines : Spline-Type, vertex mesh, (n, 2) array or list of them
+        Splines and point sets to be exported. A point set is a vertex mesh
+        of :func:`splinepy.mesh.make_mesh`; its ``show_options`` set ``c``,
+        ``alpha``, ``r`` and ``data``.
     indent: bool
       Appends white spaces using xml.etree.ElementTree.indent, if possible.
       Makes it more human-readable
@@ -1246,7 +1085,7 @@ def export(
       - n_ticks : (int) Number of Tick mars
       - vmin : (float) Minimum Value - Required for colorbar
       - vmax : (float) Maximum Value - Required for colorbar
-      - cmap : (color map string) Defaults to "jet"
+      - cmap : (color map string) Defaults to "plasma"
       - scalarbar_width : (float) Width of the colorbar relative to picture
       - scalarbar_aspect_ratio : (float) Aspect ratio of colorbar
       - scalarbar_offset : (float) reserved space below picture
@@ -1258,7 +1097,7 @@ def export(
     -------
     None
     """
-    from splinepy.spline import Spline
+    from splinepy.spline import TensorSpline
 
     # Check arguments
     if not isinstance(fname, str):
@@ -1270,25 +1109,33 @@ def export(
     if (len(objects_to_plot) == 1) and isinstance(objects_to_plot[0], list):
         objects_to_plot = objects_to_plot[0]
 
+    # Point sets are vertex meshes
+    objects_to_plot = [
+        _make_mesh("vertex", object) if isinstance(object, _np.ndarray) else object
+        for object in objects_to_plot
+    ]
     for object in objects_to_plot:
-        if isinstance(object, Spline):
-            if not 1 <= object.para_dim <= 2:
-                raise ValueError("Only lines and surfaces supported")
-            if not object.dim == 2:
+        if isinstance(object, dict):
+            if object.get("element_type") != "vertex":
+                raise ValueError("Only vertex meshes can be exported")
+            if object["vertices"].shape[1] != 2:
                 raise ValueError("Only 2D geometries supported")
-        elif isinstance(object, _Vertices):
-            if not object.vertices.shape[1] == 2:
-                raise ValueError("Only 2D geometries supported")
-        else:
-            raise ValueError("Unexpected spline or gustaf type")
+            continue
+        if not isinstance(object, TensorSpline):
+            raise ValueError("Only splines and point sets can be exported")
+        if not 1 <= object.para_dim <= 2:
+            raise ValueError("Only lines and surfaces supported")
+        if not object.dim == 2:
+            raise ValueError("Only 2D geometries supported")
 
     # Determine bounding box of all elements
     ctps_bounds = _np.nan * _np.ones((2, 2))
     for object in objects_to_plot:
-        if isinstance(object, Spline):
-            l_bounds = object.control_point_bounds
+        if isinstance(object, dict):
+            vertices = object["vertices"]
+            l_bounds = _np.vstack((vertices.min(axis=0), vertices.max(axis=0)))
         else:
-            l_bounds = object.bounds()
+            l_bounds = object.control_point_bounds
         ctps_bounds[0, :] = _np.fmin(l_bounds[0, :], ctps_bounds[0, :])
         ctps_bounds[1, :] = _np.fmax(l_bounds[1, :], ctps_bounds[1, :])
 
@@ -1299,9 +1146,7 @@ def export(
     kwargs["scalarbar_offset"] = kwargs.get("scalarbar_offset", 0.1)
     scalarbar_offset = kwargs["scalarbar_offset"]
     # Check if required arguments have been passed
-    if scalarbar and (
-        (kwargs.get("vmin") is None) or (kwargs.get("vmax") is None)
-    ):
+    if scalarbar and ((kwargs.get("vmin") is None) or (kwargs.get("vmax") is None)):
         raise ValueError(
             "`vmin` and `vmax` must be passed alon with scalarbar to ensure"
             " same color scheme for all splines"
@@ -1313,9 +1158,7 @@ def export(
     # licked it so its ours
     svg_data.insert(
         1,
-        _ET.Comment(
-            "generated by splinepy https://github.com/tataratat/splinepy"
-        ),
+        _ET.Comment("generated by splinepy https://github.com/tataratat/splinepy"),
     )
 
     # Set the box margins and svg options globally
@@ -1335,7 +1178,7 @@ def export(
     svg_data.attrib["width"] = str(400 / box_size[1] * box_size[0])
     background = kwargs.get("background", "white")
     if background is not None:
-        svg_data.attrib["style"] = f"background-color:{background}"
+        svg_data.attrib["style"] = f"background-color:{_css(background)}"
     svg_data.attrib["xmlns"] = "http://www.w3.org/2000/svg"
     svg_data.attrib["xmlns:xlink"] = "http://www.w3.org/1999/xlink"
 
@@ -1346,9 +1189,19 @@ def export(
     # Quiver plots should always be grouped in the top layer
     splines_group = _ET.SubElement(svg_data, "g", id="spline_list")
     quiver_list = _ET.SubElement(svg_data, "g", id="quiver_list")
+    points_list = _ET.SubElement(svg_data, "g", id="points_list")
 
     # Write splines in svg file
     for i, object in enumerate(objects_to_plot):
+        if isinstance(object, dict):
+            _export_points(
+                object,
+                _ET.SubElement(points_list, "g", id="points" + str(i)),
+                box_min_x,
+                box_max_y,
+                **kwargs,
+            )
+            continue
         # Copy spline options from keyword arguments
         # (taken from visualize to ensure conformity)
         orig_show_options = None
@@ -1359,38 +1212,28 @@ def export(
             for key, value in kwargs.items():
                 try:
                     object.show_options[key] = value
-                except BaseException:
+                except Exception:
                     continue
 
-        if isinstance(object, Spline):
-            # Put every spline and its dedicated information into a new
-            # dedicated group
-            spline_group = _ET.SubElement(
-                splines_group, "g", id="spline" + str(i)
-            )
-            _export_spline(
-                object,
-                spline_group,
-                box_min_x,
-                box_max_y,
-                tolerance=tolerance,
-                **kwargs,
-            )
-            _export_control_mesh(
-                object, spline_group, box_min_x, box_max_y, **kwargs
-            )
-            _quiver_plot(
-                spline=object,
-                svg_spline_element=quiver_list,
-                box_min_x=box_min_x,
-                box_max_y=box_max_y,
-                **kwargs,
-            )
-        else:
-            gus_grounp = _ET.SubElement(svg_data, "g", id="gus_obj_" + str(i))
-            _export_gustaf_object(
-                object, gus_grounp, box_min_x, box_max_y, **kwargs
-            )
+        # Put every spline and its dedicated information into a new
+        # dedicated group
+        spline_group = _ET.SubElement(splines_group, "g", id="spline" + str(i))
+        _export_spline(
+            object,
+            spline_group,
+            box_min_x,
+            box_max_y,
+            tolerance=tolerance,
+            **kwargs,
+        )
+        _export_control_mesh(object, spline_group, box_min_x, box_max_y, **kwargs)
+        _quiver_plot(
+            spline=object,
+            svg_spline_element=quiver_list,
+            box_min_x=box_min_x,
+            box_max_y=box_max_y,
+            **kwargs,
+        )
 
         # set original options back
         if orig_show_options is not None:
