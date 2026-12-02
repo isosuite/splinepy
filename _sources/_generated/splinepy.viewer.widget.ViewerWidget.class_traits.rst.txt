@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.class\_traits
+=================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.class_traits

@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['g_0',['g',['../structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData.html#af72286acf4184005499476fbc853146f',1,'splinepy::proximity::detail::SearchData::SLSQPData']]],
+  ['g_5fspace_1',['g_space',['../structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData.html#a10e0ec04d7cad64bdd9b8667fa9e2f03',1,'splinepy::proximity::detail::SearchData::SLSQPData']]],
+  ['generation_5f_2',['generation_',['../classsplinepy_1_1core_1_1TeamState.html#aa7fe309dc3c5943d860bccbd44eba5cd',1,'splinepy::core::TeamState']]],
+  ['geometry_5f_3',['geometry_',['../classsplinepy_1_1py_1_1ProximityHandle.html#a41da7fbb68ff69c52b6730393b468997',1,'splinepy::py::ProximityHandle']]],
+  ['get_4',['get',['../classsplinepy_1_1core_1_1WorkspaceRef.html#abff112b09bdde47652f75ec609dc2753',1,'splinepy::core::WorkspaceRef']]],
+  ['getcheckpoint_5',['GetCheckpoint',['../classsplinepy_1_1core_1_1MemoryArena.html#a7ac393067d2d70842855232880ad4934',1,'splinepy::core::MemoryArena::GetCheckpoint()'],['../classsplinepy_1_1proximity_1_1detail_1_1MemoryArena.html#a7ac393067d2d70842855232880ad4934',1,'splinepy::proximity::detail::MemoryArena::GetCheckpoint()']]],
+  ['getinterfaceorientation_6',['GetInterfaceOrientation',['../namespacesplinepy_1_1core.html#a918b8c379bb2b4a6dd4bc605bb1366e3',1,'splinepy::core']]],
+  ['getthreadarena_7',['GetThreadArena',['../classsplinepy_1_1core_1_1Workspace.html#abe49f4879dae85d5cafa43ec5560774f',1,'splinepy::core::Workspace']]],
+  ['getworkerworkspace_8',['GetWorkerWorkspace',['../classsplinepy_1_1core_1_1Workspace.html#a584cafcf5082a7067f747a3f9a9644f0',1,'splinepy::core::Workspace']]],
+  ['greville_2ecpp_9',['greville.cpp',['../greville_8cpp.html',1,'']]],
+  ['greville_2ehpp_10',['greville.hpp',['../greville_8hpp.html',1,'']]],
+  ['grevilleabscissae_11',['GrevilleAbscissae',['../namespacesplinepy_1_1py.html#a2adebadf9e38d9e87fbb439a5e208d56',1,'splinepy::py::GrevilleAbscissae()'],['../namespacesplinepy_1_1core.html#ad8ba6057700b883f83140c8e2948b62c',1,'splinepy::core::GrevilleAbscissae(const SplineView &amp;spline, const Options &amp;options={})']]],
+  ['grevilleabscissaelist_12',['GrevilleAbscissaeList',['../namespacesplinepy_1_1core.html#aa0ad84f9fcda876202e9d52f54b299fc',1,'splinepy::core']]],
+  ['grid_13',['Grid',['../structsplinepy_1_1core_1_1detail_1_1Grid.html',1,'Grid&lt; Traits &gt;'],['../structsplinepy_1_1core_1_1Grid.html',1,'Grid'],['../structsplinepy_1_1core_1_1Grid.html#ac9458fbc282411d7bbf8806fe5a0b863',1,'splinepy::core::Grid::Grid()']]],
+  ['grid_5fguess_2ecpp_14',['grid_guess.cpp',['../grid__guess_8cpp.html',1,'']]],
+  ['grid_5fguess_2ehpp_15',['grid_guess.hpp',['../grid__guess_8hpp.html',1,'']]],
+  ['groupboundariesbycontinuity_16',['GroupBoundariesByContinuity',['../namespacesplinepy_1_1core.html#ae7590ea8aafc015f854bacaabc41285a',1,'splinepy::core']]],
+  ['gs_17',['gs',['../structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData.html#a1119eb164c502475d0c2a2a636db8658',1,'splinepy::proximity::detail::SearchData::SLSQPData']]],
+  ['guard_5f_18',['guard_',['../classsplinepy_1_1proximity_1_1Proximity.html#ac7572d41a171d4729d89af0d14ff0d81',1,'splinepy::proximity::Proximity']]],
+  ['guess_19',['Guess',['../classsplinepy_1_1proximity_1_1InitialGuess.html#a34ceef8b581e2638b148be0558970fa3',1,'splinepy::proximity::InitialGuess']]],
+  ['guess_20',['guess',['../structsplinepy_1_1proximity_1_1Proximity_1_1StartView.html#ab4be1c78bdd977342ffa738cc6eb767f',1,'splinepy::proximity::Proximity::StartView']]],
+  ['guessminusquery_21',['GuessMinusQuery',['../classsplinepy_1_1proximity_1_1Proximity.html#acef9b8fb25d829dad3df5a12034b2d2a',1,'splinepy::proximity::Proximity::GuessMinusQuery(Span&lt; const double &gt; guess, Span&lt; const double &gt; query, Span&lt; double &gt; difference) const'],['../classsplinepy_1_1proximity_1_1Proximity.html#a504a3e0fe8d4d90012d2b5e82375cf57',1,'splinepy::proximity::Proximity::GuessMinusQuery(Span&lt; const double &gt; guess, Span&lt; const double &gt; query, Span&lt; double &gt; difference, Span&lt; double &gt; guess_phys) const']]]
+];

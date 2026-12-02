@@ -1,0 +1,22 @@
+<map id="microstructure" name="microstructure">
+<area shape="rect" id="node1" href="dir_10815a5f3c5ccebac4418d72f97ec663.html" title="concurrency" alt="" coords="27,130,128,158"/>
+<area shape="rect" id="node2" href="dir_5452022d7d8188e72e0ff997a24c3ae9.html" title="model" alt="" coords="152,130,214,158"/>
+<area shape="rect" id="node3" href="dir_c9d7decd8306708dff6c713573699e70.html" title="bezier" alt="" coords="237,130,299,158"/>
+<area shape="rect" id="node4" href="dir_cc49cf45e7e3dcde1ca14cbf743dfc10.html" title="validate" alt="" coords="323,130,397,158"/>
+<area shape="rect" id="node5" href="dir_f83648978979c8bfe4b13cf8581a0e71.html" title="manipulation" alt="" coords="421,130,528,158"/>
+<area shape="rect" id="node6" href="dir_fea36c0754d5911e122b9e15f8a4a1cc.html" title="memory" alt="" coords="552,130,629,158"/>
+<area shape="rect" id="node7" href="dir_9861dae2c14cdba675fb9a1e1514997a.html" title="microstructure" alt="" coords="255,54,372,82"/>
+<area shape="poly" id="edge1" href="dir_000015_000003.html" alt="" coords="270,85,135,128,133,122,272,80"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000015_000003.html" title="1" alt="" coords="135,124,143,141"/>
+<area shape="poly" id="edge2" href="dir_000015_000016.html" alt="" coords="293,82,220,125,218,120,287,83"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000015_000016.html" title="2" alt="" coords="222,120,230,137"/>
+<area shape="poly" id="edge3" href="dir_000015_000001.html" alt="" coords="307,81,286,119,282,115,303,84"/>
+<area shape="rect" id="edge3-headlabel" href="dir_000015_000001.html" title="2" alt="" coords="289,110,297,127"/>
+<area shape="poly" id="edge4" href="dir_000015_000025.html" alt="" coords="323,80,346,118,341,116,320,85"/>
+<area shape="rect" id="edge4-headlabel" href="dir_000015_000025.html" title="1" alt="" coords="345,101,353,118"/>
+<area shape="poly" id="edge5" href="dir_000015_000011.html" alt="" coords="343,80,435,123,430,124,342,85"/>
+<area shape="rect" id="edge5-headlabel" href="dir_000015_000011.html" title="1" alt="" coords="429,106,437,123"/>
+<area shape="poly" id="edge6" href="dir_000015_000014.html" alt="" coords="363,80,540,128,535,129,363,85"/>
+<area shape="rect" id="edge6-headlabel" href="dir_000015_000014.html" title="1" alt="" coords="533,111,541,128"/>
+<area shape="rect" id="clust1" href="dir_57fbfb6979a5d68efe60cd0ee04c7830.html" title="core" alt="" coords="16,16,640,168"/>
+</map>

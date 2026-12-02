@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.SplineCore.dim
+======================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: SplineCore.dim

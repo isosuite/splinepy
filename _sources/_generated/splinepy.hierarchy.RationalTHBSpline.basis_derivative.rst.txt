@@ -1,0 +1,6 @@
+splinepy.hierarchy.RationalTHBSpline.basis\_derivative
+======================================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: RationalTHBSpline.basis_derivative

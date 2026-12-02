@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.prepare\_proximity
+===============================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.prepare_proximity

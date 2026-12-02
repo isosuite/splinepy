@@ -1,0 +1,114 @@
+splinepy.hierarchy.THBSpline
+============================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. autoclass:: THBSpline
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       THBSpline.active_keys
+     
+     
+       THBSpline.admissible_closure
+     
+     
+       THBSpline.basis
+     
+     
+       THBSpline.basis_and_support
+     
+     
+       THBSpline.basis_derivative
+     
+     
+       THBSpline.basis_derivative_and_support
+     
+     
+       THBSpline.coarsen
+     
+     
+       THBSpline.copy
+     
+     
+       THBSpline.derivative
+     
+     
+       THBSpline.edit_control_points
+     
+     
+       THBSpline.evaluate
+     
+     
+       THBSpline.from_bspline
+     
+     
+       THBSpline.from_hierarchy
+     
+     
+       THBSpline.is_admissible
+     
+     
+       THBSpline.jacobian
+     
+     
+       THBSpline.mapper
+     
+     
+       THBSpline.proximities
+     
+     
+       THBSpline.refine
+     
+     
+       THBSpline.sample
+     
+     
+       THBSpline.show
+     
+     
+       THBSpline.support
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+         THBSpline.rationalthb
+      
+      
+      
+      
+   
+   

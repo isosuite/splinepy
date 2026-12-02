@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.sort
+=====================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.sort

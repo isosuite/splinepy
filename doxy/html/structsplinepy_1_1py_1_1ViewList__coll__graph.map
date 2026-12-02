@@ -1,0 +1,26 @@
+<map id="ViewList" name="ViewList">
+<area shape="rect" id="Node000001" title="Pinned views of a Python list of splines, as a core batch." alt="" coords="167,2871,269,3011"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="30,2396,172,2798"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,2796,192,2856,187,2856,168,2800"/>
+<area shape="rect" id="Node000003" href="$structsplinepy_1_1py_1_1SplineArrays.html" title="The arrays of a spline and the view into them. Copying one is how a call pins a spline: a few referen..." alt="" coords="5,2016,124,2178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="39,2180,31,2223,24,2271,21,2322,25,2372,28,2389,23,2390,20,2373,16,2322,19,2271,26,2222,39,2175"/>
+<area shape="rect" id="Node000004" href="$structsplinepy_1_1core_1_1SplineView.html" title="Non&#45;owning lightweight view of a spline geometry. Does not own or manage memory." alt="" coords="184,1413,399,1821"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="195,1823,112,2002,107,2000,196,1818"/>
+<area shape="rect" id="Node000011" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="260,2396,414,2798"/>
+<area shape="poly" id="edge12_Node000011_Node000004" title=" " alt="" coords="361,1818,398,1933,431,2059,461,2192,483,2325,487,2349,483,2373,459,2434,426,2490,422,2487,454,2431,478,2372,481,2349,478,2325,456,2193,426,2061,392,1935,361,1823"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="114,994,280,1334"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="232,1331,248,1396,243,1397,232,1337"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1AxisArray.html" title="Up to kMaxParaDim values, one per parametric axis, stored inline. All per&#45;axis data of a view goes th..." alt="" coords="170,519,336,860"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="204,877,200,917,195,995,190,994,195,917,205,872"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="304,988,470,1340"/>
+<area shape="poly" id="edge9_Node000007_Node000006" title=" " alt="" coords="284,872,309,964,317,988,312,989,304,965,284,877"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="350,1343,341,1397,336,1396,351,1338"/>
+<area shape="rect" id="Node000008" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="416,486,572,893"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="479,890,467,965,465,973,460,972,462,964,478,895"/>
+<area shape="rect" id="Node000009" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="443,5,545,413"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="494,425,497,486,492,486,494,430"/>
+<area shape="rect" id="Node000010" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="191,1894,312,2301"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="182,2243,164,2274,139,2303,127,2311,116,2314,107,2318,99,2326,85,2360,77,2397,72,2396,80,2359,95,2324,104,2314,115,2309,125,2306,135,2299,159,2271,184,2238"/>
+<area shape="poly" id="edge13_Node000011_Node000010" title=" " alt="" coords="306,2313,310,2325,321,2397,316,2396,305,2325,305,2318"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="269,2796,250,2857,245,2854,266,2800"/>
+</map>

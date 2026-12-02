@@ -1,0 +1,6 @@
+splinepy.hierarchy.HBSpline.from\_hierarchy
+===========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HBSpline.from_hierarchy

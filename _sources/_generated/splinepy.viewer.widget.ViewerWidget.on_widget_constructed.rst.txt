@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.on\_widget\_constructed
+===========================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.on_widget_constructed

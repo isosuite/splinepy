@@ -1,0 +1,1655 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.15.0" xml:lang="en-US">
+  <compound refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates" kind="class"><name>splinepy::proximity::detail::ArenaCandidates</name>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1ad83f866e8381ccafde479d6cca1dcb1c" kind="variable"><name>arena_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a6536a3c59c76c32bfb951b2ba99cd5f9" kind="variable"><name>storage_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1add803b988a784ef4f9d3a88a7d6e37f2" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a42851ed1ca52dab7502b91c39763e36f" kind="function"><name>ArenaCandidates</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a8962b2f73f8c44422aee26b6b53f11b7" kind="function"><name>Push</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a11f7ff7c7347e91439d7ae047d291dfa" kind="function"><name>Values</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1detail_1_1Axis" kind="struct"><name>splinepy::core::detail::Axis</name>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Axis_1a69fa46b7c495f6097c1638cc5efca998" kind="variable"><name>boundaries</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Axis_1a38b539d65c5a087163264f473c92cb1d" kind="variable"><name>knot_cells</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Axis_1a5a484a12781270900278c95e64cb38cd" kind="variable"><name>first_knot</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Axis_1ae5ad69b0113a8b1a34c4ea2ec04a0efa" kind="variable"><name>functions</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1AxisArray" kind="class"><name>splinepy::core::AxisArray</name>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1afb9ded5f49336ae503bb9f2035ea902b" kind="typedef"><name>value_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kind="typedef"><name>size_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" kind="typedef"><name>pointer</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" kind="typedef"><name>const_pointer</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a0c5a1541ecf7ad17925583cf6abd2c65" kind="typedef"><name>reference</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" kind="typedef"><name>const_reference</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kind="variable"><name>values_</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a8e9f8fe7c0c44bb2ea50f47617c46e43" kind="function"><name>AxisArray</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1aefa3b8734f6b3aaca07273eb419ab608" kind="function"><name>AxisArray</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a053e4fc1f22c6849ba02f8f4b3c55ee8" kind="function"><name>AxisArray</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1afd4c928d332ae12d35a02d9cddf38a76" kind="function"><name>AxisArray</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a216fbb69fc72f5f7e8ce7e99b373bab5" kind="function"><name>AxisArray</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a5402db45a4bcf099c482d599011850e3" kind="function"><name>assign</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a57f0e1a7344633f4e778c8de89953177" kind="function"><name>assign</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1add6f07ffb2fed3379e6f536584d574e8" kind="function"><name>resize</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a96d391a5b8907ff5b9adf72774583f90" kind="function"><name>clear</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1aead72bdc28ba080457675a6026e9bb94" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a9a494eb1b606e6889614b02de281e7d9" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" kind="function"><name>size</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1af34f0f34e77bda4a88ebd9b127634992" kind="function"><name>empty</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1ae0e9a2bf76321136c6dd42e9dde7e12c" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a253b442a96cfd8add265a762e2e8279a" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a0de7a6ca58edde0f247b74e778f91475" kind="function"><name>front</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1aa405ef89e55d40458ea87b35e5733eaf" kind="function"><name>back</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a0fbe740bca687d8c10bfe58fc005f808" kind="function"><name>begin</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a8ced26482fa922d948fc78467566a7c1" kind="function"><name>end</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1ae3060f2691a712b4c3be21ecd555836e" kind="function"><name>begin</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a46eed44e157e22cf595f5bbb0a8bd565" kind="function"><name>end</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a0339e73820c07c77b4e4bf7ebc985913" kind="function"><name>span</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1aff40930c3edad68561c299b107ba0b67" kind="function"><name>cspan</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1ad1a9fce2428d0fcbe40cbe3ebca71829" kind="function"><name>operator Span&lt; const T &gt;</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1ae076d9ae4d2c505a967270b2e696d19b" kind="function"><name>subspan</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisArray_1a65b7c993f90f085a71d8a9b3b4ac253a" kind="function"><name>ThrowTooManyAxes</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1AxisKnots" kind="class"><name>splinepy::core::AxisKnots</name>
+    <member refid="classsplinepy_1_1core_1_1AxisKnots_1a1119a4971565c72f7d0bc1f8fcfa1599" kind="variable"><name>open_</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisKnots_1a8d96d7f0b277672ee3192d0f8c67c390" kind="variable"><name>knots_</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisKnots_1a8278efb7ca9925ab75d1d2af7b7ca424" kind="function"><name>AxisKnots</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisKnots_1ab89fb3211abbc58d6a38858b6d9e2f91" kind="function"><name>AxisKnots</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisKnots_1aa5fc2847b75294c2a311dca4bda9f45f" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1AxisKnots_1a0ff3801ba4ea093e610ad4c86d0f60a5" kind="function"><name>operator Span&lt; const double &gt;</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1AxisMap" kind="struct"><name>splinepy::core::AxisMap</name>
+    <member refid="structsplinepy_1_1core_1_1AxisMap_1a192432a474907a70b37aa10ddabc0c97" kind="variable"><name>degree</name></member>
+    <member refid="structsplinepy_1_1core_1_1AxisMap_1a395d15e7c2b09961c1bfd1da6179b64c" kind="variable"><name>width</name></member>
+    <member refid="structsplinepy_1_1core_1_1AxisMap_1aa5d2aa46fa8906308fc8d5d4a6af6df7" kind="variable"><name>identity</name></member>
+    <member refid="structsplinepy_1_1core_1_1AxisMap_1a17905bb86c10c39454e7fa8ac0be0e03" kind="variable"><name>knots</name></member>
+    <member refid="structsplinepy_1_1core_1_1AxisMap_1aaf057a537c7ff5eda76d2954c0687a7b" kind="variable"><name>first</name></member>
+    <member refid="structsplinepy_1_1core_1_1AxisMap_1a776190c940c2289601d997f08dbd07c7" kind="variable"><name>values</name></member>
+    <member refid="structsplinepy_1_1core_1_1AxisMap_1a072e209b683850441bd0affa75fd22cf" kind="function"><name>Rows</name></member>
+    <member refid="structsplinepy_1_1core_1_1AxisMap_1ad1ef406e9952d06c7939d57e9e83ac22" kind="function"><name>Row</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1AxisStep" kind="struct"><name>splinepy::core::AxisStep</name>
+    <member refid="structsplinepy_1_1core_1_1AxisStep_1a195d3f5576f1c8b039cff255b07a3aee" kind="variable"><name>axis</name></member>
+    <member refid="structsplinepy_1_1core_1_1AxisStep_1a1d299e01aa5dbfe739908c6c7e0bf489" kind="variable"><name>map</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1detail_1_1AxisTables" kind="struct"><name>splinepy::core::detail::AxisTables</name>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a8f53c4d3c80a7b7178530d315860865b" kind="variable"><name>rows</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1ab4b81741439ff036eb465c9366e94f29" kind="variable"><name>start</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a6f8ff1ca0d688b13f7cf1d82058673bb" kind="variable"><name>stride</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a843a4bc8e482090cb434052dd67f9b43" kind="function"><name>SetStrides</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1ae8cd533ee023786da04fffd002a7afc5" kind="function"><name>AxisTables</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1ae8e0655151b7c241e98b0db4b1417acc" kind="function"><name>AxisTables</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a8f9ab394abfbc9c578463f5b37acd676" kind="function"><name>Row</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1BezierDecomposition" kind="class"><name>splinepy::core::BezierDecomposition</name>
+    <member refid="classsplinepy_1_1core_1_1BezierDecomposition_1a546daf12ae05135d25e2c59c7522c9a7" kind="variable"><name>maps_</name></member>
+    <member refid="classsplinepy_1_1core_1_1BezierDecomposition_1a5d26ada0baff22492cab24e3a939125c" kind="variable"><name>starts_</name></member>
+    <member refid="classsplinepy_1_1core_1_1BezierDecomposition_1ac0373aa45eeaf3be6dcb2c22dd378c82" kind="variable"><name>elements_</name></member>
+    <member refid="classsplinepy_1_1core_1_1BezierDecomposition_1a1182b21db939327a085f11aadb73c12b" kind="function"><name>BezierDecomposition</name></member>
+    <member refid="classsplinepy_1_1core_1_1BezierDecomposition_1aa79aeaa38315691468d8da74c561a3b9" kind="function"><name>Apply</name></member>
+    <member refid="classsplinepy_1_1core_1_1BezierDecomposition_1a1cc093875797429a281835a869518994" kind="function"><name>Elements</name></member>
+    <member refid="classsplinepy_1_1core_1_1BezierDecomposition_1a5b3e4b540aaeb5817f0cfadebbbb6298" kind="function"><name>Map</name></member>
+    <member refid="classsplinepy_1_1core_1_1BezierDecomposition_1a3000833c8f1f9cf36999bf4c0098b964" kind="function"><name>Starts</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1MemoryArena_1_1Block" kind="struct"><name>splinepy::core::MemoryArena::Block</name>
+    <member refid="structsplinepy_1_1core_1_1MemoryArena_1_1Block_1a7ffa1ead07b4c04a9fe94bc8f6772787" kind="variable"><name>buffer</name></member>
+    <member refid="structsplinepy_1_1core_1_1MemoryArena_1_1Block_1afe4250469344e85893111b93fddc96ca" kind="variable"><name>offset</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block" kind="struct"><name>splinepy::proximity::detail::MemoryArena::Block</name>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block_1a7ffa1ead07b4c04a9fe94bc8f6772787" kind="variable"><name>buffer</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block_1afe4250469344e85893111b93fddc96ca" kind="variable"><name>offset</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1Buffer" kind="class"><name>splinepy::core::Buffer</name>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1afb9ded5f49336ae503bb9f2035ea902b" kind="typedef"><name>value_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1af38ce1af42d538f410180c265518d4f0" kind="typedef"><name>size_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1ab088798d28525c0befe3c707b95c5bc2" kind="typedef"><name>pointer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1aeb8303778a4db95b65080fb533378d32" kind="typedef"><name>const_pointer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a0c5a1541ecf7ad17925583cf6abd2c65" kind="typedef"><name>reference</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1ac98a2432df95afe641c3847268f579e8" kind="typedef"><name>const_reference</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a99011737b3c6d495eecb960bd8d4bd89" kind="friend"><name>DynamicBuffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a11803c9b3eb51b0a6ee20822c2b1582f" kind="variable"><name>data_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a4f3592f75c4916a9a92255c165bd65d2" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a10cee8552491f9046f99a975201ec291" kind="function"><name>Buffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a636486db543a1f48887bae568d9add7b" kind="function"><name>Buffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a6283ff530323bbf6d9afc42c0165222b" kind="function"><name>Buffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a34420ebf6c53f775a2135fd23baffb29" kind="function"><name>Buffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1ac72b418d40e29411ac044a49a20be750" kind="function"><name>~Buffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1aec8c757b45d050240dc261c52434c743" kind="function"><name>Buffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1af4d72a1de45adfcd515820596d7aeee9" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a44966c75218c6fe8b2a801144610a247" kind="function"><name>Buffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1ac2abd3f60242178b146b1e3b3d3abbdd" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a03bfacfaaba9195e4498375659f43531" kind="function"><name>clear</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1abfd17437d172ba3fbb8336b39bda9a6f" kind="function"><name>resize</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1abda4b85b02853d118bed9e1e9c4d3db4" kind="function"><name>assign</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a44c1e70569724984e80b1861bf50e4b7" kind="function"><name>release</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a555caee68842c84fbda83904ac973fe9" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1ab44c188bbdaa6e12e1db40700f41d215" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a0801762a3fe36fe32dca5f16e515478d" kind="function"><name>size</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a3f6fc5de06a318920d84f3c3742db07f" kind="function"><name>empty</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a620951239378992d312af7d323998074" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a211d41b18e8f377d75509817debd24fa" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1aa688f5c7b1552245701b0d16d6b95ec6" kind="function"><name>front</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1af6ce9aca34b12f7e9794186afdbd8025" kind="function"><name>front</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a9870425783540b4ca3fe8052772fcaa8" kind="function"><name>back</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1afc77f0e3f44c6712f6bf4aa5f452a99f" kind="function"><name>back</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a7e32aa0676f4e9de3bbd83065decdd6d" kind="function"><name>span</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1aa1553a9d8aa1a44096d64261f4348416" kind="function"><name>span</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1aa60d36e8158eb37d0bed0b19fe26d02f" kind="function"><name>cspan</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1aa123bbf9f3712d2bed49689302fa6984" kind="function"><name>begin</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1ae37809252425c1560a19ff98ac8e54ad" kind="function"><name>end</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a19e4b184819935443a8adb55fabc69b0" kind="function"><name>begin</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a3e920248f6765e3da458ae12f98f33c3" kind="function"><name>end</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a831fb6f45ebe429901a5c4d4b3293035" kind="function"><name>cbegin</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a887cad81463bb23902e7af600c5d6c47" kind="function"><name>cend</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1ae8075ca363f6398ee267920d39a401b4" kind="function"><name>Uninitialized</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a73f5219b08b36b03157cdd496b506998" kind="function"><name>Destroy</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1a20bf9d7bfd6284e2b1aad7e15e559838" kind="function"><name>Build</name></member>
+    <member refid="classsplinepy_1_1core_1_1Buffer_1ac333d57fd49c8d98a8f3740016f6ba03" kind="function"><name>Adopt</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1CellKeyLayout64" kind="struct"><name>splinepy::core::CellKeyLayout64</name>
+    <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a3ee896d661edd9c7f1d95de30af37a66" kind="variable"><name>para_dim</name></member>
+    <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" kind="variable"><name>level_bits</name></member>
+    <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a4f1d40b2201d53ae6f03776292e87b13" kind="variable"><name>max_axis_bits</name></member>
+    <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ad058980805d20b3bf152abbbd079af46" kind="variable"><name>total_bits</name></member>
+    <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ab5c0938d86a35a9f29307e85acb34d90" kind="variable"><name>axis_bits</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint" kind="struct"><name>splinepy::core::MemoryArena::Checkpoint</name>
+    <member refid="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint_1ab5eb1dff50c6b023c3319e6dd4a2437c" kind="variable"><name>block_index</name></member>
+    <member refid="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint_1a9833d9b3a2214829ca64bc93bfd14fa6" kind="variable"><name>block_offset</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Checkpoint" kind="struct"><name>splinepy::proximity::detail::MemoryArena::Checkpoint</name>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Checkpoint_1ab5eb1dff50c6b023c3319e6dd4a2437c" kind="variable"><name>block_index</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Checkpoint_1a9833d9b3a2214829ca64bc93bfd14fa6" kind="variable"><name>block_offset</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1CompositionBasis" kind="struct"><name>splinepy::core::CompositionBasis</name>
+    <member refid="structsplinepy_1_1core_1_1CompositionBasis_1a4ed7f683407bec9329bbe06fc5196582" kind="variable"><name>degrees</name></member>
+    <member refid="structsplinepy_1_1core_1_1CompositionBasis_1a54d2158f6808e2cc402feddc76d6240b" kind="variable"><name>size</name></member>
+    <member refid="structsplinepy_1_1core_1_1CompositionBasis_1a6711d84878d68a347b5602f842683adc" kind="variable"><name>rows</name></member>
+    <member refid="structsplinepy_1_1core_1_1CompositionBasis_1a9f60d4e1801291bf3280ba6842261330" kind="variable"><name>denominator</name></member>
+    <member refid="structsplinepy_1_1core_1_1CompositionBasis_1ada4b38032fcf9f1cb409feced5421cb4" kind="variable"><name>rational</name></member>
+    <member refid="structsplinepy_1_1core_1_1CompositionBasis_1a09f1da4200735a503adaa405aa3b3263" kind="function"><name>Row</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis" kind="struct"><name>splinepy::core::detail::CompositionBasis</name>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a4ed7f683407bec9329bbe06fc5196582" kind="variable"><name>degrees</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a54d2158f6808e2cc402feddc76d6240b" kind="variable"><name>size</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a6711d84878d68a347b5602f842683adc" kind="variable"><name>rows</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a9f60d4e1801291bf3280ba6842261330" kind="variable"><name>denominator</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1ada4b38032fcf9f1cb409feced5421cb4" kind="variable"><name>rational</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a09f1da4200735a503adaa405aa3b3263" kind="function"><name>Row</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1py_1_1ContiguousAdapter" kind="struct"><name>splinepy::py::ContiguousAdapter</name>
+    <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" kind="variable"><name>keepalive</name></member>
+    <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" kind="variable"><name>array</name></member>
+    <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aee6cdbc04eb04f9a6f77b575630f4e17" kind="function"><name>ContiguousAdapter</name></member>
+    <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aefcace64db5f4ba61315acc13b0be31f" kind="function"><name>ContiguousAdapter</name></member>
+    <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a4ae7e1f6885eb47c11062cc74e6a6e19" kind="function"><name>data</name></member>
+    <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a259cb5a711406a8c3e5d937eb9350cca" kind="function"><name>size</name></member>
+    <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1ad479aa204bc92f1e62727eb1fb847163" kind="function"><name>ndim</name></member>
+    <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a1b02512c4120870b724503e651d27085" kind="function"><name>shape</name></member>
+    <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1af0725aeced6f015de299c927bec942c3" kind="function"><name>ProtectOutput</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data" kind="struct"><name>splinepy::core::MicrostructurePlan::Data</name>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a9b84b778daa249643a96625b3ab9b76f" kind="variable"><name>retained</name></member>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1ae0589d1dd4ca15c42d7362bc7fb4d776" kind="variable"><name>layout</name></member>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a147311045159986d294d1208d1f08619" kind="variable"><name>coarse</name></member>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a46642a1e8f834088fe0bec87493a5854" kind="variable"><name>split</name></member>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a360eadc958ba45b2d75f6e2df50a4ac1" kind="variable"><name>control_count</name></member>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a290547cd90252f6e41f0d4564928a64b" kind="variable"><name>dim</name></member>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1ada4b38032fcf9f1cb409feced5421cb4" kind="variable"><name>rational</name></member>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a5956a54490439e1cdc29919229ab6f5b" kind="function"><name>Data</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1DerivativeOrders" kind="class"><name>splinepy::core::DerivativeOrders</name>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a34447b9eafd18ccc70a52cbe74eb8274" kind="variable"><name>para_dim_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1ac7115b75de098aac7ce06cf9ad879b6a" kind="variable"><name>rational_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a9cea14cdbd6f9e876804652c3f0fc6ac" kind="variable"><name>axis_orders_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a8f1ace66b12962f0dce52d958d8885ef" kind="variable"><name>terms_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a978078e327deca5e1392c6ccb8bcd577" kind="variable"><name>output_indices_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1aaf14703e8a8e29a8e67e10788780287b" kind="variable"><name>kernel_terms_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a59827802af2eba110b5235dbf3a243d5" kind="variable"><name>requested_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a475ccf1a2bfff666c0f594b64dd1fded" kind="variable"><name>needed_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a894e85acb9d37820d0ccfd349825e0db" kind="function"><name>DerivativeOrders</name></member>
+    <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1aafcf2dac240b3fd977e8f3d1c79e9d1d" kind="friend"><name>Derivative</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1DynamicBuffer" kind="class"><name>splinepy::core::DynamicBuffer</name>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1afb9ded5f49336ae503bb9f2035ea902b" kind="typedef"><name>value_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kind="typedef"><name>size_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ab088798d28525c0befe3c707b95c5bc2" kind="typedef"><name>pointer</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aeb8303778a4db95b65080fb533378d32" kind="typedef"><name>const_pointer</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a0c5a1541ecf7ad17925583cf6abd2c65" kind="typedef"><name>reference</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ac98a2432df95afe641c3847268f579e8" kind="typedef"><name>const_reference</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a8afe80ae1f9c1af30f2d0392b721d4a3" kind="variable"><name>kInitialCapacity</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a11803c9b3eb51b0a6ee20822c2b1582f" kind="variable"><name>data_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4f3592f75c4916a9a92255c165bd65d2" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a6f4cfc1c9a0bcced192bfbd0b9932dca" kind="variable"><name>capacity_</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4c278cfa7b411c43efdb64a064c4303a" kind="function"><name>DynamicBuffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a919c3c49689f75ff11e4896bb188e64c" kind="function"><name>DynamicBuffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a8e21df785a834c324bd3ec180af8138c" kind="function"><name>~DynamicBuffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a415bf3e20f97f6536deb8288f8d36276" kind="function"><name>DynamicBuffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ac9f473775d6974f50c618099560bba94" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1abf2a5873860031ccc423ecffcbd4f20a" kind="function"><name>DynamicBuffer</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a83549fbe041e0bc5276c7a3d9dcd8e94" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a03bfacfaaba9195e4498375659f43531" kind="function"><name>clear</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aac59a460e25efa5958b9a14e475d4052" kind="function"><name>reserve</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a65b86990d1bdb7c98f226727f4da3b07" kind="function"><name>push_back</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aacd6ab493bb7ee51293656dc10ac015a" kind="function"><name>push_back</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4e4627c3c581025a21ea2e400ad582d1" kind="function"><name>emplace_back</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a06bb0cc926f374d50c9577bd030b8508" kind="function"><name>append_uninitialized</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a90957d02dbdc1afa0c6dc61861842f4e" kind="function"><name>pop_back</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a6dc1d1c5c22792b6593e58b333ac2e6d" kind="function"><name>Finish</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a555caee68842c84fbda83904ac973fe9" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ab44c188bbdaa6e12e1db40700f41d215" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a0801762a3fe36fe32dca5f16e515478d" kind="function"><name>size</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ae3adf2a15f25070d980012ce40c5de5f" kind="function"><name>capacity</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a3f6fc5de06a318920d84f3c3742db07f" kind="function"><name>empty</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a620951239378992d312af7d323998074" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a211d41b18e8f377d75509817debd24fa" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a9870425783540b4ca3fe8052772fcaa8" kind="function"><name>back</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1afc77f0e3f44c6712f6bf4aa5f452a99f" kind="function"><name>back</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a7e32aa0676f4e9de3bbd83065decdd6d" kind="function"><name>span</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aa1553a9d8aa1a44096d64261f4348416" kind="function"><name>span</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aa60d36e8158eb37d0bed0b19fe26d02f" kind="function"><name>cspan</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aa123bbf9f3712d2bed49689302fa6984" kind="function"><name>begin</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ae37809252425c1560a19ff98ac8e54ad" kind="function"><name>end</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a19e4b184819935443a8adb55fabc69b0" kind="function"><name>begin</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a3e920248f6765e3da458ae12f98f33c3" kind="function"><name>end</name></member>
+    <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a2dc850fc975376c1bc6bcfd9b59e2308" kind="function"><name>Reallocate</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1ElementBvh" kind="class"><name>splinepy::core::ElementBvh</name>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1aba4b2b9be76538d29b7da0e9df4f5013" kind="variable"><name>para_dim_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a0e95290d940ff52810af280b68cc66e2" kind="variable"><name>dim_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a76fb2e3a9061bc90339985fb658f6b95" kind="variable"><name>num_elements_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a2dd81c85c0b7f68b59750ae4441f7da4" kind="variable"><name>valid_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a592f01b9efed5563b74bb2312be12502" kind="variable"><name>elements_per_axis_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1ad7488355604f31c4c88c3addfddcab23" kind="variable"><name>param_lower_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1ab828d251bb966fbf81d866de846ba5b3" kind="variable"><name>param_upper_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a47a3cca22202859ed575eb26c86cd52c" kind="variable"><name>box_lower_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a7763344face864e087d007e7a3226d54" kind="variable"><name>box_upper_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1ad7303de007e82637973c35871188c42d" kind="variable"><name>nodes_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a575456024e022d9310c830e0f215710e" kind="variable"><name>node_lower_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a0f7357f96e266086f7c663007865ee63" kind="variable"><name>node_upper_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a4776b85ea3b00c53481d4c063ce21e6d" kind="variable"><name>num_nodes_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a3a6143ed7a8564965bff455e5207fefc" kind="variable"><name>element_order_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a0f6afa494308e8b757107e644371b689" kind="function"><name>ElementBvh</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1afb4857cdf53037d8f645a0b1135a29d3" kind="function"><name>ElementBvh</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a69484d66c750a75893022bb6ecbb24c9" kind="function"><name>ElementBvh</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a472f705194218179e9cf26ffb288da6c" kind="function"><name>IsValid</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1aafc3f49baabe9ab280a246202977cf56" kind="function"><name>ParaDim</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1aacf584bccf59ed5273356b826d644379" kind="function"><name>Dim</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a99597646a2103aa8b911488d35beef50" kind="function"><name>NumElements</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1ad7704a095bb04cd3b81f0172abbbdce1" kind="function"><name>ElementsPerAxis</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a3bc7b969cef850056fcae1fc557537b1" kind="function"><name>ElementBounds</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a9fd983f7484c1a7f46f86a1fdb50cacd" kind="function"><name>ElementDistanceSquared</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1ac7cf04dedf918b713b037d91cc123b31" kind="function"><name>Traverse</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1ad1f6ed778807dce98b2fa355059e360b" kind="function"><name>Traverse</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1aa4c31ed90277881dd3803eae35d10bfa" kind="function"><name>BoxDistanceSquared</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a09cda41b991d4ee2fdb22d49a0143c21" kind="function"><name>BoxDistanceSquared</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a423bb5e88e757789cb80ef77183d414c" kind="function"><name>NodeDistanceSquared</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1a2c9401e6f9c4d9f36f048a1959006153" kind="function"><name>BuildTree</name></member>
+    <member refid="classsplinepy_1_1core_1_1ElementBvh_1aed0165d6d812c53c3c4501ed2c1b7cb0" kind="function"><name>BuildNode</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1FunctionKeyLayout64" kind="struct"><name>splinepy::core::FunctionKeyLayout64</name>
+    <member refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" kind="variable"><name>level_bits</name></member>
+    <member refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1a7d47c7d51a057837801f7126cd73a88d" kind="variable"><name>index_bits</name></member>
+    <member refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1ad058980805d20b3bf152abbbd079af46" kind="variable"><name>total_bits</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1detail_1_1Grid" kind="struct"><name>splinepy::core::detail::Grid</name>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1a5c2dc50ab114ebc9795275e345e7546d" kind="variable"><name>axes</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1aa33dcb090618e90b60760d2fdaa156fa" kind="variable"><name>cells</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1aae5dd41501246750d1df0e0e7234f76b" kind="variable"><name>functions</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1a290547cd90252f6e41f0d4564928a64b" kind="variable"><name>dim</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1ac64d92baa08f2542a455defd51f18ab0" kind="variable"><name>levels</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1a1c170e7d6ff6e389ebc35ef0c39fd668" kind="function"><name>At</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1Grid" kind="struct"><name>splinepy::core::Grid</name>
+    <member refid="structsplinepy_1_1core_1_1Grid_1ae4c5e409128f3c9958dad670c145dd69" kind="variable"><name>n</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1a9a3f7fd8667f811f5a111920f5f2a468" kind="variable"><name>stride</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1a54d2158f6808e2cc402feddc76d6240b" kind="variable"><name>size</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1ac9458fbc282411d7bbf8806fe5a0b863" kind="function"><name>Grid</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1a42edc4d0515202dc1c53589fafbe3ead" kind="function"><name>Axes</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1a4a83edf75a4ef2ab738309eab75187c6" kind="function"><name>Resized</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1a9c74b1b2e831e731bf638da7b0f99395" kind="function"><name>Without</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1ac0b0894067041a8f87835fa664ac3125" kind="function"><name>Lines</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1ad3ea03552de557cc6f55920026a04dde" kind="function"><name>Map</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1a8c3416c2ab192541761779498e6ae32a" kind="function"><name>LineStart</name></member>
+    <member refid="structsplinepy_1_1core_1_1Grid_1a19a5ef8535ae33c2b2176b31853d418b" kind="function"><name>Of</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1HierarchicalSplineView" kind="struct"><name>splinepy::core::HierarchicalSplineView</name>
+    <member refid="structsplinepy_1_1core_1_1HierarchicalSplineView_1acefd9a61f959fc861f8e5da0253f7b3a" kind="variable"><name>tensor</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchicalSplineView_1acc41de8da2b1bd05749baa2cfe863051" kind="variable"><name>hierarchy</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1HierarchyData" kind="struct"><name>splinepy::core::HierarchyData</name>
+    <member refid="structsplinepy_1_1core_1_1HierarchyData_1a8d48a4726124f0e78a4230c182769260" kind="variable"><name>level_knots</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyData_1a2a9e0fe84a01f9ce68eb2b3f4d30bbe4" kind="variable"><name>leaves</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyData_1a3da0da504623a0de9910d37a5506a293" kind="variable"><name>active</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyData_1aa29c98d40c2f54feef1514b8bfc1b130" kind="variable"><name>key_format</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyData_1a1c577ae5458f02e60819f016514cdeed" kind="variable"><name>truncate</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyData_1a567e4c7ceaec8adf2a5088c71c9ef1d4" kind="function"><name>View</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1HierarchyProximityData" kind="struct"><name>splinepy::core::HierarchyProximityData</name>
+    <member refid="structsplinepy_1_1core_1_1HierarchyProximityData_1a235941dbb92a4197261c6efd0528a1b0" kind="variable"><name>bezier</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyProximityData_1ae1ed4446f19659d2958ad8818310c430" kind="variable"><name>bvh</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1HierarchyProximityOutput" kind="struct"><name>splinepy::core::HierarchyProximityOutput</name>
+    <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1aebb84cef5b445fe9a1ac364705179cae" kind="variable"><name>parameters</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1adada6e549455ad3ee223725b1a1190f2" kind="variable"><name>points</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1a293aee6665669c67ad33f12c31b4bfc3" kind="variable"><name>differences</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1aac6e253689bd3c5ec7bad18fbd30e4c4" kind="variable"><name>distances</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1af688e617bb10784158b183d07817bddc" kind="variable"><name>residuals</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1a38e47d33c5d3d90f40c022f749a1543f" kind="variable"><name>first_derivatives</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1af00185a41764268dab088cb57e0fe40b" kind="variable"><name>second_derivatives</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1HierarchyView" kind="struct"><name>splinepy::core::HierarchyView</name>
+    <member refid="structsplinepy_1_1core_1_1HierarchyView_1a42897c4629f10bd18dadcd1358c0da20" kind="variable"><name>level_knots</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyView_1ac8ae489b34963eaf2c8b703fa925963a" kind="variable"><name>leaves</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyView_1a8c2315d6091fada8fcff556b1857b9e4" kind="variable"><name>active</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyView_1aa29c98d40c2f54feef1514b8bfc1b130" kind="variable"><name>key_format</name></member>
+    <member refid="structsplinepy_1_1core_1_1HierarchyView_1a1c577ae5458f02e60819f016514cdeed" kind="variable"><name>truncate</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1proximity_1_1InitialGuess" kind="class"><name>splinepy::proximity::InitialGuess</name>
+    <member refid="classsplinepy_1_1proximity_1_1InitialGuess_1a5184b9d0c31e6ad86b77b5e7ade05f70" kind="function"><name>~InitialGuess</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1InitialGuess_1a34ceef8b581e2638b148be0558970fa3" kind="function"><name>Guess</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots" kind="struct"><name>splinepy::core::detail::InteriorKnots</name>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots_1a02f05ed65147765847ca6337618db19d" kind="variable"><name>knots</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots_1ad1357ddb82623af559f3c32279469193" kind="variable"><name>mults</name></member>
+    <member refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots_1a9d10c6ca0d9b51cc3917233c74e7d908" kind="function"><name>MissingToMultiplicity</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1KeyTraits" kind="struct"><name>splinepy::core::KeyTraits</name>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4" kind="struct"><name>splinepy::core::KeyTraits&lt; KeyFormat::kKey64 &gt;</name>
+    <member refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1abef83cc2951848fad28dee0a3e5e4ff9" kind="typedef"><name>Key</name></member>
+    <member refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a0ded04503edae42880fda2b4aebbedd2" kind="typedef"><name>CellLayout</name></member>
+    <member refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a4943869c39b8b764339ba384f0fb5188" kind="typedef"><name>FunctionLayout</name></member>
+    <member refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1aaaa9f957714d04e82f72af4b9481061f" kind="variable"><name>kFormat</name></member>
+    <member refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1ad22b36cef31fb9b5bc8a0b4a56c35d2a" kind="variable"><name>kWords</name></member>
+    <member refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1aa5e31e30007b759f6c440ebe772202d2" kind="function"><name>EncodeCell</name></member>
+    <member refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a1faa188fa0d146ffba53adf871f19ca3" kind="function"><name>DecodeCell</name></member>
+    <member refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a7b72e74cb33895471264896b2c769445" kind="function"><name>EncodeFunction</name></member>
+    <member refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a4240c6da973cb209659cf5f0aef84d00" kind="function"><name>DecodeFunction</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1KnotRemovalResult" kind="struct"><name>splinepy::core::KnotRemovalResult</name>
+    <member refid="structsplinepy_1_1core_1_1KnotRemovalResult_1a8afbba8a84e4b62b93a9c79c89229d7e" kind="variable"><name>spline</name></member>
+    <member refid="structsplinepy_1_1core_1_1KnotRemovalResult_1a18a73de0638206d9007519ec6d8da384" kind="variable"><name>removed</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1LeafCellView" kind="struct"><name>splinepy::core::LeafCellView</name>
+    <member refid="structsplinepy_1_1core_1_1LeafCellView_1a89eb5b8aeacf564f248d836e4ea62f8e" kind="variable"><name>level</name></member>
+    <member refid="structsplinepy_1_1core_1_1LeafCellView_1a37f8ccebf1d8e00be85e772a9d41fcbf" kind="variable"><name>indices</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData" kind="struct"><name>splinepy::proximity::detail::SearchData::LMData</name>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a3db359547eed8cfd48ca821d95f577af" kind="variable"><name>lambda</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a0f38328e75899d2e10214346395a0af0" kind="variable"><name>prev_J</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a1e2f9a2352c1d9a6cada9544898fceec" kind="variable"><name>lower_bound</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a1ba5ca0f61f2fa13bd23bf0f89004f35" kind="variable"><name>upper_bound</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1af1165767f157dcb34fa8436f06eb1662" kind="variable"><name>metric</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1addb309d89e7448f40a54ddd8968a6f43" kind="variable"><name>prev_guess</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1detail_1_1LocalArena" kind="class"><name>splinepy::core::detail::LocalArena</name>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1a06e3525308843e00892f6c32236c6a97" kind="variable"><name>ws_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1afad736963d5f9dbe7d165abea09b488c" kind="function"><name>LocalArena</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1a80fa68ec86b288fef5ee736d836daa2f" kind="function"><name>LocalArena</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1a3320e3b2920a70932187a6a57867b230" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1ad204fc57d8a8e4ace824ecccb398f9ce" kind="function"><name>workspace</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1aae0ff09fda28d4378426e270e204dc45" kind="function"><name>arena</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1MemoryArena" kind="class"><name>splinepy::core::MemoryArena</name>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a814733146feaf94b4768d22ec8c290c9" kind="variable"><name>kDefaultBlockSize</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a144f9869e4af58902f2f226f9cec4f39" kind="variable"><name>kDefaultAlignment</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a40fb59b4cf57c0542e2806b004dfa026" kind="variable"><name>block_size_</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a49a1f94b95496821fd902d057fd0e9c4" kind="variable"><name>alignment_</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a1dc6658ab8d0c448aa13b936beec224e" kind="variable"><name>blocks_</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1aa5f08e0df812a0bb0b2b0e77684ff73b" kind="variable"><name>current_block_index_</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a0bc8a51d823ca59f65a15900ffeac3fe" kind="function"><name>MemoryArena</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1af7a897e8a42f062a9a6e11ec37d517c1" kind="function"><name>~MemoryArena</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1aeed1a47fc2143551eb5751eb5d061117" kind="function"><name>MemoryArena</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1abe0ad97a247aa2e68ab2c442e81a81b7" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a53c8b5c85da9b75c37998f612a50fbef" kind="function"><name>MemoryArena</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1ae6d87f4d92bb2ab221e3293123d99f03" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a70673c90af4f82bbe5e3cd39fbfacd09" kind="function"><name>CreateScope</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a7dae66de1beb24fb9f7f134bd386423e" kind="function"><name>AllocateRaw</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a9013ad5deef3b8220397fca2182fd3d0" kind="function"><name>Allocate</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1aa02a6bd93f40ddb8517be8ce1dfae183" kind="function"><name>AllocateSpan</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a264586b76aec2437ba8780290a6a6d3c" kind="function"><name>AllocateSpan</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a7ac393067d2d70842855232880ad4934" kind="function"><name>GetCheckpoint</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a8c8a1afb5d826f281240c1d6dbfc5cf0" kind="function"><name>Restore</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a77ebf418c2f554f19db18aa5adcd0366" kind="function"><name>Reset</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1aa71d36872f416feaa853788a7a7a7ef8" kind="function"><name>Clear</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a5c7d33ecb5357a01f121d2de8053f34c" kind="function"><name>TotalCapacityBytes</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a57e13b96281bd86487c0b5ab12d3f87f" kind="function"><name>NewBlock</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1a007f7216c68e3423830e6e3bdd5cef8c" kind="function"><name>AlignedOffset</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena" kind="class"><name>splinepy::proximity::detail::MemoryArena</name>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a814733146feaf94b4768d22ec8c290c9" kind="variable"><name>kDefaultBlockSize</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a144f9869e4af58902f2f226f9cec4f39" kind="variable"><name>kDefaultAlignment</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a40fb59b4cf57c0542e2806b004dfa026" kind="variable"><name>block_size_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a49a1f94b95496821fd902d057fd0e9c4" kind="variable"><name>alignment_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a1dc6658ab8d0c448aa13b936beec224e" kind="variable"><name>blocks_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1aa5f08e0df812a0bb0b2b0e77684ff73b" kind="variable"><name>current_block_index_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a0bc8a51d823ca59f65a15900ffeac3fe" kind="function"><name>MemoryArena</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1aeed1a47fc2143551eb5751eb5d061117" kind="function"><name>MemoryArena</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a53c8b5c85da9b75c37998f612a50fbef" kind="function"><name>MemoryArena</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1af7a897e8a42f062a9a6e11ec37d517c1" kind="function"><name>~MemoryArena</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1abe0ad97a247aa2e68ab2c442e81a81b7" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1ae6d87f4d92bb2ab221e3293123d99f03" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a70673c90af4f82bbe5e3cd39fbfacd09" kind="function"><name>CreateScope</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a7dae66de1beb24fb9f7f134bd386423e" kind="function"><name>AllocateRaw</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a9013ad5deef3b8220397fca2182fd3d0" kind="function"><name>Allocate</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1aa02a6bd93f40ddb8517be8ce1dfae183" kind="function"><name>AllocateSpan</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a264586b76aec2437ba8780290a6a6d3c" kind="function"><name>AllocateSpan</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a7ac393067d2d70842855232880ad4934" kind="function"><name>GetCheckpoint</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a8c8a1afb5d826f281240c1d6dbfc5cf0" kind="function"><name>Restore</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a77ebf418c2f554f19db18aa5adcd0366" kind="function"><name>Reset</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1aa71d36872f416feaa853788a7a7a7ef8" kind="function"><name>Clear</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a5c7d33ecb5357a01f121d2de8053f34c" kind="function"><name>TotalCapacityBytes</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a57e13b96281bd86487c0b5ab12d3f87f" kind="function"><name>NewBlock</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a007f7216c68e3423830e6e3bdd5cef8c" kind="function"><name>AlignedOffset</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1MicrostructurePlan" kind="class"><name>splinepy::core::MicrostructurePlan</name>
+    <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1a9c9815e46d9fb423fefda52d19859e22" kind="variable"><name>data_</name></member>
+    <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1a28bd1ef9e83bd584c56e428b49979aa0" kind="function"><name>MicrostructurePlan</name></member>
+    <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1ae106c7122bf906f6bcc6fe8b98c6c415" kind="function"><name>Apply</name></member>
+    <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1a7abafdc3ebc4ccb5f70bc23223964cf1" kind="function"><name>Compose</name></member>
+    <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1afbfcda42a3a6b3e548c5ad35d54dd8ed" kind="function"><name>NumReusedBases</name></member>
+    <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1af61b0ffc0537ded68ea65c765ebeacf5" kind="function"><name>NumControlPoints</name></member>
+    <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1ad31ec7717b97d6b8d2fa013b464b8c4d" kind="function"><name>Dim</name></member>
+    <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1ab12b7cdceeccd010d3bbe04eb8b5c85b" kind="function"><name>IsRational</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1py_1_1NativeSpline" kind="struct"><name>splinepy::py::NativeSpline</name>
+    <member refid="structsplinepy_1_1py_1_1NativeSpline_1ad347db79c2f08c9c2410446af94cb306" kind="variable"><name>arrays</name></member>
+    <member refid="structsplinepy_1_1py_1_1NativeSpline_1a5fb8d8660239f03323dae7e7c1699f29" kind="variable"><name>layout</name></member>
+    <member refid="structsplinepy_1_1py_1_1NativeSpline_1a36ad8f1ea5414dda5d4c51beaf09145a" kind="variable"><name>layout_validated</name></member>
+    <member refid="structsplinepy_1_1py_1_1NativeSpline_1ae84208eecebaacbc53fa24630d8262d1" kind="function"><name>NativeSpline</name></member>
+    <member refid="structsplinepy_1_1py_1_1NativeSpline_1aff6fbb5ae5e33a99bed594234e5ecae4" kind="function"><name>Assign</name></member>
+    <member refid="structsplinepy_1_1py_1_1NativeSpline_1a2d1b0adaeeec1d4ad994fc3447a710c6" kind="function"><name>Adopt</name></member>
+    <member refid="structsplinepy_1_1py_1_1NativeSpline_1a4fda6991a80ade8449b45b130719d964" kind="function"><name>Arrays</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1ElementBvh_1_1Node" kind="struct"><name>splinepy::core::ElementBvh::Node</name>
+    <member refid="structsplinepy_1_1core_1_1ElementBvh_1_1Node_1a9b437794d1a851943a882d278881474e" kind="variable"><name>left</name></member>
+    <member refid="structsplinepy_1_1core_1_1ElementBvh_1_1Node_1a20d2688955bf2bfc76684c6082c83668" kind="variable"><name>right</name></member>
+    <member refid="structsplinepy_1_1core_1_1ElementBvh_1_1Node_1a60646cb67795d4643f463d6678081989" kind="variable"><name>first</name></member>
+    <member refid="structsplinepy_1_1core_1_1ElementBvh_1_1Node_1a9139bae75747a04b3bf2c3e7cfd10bc2" kind="variable"><name>count</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1Options" kind="struct"><name>splinepy::core::Options</name>
+    <member refid="structsplinepy_1_1core_1_1Options_1a4f77e49d6d6b815f9996e52d7afd9631" kind="variable"><name>validate</name></member>
+    <member refid="structsplinepy_1_1core_1_1Options_1a2b6a46c4274b223ea03fb4a7b80f4a5a" kind="variable"><name>nthreads</name></member>
+    <member refid="structsplinepy_1_1core_1_1Options_1a97eab6d709b80585fe9e8a54b1e3da27" kind="variable"><name>tolerance</name></member>
+    <member refid="structsplinepy_1_1core_1_1Options_1adfe2eed13a785f0f46cd747d68353308" kind="variable"><name>workspace</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1py_1_1OutArray" kind="class"><name>splinepy::py::OutArray</name>
+    <member refid="classsplinepy_1_1py_1_1OutArray_1a5f31775800bbb46b35b5791def1f3acc" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1py_1_1OutArray_1a7bbda28196d259c96c1ea7d5bf5b7a1d" kind="variable"><name>ptr_</name></member>
+    <member refid="classsplinepy_1_1py_1_1OutArray_1a5e02e8d8641667bc57dee4365bff54ee" kind="variable"><name>result_</name></member>
+    <member refid="classsplinepy_1_1py_1_1OutArray_1a6894c5437aecb928b1506d2be2518fcb" kind="function"><name>OutArray</name></member>
+    <member refid="classsplinepy_1_1py_1_1OutArray_1aed89dbd98affca1c5404ce996b9e90fe" kind="function"><name>OutArray</name></member>
+    <member refid="classsplinepy_1_1py_1_1OutArray_1a27e62faacca77c2f5b2ad304651edb2b" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1py_1_1OutArray_1a259cb5a711406a8c3e5d937eb9350cca" kind="function"><name>size</name></member>
+    <member refid="classsplinepy_1_1py_1_1OutArray_1aac5d526d4b5c8edeedd320c21b0ecb85" kind="function"><name>result</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1_1PadRows" kind="struct"><name>splinepy::core::detail::AxisTables::PadRows</name>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1ParametricBox" kind="class"><name>splinepy::core::ParametricBox</name>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1ac65ec1d4daa5120147ec73ea2d155191" kind="variable"><name>values_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1aba4b2b9be76538d29b7da0e9df4f5013" kind="variable"><name>para_dim_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1aa9aca9374ebaaa5c5f24dfd9070159ee" kind="function"><name>ParametricBox</name></member>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1a7af7038110ca9b6727706e69afeb1c81" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1a63e4fa94d4e321504964d884fcae47e9" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1a42a8240cc29ff67761821cc0ce04edf8" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1a4f7434932a5e343fc55ba86506da43c7" kind="function"><name>size</name></member>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1af00978df1f7e552ed6d1597f47fdacde" kind="function"><name>begin</name></member>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1a7d7043d9aef0067e384ba17e114fe86c" kind="function"><name>end</name></member>
+    <member refid="classsplinepy_1_1core_1_1ParametricBox_1aa7ec21de44cbb118c132b86d80acef69" kind="function"><name>cspan</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1proximity_1_1Proximity" kind="class"><name>splinepy::proximity::Proximity</name>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a719129cd47c0d7170ccc011f9b46dd12" kind="variable"><name>spline_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a99284455d293747e104a07eceb98f15d" kind="variable"><name>initial_guess_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1aa4d79fd94f9c9ca345f76d02f0539ebc" kind="variable"><name>bvh_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a60bae9eba2972bac29057810625c6d80" kind="variable"><name>bvh_samples_per_axis_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1ac4865b4f1e6f41f6f1bed4502d296fe3" kind="variable"><name>bvh_sample_points_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a07b987f2f304888318628d47295a334e" kind="variable"><name>max_starts_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1ac7cf196a91fa0f6cf60c9b2e7d0bbc1f" kind="variable"><name>max_bvh_visits_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1aca93e6584df36b4e7f18e664cc492b94" kind="variable"><name>solver_chain_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1ac7572d41a171d4729d89af0d14ff0d81" kind="variable"><name>guard_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a45eb4ceb14e090a728ddbe5cf563e161" kind="function"><name>Proximity</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a3ca70a5d48774f6af6b1e9f3a767d3d0" kind="function"><name>SetSolverChain</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a9ec4e054e80eed72b037dcb039b41a06" kind="function"><name>SetGuard</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a61cdbbcc4359a05e75fb930e42a3615b" kind="function"><name>SetSpline</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a788806e401ea43b04a5e350d91d0b6d3" kind="function"><name>SetMaxStarts</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1ad50cc3aa5ab894b1014e30c436790bd6" kind="function"><name>PlantBvh</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a37c6af0f4bb80b88f60e56ac1d90f420" kind="function"><name>HasBvh</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a6636427d03351a4c9fe89be6644a9cdf" kind="function"><name>SetInitialGuess</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a98bd6628f615ec98a7eef621b75208ad" kind="function"><name>HasInitialGuess</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1acef9b8fb25d829dad3df5a12034b2d2a" kind="function"><name>GuessMinusQuery</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a504a3e0fe8d4d90012d2b5e82375cf57" kind="function"><name>GuessMinusQuery</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a824fceede3ea78d2c38f08ede312d6ee" kind="function"><name>MakeInitialGuess</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a8cf19bb0176023a3654e8e15b36f325f" kind="function"><name>SolveFrom</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a816b32e27c03389730d53f007fe008b1" kind="function"><name>VerboseQuery</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a55c79784ec38ef5fd9698200c062ddce" kind="function"><name>CollectBvhStarts</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1ab94a50e98b28ef9c0ca702a782c6da7e" kind="function"><name>UpdateAndClip</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a91f8c8c9192ea82394eec41c62e0bdd9" kind="function"><name>ComputeCostAndDerivatives</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1ad6079c763a612e7ccb2c93603b827787" kind="function"><name>ComputeStatus</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a17a8a51d97f59e956101878d6c28c9e7" kind="function"><name>FindSearchBound</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1ae0f6b3006d7f626883e30c3f2cc9c922" kind="function"><name>PrepareIterationNewton</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1afe619d7bce1df59d28a96ba9514c5498" kind="function"><name>Newton</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a43691e7f59d4bcd69832ebb48b228de1" kind="function"><name>PrepareIterationLevenbergMarquart</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a2bc1ca266919e3771a2d4f35e806f86a" kind="function"><name>LevenbergMarquart</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a7cd5994cf46ff126849fbb3c9658043b" kind="function"><name>ProjectedGradientNorm</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a52da383651632426bfe1d4dda8d2b146" kind="function"><name>Dogleg</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1ae65e32ee93c4b017caa0a529d3d6b50f" kind="function"><name>IsAcceptable</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1a668526a67aa14ac8146b29d7481c1be8" kind="function"><name>PrepareIterationSlsqp</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Proximity_1acd520de8da67168e889ab90b455abc5d" kind="function"><name>Slsqp</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1py_1_1ProximityHandle" kind="class"><name>splinepy::py::ProximityHandle</name>
+    <member refid="classsplinepy_1_1py_1_1ProximityHandle_1a41da7fbb68ff69c52b6730393b468997" kind="variable"><name>geometry_</name></member>
+    <member refid="classsplinepy_1_1py_1_1ProximityHandle_1af70a758c2b65406eb131f1d1718ec09f" kind="variable"><name>proximity_</name></member>
+    <member refid="classsplinepy_1_1py_1_1ProximityHandle_1af1ef82f4a8cb7810bc32cce00a5c0e04" kind="function"><name>ProximityHandle</name></member>
+    <member refid="classsplinepy_1_1py_1_1ProximityHandle_1aaa358c2a01f58b81fb47ae3d1c8b0903" kind="function"><name>ParaDim</name></member>
+    <member refid="classsplinepy_1_1py_1_1ProximityHandle_1aef6f9581b5fbe9ebe1178958db29d389" kind="function"><name>Dim</name></member>
+    <member refid="classsplinepy_1_1py_1_1ProximityHandle_1af2878b745d9529f558a0dd805ce4aade" kind="function"><name>Query</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1detail_1_1QueryBases" kind="class"><name>splinepy::core::detail::QueryBases</name>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1af1c2477d57278160ed930f783ed39c79" kind="variable"><name>spline_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1aeb5529f1536782b417916fc316117656" kind="variable"><name>cp_strides_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a8e8996aca75626aa96a82629fbb821e9" kind="variable"><name>starts_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a84019f3e3e83b3872386819d20cfb2ea" kind="variable"><name>rows_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1ad76e807bbc4c011520f0ec847fb5f71f" kind="variable"><name>starts_buffer_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a8d83f58a1b7e267019d15b8ad4b0739e" kind="variable"><name>table_buffer_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a82345728244925b1ddadcd023b622623" kind="variable"><name>rows_buffer_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a7deb7838b757df19d976097614eec774" kind="function"><name>QueryBases</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a762af9ee9cdbb3597f464acf41582e9e" kind="function"><name>ControlPoint</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a8491b54bcb0ea15744b30a5577121ef9" kind="function"><name>Product</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a7f8019adb656d1a0db9afbe18006eeb4" kind="function"><name>Product</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1af76a6f17b31b142c5867cc4c1e7a3649" kind="function"><name>QueryBases</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a5cf208367c0075ac70c80d2262fd6f65" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a158fa8987175554045f629830bf1dcf2" kind="function"><name>Storage</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained" kind="struct"><name>splinepy::core::MicrostructurePlan::Data::Retained</name>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained_1ae600c74d934e28e627d3e7b6901739d8" kind="variable"><name>bases</name></member>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained_1a73fb23af7b6dca2850246c58545092c2" kind="variable"><name>reused</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1MemoryArena_1_1Scope" kind="class"><name>splinepy::core::MemoryArena::Scope</name>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1_1Scope_1a701659f93b3722cbf201984f3f8e70c1" kind="variable"><name>arena_</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1_1Scope_1a407f4c5fe0ce74e5863d06ad4d493b16" kind="variable"><name>checkpoint_</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1_1Scope_1a4f4d613d6eb787048fd0aef965a04cd0" kind="function"><name>Scope</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1_1Scope_1a5ade516b130d79f90e34e58c2292e26a" kind="function"><name>~Scope</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1_1Scope_1aa33ae8ca8a0ca070a3363697c9e4cf82" kind="function"><name>Scope</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1_1Scope_1af76d2a774ca4a9462ee42e079927b82a" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1_1Scope_1a3698aa7e16dfad4e764bae5d2312ff34" kind="function"><name>Scope</name></member>
+    <member refid="classsplinepy_1_1core_1_1MemoryArena_1_1Scope_1a55fb0fe3e46783d9bc59491e8e532666" kind="function"><name>operator=</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope" kind="class"><name>splinepy::proximity::detail::MemoryArena::Scope</name>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a701659f93b3722cbf201984f3f8e70c1" kind="variable"><name>arena_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a407f4c5fe0ce74e5863d06ad4d493b16" kind="variable"><name>checkpoint_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a4f4d613d6eb787048fd0aef965a04cd0" kind="function"><name>Scope</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1aa33ae8ca8a0ca070a3363697c9e4cf82" kind="function"><name>Scope</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a3698aa7e16dfad4e764bae5d2312ff34" kind="function"><name>Scope</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a5ade516b130d79f90e34e58c2292e26a" kind="function"><name>~Scope</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1af76d2a774ca4a9462ee42e079927b82a" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a55fb0fe3e46783d9bc59491e8e532666" kind="function"><name>operator=</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1Scratch" kind="struct"><name>splinepy::core::Scratch</name>
+    <member refid="structsplinepy_1_1core_1_1Scratch_1ad43d54b2cee7dd71c67cd3218118b59e" kind="variable"><name>arena</name></member>
+    <member refid="structsplinepy_1_1core_1_1Scratch_1ac1dfa034940953aececbaada11f2b076" kind="variable"><name>workspace</name></member>
+    <member refid="structsplinepy_1_1core_1_1Scratch_1a9b61df5d32336fad4da524d04a01b329" kind="variable"><name>thread</name></member>
+    <member refid="structsplinepy_1_1core_1_1Scratch_1a16d599294bea10c366f6889c39be3a0e" kind="function"><name>Nested</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1ScratchArray" kind="class"><name>splinepy::core::ScratchArray</name>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1a33a3fa3f5bb2d013a877f963c06b6ba7" kind="variable"><name>stack_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1ac005704bd2332924e50088ab2e2e4709" kind="variable"><name>heap_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" kind="function"><name>ScratchArray</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1a50181727ec3b7e81a3e423d5b4e01667" kind="function"><name>ScratchArray</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1a29795729987ef24485e7a9c455aa118a" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1a9eaee4e9a7b7b5ea5372a3c7aae5b262" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1a350019eabadc6614a86aab52ae90af14" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1a4f7434932a5e343fc55ba86506da43c7" kind="function"><name>size</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1a7e32aa0676f4e9de3bbd83065decdd6d" kind="function"><name>span</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1aa1553a9d8aa1a44096d64261f4348416" kind="function"><name>span</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1af712f68b496e834694e2e0e721a8769c" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1ScratchArray_1af305b07d97b259d456d028079ac95a24" kind="function"><name>operator[]</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1SeamGroups" kind="struct"><name>splinepy::core::SeamGroups</name>
+    <member refid="structsplinepy_1_1core_1_1SeamGroups_1ade63e1384219084f5c4084e71a6eee5e" kind="variable"><name>points</name></member>
+    <member refid="structsplinepy_1_1core_1_1SeamGroups_1a5160822c57dcd82c7594a87144cc78fc" kind="variable"><name>offsets</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData" kind="struct"><name>splinepy::proximity::detail::SearchData</name>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a44c52cb01c136bc648b605fa6f7195cf" kind="variable"><name>para_dim</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a70b5e28b5bc3d1b63a7435c5fe50b837" kind="variable"><name>dim</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1aea6cbf02337e048d7c122992c32977d5" kind="variable"><name>arena</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a6d600241e26764a0fba4a2820961f948" kind="variable"><name>phys_query</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a8d9943ffbe64217c6addc372d7b6461d" kind="variable"><name>current_guess</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1abeaf10854be550e57640b15fa9afb450" kind="variable"><name>current_phys</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ad374e22631d59a1104d6a04455199c65" kind="variable"><name>difference</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a77f2e933fc8cbcbf975f60289287090d" kind="variable"><name>spline_gradient</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1accf8a73732fb260c7b08722b6a16738b" kind="variable"><name>spline_hessian</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a29f3961e2efe69fb0df878c16579856f" kind="variable"><name>initial_guess</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ae285460bb55d7dcd9b5f97cd2a73001f" kind="variable"><name>d2jdu2</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab503981ddaf9466e5c21196ac56fc9d6" kind="variable"><name>djdu</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1afe645504ab305bde5d42d62a666d6810" kind="variable"><name>delta_guess</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ad04144556342196c158266595b015f7f" kind="variable"><name>spline_gradient_AAt</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1abf9fdc6e4335caf1a05ad19be94c8137" kind="variable"><name>search_bounds</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ae7aa968275769a947900ef999e63bbeb" kind="variable"><name>lower_bound</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a4d5e77831d373c8c4b6de4846bd650b7" kind="variable"><name>upper_bound</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1aa46766fe69750204e268fee9b2ea4bf3" kind="variable"><name>clipped</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1acc143826f455d9b06e3ad27ab47cb088" kind="variable"><name>computed_at</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a2b1906d4c37655749b44c7a1b44a3085" kind="variable"><name>computed_depth</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a229fe836529a54bc8a7d390148d7a488" kind="variable"><name>J</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a79b8e036dca6911e3295a47d99f21f43" kind="variable"><name>distance</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a697b743232d64407856efb8abf7d07ea" kind="variable"><name>squared_distance</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a149038624de5f33350db5b3b83fe9af0" kind="variable"><name>convergence_norm</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab8695fef7f8cc08585fc3003ccfdce5e" kind="variable"><name>stop_iteration</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab3184e30f7ad5aa296c24adec20dd449" kind="variable"><name>settled</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1adc172d1e36beba828621464c6fb95e52" kind="variable"><name>status</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a53380b3b14c20bdfcb3bc9970c421231" kind="variable"><name>max_iter</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a97eab6d709b80585fe9e8a54b1e3da27" kind="variable"><name>tolerance</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a539b73efce03233e5b3f3dc4444dc8c7" kind="variable"><name>convergence_goal</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a3ecaa16aedf841897170094e7dee39b7" kind="variable"><name>options</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab661610bbf7483e6010bdcaa0a4a15a6" kind="variable"><name>SLSQP</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1aad211bcaac41b006468086ef8656d551" kind="variable"><name>LM</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ac244d0fbe1763e6f3b7394b12426960e" kind="function"><name>SearchData</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ad71c3be4079da1060c7875878fb9d051" kind="function"><name>IsConverged</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1Workspace_1_1Slot" kind="struct"><name>splinepy::core::Workspace::Slot</name>
+    <member refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a3778972001f6903ae95113f790230ef7" kind="variable"><name>arena</name></member>
+    <member refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" kind="variable"><name>worker</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData" kind="struct"><name>splinepy::proximity::detail::SearchData::SLSQPData</name>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a742204794ea328ba293fe59cec79b990" kind="variable"><name>m</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a487e32cf264952c428d632759a257845" kind="variable"><name>meq</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a8e48dcc59e4b8bbe40fe5b58321e4e72" kind="variable"><name>la</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a76f11d9a0a47b94f72c2d0e77fb32240" kind="variable"><name>n</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a711aad4cbe735871dd9e91ab575c878b" kind="variable"><name>x</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a3085279a86965e5710343f18e4169f34" kind="variable"><name>xl</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a6937a21ebbadaaab6e73fedb14ecf383" kind="variable"><name>xu</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a2e13cbaaba1951fdfe9e83d8b031e802" kind="variable"><name>f</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ac5d97016e21972e630c7e5161990b267" kind="variable"><name>c</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1af72286acf4184005499476fbc853146f" kind="variable"><name>g</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1af2a333b1670df64a88d3a2f22210d155" kind="variable"><name>a</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a3f5829fb406b1eb98443802e65c97fc5" kind="variable"><name>acc</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1aab6f168571c2073e01e240524b8a3da0" kind="variable"><name>iter</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a1ea5d0cb93f22f7d0fdf804bd68c3326" kind="variable"><name>mode</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a1abaf67e7fe299b33a5cc25a3cec2175" kind="variable"><name>w</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a26ea56cf6c724847af1b6264df4bd584" kind="variable"><name>l_w</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a9b765b5c11c80cfe07ebe734342518f4" kind="variable"><name>jw</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a8054c99c8cf35848471c5451704eabb7" kind="variable"><name>l_jw</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a20f4c4490bc8ecbdd1ffcb79acce6035" kind="variable"><name>alpha</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a21dc9c125e26e5af3ff2e487cf27cdcd" kind="variable"><name>f0</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a1119eb164c502475d0c2a2a636db8658" kind="variable"><name>gs</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a74553021dc63dd47aa8b838f9312c599" kind="variable"><name>h1</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ac2d9b75feeec68992c955b63e813e7ce" kind="variable"><name>h2</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1adafe1d7389480b1a329b70b3c2baed11" kind="variable"><name>h3</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a40b544b5f22197434cf4bb2ccca5c8a6" kind="variable"><name>h4</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a87accd1af8e0aff4b818d891374f7cec" kind="variable"><name>t</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a2a6d90c736b9e880fad815952157136f" kind="variable"><name>t0</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a2687e4b3cb5da7dbd00e565343f66c6c" kind="variable"><name>tol</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ad1e4e0fdfec2d2565dc9264b0dda0949" kind="variable"><name>iexact</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ad00efd267e46ea73ed393603ad19214b" kind="variable"><name>incons</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1abf5d5fdad910ea4587ea51c772db9b8d" kind="variable"><name>ireset</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a1bf60589bdebcb735025fb81a1d0f42e" kind="variable"><name>itermx</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a41ebd28ef1d7c6ade45642cb6acc1039" kind="variable"><name>line</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1acf4b6cea27655a9d2012c09c64d6ca9e" kind="variable"><name>n1</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1aa5d111dfc5a6d5317ca02bed02649f46" kind="variable"><name>n2</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1aeb30d83ca1f02849b55625bb3756843d" kind="variable"><name>n3</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a8cc48c8409eb352b7a172166bdc3d880" kind="variable"><name>line_search</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ad2e01ee1bc877db5f0f4a15457a6bd24" kind="variable"><name>w_space</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a68aff43d419cd3efe2746beb732e4eee" kind="variable"><name>jw_space</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a10e0ec04d7cad64bdd9b8667fa9e2f03" kind="variable"><name>g_space</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a93088a93384ad640541aadfe81ea4055" kind="function"><name>Setup</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a31213bda23c39a6ff0f55300c587c261" kind="function"><name>CopyDerivative</name></member>
+  </compound>
+  <compound refid="structSlsqpLineSearchState" kind="struct"><name>SlsqpLineSearchState</name>
+    <member refid="structSlsqpLineSearchState_1a1031d0e0a97a340abfe0a6ab9e831045" kind="variable"><name>a</name></member>
+    <member refid="structSlsqpLineSearchState_1a1510a66dacf9cf3586de5fc89ae2a073" kind="variable"><name>b</name></member>
+    <member refid="structSlsqpLineSearchState_1a1a504b30e219236d93a00a3e0adfa44f" kind="variable"><name>d__</name></member>
+    <member refid="structSlsqpLineSearchState_1ab17e17fb32b792781b807505e7f60c9c" kind="variable"><name>e</name></member>
+    <member refid="structSlsqpLineSearchState_1aed08c8478a62910aab06ba708a0e5b5f" kind="variable"><name>u</name></member>
+    <member refid="structSlsqpLineSearchState_1a3b90d5a73541ab9402511d87bed076ef" kind="variable"><name>v</name></member>
+    <member refid="structSlsqpLineSearchState_1afb3248bab1c7ee0ad97e9d4c275b4c67" kind="variable"><name>w</name></member>
+    <member refid="structSlsqpLineSearchState_1af88b946fb90d5f08b5fb740c70e98c10" kind="variable"><name>x</name></member>
+    <member refid="structSlsqpLineSearchState_1af8f2477e2b2b1ba7f9c7395ff5404f05" kind="variable"><name>fv</name></member>
+    <member refid="structSlsqpLineSearchState_1a15178d0b6c339a93de12ddce99639886" kind="variable"><name>fw</name></member>
+    <member refid="structSlsqpLineSearchState_1aa7e88347476ef454086e7c3cd9865460" kind="variable"><name>fx</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1Span" kind="class"><name>splinepy::core::Span</name>
+    <member refid="classsplinepy_1_1core_1_1Span_1ab09edc4b568d547d04da66f947f5595a" kind="typedef"><name>element_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a31c872a1c5784bf8eb67039d36047f6c" kind="typedef"><name>value_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1af38ce1af42d538f410180c265518d4f0" kind="typedef"><name>size_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1ace405568d0b2f3fad4990044252c7732" kind="typedef"><name>difference_type</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1ab088798d28525c0befe3c707b95c5bc2" kind="typedef"><name>pointer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1aeb8303778a4db95b65080fb533378d32" kind="typedef"><name>const_pointer</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a0c5a1541ecf7ad17925583cf6abd2c65" kind="typedef"><name>reference</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1ac98a2432df95afe641c3847268f579e8" kind="typedef"><name>const_reference</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a5ca971867bd70e81bf7f7bbba8605c5c" kind="typedef"><name>iterator</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a82c3c04df36124e34ccfad98ebec2e25" kind="typedef"><name>const_iterator</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a11803c9b3eb51b0a6ee20822c2b1582f" kind="variable"><name>data_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a4f3592f75c4916a9a92255c165bd65d2" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1aadf3493ab5432aa479034eac9297b817" kind="function"><name>Span</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a79d446529ecb7f2db3dacbafaefb8409" kind="function"><name>Span</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a91831420063a41b0b8036157a002cf38" kind="function"><name>Span</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1aa7d5f3461308d3b01510065f45b61a13" kind="function"><name>Span</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1ab29063b58bb4ed5a2ebad9ca71d65498" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kind="function"><name>size</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1af34f0f34e77bda4a88ebd9b127634992" kind="function"><name>empty</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a423c36b8cad6d0b2240af33777434987" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a386f1ea1c44137ac86a259dc1130440f" kind="function"><name>front</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a650839ea4dd8df43f7b47b1d671da569" kind="function"><name>back</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1af08d786d30fe7e40c1026bdf66046144" kind="function"><name>begin</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a5038eec0f911acbd22bac1f30c569c54" kind="function"><name>end</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a8a9444041ed6ad2aba591540a549845d" kind="function"><name>cbegin</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a9d896bad4831e854fd222088e5fc221e" kind="function"><name>cend</name></member>
+    <member refid="classsplinepy_1_1core_1_1Span_1a3aef8b3dfd9435973832cb4167e2d1e4" kind="function"><name>subspan</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1proximity_1_1Span" kind="class"><name>splinepy::proximity::Span</name>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1ab09edc4b568d547d04da66f947f5595a" kind="typedef"><name>element_type</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a31c872a1c5784bf8eb67039d36047f6c" kind="typedef"><name>value_type</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1af38ce1af42d538f410180c265518d4f0" kind="typedef"><name>size_type</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1ace405568d0b2f3fad4990044252c7732" kind="typedef"><name>difference_type</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1ab088798d28525c0befe3c707b95c5bc2" kind="typedef"><name>pointer</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1aeb8303778a4db95b65080fb533378d32" kind="typedef"><name>const_pointer</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a0c5a1541ecf7ad17925583cf6abd2c65" kind="typedef"><name>reference</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1ac98a2432df95afe641c3847268f579e8" kind="typedef"><name>const_reference</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a5ca971867bd70e81bf7f7bbba8605c5c" kind="typedef"><name>iterator</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a82c3c04df36124e34ccfad98ebec2e25" kind="typedef"><name>const_iterator</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a11803c9b3eb51b0a6ee20822c2b1582f" kind="variable"><name>data_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a4f3592f75c4916a9a92255c165bd65d2" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1aadf3493ab5432aa479034eac9297b817" kind="function"><name>Span</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a79d446529ecb7f2db3dacbafaefb8409" kind="function"><name>Span</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a91831420063a41b0b8036157a002cf38" kind="function"><name>Span</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1aa7d5f3461308d3b01510065f45b61a13" kind="function"><name>Span</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1ab29063b58bb4ed5a2ebad9ca71d65498" kind="function"><name>data</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a47293c97b8f2735433efee82ae71171e" kind="function"><name>size</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1af34f0f34e77bda4a88ebd9b127634992" kind="function"><name>empty</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a423c36b8cad6d0b2240af33777434987" kind="function"><name>operator[]</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a386f1ea1c44137ac86a259dc1130440f" kind="function"><name>front</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a650839ea4dd8df43f7b47b1d671da569" kind="function"><name>back</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1af08d786d30fe7e40c1026bdf66046144" kind="function"><name>begin</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a5038eec0f911acbd22bac1f30c569c54" kind="function"><name>end</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a8a9444041ed6ad2aba591540a549845d" kind="function"><name>cbegin</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a9d896bad4831e854fd222088e5fc221e" kind="function"><name>cend</name></member>
+    <member refid="classsplinepy_1_1proximity_1_1Span_1a3aef8b3dfd9435973832cb4167e2d1e4" kind="function"><name>subspan</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1py_1_1SplineArrays" kind="struct"><name>splinepy::py::SplineArrays</name>
+    <member refid="structsplinepy_1_1py_1_1SplineArrays_1a836181a6feccd41d687a366d43a4e952" kind="variable"><name>degrees</name></member>
+    <member refid="structsplinepy_1_1py_1_1SplineArrays_1a6a2e74e48c23ff555eb88fc434ac0eb4" kind="variable"><name>knot_vectors</name></member>
+    <member refid="structsplinepy_1_1py_1_1SplineArrays_1a73eafe0553dcb6727c65758fb8f3f65b" kind="variable"><name>control_points</name></member>
+    <member refid="structsplinepy_1_1py_1_1SplineArrays_1a35b9e88b9612a72d74d51aeea0247f1e" kind="variable"><name>weights</name></member>
+    <member refid="structsplinepy_1_1py_1_1SplineArrays_1acda4822b99af4a29d213a643abf3a574" kind="variable"><name>owned</name></member>
+    <member refid="structsplinepy_1_1py_1_1SplineArrays_1aa22733a808e935ca7b2411f03ffc9c42" kind="variable"><name>view</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1SplineData" kind="struct"><name>splinepy::core::SplineData</name>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a3ee896d661edd9c7f1d95de30af37a66" kind="variable"><name>para_dim</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a290547cd90252f6e41f0d4564928a64b" kind="variable"><name>dim</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a4ed7f683407bec9329bbe06fc5196582" kind="variable"><name>degrees</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a398ccf754d23d2572246f4b29bf5f889" kind="variable"><name>knot_vectors</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a55c35eedeafd1b96bcaa98d4242e7fe8" kind="variable"><name>control_points</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a29500abd331092e3f45216fb0c5944c1" kind="variable"><name>weights</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a1dca842043841c87222fe534aea2ba3c" kind="function"><name>View</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1ab23294599cf9286a6669d480a8149e24" kind="function"><name>HasKnotVectors</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a907303aedea2d2defe4c93b1e9f2b021" kind="function"><name>IsRational</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a6e8bb8d283b3235633fbe97526a78a62" kind="function"><name>NumControlPoints</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineData_1a3e4b57a4fd3ca46a4ca412150d3b9a96" kind="function"><name>FromView</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1SplinepyException" kind="class"><name>splinepy::core::SplinepyException</name>
+    <member refid="classsplinepy_1_1core_1_1SplinepyException_1abf8c6fcb7d9c9fa39e283d086f0bb345" kind="variable"><name>status_</name></member>
+    <member refid="classsplinepy_1_1core_1_1SplinepyException_1a508f0c30e98ee503f7a016bb3744aba6" kind="function"><name>SplinepyException</name></member>
+    <member refid="classsplinepy_1_1core_1_1SplinepyException_1ab75164dca4362192da77f1536da6eb96" kind="function"><name>SplinepyException</name></member>
+    <member refid="classsplinepy_1_1core_1_1SplinepyException_1a103fcc107574dcc9d716a2021a8e3a2c" kind="function"><name>status</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1SplineView" kind="struct"><name>splinepy::core::SplineView</name>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a3ee896d661edd9c7f1d95de30af37a66" kind="variable"><name>para_dim</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a290547cd90252f6e41f0d4564928a64b" kind="variable"><name>dim</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a4ed7f683407bec9329bbe06fc5196582" kind="variable"><name>degrees</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a2be1b9345a30f31ba01972c675582746" kind="variable"><name>knot_vectors</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a06f999e9287a3cde9e16418c912fc0e5" kind="variable"><name>control_points_data</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1aeda1bc8f69f535e6f1c6be45b27027cc" kind="variable"><name>num_control_points</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1ac670bded19de33eda9a57f716d852cfa" kind="variable"><name>cp_stride</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a205b9c10cd12ba99085c802003082c04" kind="variable"><name>dim_stride</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a562e98c637971e4d075cc5b59a6c9b9a" kind="variable"><name>weights_data</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a04c480025db687032567bd5f40fb3b8c" kind="variable"><name>weight_stride</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a7923c7a42129ad56516f920dd2b5e11c" kind="function"><name>IsRational</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a63e84ff84e19959f8f21ec246ba44a33" kind="function"><name>HasKnotVectors</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a8b999919d8610477d0101024b1d6aeb9" kind="function"><name>IsCpContiguous</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1ac838536c4d1c5ea4c70325f9e40f7d52" kind="function"><name>NumControlPointsPerAxis</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a2cde8f925f98d27fc10d7896a2accaba" kind="function"><name>ExpectedTotalControlPoints</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a37a45bb2e0780803c8936ce46d6bd9e1" kind="function"><name>NumSupports</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a47ea47d30a84bb48f8837c81e3ec6c5a" kind="function"><name>Point</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1ae2b6b50b8493c2814b5f6c565ff977af" kind="function"><name>PointPtr</name></member>
+    <member refid="structsplinepy_1_1core_1_1SplineView_1a1592e4189f03ed9ba26e787b9ab8b902" kind="function"><name>Weight</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1proximity_1_1Proximity_1_1StartView" kind="struct"><name>splinepy::proximity::Proximity::StartView</name>
+    <member refid="structsplinepy_1_1proximity_1_1Proximity_1_1StartView_1a90f1d6f5c7d0def336bd7016c9b727e8" kind="variable"><name>lower_bound_squared</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1Proximity_1_1StartView_1a79226ec8d038e433dfea6e711c22a6a6" kind="variable"><name>distance_squared</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1Proximity_1_1StartView_1ab4be1c78bdd977342ffa738cc6eb767f" kind="variable"><name>guess</name></member>
+    <member refid="structsplinepy_1_1proximity_1_1Proximity_1_1StartView_1a92c79739ead598996bc21b5cba50cb3e" kind="variable"><name>step</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1detail_1_1SubOrders" kind="class"><name>splinepy::core::detail::SubOrders</name>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a96f1ff0889df1af0b645e7a4c31270a6" kind="variable"><name>orders_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a527d251b525e273f86bcdedfacb4ec5f" kind="variable"><name>strides_buffer_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1acacade6633fbf37e520dd3df7e8c70ef" kind="variable"><name>strides_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a2c0afb3df592eb6844c6b359156c0563" kind="variable"><name>count_</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1ac6b3732a219ab66687e2ecae7e49696e" kind="function"><name>SubOrders</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1ab375e6d238626437a2c5398b2dd0aeca" kind="function"><name>count</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1aed52ef9814577d23348cd72817e56e7c" kind="function"><name>Decode</name></member>
+    <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a70973214d1e7032e8c19d3fe222fbfb2" kind="function"><name>ForEachLower</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1Team" kind="class"><name>splinepy::core::Team</name>
+    <member refid="classsplinepy_1_1core_1_1Team_1aafd0c2f55b73e7a1d4bd1174fdebbcf8" kind="variable"><name>id_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Team_1a6947fa5d6ba628dd62d59ffbad8b8d80" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Team_1a778a6fa1983a4dd5950df6e4079338c6" kind="variable"><name>state_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Team_1a13003f594320786dd05d23a423641824" kind="function"><name>Solo</name></member>
+    <member refid="classsplinepy_1_1core_1_1Team_1a06f074d7f124fb7acb9b57c6a9880d8c" kind="function"><name>Team</name></member>
+    <member refid="classsplinepy_1_1core_1_1Team_1a0dc63cd377901a07931769b5efcecf5d" kind="function"><name>Id</name></member>
+    <member refid="classsplinepy_1_1core_1_1Team_1a79c55769c8a202eb3da76e7dda08b3e0" kind="function"><name>For</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1TeamState" kind="class"><name>splinepy::core::TeamState</name>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a281b5ec791338d4378e22ef44a51b4a1" kind="variable"><name>mutex_</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a5eb1f373ea25b73577b6e0205ad7b399" kind="variable"><name>cv_</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a50218915641ec8f39877c2565e95a604" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a30d873c46ad927270317641827b05049" kind="variable"><name>arrived_</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1aa7fe309dc3c5943d860bccbd44eba5cd" kind="variable"><name>generation_</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1ab6fe37aaf06c41be6dfaec01d28810b3" kind="variable"><name>left_</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a224b80688098a5968c231c185b47884f" kind="variable"><name>failed_</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a0e6e9146d7b769ab324c6665d38eaec9" kind="variable"><name>error_</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a724a56a9853253772e1613306ab3df0c" kind="function"><name>TeamState</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a4d39b52cadecdd58f9b8c3cced0fe65c" kind="function"><name>ArriveAndWait</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a92db7ac83505ad0d3cdb863c5030bc1f" kind="function"><name>Leave</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1ad09aea4d56fa15d3c0f1389237084b52" kind="function"><name>Fail</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a365c0e4f912940e9cf7d844d06986445" kind="function"><name>Failed</name></member>
+    <member refid="classsplinepy_1_1core_1_1TeamState_1a9a9ba3dab2e7201b430d92d60bbabec3" kind="function"><name>RethrowIfFailed</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1TensorLayout" kind="struct"><name>splinepy::core::TensorLayout</name>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1a195d3f5576f1c8b039cff255b07a3aee" kind="variable"><name>axis</name></member>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1ab71f04ff7b5f53605bdc2ba6a2c11795" kind="variable"><name>coord_dim</name></member>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1ab57ce5126cb412ff72a471d22bf00bbc" kind="variable"><name>in</name></member>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1a95d32fbb3d349d0381b6fad9a0a78610" kind="variable"><name>out</name></member>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1a1f105a2fef08064bf23fb5a9ac9c26c8" kind="variable"><name>num_rows</name></member>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1a2c63e797b238ddd6519601286c97e8a0" kind="variable"><name>in_s</name></member>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1a324a803af203911de05329a057031a59" kind="variable"><name>out_s</name></member>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1a2281196c9eb0073d2a9f70760eaf467b" kind="variable"><name>out_total</name></member>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1a85f23d31bd0140451e4ccb09800ad323" kind="function"><name>Make</name></member>
+    <member refid="structsplinepy_1_1core_1_1TensorLayout_1a24d6ba8a7aa7524d15e07abcc1657d3b" kind="function"><name>RowBases</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1ThbBasisData" kind="struct"><name>splinepy::core::ThbBasisData</name>
+    <member refid="structsplinepy_1_1core_1_1ThbBasisData_1a5160822c57dcd82c7594a87144cc78fc" kind="variable"><name>offsets</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbBasisData_1a50a2d9dde667ac2e91d047a416e44cfb" kind="variable"><name>support</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbBasisData_1a776190c940c2289601d997f08dbd07c7" kind="variable"><name>values</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1ThbBasisLayout" kind="struct"><name>splinepy::core::ThbBasisLayout</name>
+    <member refid="structsplinepy_1_1core_1_1ThbBasisLayout_1a9712e6936c409909b9902cea5fe31517" kind="variable"><name>leaves</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbBasisLayout_1a65fd6ad47b8bdf4100918200e672961a" kind="variable"><name>width</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1ThbCacheData" kind="struct"><name>splinepy::core::ThbCacheData</name>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1ac7bbb1bcf7e374fe7570f00ae20d33cb" kind="variable"><name>local_size</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a5160822c57dcd82c7594a87144cc78fc" kind="variable"><name>offsets</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1af222d5b50f9a05f0a58a40f1cf0dea31" kind="variable"><name>active_indices</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a53e1cd93c1360ab22ea620455b363b32" kind="variable"><name>active_levels</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a776190c940c2289601d997f08dbd07c7" kind="variable"><name>values</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1afa63fdad8805db2164600207c6868b73" kind="variable"><name>leaf_levels</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1af5070416e6397017a557080e74116854" kind="variable"><name>first_knots</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1afc0363f4ed00abec1159500845005a13" kind="variable"><name>bounds</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a9263f199cc2de1315628ccbe2f34ed05" kind="variable"><name>axis_bits</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a2f0c01481f73f565653232c89510efd1" kind="variable"><name>finest_breaks</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1acbc6bc7daff989191cf9a557eaf55dff" kind="variable"><name>level_bits</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1ad7f48525787d861e7078bbaa4ec2acff" kind="variable"><name>key_bits</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a4f1d40b2201d53ae6f03776292e87b13" kind="variable"><name>max_axis_bits</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1ThbGeometryData" kind="struct"><name>splinepy::core::ThbGeometryData</name>
+    <member refid="structsplinepy_1_1core_1_1ThbGeometryData_1a4f56addd068f7cee63261f810733c9b4" kind="variable"><name>points</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbGeometryData_1a29500abd331092e3f45216fb0c5944c1" kind="variable"><name>weights</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1ThbRefinementData" kind="struct"><name>splinepy::core::ThbRefinementData</name>
+    <member refid="structsplinepy_1_1core_1_1ThbRefinementData_1a5d27a727bb29a0d8344622aef1390392" kind="variable"><name>hierarchy</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbRefinementData_1a55c35eedeafd1b96bcaa98d4242e7fe8" kind="variable"><name>control_points</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbRefinementData_1a29500abd331092e3f45216fb0c5944c1" kind="variable"><name>weights</name></member>
+    <member refid="structsplinepy_1_1core_1_1ThbRefinementData_1a55bfee86ef1551655676da20a91454f1" kind="variable"><name>extraction</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1TileBasis" kind="struct"><name>splinepy::core::MicrostructurePlan::Data::TileBasis</name>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1TileBasis_1a413138f37088212d6b28d9e65b94fe82" kind="variable"><name>tile</name></member>
+    <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1TileBasis_1a0d65cfaa9f60e1a9f2889011af07f12d" kind="variable"><name>basis</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1core_1_1TileParameterDerivative" kind="struct"><name>splinepy::core::TileParameterDerivative</name>
+    <member refid="structsplinepy_1_1core_1_1TileParameterDerivative_1ab9c0eefa9d67beb1100df75adf2fbb71" kind="variable"><name>cell</name></member>
+    <member refid="structsplinepy_1_1core_1_1TileParameterDerivative_1abdba7e2cd6b4a62cd2fc71cab7d1b751" kind="variable"><name>parameter</name></member>
+    <member refid="structsplinepy_1_1core_1_1TileParameterDerivative_1a9b194e36bbce23934a78c58723569748" kind="variable"><name>patches</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1UniformGrid" kind="class"><name>splinepy::core::UniformGrid</name>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1a0e95290d940ff52810af280b68cc66e2" kind="variable"><name>dim_</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1a5614d07e63780c3e1b93781a44478e05" kind="variable"><name>size_</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1ac136d6daef85632de54b703d46b7e5c7" kind="variable"><name>lower_</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1a3ed15f980455a359f245a4209f2485b5" kind="variable"><name>step_</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1a4ebc21281a6d8d5aafbd26f64d2ab904" kind="variable"><name>resolutions_</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1aa33e0c3f5d2c7714eefbea8bd9c0bf44" kind="function"><name>UniformGrid</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1ae30565f66393e009d18bfcbb15037fc9" kind="function"><name>UniformGrid</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1aacf584bccf59ed5273356b826d644379" kind="function"><name>Dim</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1afb294749d6262fbf03f9d3af3f1a3d9f" kind="function"><name>Size</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1a17497088c10a7e1176b2956c0a68d48a" kind="function"><name>StepSizes</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1a030a4d530e654e8c855410190652107a" kind="function"><name>Point</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1a1c3900fbcf7a4e702499c0280761c738" kind="function"><name>Fill</name></member>
+    <member refid="classsplinepy_1_1core_1_1UniformGrid_1a4b1d32fa88a4ff41589d3ad4fa84827d" kind="function"><name>Points</name></member>
+  </compound>
+  <compound refid="structsplinepy_1_1py_1_1ViewList" kind="struct"><name>splinepy::py::ViewList</name>
+    <member refid="structsplinepy_1_1py_1_1ViewList_1aa16936dcb75be8e3a1b3378661c7c258" kind="variable"><name>pins</name></member>
+    <member refid="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" kind="variable"><name>views</name></member>
+    <member refid="structsplinepy_1_1py_1_1ViewList_1a49a3014da9ff2144926f48d4530ec09c" kind="function"><name>ViewList</name></member>
+    <member refid="structsplinepy_1_1py_1_1ViewList_1a8f3f6235ac6275ebc6fb6ed7bd50c9a8" kind="function"><name>Batch</name></member>
+    <member refid="structsplinepy_1_1py_1_1ViewList_1a259cb5a711406a8c3e5d937eb9350cca" kind="function"><name>size</name></member>
+    <member refid="structsplinepy_1_1py_1_1ViewList_1a62fd897e5bf746154505ffaba0426c98" kind="function"><name>operator[]</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1Workspace" kind="class"><name>splinepy::core::Workspace</name>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a0fd137749c0156d18062916baaa6df08" kind="variable"><name>kNumSegments</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a83ab64179bc4a95ad9dcdff5c0519c87" kind="variable"><name>per_thread_bytes_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1aa8878e98d6ac7e1da891da9c10f16e91" kind="variable"><name>segments_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1acdc5b877c254444c06b5065b65cd8bc2" kind="variable"><name>count_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a281b5ec791338d4378e22ef44a51b4a1" kind="variable"><name>mutex_</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kind="function"><name>Workspace</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a5a1da57fc183f6e42d628e71f489ff87" kind="function"><name>~Workspace</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a5940aa6b926ab1d37a1d3de1e452883c" kind="function"><name>Workspace</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a321745a7bd834238fa26da2591907acc" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a3ddeb65ddbe32e1cd7297bdd62851fcf" kind="function"><name>Workspace</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a9037ddb9d9668c92e345edc5c4108fea" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1abe49f4879dae85d5cafa43ec5560774f" kind="function"><name>GetThreadArena</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a584cafcf5082a7067f747a3f9a9644f0" kind="function"><name>GetWorkerWorkspace</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a7ba0ee47fe831dc0b653ca66e99205bb" kind="function"><name>Reserve</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1aa71d36872f416feaa853788a7a7a7ef8" kind="function"><name>Clear</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a23cb00cfeb961b471e9b866b2929af50" kind="function"><name>NumThreadArenas</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a59039346d30f5a33bee5608b80b948ae" kind="function"><name>ToIndex</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1af5e90f665b19ce9c3b32dcfefd31d79b" kind="function"><name>Locate</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1a355aac47dfb2d471a0188283ade3c531" kind="function"><name>SlotAt</name></member>
+    <member refid="classsplinepy_1_1core_1_1Workspace_1ae1df3c386067ee93abd687aa4d1cf6c1" kind="function"><name>ForEachSlot</name></member>
+  </compound>
+  <compound refid="classsplinepy_1_1core_1_1WorkspaceRef" kind="class"><name>splinepy::core::WorkspaceRef</name>
+    <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" kind="variable"><name>ws_</name></member>
+    <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" kind="function"><name>WorkspaceRef</name></member>
+    <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1ae44fc3828444da901619f62e9ded2c3f" kind="function"><name>WorkspaceRef</name></member>
+    <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1ae3951a32352a3b0973df4e050020afb2" kind="function"><name>operator=</name></member>
+    <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1abff112b09bdde47652f75ec609dc2753" kind="function"><name>get</name></member>
+    <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1a9930bbb80570713f59ca6903b085da0e" kind="function"><name>operator-&gt;</name></member>
+    <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1a2492ba9c4140372759b94e481cc7b747" kind="function"><name>operator*</name></member>
+  </compound>
+  <compound refid="namespace_0d052015352177325257311116174062276262271127232024" kind="namespace"><name>@052015352177325257311116174062276262271127232024</name>
+  </compound>
+  <compound refid="namespace_0d174057233025065124105145365013360155300114271064" kind="namespace"><name>@174057233025065124105145365013360155300114271064</name>
+  </compound>
+  <compound refid="namespace_0d224013071057255115156067225120107014342301060135" kind="namespace"><name>@224013071057255115156067225120107014342301060135</name>
+  </compound>
+  <compound refid="namespacesplinepy" kind="namespace"><name>splinepy</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core" kind="namespace"><name>splinepy::core</name>
+    <member refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51" kind="enum"><name>Status</name></member>
+    <member refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51ae69fa9a656f76dd8a4d89f21992b2d3a" kind="enumvalue"><name>kOk</name></member>
+    <member refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51a80fdc050363ea6925fa2e7eb7f0a94a0" kind="enumvalue"><name>kInvalidArgument</name></member>
+    <member refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51afd506e1dc513d53c43c652adbcc2e140" kind="enumvalue"><name>kDimensionMismatch</name></member>
+    <member refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51aae60bf440c4faca4528665f8b34bf000" kind="enumvalue"><name>kOutOfBounds</name></member>
+    <member refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51ad92b1b217afec5c501160a7634e6587b" kind="enumvalue"><name>kNotConverged</name></member>
+    <member refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51ad5944e8db13c2ff5abd6a03b96175b7e" kind="enumvalue"><name>kDegenerate</name></member>
+    <member refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eada" kind="enum"><name>KeyFormat</name></member>
+    <member refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eadaa69519955f9c85a2d6df99e62dbcdcea8" kind="enumvalue"><name>kKey64</name></member>
+    <member refid="namespacesplinepy_1_1core_1afa622e9f7cc00f54aa36b04a545557c2" kind="typedef"><name>LevelKnotsView</name></member>
+    <member refid="namespacesplinepy_1_1core_1a2e7afd05dbf8b3029fa224526eb7f1ce" kind="typedef"><name>HierarchicalBatchView</name></member>
+    <member refid="namespacesplinepy_1_1core_1a281cfbbd5f3cb79acc4ac4c0fcd2ecc0" kind="typedef"><name>SplineBatchData</name></member>
+    <member refid="namespacesplinepy_1_1core_1ad0f250a9da136445fccff605e63e4b27" kind="typedef"><name>SplineBatchView</name></member>
+    <member refid="namespacesplinepy_1_1core_1a42f5b6e95f9c7772f049ab959bc696bb" kind="typedef"><name>SeamPoint</name></member>
+    <member refid="namespacesplinepy_1_1core_1a7710f1583dd516df65487d0b384388f9" kind="variable"><name>kDefaultTolerance</name></member>
+    <member refid="namespacesplinepy_1_1core_1a144f9869e4af58902f2f226f9cec4f39" kind="variable"><name>kDefaultAlignment</name></member>
+    <member refid="namespacesplinepy_1_1core_1a20b5958ea9d94fd81116196444fea043" kind="variable"><name>dynamic_extent</name></member>
+    <member refid="namespacesplinepy_1_1core_1a9dc7db884d699aabe0ddec1572280ea4" kind="variable"><name>kMaxParaDim</name></member>
+    <member refid="namespacesplinepy_1_1core_1a556f86a5f04b5930a05f79bb2301090d" kind="function"><name>Add</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4a7a5dc63c3733aac3efd6ca9157fafe" kind="function"><name>Compose</name></member>
+    <member refid="namespacesplinepy_1_1core_1a1a3274ef0c70dc53b3de731a079a37a7" kind="function"><name>ComposeBatch</name></member>
+    <member refid="namespacesplinepy_1_1core_1a5366fc89787372c33782d902e32faf29" kind="function"><name>ComposeSensitivitiesBatch</name></member>
+    <member refid="namespacesplinepy_1_1core_1a15c220eaa14b04ac44409787c472e119" kind="function"><name>CompositionDerivativeBatch</name></member>
+    <member refid="namespacesplinepy_1_1core_1ad1da20fb5cdb8d6619a682c60257b7f0" kind="function"><name>ComposeSensitivities</name></member>
+    <member refid="namespacesplinepy_1_1core_1a7dd0c49fc31426340d50ca6b652d9a3f" kind="function"><name>CompositionDerivative</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa055447d9447a816e752a31387dfccb4" kind="function"><name>DerivativeSpline</name></member>
+    <member refid="namespacesplinepy_1_1core_1a6398bf2334c72677089c1ed9d55a6424" kind="function"><name>Multiply</name></member>
+    <member refid="namespacesplinepy_1_1core_1abfd1062c3b5c0b8a36b3ec4f0123d927" kind="function"><name>Split</name></member>
+    <member refid="namespacesplinepy_1_1core_1a0e34aa8aba5e2acfad47247e0a358a68" kind="function"><name>Split</name></member>
+    <member refid="namespacesplinepy_1_1core_1a5dd5b32becbb53291e0aba1cedac2474" kind="function"><name>ResolveThreadCount</name></member>
+    <member refid="namespacesplinepy_1_1core_1a5e5c8e7663a22ab2c8e6c191e94a063f" kind="function"><name>ThreadsFor</name></member>
+    <member refid="namespacesplinepy_1_1core_1a954c4283cdc245addfaba43321e24a9e" kind="function"><name>ParallelForChunks</name></member>
+    <member refid="namespacesplinepy_1_1core_1a93c5eba5ce44433c8403d341398728cd" kind="function"><name>ParallelForWithThreadId</name></member>
+    <member refid="namespacesplinepy_1_1core_1add26fbe57d80cd8d1a7a2ac0549fd321" kind="function"><name>ParallelFor</name></member>
+    <member refid="namespacesplinepy_1_1core_1ac86b6d10e01233e98b7d2ab8bc5f3cb7" kind="function"><name>RunTeam</name></member>
+    <member refid="namespacesplinepy_1_1core_1a2663501886744ddcbe9c791ded44bc02" kind="function"><name>RunOnThreads</name></member>
+    <member refid="namespacesplinepy_1_1core_1ac1ef75b7eebbbdb295191785e9aac80f" kind="function"><name>ThrowError</name></member>
+    <member refid="namespacesplinepy_1_1core_1ab1eb4e6dec519003641f6f8b06ad86f2" kind="function"><name>CoarsenThb</name></member>
+    <member refid="namespacesplinepy_1_1core_1aacc1a71126074155b36a5516ea7777d6" kind="function"><name>BernsteinExtraction</name></member>
+    <member refid="namespacesplinepy_1_1core_1a5570d902e920c7708026920b087f954c" kind="function"><name>BezierLeafGeometry</name></member>
+    <member refid="namespacesplinepy_1_1core_1ac5fd516f05babc8a38c4c4f120f42d86" kind="function"><name>HierarchyToBSpline</name></member>
+    <member refid="namespacesplinepy_1_1core_1a045cedbb00ece9e8c84eabdf5807c400" kind="function"><name>BuildThbCaches</name></member>
+    <member refid="namespacesplinepy_1_1core_1a0192b1058d1261f08e141f1bd4e33feb" kind="function"><name>BuildThbGeometry</name></member>
+    <member refid="namespacesplinepy_1_1core_1a78d2814c5a2e8dc63fbbe18b82975c03" kind="function"><name>EvaluateThb</name></member>
+    <member refid="namespacesplinepy_1_1core_1a47d0d2f8e68807a9f0789439b4445372" kind="function"><name>EvaluateThb</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa2c407c24f479834a0381edeac32d267" kind="function"><name>JacobianThb</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4a3061b31d500cd9eb438b8d35a602eb" kind="function"><name>BuildThbBasisLayout</name></member>
+    <member refid="namespacesplinepy_1_1core_1acfcee319b43c5933a488269eacf50479" kind="function"><name>BasisThb</name></member>
+    <member refid="namespacesplinepy_1_1core_1a5edce7472c22e528b4a328b1862adf5f" kind="function"><name>BasisThb</name></member>
+    <member refid="namespacesplinepy_1_1core_1ab0e33902aca8572e64497eb2542ce956" kind="function"><name>BuildRefinementMatrix1D</name></member>
+    <member refid="namespacesplinepy_1_1core_1a423e4be1178fecdb4a0be58df75ff4e0" kind="function"><name>DyadicKnots</name></member>
+    <member refid="namespacesplinepy_1_1core_1a3ca39908a052b777c2ad5f28010070d8" kind="function"><name>EncodeLeaves</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4209e2164bc5cf00871098167d6ff917" kind="function"><name>BuildActiveSets</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa933b3ccc527026672e699df5de449be" kind="function"><name>MakeCellKeyLayout64</name></member>
+    <member refid="namespacesplinepy_1_1core_1a448bd34007b6cd91cc72df97dcaeb97a" kind="function"><name>MakeFunctionKeyLayout64</name></member>
+    <member refid="namespacesplinepy_1_1core_1aac597a46402ff51dffc7cb28bfc642ce" kind="function"><name>KeyWords</name></member>
+    <member refid="namespacesplinepy_1_1core_1a0b04acc041c83f1f8a6a79f3b9e257f2" kind="function"><name>BitWidth</name></member>
+    <member refid="namespacesplinepy_1_1core_1a411c6c191f5ffe109cff129be1349512" kind="function"><name>DispatchKeyFormat</name></member>
+    <member refid="namespacesplinepy_1_1core_1a107cdcab084f7d41b52297042da0adc4" kind="function"><name>BuildHierarchyProximity</name></member>
+    <member refid="namespacesplinepy_1_1core_1a037894dc63aad6690fc212a0fa587e6b" kind="function"><name>HierarchyProximities</name></member>
+    <member refid="namespacesplinepy_1_1core_1a9948b632e2f5944989ddce288d624cdd" kind="function"><name>IsThbAdmissible</name></member>
+    <member refid="namespacesplinepy_1_1core_1a0498d36ba8b215df0029fe72f0da0fa3" kind="function"><name>ThbAdmissibleClosure</name></member>
+    <member refid="namespacesplinepy_1_1core_1a43eaaf5fd98b167b955e57cb164f9b6b" kind="function"><name>RefineThb</name></member>
+    <member refid="namespacesplinepy_1_1core_1aec8dd8e9413897336978c4944cc86358" kind="function"><name>BlossomRow</name></member>
+    <member refid="namespacesplinepy_1_1core_1a220666b84564ecf14009328283317886" kind="function"><name>IsClamped</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4e90fe538aa79bea13c73f2f1b3b46e2" kind="function"><name>OpenKnots</name></member>
+    <member refid="namespacesplinepy_1_1core_1ab9d26cf15c6f685c75c1e91eea847cc1" kind="function"><name>KnotInsertionMap</name></member>
+    <member refid="namespacesplinepy_1_1core_1a69814def1935429a735d498d87d82bcd" kind="function"><name>KnotRefinementMap</name></member>
+    <member refid="namespacesplinepy_1_1core_1a2de1ae2747a493c0d848c604b6b98169" kind="function"><name>DegreeElevationMap</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4ea7c37277dda0911e7f826830808fe2" kind="function"><name>BezierDecompositionMap</name></member>
+    <member refid="namespacesplinepy_1_1core_1afc5e61fd0ffee1ab1b01400ef17959a2" kind="function"><name>BezierElementStarts</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa2df1843e4c2a75d64572b385888d875" kind="function"><name>ApplyAxisMaps</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa6dae93d08e3298fb165827a2befe0c1" kind="function"><name>ElevateDegree</name></member>
+    <member refid="namespacesplinepy_1_1core_1a3f150215371ce14cb657638dce7a7548" kind="function"><name>ElevateDegrees</name></member>
+    <member refid="namespacesplinepy_1_1core_1af9308203824817109edb2baeb5522d0a" kind="function"><name>ReduceDegree</name></member>
+    <member refid="namespacesplinepy_1_1core_1a3b3dcd011705a7c169f7d2f1ccea6be1" kind="function"><name>ElevateDegrees</name></member>
+    <member refid="namespacesplinepy_1_1core_1a643b30dede55d690933905e6c473cd87" kind="function"><name>ReduceDegree</name></member>
+    <member refid="namespacesplinepy_1_1core_1a672c129a617085cc773399f9cee2e347" kind="function"><name>ExtractBoundary</name></member>
+    <member refid="namespacesplinepy_1_1core_1ae7b63058095514e14c045321d44bd11d" kind="function"><name>ExtractBezierPatches</name></member>
+    <member refid="namespacesplinepy_1_1core_1afe0721f087c856bfad95dfff0e131cc2" kind="function"><name>ExtractDim</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa0ad84f9fcda876202e9d52f54b299fc" kind="function"><name>GrevilleAbscissaeList</name></member>
+    <member refid="namespacesplinepy_1_1core_1ad8ba6057700b883f83140c8e2948b62c" kind="function"><name>GrevilleAbscissae</name></member>
+    <member refid="namespacesplinepy_1_1core_1aaab4f55f1f886920be384551e2eb4456" kind="function"><name>InsertKnots</name></member>
+    <member refid="namespacesplinepy_1_1core_1a778a2d5b7fc9ce77806017e4a04c3d59" kind="function"><name>InsertKnots</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4a963c9224eacc59dac1d23fd3752108" kind="function"><name>UniformRefine</name></member>
+    <member refid="namespacesplinepy_1_1core_1a5e6e1c9ba9d88e3d0c88572eb513121e" kind="function"><name>RemoveKnots</name></member>
+    <member refid="namespacesplinepy_1_1core_1a56c52c5af04a6f0d1e58811bf1c9cc04" kind="function"><name>EvaluateBernstein</name></member>
+    <member refid="namespacesplinepy_1_1core_1acc333cc1b9b9e0a9bc453d18f0a84b55" kind="function"><name>EvaluateBernsteinDerivatives</name></member>
+    <member refid="namespacesplinepy_1_1core_1acabab06982fc8804f7cee160a2976642" kind="function"><name>DeCasteljau1D</name></member>
+    <member refid="namespacesplinepy_1_1core_1aedf4297014ea4fb89855e953c4c770c2" kind="function"><name>DeCasteljauSplit1D</name></member>
+    <member refid="namespacesplinepy_1_1core_1a3bf433269d76cb0ccba1242da1170e5a" kind="function"><name>Binomial</name></member>
+    <member refid="namespacesplinepy_1_1core_1a52e1da9de427ff03bb3882c8e681a56b" kind="function"><name>BinomialDouble</name></member>
+    <member refid="namespacesplinepy_1_1core_1a9c5e4c229bdef131cdebda5fc6dc115b" kind="function"><name>FindSpan</name></member>
+    <member refid="namespacesplinepy_1_1core_1ab38dc39f83d99df7f41de32934429573" kind="function"><name>EvaluateBSplineBasis</name></member>
+    <member refid="namespacesplinepy_1_1core_1ac2ac21feb66250ee1aca44da1c57b220" kind="function"><name>EvaluateBSplineBasisDerivatives</name></member>
+    <member refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kind="function"><name>Span</name></member>
+    <member refid="namespacesplinepy_1_1core_1a744b8c41ba430aab575148244ad4ad15" kind="function"><name>Span</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa67bfb4fc539f8b780dd580da71918e4" kind="function"><name>Span</name></member>
+    <member refid="namespacesplinepy_1_1core_1ac5673a1ea3743cf547f6477c482e8f80" kind="function"><name>DefaultWorkspace</name></member>
+    <member refid="namespacesplinepy_1_1core_1a2ebfefffbb98944ca1615bbc79308143" kind="function"><name>ReleaseDefaultWorkspaceMemory</name></member>
+    <member refid="namespacesplinepy_1_1core_1a678dd20c025ed6b799b052573e6f4f73" kind="function"><name>WorkerOptions</name></member>
+    <member refid="namespacesplinepy_1_1core_1a079a761a9ec3ddc4038bd51e549c814b" kind="function"><name>ParallelForScratch</name></member>
+    <member refid="namespacesplinepy_1_1core_1af74107ed5155f1d72fa16d6bf08d3505" kind="function"><name>ComposeParameterFields</name></member>
+    <member refid="namespacesplinepy_1_1core_1a8c5a65171c77ba199520ca0004d25a0e" kind="function"><name>ControlGrid</name></member>
+    <member refid="namespacesplinepy_1_1core_1a1e6c5d23b0d27f37ce23023034cc69fa" kind="function"><name>SupportGrid</name></member>
+    <member refid="namespacesplinepy_1_1core_1afc95cdbc7d768f1a49589b9f9db0a999" kind="function"><name>BoundaryPatchIds</name></member>
+    <member refid="namespacesplinepy_1_1core_1ab2674fcad9d168b9450b4d897d0abe5d" kind="function"><name>BoundaryMultipatch</name></member>
+    <member refid="namespacesplinepy_1_1core_1ae7590ea8aafc015f854bacaabc41285a" kind="function"><name>GroupBoundariesByContinuity</name></member>
+    <member refid="namespacesplinepy_1_1core_1a48ee46cab15eda5262c3186abac93cc8" kind="function"><name>BoundariesFromContinuity</name></member>
+    <member refid="namespacesplinepy_1_1core_1af69707d411edda28f6442cdca3de39d8" kind="function"><name>ParametricBounds</name></member>
+    <member refid="namespacesplinepy_1_1core_1a8aecc7abdf4466c5d32c66bd428bb1c5" kind="function"><name>ComputeBoundaryCenters</name></member>
+    <member refid="namespacesplinepy_1_1core_1a17b519d59e54008ebbfdefe37d294458" kind="function"><name>InterfacesFromBoundaryCenters</name></member>
+    <member refid="namespacesplinepy_1_1core_1a3165745f7fca3ad949afa686c9296fbb" kind="function"><name>DetermineInterfaces</name></member>
+    <member refid="namespacesplinepy_1_1core_1a82dae6f089219b0778b581f2203b7d68" kind="function"><name>FaceCenter</name></member>
+    <member refid="namespacesplinepy_1_1core_1a918b8c379bb2b4a6dd4bc605bb1366e3" kind="function"><name>GetInterfaceOrientation</name></member>
+    <member refid="namespacesplinepy_1_1core_1a27608dd33cbe63215a96f9f95e897e78" kind="function"><name>InterfaceOrientations</name></member>
+    <member refid="namespacesplinepy_1_1core_1a09c07a9fd2636970a14827da30b7250b" kind="function"><name>SeamControlPoints</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4e55574c4ac4c5e2aba1373fab7c5fd7" kind="function"><name>BasisAndSupport</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4739e93d725554cd816548c55319fe36" kind="function"><name>Basis</name></member>
+    <member refid="namespacesplinepy_1_1core_1a83d4723199111a299654ac30275c1de9" kind="function"><name>Basis</name></member>
+    <member refid="namespacesplinepy_1_1core_1a88daa08da6e3a8b3e9d0d6bc58f605b9" kind="function"><name>Support</name></member>
+    <member refid="namespacesplinepy_1_1core_1a23682b2967dc3f72888df30958fec9e8" kind="function"><name>Support</name></member>
+    <member refid="namespacesplinepy_1_1core_1a9b97c1fe7ee489e2b0989a07440524fb" kind="function"><name>BasisDerivativeAndSupport</name></member>
+    <member refid="namespacesplinepy_1_1core_1ac05d1ee27d65356488b2b203fe0def0e" kind="function"><name>BasisDerivative</name></member>
+    <member refid="namespacesplinepy_1_1core_1a29cf83e7e89a405e55a1b0b9f7461798" kind="function"><name>BasisDerivatives</name></member>
+    <member refid="namespacesplinepy_1_1core_1ad4a7cfffcfaa63e83ccbabebeee5628a" kind="function"><name>BasisDerivative</name></member>
+    <member refid="namespacesplinepy_1_1core_1ac079903d4d344eec2dd3f9d862f6084a" kind="function"><name>Derivative</name></member>
+    <member refid="namespacesplinepy_1_1core_1aafcf2dac240b3fd977e8f3d1c79e9d1d" kind="function"><name>Derivative</name></member>
+    <member refid="namespacesplinepy_1_1core_1affb3d46f696cd01cbd208f9934f04a49" kind="function"><name>Derivative</name></member>
+    <member refid="namespacesplinepy_1_1core_1aedf26a181921e88e59a9f7a7c614087b" kind="function"><name>Derivative</name></member>
+    <member refid="namespacesplinepy_1_1core_1a0190dcc649c97de743e0f569973162e1" kind="function"><name>Evaluate</name></member>
+    <member refid="namespacesplinepy_1_1core_1ab6a9c613c08e9425ae9adf25afe205b8" kind="function"><name>Evaluate</name></member>
+    <member refid="namespacesplinepy_1_1core_1a5831620b64e20db6e78246746aae3608" kind="function"><name>Evaluate</name></member>
+    <member refid="namespacesplinepy_1_1core_1af25127f96a934f95977dabfea739dd7b" kind="function"><name>Jacobian</name></member>
+    <member refid="namespacesplinepy_1_1core_1a3a5c1b602f1a6460f96f02005549d9e6" kind="function"><name>Jacobian</name></member>
+    <member refid="namespacesplinepy_1_1core_1aba3357f068ada99fbf7d118f66116161" kind="function"><name>Jacobian</name></member>
+    <member refid="namespacesplinepy_1_1core_1a3397eb15377fea26688aef1bcc4ab1f5" kind="function"><name>Validate</name></member>
+    <member refid="namespacesplinepy_1_1core_1ae635e16589ece24ec013711efcad05ae" kind="function"><name>Validate</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa0feeebf15448b9d97b42ce4866d8703" kind="function"><name>ThrowIfInvalid</name></member>
+    <member refid="namespacesplinepy_1_1core_1a02e55b099267e3ff2e93ac590a48f3a1" kind="function"><name>ThrowIfInvalidQueryValues</name></member>
+    <member refid="namespacesplinepy_1_1core_1a17b8b29efec086d8d36cadb6fead26e3" kind="function"><name>ThrowIfInvalid</name></member>
+    <member refid="namespacesplinepy_1_1core_1a5ef127e324e9d16defbf42e469737da8" kind="function"><name>ThrowIfNotBezier</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4b3a12ac8c800ea4545b12d96dbb2fe2" kind="function"><name>AccumulateComposition</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa1d88b5c93e300843fc2a993afe03e98" kind="function"><name>BuildCompositionBasis</name></member>
+    <member refid="namespacesplinepy_1_1core_1a613a31f560bb20fdc8d4c26beab1e8a7" kind="function"><name>CheckedProduct</name></member>
+    <member refid="namespacesplinepy_1_1core_1ab7b39f743335ab2b4e9022e7b5422610" kind="function"><name>BuildGrid</name></member>
+    <member refid="namespacesplinepy_1_1core_1a613a31f560bb20fdc8d4c26beab1e8a7" kind="function"><name>CheckedProduct</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4dc5bb6cba7bb886e5a41fc7c538b5b1" kind="function"><name>AdvanceIndex</name></member>
+    <member refid="namespacesplinepy_1_1core_1ab7b39f743335ab2b4e9022e7b5422610" kind="function"><name>BuildGrid</name></member>
+    <member refid="namespacesplinepy_1_1core_1a613a31f560bb20fdc8d4c26beab1e8a7" kind="function"><name>CheckedProduct</name></member>
+    <member refid="namespacesplinepy_1_1core_1a613a31f560bb20fdc8d4c26beab1e8a7" kind="function"><name>CheckedProduct</name></member>
+    <member refid="namespacesplinepy_1_1core_1ab7b39f743335ab2b4e9022e7b5422610" kind="function"><name>BuildGrid</name></member>
+    <member refid="namespacesplinepy_1_1core_1a613a31f560bb20fdc8d4c26beab1e8a7" kind="function"><name>CheckedProduct</name></member>
+    <member refid="namespacesplinepy_1_1core_1a4b3a12ac8c800ea4545b12d96dbb2fe2" kind="function"><name>AccumulateComposition</name></member>
+    <member refid="namespacesplinepy_1_1core_1aa1d88b5c93e300843fc2a993afe03e98" kind="function"><name>BuildCompositionBasis</name></member>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d050200204070162102264336271151204306237116253327" kind="namespace"><name>splinepy::core::@050200204070162102264336271151204306237116253327</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d062373324147045101206305060237210131246310310175" kind="namespace"><name>splinepy::core::@062373324147045101206305060237210131246310310175</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d066272353271346341305237301112122044131312003251" kind="namespace"><name>splinepy::core::@066272353271346341305237301112122044131312003251</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d101267071031126242232203352043354134015251364245" kind="namespace"><name>splinepy::core::@101267071031126242232203352043354134015251364245</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d122364061155124015151012060314037075172160162054" kind="namespace"><name>splinepy::core::@122364061155124015151012060314037075172160162054</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d173267364302111152274210036126233216235035161355" kind="namespace"><name>splinepy::core::@173267364302111152274210036126233216235035161355</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d177372152373175124332121053016255232013344060166" kind="namespace"><name>splinepy::core::@177372152373175124332121053016255232013344060166</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d216021014004275336305113372025117256003003076257" kind="namespace"><name>splinepy::core::@216021014004275336305113372025117256003003076257</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d225053352175276250255246371326332276364352176061" kind="namespace"><name>splinepy::core::@225053352175276250255246371326332276364352176061</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d246204376314342203041247016247326131027126121374" kind="namespace"><name>splinepy::core::@246204376314342203041247016247326131027126121374</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d251170206307222247002362311165050007110137172153" kind="namespace"><name>splinepy::core::@251170206307222247002362311165050007110137172153</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d254065333010336132147364231217361004033267225333" kind="namespace"><name>splinepy::core::@254065333010336132147364231217361004033267225333</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d276164033260124112056055005044144200255311240250" kind="namespace"><name>splinepy::core::@276164033260124112056055005044144200255311240250</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d305166305113207015063120034014103266150114023213" kind="namespace"><name>splinepy::core::@305166305113207015063120034014103266150114023213</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d305266050374326205205063344237023361112073305223" kind="namespace"><name>splinepy::core::@305266050374326205205063344237023361112073305223</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d314316277112261354220372361154144001111076304150" kind="namespace"><name>splinepy::core::@314316277112261354220372361154144001111076304150</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d323207257014330336114103330112047042221044135267" kind="namespace"><name>splinepy::core::@323207257014330336114103330112047042221044135267</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1_0d373063305357206254314305314253026275060240357316" kind="namespace"><name>splinepy::core::@373063305357206254314305314253026275060240357316</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1detail" kind="namespace"><name>splinepy::core::detail</name>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a80ca3ef8cee24c8ea01ec80ecf1ca9ce" kind="typedef"><name>PoolTask</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a4466fb7180d455127d60a80eedd1b2b5" kind="variable"><name>kKernelMaxParaDim</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a7e9e09959a7ccd4a7fd545e24310b8a5" kind="variable"><name>kKernelMaxDegree</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1abb589860347ae590dd6cf903aed7119c" kind="variable"><name>kKernelMaxWidth</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a5c437b2b26a28f1505ae695c2613d30d" kind="variable"><name>kKernelMaxDim</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1ae6b8b4bfcaf56cabcb071c7e1c48b4c0" kind="variable"><name>kKernelMaxComponents</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1ab35f0c45ad7d6627ca93904e822fbb53" kind="variable"><name>kKernelMaxRows</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a3938f1a54dc578e0ca2553f0a3bf8469" kind="variable"><name>kKernelMaxTerms</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a5c59f2e16c4c6110f85c16b0fa164b9d" kind="variable"><name>kStackParaDim</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1aa1d88b5c93e300843fc2a993afe03e98" kind="function"><name>BuildCompositionBasis</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a4b3a12ac8c800ea4545b12d96dbb2fe2" kind="function"><name>AccumulateComposition</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a056683037eef6fd90dc68d52c62c7566" kind="function"><name>MultiplyPolynomialCps</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a022721e4e139e196d0af522486e5a5fb" kind="function"><name>RunOnPool</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1ab7b39f743335ab2b4e9022e7b5422610" kind="function"><name>BuildGrid</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a4dc5bb6cba7bb886e5a41fc7c538b5b1" kind="function"><name>AdvanceIndex</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a613a31f560bb20fdc8d4c26beab1e8a7" kind="function"><name>CheckedProduct</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a9ba4a3080e1f402362c21794f609ee7b" kind="function"><name>ValidateHierarchyKnots</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a7a9ca58bc89e76f1c16f70fc7e751a84" kind="function"><name>ValidateNested</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a82c8a91370af3ba8bf3ecf074b4af17c" kind="function"><name>ForEachSpline</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a9bac6b0f9a5211dfa8a6bd7ca5f46110" kind="function"><name>ControlPoints</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1ae1a3e168b75a08e212d3173738939cd4" kind="function"><name>ToHomogeneous</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a28fcf85ae0818b2dbcdd4e6a1ac70e30" kind="function"><name>ToHomogeneous</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a9c1b2c674b760cb0f6f308f680e14fc4" kind="function"><name>PolynomialView</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a1e59c2039b2be3c476d757fb94d687d9" kind="function"><name>FromHomogeneous</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a7faeea88e3f8a94aaaeddb32b48f376e" kind="function"><name>FindInteriorKnots</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1ad02f63da68ff215bfba3d93ef398f358" kind="function"><name>RationalNetsWithinTolerance</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1ad9d139e5b170f17283db794f18845c84" kind="function"><name>TryRemoveKnotAlongAxisND</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a37a39d90b9028dae5956590270734940" kind="function"><name>AlignedAlloc</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1ac723f84c40a1037f1548e8fb9d7b6002" kind="function"><name>AlignedFree</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a6e7f0fe326d8e23eb5af9e6efea8bad1" kind="function"><name>ByteCount</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a9c625a33d2b1c6de688b94f417079c26" kind="function"><name>QueryWeight</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a69abff5f26f60a359008214af9bef7d7" kind="function"><name>KernelsEnabled</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a1aa81b1d232ade02d6c3c8b31c33b927" kind="function"><name>FastKernelsApply</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a39abe65fa5a35a6fda1696437b8ba314" kind="function"><name>DispatchKernel</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a475c3623ffc3888b1ee8b56ee024e91d" kind="function"><name>IntPow</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a1667e804ee3c6de9e04b1f6870d5f7d9" kind="function"><name>KernelTermCount</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a55726f9d662a82bafb39ec295f14e7df" kind="function"><name>AxisTable</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a94e326ffba350188a8bfbfea4a9b2b24" kind="function"><name>LoadPoint</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1adfea6fa0b5f7c76210653b22136fc055" kind="function"><name>Contract</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a4fc25bace35082ace6834d470e9dc98f" kind="function"><name>WithComponents</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a91610461f0917c109906ae5a4ffefa53" kind="function"><name>KernelBinomial</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1ac9767148c1b1595e49bc533b5e008452" kind="function"><name>RationalQuotient</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a275b14966406df1d5b1fee8d18fca6a7" kind="function"><name>EvaluateQuery</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1acdd14c54bba5ab3a0ace19fdac1d6f84" kind="function"><name>JacobianQuery</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1aaf5e3af8d2570ec58e8e6afbe3ff4f14" kind="function"><name>DerivativeQuery</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a12fa581f894f6abb914414383820f825" kind="function"><name>DerivativesQuery</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1aa712c4ed0fa315f7d85c2a72097b4e98" kind="function"><name>ForEachSupport</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a0a5b2663ae982649c084423261a376fe" kind="function"><name>RationalBasisDerivativeQuery</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a568094552a085530582c4c3168bdd926" kind="function"><name>BasisQuery</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1ae928cb53196c4087d5b2e1f23a4b9c42" kind="function"><name>Evaluate1DAxisBasis</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a6be0e7dfe8e68c55de7811b656af7198" kind="function"><name>CheckSplineDimensions</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a41bf0b0313e0a4a4b7cf8322e3a2c7d7" kind="function"><name>NumQueries</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1af477ee37eb06dc06674db064793e100e" kind="function"><name>CheckOutputSize</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a9317f364db4c2ca0ff048405bcc5ada3" kind="function"><name>CheckDerivativeOrders</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a2da72575e9e38eaa23e4e8ae3fb602db" kind="function"><name>BeginQuery</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a66fd3b758af56e1db931f0811962fb4a" kind="function"><name>QueryThreads</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a19bf93b9a706894128aa75c85642c899" kind="function"><name>AllFinite</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a91cbd75bde35a2129453775fb17449af" kind="function"><name>CheckQueryResult</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1adb848ffa14241a453f592ecc6cd8c546" kind="function"><name>ForEachQuery</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1detail_1a276eb425d04d9e7836d53b9847fa8533" kind="function"><name>ForEachInBatch</name></member>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1detail_1_1_0d004147106150010031263344243223015364117345343027" kind="namespace"><name>splinepy::core::detail::@004147106150010031263344243223015364117345343027</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1core_1_1kernels" kind="namespace"><name>splinepy::core::kernels</name>
+    <member refid="namespacesplinepy_1_1core_1_1kernels_1ac00cb60d7a11d542c04700280992abdd" kind="function"><name>FindSpan</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1kernels_1ac011a8fff777708677cd9318ee020531" kind="function"><name>BSplineBasisScratch</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1kernels_1aced420942c0a58280e06e1eafb2d73d2" kind="function"><name>BSplineBasis</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1kernels_1a554bfe8d5aec84e27e87a2945ca53ade" kind="function"><name>BSplineBasisDerivativesScratch</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1kernels_1aee781ffe6335eb8bd20ec2c2ebc6e60b" kind="function"><name>BSplineBasisDerivatives</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1kernels_1a8eb2af01ab6a00ce7212f20bc43b76db" kind="function"><name>Bernstein</name></member>
+    <member refid="namespacesplinepy_1_1core_1_1kernels_1a57be10314bab87888baf7c343ac13044" kind="function"><name>BernsteinDerivatives</name></member>
+  </compound>
+  <compound refid="namespacesplinepy_1_1proximity" kind="namespace"><name>splinepy::proximity</name>
+    <member refid="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93b" kind="enum"><name>Solver</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93bad9a796d4511d2a2ea0ef0d11ce693844" kind="enumvalue"><name>kNewton</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93bae6a3ee395935db1c01332f462cd2d015" kind="enumvalue"><name>kDogleg</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93bac429f9363c2456afdcb76f08915127ee" kind="enumvalue"><name>kSlsqp</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93ba77d01920b014a0a00e44435adee5de93" kind="enumvalue"><name>kLevenbergMarquart</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1a28011581fed61e78f1be4eabd39ca994" kind="function"><name>MakeGridGuess</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1af5f8ee4a2a9209bd3d8ccdc4cb8af5ad" kind="function"><name>ValidateIterationBudget</name></member>
+  </compound>
+  <compound refid="namespacesplinepy_1_1proximity_1_1_0d232371027235152006171366172331030261353222063260" kind="namespace"><name>splinepy::proximity::@232371027235152006171366172331030261353222063260</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1proximity_1_1_0d242356210030351134046110107041274046012356222253" kind="namespace"><name>splinepy::proximity::@242356210030351134046110107041274046012356222253</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1proximity_1_1_0d265224001312060273214362101231143134175217065171" kind="namespace"><name>splinepy::proximity::@265224001312060273214362101231143134175217065171</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1proximity_1_1_0d325014071041316355164021155315010317357207212007" kind="namespace"><name>splinepy::proximity::@325014071041316355164021155315010317357207212007</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1proximity_1_1_0d372261334217033133064217133006334327117215126067" kind="namespace"><name>splinepy::proximity::@372261334217033133064217133006334327117215126067</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1proximity_1_1detail" kind="namespace"><name>splinepy::proximity::detail</name>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1ab1ae62aba7b4902f70d2d0d4c6899357" kind="function"><name>QueryArena</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1a0da761ce5841bb74f21246774f0dc39b" kind="function"><name>QueryOptions</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1a3ebdc31aadaf0a9761e8691fafb8dc52" kind="function"><name>ConvergenceGoal</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1a379acc73ffef3a83617a0ff0a5e83da3" kind="function"><name>Dot</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1ab2252054160383e47e1d0d9d7ad12067" kind="function"><name>MatVec</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1aa85d6df54b94b0f4f3998033e2bcafa2" kind="function"><name>MaxDiagonal</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1a7fdd58bb61bb0224abd253f1e7296763" kind="function"><name>Cholesky</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1ac24902a71baa862857b041eb051452db" kind="function"><name>CholeskySolve</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1adafa0bf2d88884be10297d84fbd15536" kind="function"><name>SolvePivoted</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1af2aaa3cebdfbd46e44981ec2c195f39b" kind="function"><name>PushesOutOfBounds</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1acec58b74441a36c7e20157b2d4e9cfc7" kind="function"><name>ClipGuess</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1a89a1a0e84c88e45965d85d31975602ed" kind="function"><name>ComputeGramMatrix</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1acd2bcfd91183052b5daf91df41e4f5ed" kind="function"><name>SplineDerivatives</name></member>
+    <member refid="namespacesplinepy_1_1proximity_1_1detail_1a765d4224c06bb6600b37b17f1cfae601" kind="function"><name>FillHessian</name></member>
+  </compound>
+  <compound refid="namespacesplinepy_1_1proximity_1_1detail_1_1_0d024205005114260220234213250206063031056210321134" kind="namespace"><name>splinepy::proximity::detail::@024205005114260220234213250206063031056210321134</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1py" kind="namespace"><name>splinepy::py</name>
+    <member refid="namespacesplinepy_1_1py_1a44c56c46054fc3b52ab534ce8f76e025" kind="function"><name>ByteRangesOverlap</name></member>
+    <member refid="namespacesplinepy_1_1py_1a290773ff6ec85e08e92f2e6e153f3131" kind="function"><name>AnyOutput</name></member>
+    <member refid="namespacesplinepy_1_1py_1a80f7effd14c65bec72299fc3009ac1f2" kind="function"><name>OverlapsOutput</name></member>
+    <member refid="namespacesplinepy_1_1py_1a61c66ee85ccfcdbb3c8c195a929a6636" kind="function"><name>ProximityOutput</name></member>
+    <member refid="namespacesplinepy_1_1py_1a27f4e61c1a162ccbb3e48d493ef4e902" kind="function"><name>CheckOutputsDisjoint</name></member>
+    <member refid="namespacesplinepy_1_1py_1a775729be8ca2c78b64d0f43db71951e1" kind="function"><name>OverlapsOutput</name></member>
+    <member refid="namespacesplinepy_1_1py_1aa75aff662fbf912418a9c6c1d9afd34a" kind="function"><name>CheckOutputStorage</name></member>
+    <member refid="namespacesplinepy_1_1py_1a2a3c95e64541b64f2a8a61e64e6bc8b3" kind="function"><name>WrapOwnedArray</name></member>
+    <member refid="namespacesplinepy_1_1py_1a8b3fbc461604ad6a8f6dc27755536692" kind="function"><name>WrapBuffer</name></member>
+    <member refid="namespacesplinepy_1_1py_1a316c03880748e7d52edd8d1e1319f009" kind="function"><name>ArraySize</name></member>
+    <member refid="namespacesplinepy_1_1py_1a7e02e87bb3d386292bc07e9338cba859" kind="function"><name>AllocateNumPyArray</name></member>
+    <member refid="namespacesplinepy_1_1py_1ae5042b11ba771bc203a55c17e796fd4a" kind="function"><name>TakeNumPyBuffer</name></member>
+    <member refid="namespacesplinepy_1_1py_1aa7241cf837797a8681e53e5ad389da4b" kind="function"><name>Released</name></member>
+    <member refid="namespacesplinepy_1_1py_1a3bc759a8b8854974c3f2358535000a0f" kind="function"><name>CopyNumPyArray</name></member>
+    <member refid="namespacesplinepy_1_1py_1aedb850e1eb507b68c536389d9f083a7f" kind="function"><name>MakeNumPyArray1D</name></member>
+    <member refid="namespacesplinepy_1_1py_1a82d0bd58ed0657bb2bafc5b8ae40a05d" kind="function"><name>SplitOutPair</name></member>
+    <member refid="namespacesplinepy_1_1py_1a2a735ee2ab7487a6468da9140ff23698" kind="function"><name>NativeOf</name></member>
+    <member refid="namespacesplinepy_1_1py_1a7d6b5a05c2a5d11b6928f7ec4f6f45b5" kind="function"><name>Pin</name></member>
+    <member refid="namespacesplinepy_1_1py_1a8e9bdf0098fa2e3f95213085b72f0c09" kind="function"><name>init_nb_hierarchy</name></member>
+    <member refid="namespacesplinepy_1_1py_1a39c71190d420f503c7ed1ba926ed77ad" kind="function"><name>BoundaryCenters</name></member>
+    <member refid="namespacesplinepy_1_1py_1ae8e02f6c76ef492ec58b9d89d13e6d83" kind="function"><name>InterfacesFromBoundaryCenters</name></member>
+    <member refid="namespacesplinepy_1_1py_1adb702c44c73e86f91335ffa7de3236ce" kind="function"><name>AddBoundariesFromContinuity</name></member>
+    <member refid="namespacesplinepy_1_1py_1aa453d26431b5b36ae1c66da23cad79a6" kind="function"><name>InterfaceOrientations</name></member>
+    <member refid="namespacesplinepy_1_1py_1aadce400118539a34fb146b65d5cc1fa0" kind="function"><name>init_nb_multipatch</name></member>
+    <member refid="namespacesplinepy_1_1py_1a4d287c8667d74874a59655eee6eb0735" kind="function"><name>init_nb_multipatch</name></member>
+    <member refid="namespacesplinepy_1_1py_1ae01c282525b7825440ee3e8f2e34fe8d" kind="function"><name>SetSplineData</name></member>
+    <member refid="namespacesplinepy_1_1py_1a36b62c90ec94a58cdefb5b057cd61e42" kind="function"><name>SplineFromData</name></member>
+    <member refid="namespacesplinepy_1_1py_1ad1159657ef7d99832b737b5158b4f548" kind="function"><name>Evaluate</name></member>
+    <member refid="namespacesplinepy_1_1py_1a405bed3dfd0d06351aeb56c2e38ecaeb" kind="function"><name>Derivative</name></member>
+    <member refid="namespacesplinepy_1_1py_1a792e7877ab253bc281f8eadb0b1165ae" kind="function"><name>Jacobian</name></member>
+    <member refid="namespacesplinepy_1_1py_1a9a3beccd06245de18c1d34fb51fc61e0" kind="function"><name>Basis</name></member>
+    <member refid="namespacesplinepy_1_1py_1a9db81c4adbaebe97a0148e421b766108" kind="function"><name>BasisAndSupport</name></member>
+    <member refid="namespacesplinepy_1_1py_1a26509c4ff48666f8d4bbea2faaa58b04" kind="function"><name>BasisDerivative</name></member>
+    <member refid="namespacesplinepy_1_1py_1adc2082cbc3d0414e86825eb328f27d95" kind="function"><name>BasisDerivativeAndSupport</name></member>
+    <member refid="namespacesplinepy_1_1py_1a1629ba517bae19f20680a64986158535" kind="function"><name>Support</name></member>
+    <member refid="namespacesplinepy_1_1py_1a8d286744a297780ad5de2c8c6f000a40" kind="function"><name>Sample</name></member>
+    <member refid="namespacesplinepy_1_1py_1a41808faba18658703b394699a951f436" kind="function"><name>ElevateDegrees</name></member>
+    <member refid="namespacesplinepy_1_1py_1a6124e44ebdbc79b0b759efaa1a6a1cd0" kind="function"><name>ReduceDegrees</name></member>
+    <member refid="namespacesplinepy_1_1py_1a2adebadf9e38d9e87fbb439a5e208d56" kind="function"><name>GrevilleAbscissae</name></member>
+    <member refid="namespacesplinepy_1_1py_1af9f83d720bba638fdb91a8c51f06f0d0" kind="function"><name>PinValid</name></member>
+    <member refid="namespacesplinepy_1_1py_1a615819f6ee5ff06b912716175f943d24" kind="function"><name>ParametricBounds</name></member>
+    <member refid="namespacesplinepy_1_1py_1ac300734161ed7188101ea6f71e965bf0" kind="function"><name>ControlMeshResolutions</name></member>
+    <member refid="namespacesplinepy_1_1py_1a2529342dd5d4f2f93c020ff4d06c2fde" kind="function"><name>UniqueKnots</name></member>
+    <member refid="namespacesplinepy_1_1py_1a65a90912bc197b40d3c2b6f1b290d845" kind="function"><name>init_nb_spline</name></member>
+    <member refid="namespacesplinepy_1_1py_1a69d9ee1be55da6dc28ccdfdf2b12a527" kind="function"><name>init_nb_spline_extensions</name></member>
+  </compound>
+  <compound refid="namespacesplinepy_1_1py_1_1_0d036273027332220164113135365320231033051000326314" kind="namespace"><name>splinepy::py::@036273027332220164113135365320231033051000326314</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1py_1_1_0d112137374113217246102275251233372064332042215277" kind="namespace"><name>splinepy::py::@112137374113217246102275251233372064332042215277</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1py_1_1_0d305047331211235031107124205203333125253327037015" kind="namespace"><name>splinepy::py::@305047331211235031107124205203333125253327037015</name>
+  </compound>
+  <compound refid="namespacesplinepy_1_1py_1_1_0d315326165364155143013221033045251153272267336055" kind="namespace"><name>splinepy::py::@315326165364155143013221033045251153272267336055</name>
+  </compound>
+  <compound refid="namespacestd" kind="namespace"><name>std</name>
+  </compound>
+  <compound refid="cpp__readme_8md" kind="file"><name>cpp_readme.md</name>
+  </compound>
+  <compound refid="benchmark__compose_8cpp" kind="file"><name>benchmark_compose.cpp</name>
+    <member refid="benchmark__compose_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627" kind="function"><name>main</name></member>
+  </compound>
+  <compound refid="benchmark__queries_8cpp" kind="file"><name>benchmark_queries.cpp</name>
+    <member refid="benchmark__queries_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627" kind="function"><name>main</name></member>
+  </compound>
+  <compound refid="nb__common_8hpp" kind="file"><name>nb_common.hpp</name>
+  </compound>
+  <compound refid="nb__hierarchy_8cpp" kind="file"><name>nb_hierarchy.cpp</name>
+  </compound>
+  <compound refid="nb__multipatch_8cpp" kind="file"><name>nb_multipatch.cpp</name>
+  </compound>
+  <compound refid="nb__multipatch_8hpp" kind="file"><name>nb_multipatch.hpp</name>
+  </compound>
+  <compound refid="nb__spline_8cpp" kind="file"><name>nb_spline.cpp</name>
+  </compound>
+  <compound refid="nb__spline_8hpp" kind="file"><name>nb_spline.hpp</name>
+  </compound>
+  <compound refid="nb__spline__extensions_8cpp" kind="file"><name>nb_spline_extensions.cpp</name>
+  </compound>
+  <compound refid="nb__spline__extensions_8hpp" kind="file"><name>nb_spline_extensions.hpp</name>
+  </compound>
+  <compound refid="splinepy__core_8cpp" kind="file"><name>splinepy_core.cpp</name>
+    <member refid="splinepy__core_8cpp_1a91b9b59b97cd59956543525fe04903c7" kind="function"><name>NB_MODULE</name></member>
+  </compound>
+  <compound refid="add_8cpp" kind="file"><name>add.cpp</name>
+  </compound>
+  <compound refid="add_8hpp" kind="file"><name>add.hpp</name>
+  </compound>
+  <compound refid="bezier_8hpp" kind="file"><name>bezier.hpp</name>
+  </compound>
+  <compound refid="compose_8cpp" kind="file"><name>compose.cpp</name>
+  </compound>
+  <compound refid="compose_8hpp" kind="file"><name>compose.hpp</name>
+  </compound>
+  <compound refid="derivative__spline_8cpp" kind="file"><name>derivative_spline.cpp</name>
+  </compound>
+  <compound refid="derivative__spline_8hpp" kind="file"><name>derivative_spline.hpp</name>
+  </compound>
+  <compound refid="composition__basis_8hpp" kind="file"><name>composition_basis.hpp</name>
+  </compound>
+  <compound refid="multiply_8cpp" kind="file"><name>multiply.cpp</name>
+  </compound>
+  <compound refid="multiply_8hpp" kind="file"><name>multiply.hpp</name>
+  </compound>
+  <compound refid="split_8cpp" kind="file"><name>split.cpp</name>
+  </compound>
+  <compound refid="split_8hpp" kind="file"><name>split.hpp</name>
+  </compound>
+  <compound refid="common_8hpp" kind="file"><name>common.hpp</name>
+    <member refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kind="define"><name>SPLINEPY_HD</name></member>
+    <member refid="common_8hpp_1add5a535fd61d8f14b63e05146d2cc876" kind="define"><name>SPLINEPY_INLINE</name></member>
+  </compound>
+  <compound refid="parallel__for_8hpp" kind="file"><name>parallel_for.hpp</name>
+  </compound>
+  <compound refid="team_8hpp" kind="file"><name>team.hpp</name>
+  </compound>
+  <compound refid="thread__pool_8cpp" kind="file"><name>thread_pool.cpp</name>
+  </compound>
+  <compound refid="thread__pool_8hpp" kind="file"><name>thread_pool.hpp</name>
+  </compound>
+  <compound refid="error_8hpp" kind="file"><name>error.hpp</name>
+  </compound>
+  <compound refid="coarsen_8cpp" kind="file"><name>coarsen.cpp</name>
+  </compound>
+  <compound refid="coarsen_8hpp" kind="file"><name>coarsen.hpp</name>
+  </compound>
+  <compound refid="hierarchy_2detail_2grid_8hpp" kind="file"><name>hierarchy/detail/grid.hpp</name>
+  </compound>
+  <compound refid="model_2grid_8hpp" kind="file"><name>model/grid.hpp</name>
+  </compound>
+  <compound refid="knots_8hpp" kind="file"><name>knots.hpp</name>
+  </compound>
+  <compound refid="export_8cpp" kind="file"><name>export.cpp</name>
+  </compound>
+  <compound refid="export_8hpp" kind="file"><name>export.hpp</name>
+  </compound>
+  <compound refid="extraction_8hpp" kind="file"><name>extraction.hpp</name>
+  </compound>
+  <compound refid="hierarchy_8cpp" kind="file"><name>hierarchy.cpp</name>
+  </compound>
+  <compound refid="hierarchy_8hpp" kind="file"><name>hierarchy.hpp</name>
+  </compound>
+  <compound refid="key_8cpp" kind="file"><name>key.cpp</name>
+  </compound>
+  <compound refid="key_8hpp" kind="file"><name>key.hpp</name>
+  </compound>
+  <compound refid="queries_8cpp" kind="file"><name>queries.cpp</name>
+  </compound>
+  <compound refid="refine_8cpp" kind="file"><name>refine.cpp</name>
+  </compound>
+  <compound refid="refine_8hpp" kind="file"><name>refine.hpp</name>
+  </compound>
+  <compound refid="axis__map_8cpp" kind="file"><name>axis_map.cpp</name>
+  </compound>
+  <compound refid="axis__map_8hpp" kind="file"><name>axis_map.hpp</name>
+  </compound>
+  <compound refid="manipulation__helpers_8hpp" kind="file"><name>manipulation_helpers.hpp</name>
+  </compound>
+  <compound refid="elevate__degree_8cpp" kind="file"><name>elevate_degree.cpp</name>
+  </compound>
+  <compound refid="elevate__degree_8hpp" kind="file"><name>elevate_degree.hpp</name>
+  </compound>
+  <compound refid="extract_8cpp" kind="file"><name>extract.cpp</name>
+  </compound>
+  <compound refid="extract_8hpp" kind="file"><name>extract.hpp</name>
+  </compound>
+  <compound refid="greville_8cpp" kind="file"><name>greville.cpp</name>
+  </compound>
+  <compound refid="greville_8hpp" kind="file"><name>greville.hpp</name>
+  </compound>
+  <compound refid="insert__knots_8cpp" kind="file"><name>insert_knots.cpp</name>
+  </compound>
+  <compound refid="insert__knots_8hpp" kind="file"><name>insert_knots.hpp</name>
+  </compound>
+  <compound refid="manipulation_8hpp" kind="file"><name>manipulation.hpp</name>
+  </compound>
+  <compound refid="remove__knots_8cpp" kind="file"><name>remove_knots.cpp</name>
+  </compound>
+  <compound refid="remove__knots_8hpp" kind="file"><name>remove_knots.hpp</name>
+  </compound>
+  <compound refid="basis__kernels_8hpp" kind="file"><name>basis_kernels.hpp</name>
+  </compound>
+  <compound refid="bernstein_8cpp" kind="file"><name>bernstein.cpp</name>
+  </compound>
+  <compound refid="bernstein_8hpp" kind="file"><name>bernstein.hpp</name>
+  </compound>
+  <compound refid="binomial_8cpp" kind="file"><name>binomial.cpp</name>
+  </compound>
+  <compound refid="binomial_8hpp" kind="file"><name>binomial.hpp</name>
+  </compound>
+  <compound refid="bspline__basis_8cpp" kind="file"><name>bspline_basis.cpp</name>
+  </compound>
+  <compound refid="bspline__basis_8hpp" kind="file"><name>bspline_basis.hpp</name>
+  </compound>
+  <compound refid="uniform__grid_8hpp" kind="file"><name>uniform_grid.hpp</name>
+  </compound>
+  <compound refid="buffer_8hpp" kind="file"><name>buffer.hpp</name>
+  </compound>
+  <compound refid="dynamic__buffer_8hpp" kind="file"><name>dynamic_buffer.hpp</name>
+  </compound>
+  <compound refid="memory__arena_8hpp" kind="file"><name>memory_arena.hpp</name>
+  </compound>
+  <compound refid="scratch_8hpp" kind="file"><name>scratch.hpp</name>
+  </compound>
+  <compound refid="span_8hpp" kind="file"><name>span.hpp</name>
+  </compound>
+  <compound refid="workspace_8hpp" kind="file"><name>workspace.hpp</name>
+  </compound>
+  <compound refid="plan_8cpp" kind="file"><name>plan.cpp</name>
+  </compound>
+  <compound refid="plan_8hpp" kind="file"><name>plan.hpp</name>
+  </compound>
+  <compound refid="axis__array_8hpp" kind="file"><name>axis_array.hpp</name>
+    <member refid="axis__array_8hpp_1ae5e070373dc968af42e87f21da4c08fe" kind="define"><name>SPLINEPY_MAX_PARA_DIM</name></member>
+  </compound>
+  <compound refid="spline__data_8hpp" kind="file"><name>spline_data.hpp</name>
+  </compound>
+  <compound refid="spline__view_8hpp" kind="file"><name>spline_view.hpp</name>
+  </compound>
+  <compound refid="boundary_8cpp" kind="file"><name>boundary.cpp</name>
+  </compound>
+  <compound refid="boundary_8hpp" kind="file"><name>boundary.hpp</name>
+  </compound>
+  <compound refid="continuity_8cpp" kind="file"><name>continuity.cpp</name>
+  </compound>
+  <compound refid="continuity_8hpp" kind="file"><name>continuity.hpp</name>
+  </compound>
+  <compound refid="interfaces_8cpp" kind="file"><name>interfaces.cpp</name>
+  </compound>
+  <compound refid="interfaces_8hpp" kind="file"><name>interfaces.hpp</name>
+  </compound>
+  <compound refid="multipatch_8hpp" kind="file"><name>multipatch.hpp</name>
+  </compound>
+  <compound refid="orientations_8cpp" kind="file"><name>orientations.cpp</name>
+  </compound>
+  <compound refid="orientations_8hpp" kind="file"><name>orientations.hpp</name>
+  </compound>
+  <compound refid="options_8hpp" kind="file"><name>options.hpp</name>
+  </compound>
+  <compound refid="basis_8cpp" kind="file"><name>basis.cpp</name>
+  </compound>
+  <compound refid="basis_8hpp" kind="file"><name>basis.hpp</name>
+  </compound>
+  <compound refid="derivative_8cpp" kind="file"><name>derivative.cpp</name>
+  </compound>
+  <compound refid="derivative_8hpp" kind="file"><name>derivative.hpp</name>
+  </compound>
+  <compound refid="kernels_8hpp" kind="file"><name>kernels.hpp</name>
+  </compound>
+  <compound refid="query__helpers_8hpp" kind="file"><name>query_helpers.hpp</name>
+  </compound>
+  <compound refid="evaluate_8cpp" kind="file"><name>evaluate.cpp</name>
+  </compound>
+  <compound refid="evaluate_8hpp" kind="file"><name>evaluate.hpp</name>
+  </compound>
+  <compound refid="jacobian_8cpp" kind="file"><name>jacobian.cpp</name>
+  </compound>
+  <compound refid="jacobian_8hpp" kind="file"><name>jacobian.hpp</name>
+  </compound>
+  <compound refid="queries_8hpp" kind="file"><name>queries.hpp</name>
+  </compound>
+  <compound refid="element__bvh_8cpp" kind="file"><name>element_bvh.cpp</name>
+  </compound>
+  <compound refid="element__bvh_8hpp" kind="file"><name>element_bvh.hpp</name>
+  </compound>
+  <compound refid="validator_8cpp" kind="file"><name>validator.cpp</name>
+  </compound>
+  <compound refid="validator_8hpp" kind="file"><name>validator.hpp</name>
+  </compound>
+  <compound refid="search_8hpp" kind="file"><name>search.hpp</name>
+  </compound>
+  <compound refid="dogleg_8cpp" kind="file"><name>dogleg.cpp</name>
+  </compound>
+  <compound refid="grid__guess_8cpp" kind="file"><name>grid_guess.cpp</name>
+  </compound>
+  <compound refid="grid__guess_8hpp" kind="file"><name>grid_guess.hpp</name>
+  </compound>
+  <compound refid="newton__lm_8cpp" kind="file"><name>newton_lm.cpp</name>
+  </compound>
+  <compound refid="core_2hierarchy_2proximity_8cpp" kind="file"><name>core/hierarchy/proximity.cpp</name>
+  </compound>
+  <compound refid="proximity_2proximity_8cpp" kind="file"><name>proximity/proximity.cpp</name>
+  </compound>
+  <compound refid="core_2hierarchy_2proximity_8hpp" kind="file"><name>core/hierarchy/proximity.hpp</name>
+  </compound>
+  <compound refid="proximity_2proximity_8hpp" kind="file"><name>proximity/proximity.hpp</name>
+  </compound>
+  <compound refid="search_8cpp" kind="file"><name>search.cpp</name>
+  </compound>
+  <compound refid="slsqp_8c" kind="file"><name>slsqp.c</name>
+    <member refid="slsqp_8c_1aefd640ffb4309c26aa8d2dbdb95dbadc" kind="define"><name>SPLINEPY_SLSQP_C</name></member>
+    <member refid="slsqp_8c_1affe776513b24d84b39af8ab0930fef7f" kind="define"><name>max</name></member>
+    <member refid="slsqp_8c_1ac6afabdc09a49a433ee19d8a9486056d" kind="define"><name>min</name></member>
+    <member refid="slsqp_8c_1a81305851d8fc81c7a4515d6d9b9123a6" kind="variable"><name>c__0</name></member>
+    <member refid="slsqp_8c_1ac3b6f615e934afb8022ec5b2c10977c7" kind="variable"><name>c__1</name></member>
+    <member refid="slsqp_8c_1a6b800a656683f20e606bd642ac8e81cc" kind="variable"><name>c__2</name></member>
+    <member refid="slsqp_8c_1aa0ad1b3062084a46bc9790ddb718b62a" kind="function"><name>slsqp</name></member>
+    <member refid="slsqp_8c_1a1637a1e15750f8892859462de9ad8031" kind="function"><name>slsqpb</name></member>
+    <member refid="slsqp_8c_1a7dfdca0e768acb4762246944df6064e5" kind="function"><name>lsq</name></member>
+    <member refid="slsqp_8c_1a6c885899adf056165227634cd8ce8c2b" kind="function"><name>lsei</name></member>
+    <member refid="slsqp_8c_1a983278d976283a647607d8b4a35863c1" kind="function"><name>lsi</name></member>
+    <member refid="slsqp_8c_1af93a8bea55789bf3439530749194a41b" kind="function"><name>ldp</name></member>
+    <member refid="slsqp_8c_1a418a33363f316eb90f63962554971f91" kind="function"><name>nnls</name></member>
+    <member refid="slsqp_8c_1a932017376b1cfdcfb236231b5a68aa23" kind="function"><name>hfti</name></member>
+    <member refid="slsqp_8c_1a28c37f92c3ee05f871d6e3c58a67ef7a" kind="function"><name>h12</name></member>
+    <member refid="slsqp_8c_1af746a9e04b19fdfc067a84752a503ccc" kind="function"><name>ldl</name></member>
+    <member refid="slsqp_8c_1af7e3ad9932c4fd46974068a92449df34" kind="function"><name>linmin</name></member>
+    <member refid="slsqp_8c_1a7d8f534b2d6396e7e4fe9430a7478f55" kind="function"><name>daxpy_sl</name></member>
+    <member refid="slsqp_8c_1a6cca4592861e49593fcdec93143114d7" kind="function"><name>dcopy</name></member>
+    <member refid="slsqp_8c_1ab8f4bd9ffd53a9b1bae9e16e613c7fe7" kind="function"><name>ddot_sl</name></member>
+    <member refid="slsqp_8c_1ae659bc9c1f411c00a88c25243eba595f" kind="function"><name>dnrm2</name></member>
+    <member refid="slsqp_8c_1ab21b159dcf686c0a01d8bf4deef90608" kind="function"><name>dsrot</name></member>
+    <member refid="slsqp_8c_1ab4a611e9eb900cbae0fd9ed8b13962bb" kind="function"><name>dsrotg</name></member>
+    <member refid="slsqp_8c_1a42ae61b7465343cc4978a6c6560f78cb" kind="function"><name>dscal_sl</name></member>
+    <member refid="slsqp_8c_1ab68793d89fb57020efdd2bb3b451a27a" kind="function"><name>bound</name></member>
+  </compound>
+  <compound refid="slsqp_8h" kind="file"><name>slsqp.h</name>
+    <member refid="slsqp_8h_1a98c6f176146f03c27ba362f533f6e4e3" kind="function"><name>slsqp</name></member>
+  </compound>
+  <compound refid="slsqp__solver_8cpp" kind="file"><name>slsqp_solver.cpp</name>
+  </compound>
+  <compound refid="starts_8cpp" kind="file"><name>starts.cpp</name>
+  </compound>
+  <compound refid="dir_41b668e9275061b2af1811d766f5b837" kind="dir"><name>benchmarks</name>
+  </compound>
+  <compound refid="dir_c9d7decd8306708dff6c713573699e70" kind="dir"><name>bezier</name>
+  </compound>
+  <compound refid="dir_ea91a2a72b7cbbf988d2bd2cd1d23e49" kind="dir"><name>bindings</name>
+  </compound>
+  <compound refid="dir_10815a5f3c5ccebac4418d72f97ec663" kind="dir"><name>concurrency</name>
+  </compound>
+  <compound refid="dir_57fbfb6979a5d68efe60cd0ee04c7830" kind="dir"><name>core</name>
+  </compound>
+  <compound refid="dir_409a0420cc6521b0ceb0ad986103f30b" kind="dir"><name>detail</name>
+  </compound>
+  <compound refid="dir_e319c6d563d235bc87c0d7269fdfd05e" kind="dir"><name>detail</name>
+  </compound>
+  <compound refid="dir_398ee56ed4a9c6b2119c67b36694e2ae" kind="dir"><name>detail</name>
+  </compound>
+  <compound refid="dir_0d6a3c095db1b374910d18520dee705f" kind="dir"><name>detail</name>
+  </compound>
+  <compound refid="dir_dd9e6e0c32b379e221920251d9efaa90" kind="dir"><name>detail</name>
+  </compound>
+  <compound refid="dir_9d4ba4b7f46e26018fa158dd67286025" kind="dir"><name>hierarchy</name>
+  </compound>
+  <compound refid="dir_f83648978979c8bfe4b13cf8581a0e71" kind="dir"><name>manipulation</name>
+  </compound>
+  <compound refid="dir_953ac13dcbfb3e70ef6edb1a0956b929" kind="dir"><name>markdown</name>
+  </compound>
+  <compound refid="dir_7b9e2178e84eb0e54db68b06489bb853" kind="dir"><name>math</name>
+  </compound>
+  <compound refid="dir_fea36c0754d5911e122b9e15f8a4a1cc" kind="dir"><name>memory</name>
+  </compound>
+  <compound refid="dir_9861dae2c14cdba675fb9a1e1514997a" kind="dir"><name>microstructure</name>
+  </compound>
+  <compound refid="dir_5452022d7d8188e72e0ff997a24c3ae9" kind="dir"><name>model</name>
+  </compound>
+  <compound refid="dir_2e37cc90b05511b2fbe78b9e2068e832" kind="dir"><name>multipatch</name>
+  </compound>
+  <compound refid="dir_ef9ef1a8797b871e3d8b6b8fcb103428" kind="dir"><name>proximity</name>
+  </compound>
+  <compound refid="dir_1c7602968eb74db5d15e2c7169dcedee" kind="dir"><name>python</name>
+  </compound>
+  <compound refid="dir_de4fec76856e6bf20ca9d2cc9b640dad" kind="dir"><name>queries</name>
+  </compound>
+  <compound refid="dir_331baca6ac82be76ea874f47aec3bad1" kind="dir"><name>slsqp</name>
+  </compound>
+  <compound refid="dir_c795b3e05c1fb553b80a35fa9ff53fd1" kind="dir"><name>spatial</name>
+  </compound>
+  <compound refid="dir_d7b1143def80a2ee05f84481b46c25f3" kind="dir"><name>splinepy</name>
+  </compound>
+  <compound refid="dir_68267d1309a1af8e8297ef4c3efbcdba" kind="dir"><name>src</name>
+  </compound>
+  <compound refid="dir_cc49cf45e7e3dcde1ca14cbf743dfc10" kind="dir"><name>validate</name>
+  </compound>
+  <compound refid="indexpage" kind="page"><name>index</name>
+  </compound>
+</doxygenindex>

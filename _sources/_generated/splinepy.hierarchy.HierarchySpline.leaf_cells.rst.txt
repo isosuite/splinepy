@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.leaf\_cells
+==============================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. autoproperty:: HierarchySpline.leaf_cells

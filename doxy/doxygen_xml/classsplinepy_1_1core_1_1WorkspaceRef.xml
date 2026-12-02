@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1WorkspaceRef" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::WorkspaceRef</compoundname>
+    <includes refid="workspace_8hpp" local="no">workspace.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref> *</type>
+        <definition>Workspace* ws_</definition>
+        <argsstring></argsstring>
+        <name>ws_</name>
+        <qualifiedname>splinepy::core::WorkspaceRef::ws_</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="190" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" bodystart="190" bodyend="190"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>WorkspaceRef</definition>
+        <argsstring>(const Options &amp;options, std::size_t per_thread_bytes, int nthreads)</argsstring>
+        <name>WorkspaceRef</name>
+        <qualifiedname>splinepy::core::WorkspaceRef::WorkspaceRef</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>per_thread_bytes</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <briefdescription>
+<para>nthreads follows <ref refid="structsplinepy_1_1core_1_1Options_1a2b6a46c4274b223ea03fb4a7b80f4a5a" kindref="member">Options::nthreads</ref>: negative means one per hardware thread (see ResolveThreadCount). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="171" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" bodystart="171" bodyend="180"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1WorkspaceRef_1ae44fc3828444da901619f62e9ded2c3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>WorkspaceRef</definition>
+        <argsstring>(const WorkspaceRef &amp;)=delete</argsstring>
+        <name>WorkspaceRef</name>
+        <qualifiedname>splinepy::core::WorkspaceRef::WorkspaceRef</qualifiedname>
+        <param>
+          <type>const WorkspaceRef &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="182" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1WorkspaceRef_1ae3951a32352a3b0973df4e050020afb2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" kindref="member">WorkspaceRef</ref> &amp;</type>
+        <definition>WorkspaceRef &amp; operator=</definition>
+        <argsstring>(const WorkspaceRef &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>splinepy::core::WorkspaceRef::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" kindref="member">WorkspaceRef</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="183" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1WorkspaceRef_1abff112b09bdde47652f75ec609dc2753" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref> *</type>
+        <definition>Workspace * get</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>get</name>
+        <qualifiedname>splinepy::core::WorkspaceRef::get</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="185" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" bodystart="185" bodyend="185"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1WorkspaceRef_1a9930bbb80570713f59ca6903b085da0e" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref> *</type>
+        <definition>Workspace * operator-&gt;</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>operator-&gt;</name>
+        <qualifiedname>splinepy::core::WorkspaceRef::operator-&gt;</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="186" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" bodystart="186" bodyend="186"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1WorkspaceRef_1a2492ba9c4140372759b94e481cc7b747" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref> &amp;</type>
+        <definition>Workspace &amp; operator*</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>operator*</name>
+        <qualifiedname>splinepy::core::WorkspaceRef::operator*</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="187" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" bodystart="187" bodyend="187"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Borrows options.workspace when one is given. Otherwise the calling thread&apos;s default workspace is used, which is created once per thread. Either way the workspace is grown to num_threads arenas here, before any worker runs. Kernels restore their arena scope on exit, so nested and repeated calls reuse the same memory instead of allocating a workspace per call. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>WorkspaceRef</label>
+        <link refid="classsplinepy_1_1core_1_1WorkspaceRef"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-ws_</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Workspace</label>
+        <link refid="classsplinepy_1_1core_1_1Workspace"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="167" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" bodystart="167" bodyend="191"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1abff112b09bdde47652f75ec609dc2753" prot="public" virt="non-virtual"><scope>splinepy::core::WorkspaceRef</scope><name>get</name></member>
+      <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1a2492ba9c4140372759b94e481cc7b747" prot="public" virt="non-virtual"><scope>splinepy::core::WorkspaceRef</scope><name>operator*</name></member>
+      <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1a9930bbb80570713f59ca6903b085da0e" prot="public" virt="non-virtual"><scope>splinepy::core::WorkspaceRef</scope><name>operator-&gt;</name></member>
+      <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1ae3951a32352a3b0973df4e050020afb2" prot="public" virt="non-virtual"><scope>splinepy::core::WorkspaceRef</scope><name>operator=</name></member>
+      <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" prot="public" virt="non-virtual"><scope>splinepy::core::WorkspaceRef</scope><name>WorkspaceRef</name></member>
+      <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1ae44fc3828444da901619f62e9ded2c3f" prot="public" virt="non-virtual"><scope>splinepy::core::WorkspaceRef</scope><name>WorkspaceRef</name></member>
+      <member refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" prot="private" virt="non-virtual"><scope>splinepy::core::WorkspaceRef</scope><name>ws_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

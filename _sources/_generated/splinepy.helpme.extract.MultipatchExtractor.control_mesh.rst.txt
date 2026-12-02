@@ -1,0 +1,6 @@
+splinepy.helpme.extract.MultipatchExtractor.control\_mesh
+=========================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: MultipatchExtractor.control_mesh

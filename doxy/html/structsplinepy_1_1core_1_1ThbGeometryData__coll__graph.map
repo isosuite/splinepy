@@ -1,0 +1,7 @@
+<map id="ThbGeometryData" name="ThbGeometryData">
+<area shape="rect" id="Node000001" title="The local controls are a separate cache so geometry edits can reuse extraction. Use caches with the s..." alt="" coords="5,988,136,1061"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="9,486,132,893"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,891,73,971,68,971,69,895"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="10,5,131,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="71,425,73,486,68,486,70,430"/>
+</map>

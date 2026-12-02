@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.hold\_sync
+==============================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.hold_sync

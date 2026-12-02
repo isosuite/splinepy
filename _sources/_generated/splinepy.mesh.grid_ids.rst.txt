@@ -1,0 +1,6 @@
+splinepy.mesh.grid\_ids
+=======================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: grid_ids

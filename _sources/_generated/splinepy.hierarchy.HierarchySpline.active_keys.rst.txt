@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.active\_keys
+===============================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HierarchySpline.active_keys

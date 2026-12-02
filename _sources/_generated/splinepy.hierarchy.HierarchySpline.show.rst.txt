@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.show
+=======================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HierarchySpline.show

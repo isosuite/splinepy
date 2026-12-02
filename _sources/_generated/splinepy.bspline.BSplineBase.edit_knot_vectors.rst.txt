@@ -1,0 +1,6 @@
+splinepy.bspline.BSplineBase.edit\_knot\_vectors
+================================================
+
+.. currentmodule:: splinepy.bspline
+
+.. automethod:: BSplineBase.edit_knot_vectors

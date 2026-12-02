@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.evaluate
+=====================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.evaluate

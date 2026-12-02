@@ -1,0 +1,32 @@
+.. _splinepy.viewer.texture:
+
+splinepy.viewer.texture
+=======================
+
+.. automodule:: splinepy.viewer.texture
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      to_data_url
+   
+   
+
+   
+   
+   
+
+   
+   
+   
+
+
+

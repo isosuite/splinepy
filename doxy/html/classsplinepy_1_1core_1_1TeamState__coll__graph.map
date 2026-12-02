@@ -1,0 +1,3 @@
+<map id="TeamState" name="TeamState">
+<area shape="rect" id="Node000001" title="A fixed group of threads that runs one body together in stages (SPMD), for work whose stages depend o..." alt="" coords="5,5,143,346"/>
+</map>

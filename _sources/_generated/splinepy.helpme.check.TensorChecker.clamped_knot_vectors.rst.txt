@@ -1,0 +1,6 @@
+splinepy.helpme.check.TensorChecker.clamped\_knot\_vectors
+==========================================================
+
+.. currentmodule:: splinepy.helpme.check
+
+.. automethod:: TensorChecker.clamped_knot_vectors

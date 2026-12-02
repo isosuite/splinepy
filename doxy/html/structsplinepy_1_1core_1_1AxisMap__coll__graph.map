@@ -1,0 +1,10 @@
+<map id="AxisMap" name="AxisMap">
+<area shape="rect" id="Node000001" title="A change of basis along one parametric axis that keeps the function: knot insertion,..." alt="" coords="102,988,179,1128"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="5,486,129,893"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,890,112,964,114,972,108,971,107,965,93,895"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="80,5,201,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,430,97,437,90,486,85,485,92,436,96,425"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="153,486,278,893"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="175,424,179,436,187,486,182,486,174,437,175,430"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="188,891,174,965,172,973,167,970,169,964,185,895"/>
+</map>

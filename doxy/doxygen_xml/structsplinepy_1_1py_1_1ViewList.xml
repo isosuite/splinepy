@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1py_1_1ViewList" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::py::ViewList</compoundname>
+    <includes refid="nb__common_8hpp" local="no">nb_common.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1ViewList_1aa16936dcb75be8e3a1b3378661c7c258" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">splinepy::core::Buffer</ref>&lt; <ref refid="structsplinepy_1_1py_1_1SplineArrays" kindref="compound">SplineArrays</ref> &gt;</type>
+        <definition>splinepy::core::Buffer&lt;SplineArrays&gt; pins</definition>
+        <argsstring></argsstring>
+        <name>pins</name>
+        <qualifiedname>splinepy::py::ViewList::pins</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="363" column="26" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="363" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">splinepy::core::Buffer</ref>&lt; <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref> &gt;</type>
+        <definition>splinepy::core::Buffer&lt;splinepy::core::SplineView&gt; views</definition>
+        <argsstring></argsstring>
+        <name>views</name>
+        <qualifiedname>splinepy::py::ViewList::views</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="364" column="26" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="364" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ViewList_1a49a3014da9ff2144926f48d4530ec09c" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ViewList</definition>
+        <argsstring>(nb::handle splines)</argsstring>
+        <name>ViewList</name>
+        <qualifiedname>splinepy::py::ViewList::ViewList</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>splines</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="366" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="366" bodyend="375"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ViewList_1a8f3f6235ac6275ebc6fb6ed7bd50c9a8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespacesplinepy_1_1core_1ad0f250a9da136445fccff605e63e4b27" kindref="member">splinepy::core::SplineBatchView</ref></type>
+        <definition>splinepy::core::SplineBatchView Batch</definition>
+        <argsstring>() const</argsstring>
+        <name>Batch</name>
+        <qualifiedname>splinepy::py::ViewList::Batch</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="377" column="35" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="377" bodyend="377"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ViewList_1a259cb5a711406a8c3e5d937eb9350cca" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>splinepy::py::ViewList::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="378" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="378" bodyend="378"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ViewList_1a62fd897e5bf746154505ffaba0426c98" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref> &amp;</type>
+        <definition>const splinepy::core::SplineView &amp; operator[]</definition>
+        <argsstring>(size_t i) const</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>splinepy::py::ViewList::operator[]</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="379" column="36" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="379" bodyend="381"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Pinned views of a Python list of splines, as a core batch. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ViewList</label>
+        <link refid="structsplinepy_1_1py_1_1ViewList"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+pins</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>+views</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="5">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="6" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>AxisArray&lt; splinepy::core::Span&lt; const double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="8" relation="usage">
+          <edgelabel>-values_</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Span&lt; const double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="11">
+        <label>Buffer&lt; splinepy::core::SplineView &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::SplineView &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Buffer&lt; splinepy::py::SplineArrays &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="template-instance">
+          <edgelabel>&lt; splinepy::py::SplineArrays &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="8">
+        <label>Span&lt; const double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="9" relation="template-instance">
+          <edgelabel>&lt; const double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>SplineView</label>
+        <link refid="structsplinepy_1_1core_1_1SplineView"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+degrees</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>+knot_vectors</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>SplineArrays</label>
+        <link refid="structsplinepy_1_1py_1_1SplineArrays"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+view</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="362" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="362" bodyend="382"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1py_1_1ViewList_1a8f3f6235ac6275ebc6fb6ed7bd50c9a8" prot="public" virt="non-virtual"><scope>splinepy::py::ViewList</scope><name>Batch</name></member>
+      <member refid="structsplinepy_1_1py_1_1ViewList_1a62fd897e5bf746154505ffaba0426c98" prot="public" virt="non-virtual"><scope>splinepy::py::ViewList</scope><name>operator[]</name></member>
+      <member refid="structsplinepy_1_1py_1_1ViewList_1aa16936dcb75be8e3a1b3378661c7c258" prot="public" virt="non-virtual"><scope>splinepy::py::ViewList</scope><name>pins</name></member>
+      <member refid="structsplinepy_1_1py_1_1ViewList_1a259cb5a711406a8c3e5d937eb9350cca" prot="public" virt="non-virtual"><scope>splinepy::py::ViewList</scope><name>size</name></member>
+      <member refid="structsplinepy_1_1py_1_1ViewList_1a49a3014da9ff2144926f48d4530ec09c" prot="public" virt="non-virtual"><scope>splinepy::py::ViewList</scope><name>ViewList</name></member>
+      <member refid="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" prot="public" virt="non-virtual"><scope>splinepy::py::ViewList</scope><name>views</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

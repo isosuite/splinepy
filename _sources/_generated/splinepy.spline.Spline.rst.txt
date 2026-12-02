@@ -1,0 +1,86 @@
+splinepy.spline.Spline
+======================
+
+.. currentmodule:: splinepy.spline
+
+.. autoclass:: Spline
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       Spline.basis
+     
+     
+       Spline.basis_and_support
+     
+     
+       Spline.basis_derivative
+     
+     
+       Spline.basis_derivative_and_support
+     
+     
+       Spline.derivative
+     
+     
+       Spline.evaluate
+     
+     
+       Spline.jacobian
+     
+     
+       Spline.mapper
+     
+     
+       Spline.proximities
+     
+     
+       Spline.sample
+     
+     
+       Spline.show
+     
+     
+       Spline.support
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+         Spline.check
+      
+      
+         Spline.control_point_bounds
+      
+      
+         Spline.create
+      
+      
+         Spline.name
+      
+      
+         Spline.parametric_bounds
+      
+      
+         Spline.show_options
+      
+      
+         Spline.spline_data
+      
+   
+   

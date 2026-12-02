@@ -1,0 +1,15 @@
+<map id="SplineData" name="SplineData">
+<area shape="rect" id="Node000001" title="A spline that owns its memory. Per&#45;axis values live inline like in the view; each knot vector,..." alt="" coords="244,1441,399,1625"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="39,997,205,1337"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,1335,248,1416,254,1427,249,1427,243,1418,201,1340"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1AxisArray.html" title="Up to kMaxParaDim values, one per parametric axis, stored inline. All per&#45;axis data of a view goes th..." alt="" coords="5,519,171,860"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,872,112,997,107,997,101,877"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="244,966,399,1368"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="323,1365,324,1425,319,1423,320,1370"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="402,486,526,893"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="492,890,499,1015,494,1149,486,1218,473,1287,456,1354,432,1418,412,1453,408,1449,427,1416,451,1352,468,1286,481,1217,489,1149,494,1015,490,895"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="404,866,390,918,380,950,375,948,385,916,402,871"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="180,5,301,413"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="219,425,216,536,215,653,220,774,234,893,250,966,245,966,228,893,215,774,209,653,210,535,218,430"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="308,330,387,485,405,527,400,527,382,487,308,335"/>
+</map>

@@ -1,0 +1,6 @@
+splinepy.mesh.merge\_vertices
+=============================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: merge_vertices

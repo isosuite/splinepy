@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.jacobian
+=====================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.jacobian

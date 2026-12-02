@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.validate
+=====================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.validate

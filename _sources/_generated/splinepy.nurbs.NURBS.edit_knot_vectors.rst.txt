@@ -1,0 +1,6 @@
+splinepy.nurbs.NURBS.edit\_knot\_vectors
+========================================
+
+.. currentmodule:: splinepy.nurbs
+
+.. automethod:: NURBS.edit_knot_vectors

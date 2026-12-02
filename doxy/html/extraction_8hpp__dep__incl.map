@@ -1,0 +1,30 @@
+<map id="extraction.hpp" name="extraction.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="261,5,376,33"/>
+<area shape="rect" id="Node000002" href="$export_8hpp.html" title=" " alt="" coords="190,157,282,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="295,42,266,82,250,122,240,158,236,155,245,121,262,80,291,46"/>
+<area shape="rect" id="Node000007" href="$hierarchy_8cpp.html" title=" " alt="" coords="386,81,494,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="354,39,421,80,416,81,353,44"/>
+<area shape="rect" id="Node000008" href="$core_2hierarchy_2proximity_8hpp.html" title=" " alt="" coords="56,157,166,184"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="289,45,130,158,127,154,287,40"/>
+<area shape="rect" id="Node000009" href="$queries_8cpp.html" title=" " alt="" coords="517,81,614,109"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="377,35,524,80,519,81,377,40"/>
+<area shape="rect" id="Node000010" href="$refine_8hpp.html" title=" " alt="" coords="276,81,362,109"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="320,47,321,82,316,79,317,51"/>
+<area shape="rect" id="Node000003" href="$coarsen_8cpp.html" title=" " alt="" coords="408,232,507,260"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="290,187,420,231,415,232,290,192"/>
+<area shape="rect" id="Node000004" href="$export_8cpp.html" title=" " alt="" coords="139,232,229,260"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="220,196,195,234,192,230,216,198"/>
+<area shape="rect" id="Node000005" href="$nb__hierarchy_8cpp.html" title=" " alt="" coords="254,232,384,260"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="263,192,307,232,301,232,261,197"/>
+<area shape="rect" id="Node000006" href="$core_2hierarchy_2proximity_8cpp.html" title=" " alt="" coords="5,232,115,260"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="192,193,92,234,90,229,189,188"/>
+<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="162,187,284,231,279,233,161,192"/>
+<area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="95,196,71,234,67,230,90,199"/>
+<area shape="poly" id="edge15_Node000010_Node000005" title=" " alt="" coords="321,122,321,233,316,231,317,126"/>
+<area shape="rect" id="Node000011" href="$coarsen_8hpp.html" title=" " alt="" coords="356,157,457,184"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="347,116,394,156,388,156,345,121"/>
+<area shape="rect" id="Node000012" href="$refine_8cpp.html" title=" " alt="" coords="481,157,567,184"/>
+<area shape="poly" id="edge16_Node000010_Node000012" title=" " alt="" coords="370,112,490,156,485,157,369,117"/>
+<area shape="poly" id="edge13_Node000011_Node000003" title=" " alt="" coords="426,195,451,233,446,231,423,200"/>
+<area shape="poly" id="edge14_Node000011_Node000005" title=" " alt="" coords="382,194,335,234,333,230,377,195"/>
+</map>

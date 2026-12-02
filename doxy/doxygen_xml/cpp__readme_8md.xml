@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="cpp__readme_8md" kind="file" language="Markdown">
+    <compoundname>cpp_readme.md</compoundname>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline><highlight class="normal">#<sp/>splinepy<sp/>C++<sp/>core</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">The<sp/>C++17<sp/>core<sp/>provides<sp/>spline<sp/>evaluation,<sp/>manipulation,<sp/>Bézier<sp/>algebra,</highlight></codeline>
+<codeline><highlight class="normal">and<sp/>proximity<sp/>queries.<sp/>Python<sp/>uses<sp/>the<sp/>same<sp/>kernels<sp/>through<sp/>nanobind.</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">##<sp/>Build<sp/>and<sp/>test<sp/>without<sp/>Python<sp/>bindings</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">Run<sp/>these<sp/>commands<sp/>from<sp/>the<sp/>repository<sp/>root:</highlight></codeline>
+<codeline></codeline>
+<codeline><highlight class="normal">```bash</highlight></codeline>
+<codeline><highlight class="normal">cmake<sp/>-S<sp/>.<sp/>-B<sp/>build-core<sp/>-DCMAKE_BUILD_TYPE=Release<sp/>-DSPLINEPY_COMPILE_PYTHON=OFF<sp/>-DSPLINEPY_CORE_BUILD_TESTS=ON</highlight></codeline>
+<codeline><highlight class="normal">cmake<sp/>--build<sp/>build-core<sp/>--parallel</highlight></codeline>
+<codeline><highlight class="normal">ctest<sp/>--test-dir<sp/>build-core<sp/>--output-on-failure<sp/>--no-tests=error</highlight></codeline>
+<codeline><highlight class="normal">```</highlight></codeline>
+    </programlisting>
+    <location file="markdown/cpp_readme.md"/>
+  </compounddef>
+</doxygen>

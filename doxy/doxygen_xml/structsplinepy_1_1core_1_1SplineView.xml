@@ -1,0 +1,397 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1SplineView" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::SplineView</compoundname>
+    <includes refid="spline__view_8hpp" local="no">spline_view.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1a3ee896d661edd9c7f1d95de30af37a66" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t para_dim</definition>
+        <argsstring></argsstring>
+        <name>para_dim</name>
+        <qualifiedname>splinepy::core::SplineView::para_dim</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Dimension of the parameter space (e.g. 1 for curve, 2 for surface, 3 for volume). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="18" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="18" bodyend="18"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1a290547cd90252f6e41f0d4564928a64b" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t dim</definition>
+        <argsstring></argsstring>
+        <name>dim</name>
+        <qualifiedname>splinepy::core::SplineView::dim</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Dimension of the physical coordinate space (e.g. 2 for 2D, 3 for 3D). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="21" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="21" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1a4ed7f683407bec9329bbe06fc5196582" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray" kindref="compound">AxisArray</ref>&lt; int32_t &gt;</type>
+        <definition>AxisArray&lt;int32_t&gt; degrees</definition>
+        <argsstring></argsstring>
+        <name>degrees</name>
+        <qualifiedname>splinepy::core::SplineView::degrees</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>Degrees per parametric dimension, length must be para_dim. Stored inline, so a view is trivially copyable and never allocates. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="25" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="25" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1a2be1b9345a30f31ba01972c675582746" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray" kindref="compound">AxisArray</ref>&lt; <ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt; &gt;</type>
+        <definition>AxisArray&lt;Span&lt;const double&gt; &gt; knot_vectors</definition>
+        <argsstring></argsstring>
+        <name>knot_vectors</name>
+        <qualifiedname>splinepy::core::SplineView::knot_vectors</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>Knot vectors per parametric dimension, length must be para_dim. If empty, the spline is treated as a Bezier spline (implicit open knots [0...0, 1...1]). The spans are stored inline; the knots are not owned. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="30" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="30" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1a06f999e9287a3cde9e16418c912fc0e5" prot="public" static="no" mutable="no">
+        <type>const double *</type>
+        <definition>const double* control_points_data</definition>
+        <argsstring></argsstring>
+        <name>control_points_data</name>
+        <qualifiedname>splinepy::core::SplineView::control_points_data</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+<para>Pointer to control points data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="33" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="33" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1aeda1bc8f69f535e6f1c6be45b27027cc" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t num_control_points</definition>
+        <argsstring></argsstring>
+        <name>num_control_points</name>
+        <qualifiedname>splinepy::core::SplineView::num_control_points</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Total number of control points. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="36" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="36" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1ac670bded19de33eda9a57f716d852cfa" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t cp_stride</definition>
+        <argsstring></argsstring>
+        <name>cp_stride</name>
+        <qualifiedname>splinepy::core::SplineView::cp_stride</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Stride between consecutive control points (in number of doubles). Default = dim. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="40" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="40" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1a205b9c10cd12ba99085c802003082c04" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t dim_stride</definition>
+        <argsstring></argsstring>
+        <name>dim_stride</name>
+        <qualifiedname>splinepy::core::SplineView::dim_stride</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+<para>Stride between consecutive coordinate components of the same point. Default = 1. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="44" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="44" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1a562e98c637971e4d075cc5b59a6c9b9a" prot="public" static="no" mutable="no">
+        <type>const double *</type>
+        <definition>const double* weights_data</definition>
+        <argsstring></argsstring>
+        <name>weights_data</name>
+        <qualifiedname>splinepy::core::SplineView::weights_data</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+<para>Pointer to weights data for rational splines (NURBS / Rational Bezier). If nullptr, the spline is non-rational (polynomial). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="48" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="48" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SplineView_1a04c480025db687032567bd5f40fb3b8c" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t weight_stride</definition>
+        <argsstring></argsstring>
+        <name>weight_stride</name>
+        <qualifiedname>splinepy::core::SplineView::weight_stride</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+<para>Stride between consecutive weights (in number of doubles). Default = 1. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="51" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="51" bodyend="51"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1SplineView_1a7923c7a42129ad56516f920dd2b5e11c" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool IsRational</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>IsRational</name>
+        <qualifiedname>splinepy::core::SplineView::IsRational</qualifiedname>
+        <briefdescription>
+<para>True if spline is rational (NURBS or Rational Bezier). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="58" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="58" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1SplineView_1a63e84ff84e19959f8f21ec246ba44a33" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HasKnotVectors</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>HasKnotVectors</name>
+        <qualifiedname>splinepy::core::SplineView::HasKnotVectors</qualifiedname>
+        <briefdescription>
+<para>True if knot vectors are explicitly provided (BSpline or NURBS). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="61" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="61" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1SplineView_1a8b999919d8610477d0101024b1d6aeb9" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool IsCpContiguous</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>IsCpContiguous</name>
+        <qualifiedname>splinepy::core::SplineView::IsCpContiguous</qualifiedname>
+        <briefdescription>
+<para>True if control points have contiguous row layout [x0, y0, ..., x1, y1, ...]. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="67" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="67" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1SplineView_1ac838536c4d1c5ea4c70325f9e40f7d52" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t NumControlPointsPerAxis</definition>
+        <argsstring>(int32_t p_dim) const noexcept</argsstring>
+        <name>NumControlPointsPerAxis</name>
+        <qualifiedname>splinepy::core::SplineView::NumControlPointsPerAxis</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>p_dim</declname>
+        </param>
+        <briefdescription>
+<para>Number of control points along a single parametric axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="72" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="72" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1SplineView_1a2cde8f925f98d27fc10d7896a2accaba" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t ExpectedTotalControlPoints</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>ExpectedTotalControlPoints</name>
+        <qualifiedname>splinepy::core::SplineView::ExpectedTotalControlPoints</qualifiedname>
+        <briefdescription>
+<para>Total expected control points derived from degrees and knot vectors. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="82" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="82" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1SplineView_1a37a45bb2e0780803c8936ce46d6bd9e1" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t NumSupports</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>NumSupports</name>
+        <qualifiedname>splinepy::core::SplineView::NumSupports</qualifiedname>
+        <briefdescription>
+<para>Total number of basis supports per query point: <formula id="0">$\prod_i (p_i + 1)$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="93" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="93" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1SplineView_1a47ea47d30a84bb48f8837c81e3ec6c5a" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double Point</definition>
+        <argsstring>(int64_t cp_idx, int32_t dim_idx) const noexcept</argsstring>
+        <name>Point</name>
+        <qualifiedname>splinepy::core::SplineView::Point</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>cp_idx</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>dim_idx</declname>
+        </param>
+        <briefdescription>
+<para>Coordinate access for control point index cp_idx, coordinate component dim_idx. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="105" column="20" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="105" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1SplineView_1ae2b6b50b8493c2814b5f6c565ff977af" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const double *</type>
+        <definition>const double * PointPtr</definition>
+        <argsstring>(int64_t cp_idx) const noexcept</argsstring>
+        <name>PointPtr</name>
+        <qualifiedname>splinepy::core::SplineView::PointPtr</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>cp_idx</declname>
+        </param>
+        <briefdescription>
+<para>Pointer to the start of control point cp_idx. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="113" column="26" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="113" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1SplineView_1a1592e4189f03ed9ba26e787b9ab8b902" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double Weight</definition>
+        <argsstring>(int64_t cp_idx) const noexcept</argsstring>
+        <name>Weight</name>
+        <qualifiedname>splinepy::core::SplineView::Weight</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>cp_idx</declname>
+        </param>
+        <briefdescription>
+<para>Weight access for control point index cp_idx. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="120" column="20" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="120" bodyend="125"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Non-owning lightweight view of a spline geometry. Does not own or manage memory. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>SplineView</label>
+        <link refid="structsplinepy_1_1core_1_1SplineView"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+degrees</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+knot_vectors</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="2">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AxisArray&lt; splinepy::core::Span&lt; const double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>-values_</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Span&lt; const double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="5">
+        <label>Span&lt; const double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="6" relation="template-instance">
+          <edgelabel>&lt; const double &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" line="15" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/spline_view.hpp" bodystart="15" bodyend="126"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a06f999e9287a3cde9e16418c912fc0e5" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>control_points_data</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1ac670bded19de33eda9a57f716d852cfa" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>cp_stride</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a4ed7f683407bec9329bbe06fc5196582" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>degrees</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a290547cd90252f6e41f0d4564928a64b" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>dim</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a205b9c10cd12ba99085c802003082c04" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>dim_stride</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a2cde8f925f98d27fc10d7896a2accaba" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>ExpectedTotalControlPoints</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a63e84ff84e19959f8f21ec246ba44a33" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>HasKnotVectors</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a8b999919d8610477d0101024b1d6aeb9" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>IsCpContiguous</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a7923c7a42129ad56516f920dd2b5e11c" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>IsRational</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a2be1b9345a30f31ba01972c675582746" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>knot_vectors</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1aeda1bc8f69f535e6f1c6be45b27027cc" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>num_control_points</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1ac838536c4d1c5ea4c70325f9e40f7d52" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>NumControlPointsPerAxis</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a37a45bb2e0780803c8936ce46d6bd9e1" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>NumSupports</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a3ee896d661edd9c7f1d95de30af37a66" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>para_dim</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a47ea47d30a84bb48f8837c81e3ec6c5a" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>Point</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1ae2b6b50b8493c2814b5f6c565ff977af" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>PointPtr</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a1592e4189f03ed9ba26e787b9ab8b902" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>Weight</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a04c480025db687032567bd5f40fb3b8c" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>weight_stride</name></member>
+      <member refid="structsplinepy_1_1core_1_1SplineView_1a562e98c637971e4d075cc5b59a6c9b9a" prot="public" virt="non-virtual"><scope>splinepy::core::SplineView</scope><name>weights_data</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

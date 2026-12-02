@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['b_0',['b',['../structSlsqpLineSearchState.html#a1510a66dacf9cf3586de5fc89ae2a073',1,'SlsqpLineSearchState']]],
+  ['bases_1',['bases',['../structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained.html#ae600c74d934e28e627d3e7b6901739d8',1,'splinepy::core::MicrostructurePlan::Data::Retained']]],
+  ['basis_2',['basis',['../structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1TileBasis.html#a0d65cfaa9f60e1a9f2889011af07f12d',1,'splinepy::core::MicrostructurePlan::Data::TileBasis']]],
+  ['bezier_3',['bezier',['../structsplinepy_1_1core_1_1HierarchyProximityData.html#a235941dbb92a4197261c6efd0528a1b0',1,'splinepy::core::HierarchyProximityData']]],
+  ['block_5findex_4',['block_index',['../structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint.html#ab5eb1dff50c6b023c3319e6dd4a2437c',1,'splinepy::core::MemoryArena::Checkpoint::block_index'],['../structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Checkpoint.html#ab5eb1dff50c6b023c3319e6dd4a2437c',1,'splinepy::proximity::detail::MemoryArena::Checkpoint::block_index']]],
+  ['block_5foffset_5',['block_offset',['../structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint.html#a9833d9b3a2214829ca64bc93bfd14fa6',1,'splinepy::core::MemoryArena::Checkpoint::block_offset'],['../structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Checkpoint.html#a9833d9b3a2214829ca64bc93bfd14fa6',1,'splinepy::proximity::detail::MemoryArena::Checkpoint::block_offset']]],
+  ['block_5fsize_5f_6',['block_size_',['../classsplinepy_1_1core_1_1MemoryArena.html#a40fb59b4cf57c0542e2806b004dfa026',1,'splinepy::core::MemoryArena::block_size_'],['../classsplinepy_1_1proximity_1_1detail_1_1MemoryArena.html#a40fb59b4cf57c0542e2806b004dfa026',1,'splinepy::proximity::detail::MemoryArena::block_size_']]],
+  ['blocks_5f_7',['blocks_',['../classsplinepy_1_1core_1_1MemoryArena.html#a1dc6658ab8d0c448aa13b936beec224e',1,'splinepy::core::MemoryArena::blocks_'],['../classsplinepy_1_1proximity_1_1detail_1_1MemoryArena.html#a1dc6658ab8d0c448aa13b936beec224e',1,'splinepy::proximity::detail::MemoryArena::blocks_']]],
+  ['boundaries_8',['boundaries',['../structsplinepy_1_1core_1_1detail_1_1Axis.html#a69fa46b7c495f6097c1638cc5efca998',1,'splinepy::core::detail::Axis']]],
+  ['bounds_9',['bounds',['../structsplinepy_1_1core_1_1ThbCacheData.html#afc0363f4ed00abec1159500845005a13',1,'splinepy::core::ThbCacheData']]],
+  ['box_5flower_5f_10',['box_lower_',['../classsplinepy_1_1core_1_1ElementBvh.html#a47a3cca22202859ed575eb26c86cd52c',1,'splinepy::core::ElementBvh']]],
+  ['box_5fupper_5f_11',['box_upper_',['../classsplinepy_1_1core_1_1ElementBvh.html#a7763344face864e087d007e7a3226d54',1,'splinepy::core::ElementBvh']]],
+  ['buffer_12',['buffer',['../structsplinepy_1_1core_1_1MemoryArena_1_1Block.html#a7ffa1ead07b4c04a9fe94bc8f6772787',1,'splinepy::core::MemoryArena::Block::buffer'],['../structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block.html#a7ffa1ead07b4c04a9fe94bc8f6772787',1,'splinepy::proximity::detail::MemoryArena::Block::buffer']]],
+  ['bvh_13',['bvh',['../structsplinepy_1_1core_1_1HierarchyProximityData.html#ae1ed4446f19659d2958ad8818310c430',1,'splinepy::core::HierarchyProximityData']]],
+  ['bvh_5f_14',['bvh_',['../classsplinepy_1_1proximity_1_1Proximity.html#aa4d79fd94f9c9ca345f76d02f0539ebc',1,'splinepy::proximity::Proximity']]],
+  ['bvh_5fsample_5fpoints_5f_15',['bvh_sample_points_',['../classsplinepy_1_1proximity_1_1Proximity.html#ac4865b4f1e6f41f6f1bed4502d296fe3',1,'splinepy::proximity::Proximity']]],
+  ['bvh_5fsamples_5fper_5faxis_5f_16',['bvh_samples_per_axis_',['../classsplinepy_1_1proximity_1_1Proximity.html#a60bae9eba2972bac29057810625c6d80',1,'splinepy::proximity::Proximity']]]
+];

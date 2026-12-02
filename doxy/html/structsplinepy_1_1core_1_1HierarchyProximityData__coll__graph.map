@@ -1,0 +1,23 @@
+<map id="HierarchyProximityData" name="HierarchyProximityData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="428,1692,595,1764"/>
+<area shape="rect" id="Node000002" href="$structsplinepy_1_1core_1_1ThbGeometryData.html" title="The local controls are a separate cache so geometry edits can reuse extraction. Use caches with the s..." alt="" coords="602,1323,733,1396"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="657,1394,612,1518,547,1669,542,1679,539,1675,542,1667,607,1516,653,1397"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="530,508,653,915"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="653,814,682,876,702,939,711,989,714,1040,711,1142,699,1234,683,1308,679,1305,693,1234,706,1142,709,1040,705,989,697,940,677,877,653,820"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1ElementBvh.html" title="Bounding volume hierarchy over the elements (knot spans) of a spline." alt="" coords="318,1100,519,1619"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="590,913,582,997,565,1077,549,1125,528,1173,524,1171,544,1123,560,1075,577,996,588,918"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="318,5,439,413"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="445,324,502,436,532,513,527,513,497,438,446,330"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="372,508,496,915"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="405,424,409,436,417,508,411,508,404,437,405,430"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="40,511,194,913"/>
+<area shape="poly" id="edge10_Node000007_Node000004" title=" " alt="" coords="304,256,260,290,211,332,167,382,132,438,119,473,111,511,105,510,114,472,127,435,163,378,208,328,257,286,307,251"/>
+<area shape="rect" id="Node000009" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="221,508,346,915"/>
+<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="320,425,320,437,308,509,303,508,315,436,319,430"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="485,1616,501,1677,496,1674,482,1621"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="421,912,422,939,419,1084,414,1083,417,939,419,917"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="157,910,185,995,218,1075,260,1152,310,1225,305,1225,256,1154,213,1077,180,996,157,915"/>
+<area shape="rect" id="Node000008" href="$structsplinepy_1_1core_1_1ElementBvh_1_1Node.html" title=" " alt="" coords="5,139,68,279"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="31,281,32,376,35,430,41,484,43,494,38,494,36,484,29,431,26,376,31,276"/>
+<area shape="poly" id="edge11_Node000005_Node000009" title=" " alt="" coords="278,912,286,996,299,1075,315,1132,310,1132,294,1077,281,996,277,918"/>
+</map>

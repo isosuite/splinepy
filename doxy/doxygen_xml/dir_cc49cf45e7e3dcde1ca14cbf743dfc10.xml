@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_cc49cf45e7e3dcde1ca14cbf743dfc10" kind="dir">
+    <compoundname>validate</compoundname>
+    <innerfile refid="validator_8cpp">validator.cpp</innerfile>
+    <innerfile refid="validator_8hpp">validator.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/validate/"/>
+  </compounddef>
+</doxygen>

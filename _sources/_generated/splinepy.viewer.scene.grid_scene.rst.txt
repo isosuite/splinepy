@@ -1,0 +1,6 @@
+splinepy.viewer.scene.grid\_scene
+=================================
+
+.. currentmodule:: splinepy.viewer.scene
+
+.. autofunction:: grid_scene

@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.HierarchyCore.weights
+=============================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: HierarchyCore.weights

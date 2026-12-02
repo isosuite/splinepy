@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_c9d7decd8306708dff6c713573699e70" kind="dir">
+    <compoundname>bezier</compoundname>
+    <innerdir refid="dir_409a0420cc6521b0ceb0ad986103f30b">detail</innerdir>
+    <innerfile refid="add_8cpp">add.cpp</innerfile>
+    <innerfile refid="add_8hpp">add.hpp</innerfile>
+    <innerfile refid="bezier_8hpp">bezier.hpp</innerfile>
+    <innerfile refid="compose_8cpp">compose.cpp</innerfile>
+    <innerfile refid="compose_8hpp">compose.hpp</innerfile>
+    <innerfile refid="derivative__spline_8cpp">derivative_spline.cpp</innerfile>
+    <innerfile refid="derivative__spline_8hpp">derivative_spline.hpp</innerfile>
+    <innerfile refid="multiply_8cpp">multiply.cpp</innerfile>
+    <innerfile refid="multiply_8hpp">multiply.hpp</innerfile>
+    <innerfile refid="split_8cpp">split.cpp</innerfile>
+    <innerfile refid="split_8hpp">split.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/"/>
+  </compounddef>
+</doxygen>

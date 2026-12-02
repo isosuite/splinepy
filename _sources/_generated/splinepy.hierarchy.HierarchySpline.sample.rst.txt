@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.sample
+=========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HierarchySpline.sample

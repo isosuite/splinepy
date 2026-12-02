@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.elevate\_degrees
+=============================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.elevate_degrees

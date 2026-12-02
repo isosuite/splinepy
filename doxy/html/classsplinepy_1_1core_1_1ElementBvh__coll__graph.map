@@ -1,0 +1,18 @@
+<map id="ElementBvh" name="ElementBvh">
+<area shape="rect" id="Node000001" title="Bounding volume hierarchy over the elements (knot spans) of a spline." alt="" coords="196,1100,398,1619"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="480,508,605,915"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="481,908,423,1077,406,1120,402,1118,419,1075,479,912"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="212,5,334,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="345,258,390,293,434,335,474,383,507,435,522,470,533,508,528,508,517,472,503,438,470,386,430,338,386,297,346,263"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="154,508,278,915"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="219,425,220,437,214,509,209,508,215,436,219,430"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="301,511,456,913"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="318,425,333,483,338,511,333,511,327,485,318,430"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="5,508,130,915"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="203,301,164,366,127,438,103,509,98,508,122,436,159,363,205,296"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="222,913,239,1076,240,1083,235,1083,234,1076,221,918"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="362,910,345,1076,344,1084,339,1082,340,1076,360,915"/>
+<area shape="rect" id="Node000006" href="$structsplinepy_1_1core_1_1ElementBvh_1_1Node.html" title=" " alt="" coords="616,139,679,279"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="659,276,664,329,659,385,643,439,630,464,612,486,596,498,579,504,545,503,509,500,491,503,471,511,468,507,489,498,509,495,546,498,578,499,593,494,608,482,625,461,638,437,654,384,658,329,658,281"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="70,913,84,996,106,1075,143,1153,189,1226,184,1227,138,1156,101,1077,79,997,69,918"/>
+</map>

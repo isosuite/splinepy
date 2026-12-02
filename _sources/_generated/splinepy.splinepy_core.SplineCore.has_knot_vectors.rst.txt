@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.SplineCore.has\_knot\_vectors
+=====================================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: SplineCore.has_knot_vectors

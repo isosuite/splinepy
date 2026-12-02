@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.setup\_instance
+===================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.setup_instance

@@ -1,0 +1,9 @@
+<map id="DynamicBuffer&lt; T &gt;" name="DynamicBuffer&lt; T &gt;">
+<area shape="rect" id="Node000001" title="Growable aligned storage for building a result whose size is known only after the work...." alt="" coords="253,5,398,390"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1DynamicBuffer.html" title=" " alt="" coords="5,486,211,888"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,279,191,342,167,378,148,415,125,487,120,485,143,413,163,375,187,339,244,274"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1DynamicBuffer.html" title=" " alt="" coords="235,494,416,879"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="327,403,328,495,323,494,324,408"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1DynamicBuffer.html" title=" " alt="" coords="441,494,624,879"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="405,381,454,495,448,494,403,387"/>
+</map>

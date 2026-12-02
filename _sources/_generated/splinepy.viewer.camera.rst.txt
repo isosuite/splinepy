@@ -1,0 +1,32 @@
+.. _splinepy.viewer.camera:
+
+splinepy.viewer.camera
+======================
+
+.. automodule:: splinepy.viewer.camera
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      turntable
+   
+   
+
+   
+   
+   
+
+   
+   
+   
+
+
+

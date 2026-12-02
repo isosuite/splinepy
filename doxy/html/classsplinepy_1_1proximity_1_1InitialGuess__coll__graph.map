@@ -1,0 +1,3 @@
+<map id="InitialGuess" name="InitialGuess">
+<area shape="rect" id="Node000001" title="Source of a single starting point for the local solvers, e.g. the nearest sample of a point cloud...." alt="" coords="5,5,130,100"/>
+</map>

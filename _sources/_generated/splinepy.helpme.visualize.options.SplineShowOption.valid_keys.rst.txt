@@ -1,0 +1,6 @@
+splinepy.helpme.visualize.options.SplineShowOption.valid\_keys
+==============================================================
+
+.. currentmodule:: splinepy.helpme.visualize.options
+
+.. automethod:: SplineShowOption.valid_keys

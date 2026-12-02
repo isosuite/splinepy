@@ -1,0 +1,6 @@
+splinepy.hierarchy.THBSpline.edit\_control\_points
+==================================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: THBSpline.edit_control_points

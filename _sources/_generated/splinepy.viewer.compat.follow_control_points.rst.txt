@@ -1,0 +1,6 @@
+splinepy.viewer.compat.follow\_control\_points
+==============================================
+
+.. currentmodule:: splinepy.viewer.compat
+
+.. autofunction:: follow_control_points

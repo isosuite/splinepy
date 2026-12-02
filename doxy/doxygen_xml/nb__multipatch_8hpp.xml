@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="nb__multipatch_8hpp" kind="file" language="C++">
+    <compoundname>nb_multipatch.hpp</compoundname>
+    <includes local="no">nanobind/nanobind.h</includes>
+    <includedby refid="nb__multipatch_8cpp" local="yes">nb_multipatch.cpp</includedby>
+    <includedby refid="splinepy__core_8cpp" local="yes">splinepy_core.cpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>nb_multipatch.hpp</label>
+        <link refid="nb__multipatch_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>nanobind/nanobind.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>nb_multipatch.cpp</label>
+        <link refid="nb__multipatch_8cpp"/>
+      </node>
+      <node id="1">
+        <label>nb_multipatch.hpp</label>
+        <link refid="nb__multipatch_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>splinepy_core.cpp</label>
+        <link refid="splinepy__core_8cpp"/>
+      </node>
+    </invincdepgraph>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1py">splinepy::py</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nanobind/nanobind.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1py" kindref="compound">splinepy::py</ref><sp/>{</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="namespacesplinepy_1_1py_1a4d287c8667d74874a59655eee6eb0735" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1aadce400118539a34fb146b65d5cc1fa0" kindref="member">init_nb_multipatch</ref>(nanobind::module_&amp;<sp/>m);</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::py</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.hpp"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.parametric\_bounds
+=====================================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. autoproperty:: HierarchySpline.parametric_bounds

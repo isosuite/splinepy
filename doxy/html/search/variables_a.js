@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['kdefaultalignment_0',['kDefaultAlignment',['../classsplinepy_1_1core_1_1MemoryArena.html#a144f9869e4af58902f2f226f9cec4f39',1,'splinepy::core::MemoryArena::kDefaultAlignment'],['../classsplinepy_1_1proximity_1_1detail_1_1MemoryArena.html#a144f9869e4af58902f2f226f9cec4f39',1,'splinepy::proximity::detail::MemoryArena::kDefaultAlignment'],['../namespacesplinepy_1_1core.html#a144f9869e4af58902f2f226f9cec4f39',1,'splinepy::core::kDefaultAlignment']]],
+  ['kdefaultblocksize_1',['kDefaultBlockSize',['../classsplinepy_1_1core_1_1MemoryArena.html#a814733146feaf94b4768d22ec8c290c9',1,'splinepy::core::MemoryArena::kDefaultBlockSize'],['../classsplinepy_1_1proximity_1_1detail_1_1MemoryArena.html#a814733146feaf94b4768d22ec8c290c9',1,'splinepy::proximity::detail::MemoryArena::kDefaultBlockSize']]],
+  ['kdefaulttolerance_2',['kDefaultTolerance',['../namespacesplinepy_1_1core.html#a7710f1583dd516df65487d0b384388f9',1,'splinepy::core']]],
+  ['keepalive_3',['keepalive',['../structsplinepy_1_1py_1_1ContiguousAdapter.html#a20175c0ba648c7210c727980ddc9ec86',1,'splinepy::py::ContiguousAdapter']]],
+  ['kernel_5fterms_5f_4',['kernel_terms_',['../classsplinepy_1_1core_1_1DerivativeOrders.html#aaf14703e8a8e29a8e67e10788780287b',1,'splinepy::core::DerivativeOrders']]],
+  ['key_5fbits_5',['key_bits',['../structsplinepy_1_1core_1_1ThbCacheData.html#ad7f48525787d861e7078bbaa4ec2acff',1,'splinepy::core::ThbCacheData']]],
+  ['key_5fformat_6',['key_format',['../structsplinepy_1_1core_1_1HierarchyView.html#aa29c98d40c2f54feef1514b8bfc1b130',1,'splinepy::core::HierarchyView::key_format'],['../structsplinepy_1_1core_1_1HierarchyData.html#aa29c98d40c2f54feef1514b8bfc1b130',1,'splinepy::core::HierarchyData::key_format']]],
+  ['kformat_7',['kFormat',['../structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4.html#aaaa9f957714d04e82f72af4b9481061f',1,'splinepy::core::KeyTraits&lt; KeyFormat::kKey64 &gt;']]],
+  ['kinitialcapacity_8',['kInitialCapacity',['../classsplinepy_1_1core_1_1DynamicBuffer.html#a8afe80ae1f9c1af30f2d0392b721d4a3',1,'splinepy::core::DynamicBuffer']]],
+  ['kkernelmaxcomponents_9',['kKernelMaxComponents',['../namespacesplinepy_1_1core_1_1detail.html#ae6b8b4bfcaf56cabcb071c7e1c48b4c0',1,'splinepy::core::detail']]],
+  ['kkernelmaxdegree_10',['kKernelMaxDegree',['../namespacesplinepy_1_1core_1_1detail.html#a7e9e09959a7ccd4a7fd545e24310b8a5',1,'splinepy::core::detail']]],
+  ['kkernelmaxdim_11',['kKernelMaxDim',['../namespacesplinepy_1_1core_1_1detail.html#a5c437b2b26a28f1505ae695c2613d30d',1,'splinepy::core::detail']]],
+  ['kkernelmaxparadim_12',['kKernelMaxParaDim',['../namespacesplinepy_1_1core_1_1detail.html#a4466fb7180d455127d60a80eedd1b2b5',1,'splinepy::core::detail']]],
+  ['kkernelmaxrows_13',['kKernelMaxRows',['../namespacesplinepy_1_1core_1_1detail.html#ab35f0c45ad7d6627ca93904e822fbb53',1,'splinepy::core::detail']]],
+  ['kkernelmaxterms_14',['kKernelMaxTerms',['../namespacesplinepy_1_1core_1_1detail.html#a3938f1a54dc578e0ca2553f0a3bf8469',1,'splinepy::core::detail']]],
+  ['kkernelmaxwidth_15',['kKernelMaxWidth',['../namespacesplinepy_1_1core_1_1detail.html#abb589860347ae590dd6cf903aed7119c',1,'splinepy::core::detail']]],
+  ['kmaxparadim_16',['kMaxParaDim',['../namespacesplinepy_1_1core.html#a9dc7db884d699aabe0ddec1572280ea4',1,'splinepy::core']]],
+  ['knot_5fcells_17',['knot_cells',['../structsplinepy_1_1core_1_1detail_1_1Axis.html#a38b539d65c5a087163264f473c92cb1d',1,'splinepy::core::detail::Axis']]],
+  ['knot_5fvectors_18',['knot_vectors',['../structsplinepy_1_1py_1_1SplineArrays.html#a6a2e74e48c23ff555eb88fc434ac0eb4',1,'splinepy::py::SplineArrays::knot_vectors'],['../structsplinepy_1_1core_1_1SplineData.html#a398ccf754d23d2572246f4b29bf5f889',1,'splinepy::core::SplineData::knot_vectors'],['../structsplinepy_1_1core_1_1SplineView.html#a2be1b9345a30f31ba01972c675582746',1,'splinepy::core::SplineView::knot_vectors']]],
+  ['knots_19',['knots',['../structsplinepy_1_1core_1_1AxisMap.html#a17905bb86c10c39454e7fa8ac0be0e03',1,'splinepy::core::AxisMap::knots'],['../structsplinepy_1_1core_1_1detail_1_1InteriorKnots.html#a02f05ed65147765847ca6337618db19d',1,'splinepy::core::detail::InteriorKnots::knots']]],
+  ['knots_5f_20',['knots_',['../classsplinepy_1_1core_1_1AxisKnots.html#a8d96d7f0b277672ee3192d0f8c67c390',1,'splinepy::core::AxisKnots']]],
+  ['knumsegments_21',['kNumSegments',['../classsplinepy_1_1core_1_1Workspace.html#a0fd137749c0156d18062916baaa6df08',1,'splinepy::core::Workspace']]],
+  ['kstackparadim_22',['kStackParaDim',['../namespacesplinepy_1_1core_1_1detail.html#a5c59f2e16c4c6110f85c16b0fa164b9d',1,'splinepy::core::detail']]],
+  ['kwords_23',['kWords',['../structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4.html#ad22b36cef31fb9b5bc8a0b4a56c35d2a',1,'splinepy::core::KeyTraits&lt; KeyFormat::kKey64 &gt;']]]
+];

@@ -1,0 +1,36 @@
+<map id="proximity.hpp" name="proximity.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="516,5,626,33"/>
+<area shape="rect" id="Node000002" href="$grid__guess_8hpp.html" title=" " alt="" coords="144,81,263,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="499,36,264,84,263,79,503,33"/>
+<area shape="rect" id="Node000004" href="$nb__spline_8cpp.html" title=" " alt="" coords="148,157,258,184"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="527,41,236,159,234,154,523,37"/>
+<area shape="rect" id="Node000005" href="$nb__spline_8hpp.html" title=" " alt="" coords="449,81,560,109"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="551,43,518,83,515,78,547,46"/>
+<area shape="rect" id="Node000009" href="$core_2hierarchy_2proximity_8cpp.html" title=" " alt="" coords="584,81,694,109"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="595,42,630,81,625,80,593,47"/>
+<area shape="rect" id="Node000010" href="$proximity_2proximity_8cpp.html" title=" " alt="" coords="823,157,932,184"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="616,37,707,79,856,156,851,156,705,83,615,42"/>
+<area shape="rect" id="Node000011" href="$search_8hpp.html" title=" " alt="" coords="1088,81,1180,109"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="642,27,1090,87,1085,88,642,32"/>
+<area shape="rect" id="Node000003" href="$grid__guess_8cpp.html" title=" " alt="" coords="5,157,124,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="168,117,90,159,88,154,162,116"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="205,123,205,158,201,155,201,126"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="438,113,258,159,257,153,433,113"/>
+<area shape="rect" id="Node000006" href="$nb__multipatch_8cpp.html" title=" " alt="" coords="282,157,423,184"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="466,115,380,159,379,154,461,116"/>
+<area shape="rect" id="Node000007" href="$nb__spline__extensions_8cpp.html" title=" " alt="" coords="448,157,636,184"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="519,120,538,157,533,155,517,125"/>
+<area shape="rect" id="Node000008" href="$splinepy__core_8cpp.html" title=" " alt="" coords="661,157,799,184"/>
+<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="559,111,692,156,687,156,558,116"/>
+<area shape="poly" id="edge15_Node000011_Node000010" title=" " alt="" coords="1076,113,924,159,923,153,1071,114"/>
+<area shape="rect" id="Node000012" href="$dogleg_8cpp.html" title=" " alt="" coords="957,157,1049,184"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="1100,116,1027,159,1026,154,1095,117"/>
+<area shape="rect" id="Node000013" href="$newton__lm_8cpp.html" title=" " alt="" coords="1074,157,1194,184"/>
+<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="1136,123,1136,158,1132,154,1132,126"/>
+<area shape="rect" id="Node000014" href="$search_8cpp.html" title=" " alt="" coords="1218,157,1309,184"/>
+<area shape="poly" id="edge16_Node000011_Node000014" title=" " alt="" coords="1171,114,1243,157,1238,156,1169,119"/>
+<area shape="rect" id="Node000015" href="$slsqp__solver_8cpp.html" title=" " alt="" coords="1332,157,1461,184"/>
+<area shape="poly" id="edge17_Node000011_Node000015" title=" " alt="" coords="1195,110,1352,156,1347,156,1194,116"/>
+<area shape="rect" id="Node000016" href="$starts_8cpp.html" title=" " alt="" coords="1484,157,1570,184"/>
+<area shape="poly" id="edge18_Node000011_Node000016" title=" " alt="" coords="1196,104,1473,154,1487,159,1482,159,1472,159,1195,109"/>
+</map>

@@ -1,0 +1,214 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::proximity::detail::MemoryArena::Scope</compoundname>
+    <includes refid="memory__arena_8hpp" local="no">memory_arena.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a701659f93b3722cbf201984f3f8e70c1" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a0bc8a51d823ca59f65a15900ffeac3fe" kindref="member">MemoryArena</ref> *</type>
+        <definition>MemoryArena* arena_</definition>
+        <argsstring></argsstring>
+        <name>arena_</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Scope::arena_</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="69" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="69" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a407f4c5fe0ce74e5863d06ad4d493b16" prot="private" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Checkpoint" kindref="compound">Checkpoint</ref></type>
+        <definition>Checkpoint checkpoint_</definition>
+        <argsstring></argsstring>
+        <name>checkpoint_</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Scope::checkpoint_</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="70" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="70" bodyend="70"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a4f4d613d6eb787048fd0aef965a04cd0" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>Scope</definition>
+        <argsstring>(MemoryArena &amp;arena) noexcept</argsstring>
+        <name>Scope</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Scope::Scope</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1a0bc8a51d823ca59f65a15900ffeac3fe" kindref="member">MemoryArena</ref> &amp;</type>
+          <declname>arena</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="37" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="37" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1aa33ae8ca8a0ca070a3363697c9e4cf82" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Scope</definition>
+        <argsstring>(const Scope &amp;)=delete</argsstring>
+        <name>Scope</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Scope::Scope</qualifiedname>
+        <param>
+          <type>const Scope &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="47" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a3698aa7e16dfad4e764bae5d2312ff34" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>Scope</definition>
+        <argsstring>(Scope &amp;&amp;other) noexcept</argsstring>
+        <name>Scope</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Scope::Scope</qualifiedname>
+        <param>
+          <type>Scope &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="50" column="5" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="50" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a5ade516b130d79f90e34e58c2292e26a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>~Scope</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>~Scope</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Scope::~Scope</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="41" column="5" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="41" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1af76d2a774ca4a9462ee42e079927b82a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a4f4d613d6eb787048fd0aef965a04cd0" kindref="member">Scope</ref> &amp;</type>
+        <definition>Scope &amp; operator=</definition>
+        <argsstring>(const Scope &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Scope::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a4f4d613d6eb787048fd0aef965a04cd0" kindref="member">Scope</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="48" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a55fb0fe3e46783d9bc59491e8e532666" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a4f4d613d6eb787048fd0aef965a04cd0" kindref="member">Scope</ref> &amp;</type>
+        <definition>Scope &amp; operator=</definition>
+        <argsstring>(Scope &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Scope::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a4f4d613d6eb787048fd0aef965a04cd0" kindref="member">Scope</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="56" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="56" bodyend="66"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>RAII scope for restoring arena allocation state upon exit. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>MemoryArena::Scope</label>
+        <link refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-arena_</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>-checkpoint_</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; uint8_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="6" relation="template-instance">
+          <edgelabel>&lt; uint8_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>DynamicBuffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+      </node>
+      <node id="3">
+        <label>DynamicBuffer&lt; splinepy::core::MemoryArena::Block &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::MemoryArena::Block &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>MemoryArena</label>
+        <link refid="classsplinepy_1_1core_1_1MemoryArena"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>-blocks_</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Block</label>
+        <link refid="structsplinepy_1_1core_1_1MemoryArena_1_1Block"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+buffer</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Checkpoint</label>
+        <link refid="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="35" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="35" bodyend="71"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a701659f93b3722cbf201984f3f8e70c1" prot="private" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Scope</scope><name>arena_</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a407f4c5fe0ce74e5863d06ad4d493b16" prot="private" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Scope</scope><name>checkpoint_</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1af76d2a774ca4a9462ee42e079927b82a" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Scope</scope><name>operator=</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a55fb0fe3e46783d9bc59491e8e532666" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Scope</scope><name>operator=</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a4f4d613d6eb787048fd0aef965a04cd0" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Scope</scope><name>Scope</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1aa33ae8ca8a0ca070a3363697c9e4cf82" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Scope</scope><name>Scope</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a3698aa7e16dfad4e764bae5d2312ff34" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Scope</scope><name>Scope</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Scope_1a5ade516b130d79f90e34e58c2292e26a" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Scope</scope><name>~Scope</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

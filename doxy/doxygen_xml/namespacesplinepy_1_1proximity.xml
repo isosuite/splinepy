@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacesplinepy_1_1proximity" kind="namespace" language="C++">
+    <compoundname>splinepy::proximity</compoundname>
+    <innerclass refid="classsplinepy_1_1proximity_1_1InitialGuess" prot="public">splinepy::proximity::InitialGuess</innerclass>
+    <innerclass refid="classsplinepy_1_1proximity_1_1Proximity" prot="public">splinepy::proximity::Proximity</innerclass>
+    <innerclass refid="classsplinepy_1_1proximity_1_1Span" prot="public">splinepy::proximity::Span</innerclass>
+    <innernamespace refid="namespacesplinepy_1_1proximity_1_1detail">splinepy::proximity::detail</innernamespace>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93b" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>Solver</name>
+        <qualifiedname>splinepy::proximity::Solver</qualifiedname>
+        <enumvalue id="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93bad9a796d4511d2a2ea0ef0d11ce693844" prot="public">
+          <name>kNewton</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93bae6a3ee395935db1c01332f462cd2d015" prot="public">
+          <name>kDogleg</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93bac429f9363c2456afdcb76f08915127ee" prot="public">
+          <name>kSlsqp</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespacesplinepy_1_1proximity_1a73ee004c3790abd631e279671ecfb93ba77d01920b014a0a00e44435adee5de93" prot="public">
+          <name>kLevenbergMarquart</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>local solvers that can be chained in <ref refid="classsplinepy_1_1proximity_1_1Proximity_1a816b32e27c03389730d53f007fe008b1" kindref="member">Proximity::VerboseQuery</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/proximity.hpp" line="62" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/proximity.hpp" bodystart="62" bodyend="62"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1a28011581fed61e78f1be4eabd39ca994" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; <ref refid="classsplinepy_1_1proximity_1_1InitialGuess" kindref="compound">InitialGuess</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; InitialGuess &gt; MakeGridGuess</definition>
+        <argsstring>(splinepy::core::SplineView spline, const int *resolutions, const int n_thread=1)</argsstring>
+        <name>MakeGridGuess</name>
+        <qualifiedname>splinepy::proximity::MakeGridGuess</qualifiedname>
+        <param>
+          <type><ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref></type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>const int *</type>
+          <declname>resolutions</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>n_thread</declname>
+          <defval>1</defval>
+        </param>
+        <briefdescription>
+<para>Initial guess from the nearest neighbor of a regular sampling of the spline, found by a linear scan. Works for any spline (the BVH needs positive weights), but costs O(samples) per query. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>spline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>spline to sample. Only used during construction </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>resolutions</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>sampling resolution per parametric axis </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>n_thread</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>threads used for sampling </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/grid_guess.cpp" line="65" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/grid_guess.cpp" bodystart="65" bodyend="69" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/grid_guess.hpp" declline="16" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1af5f8ee4a2a9209bd3d8ccdc4cb8af5ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ValidateIterationBudget</definition>
+        <argsstring>(int max_iterations)</argsstring>
+        <name>ValidateIterationBudget</name>
+        <qualifiedname>splinepy::proximity::ValidateIterationBudget</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>max_iterations</declname>
+        </param>
+        <briefdescription>
+<para>Validate the base iteration budget before applying fallback multipliers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/proximity.cpp" line="91" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/proximity.cpp" bodystart="91" bodyend="99" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/proximity.hpp" declline="42" declcolumn="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="38" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,6 @@
+splinepy.bspline.BSpline.rationalthb
+====================================
+
+.. currentmodule:: splinepy.bspline
+
+.. autoproperty:: BSpline.rationalthb

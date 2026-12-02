@@ -1,0 +1,6 @@
+splinepy.viewer.compat.translate
+================================
+
+.. currentmodule:: splinepy.viewer.compat
+
+.. autofunction:: translate

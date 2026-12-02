@@ -1,0 +1,6 @@
+splinepy.helpme.extract.HierarchyExtractor.basis\_data
+======================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: HierarchyExtractor.basis_data

@@ -1,0 +1,29 @@
+<map id="Span&lt; T &gt;" name="Span&lt; T &gt;">
+<area shape="rect" id="Node000001" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="1122,5,1224,413"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="5,561,184,941"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1106,217,897,243,760,262,616,287,475,316,348,352,292,371,244,392,204,415,174,439,151,465,133,495,120,528,109,562,104,561,114,526,129,493,147,462,170,435,201,410,242,388,290,366,346,347,474,311,615,281,759,257,896,238,1110,215"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="209,561,383,941"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1105,221,933,252,709,299,599,329,499,362,419,399,388,418,365,439,343,466,327,496,314,528,305,562,300,560,309,527,322,494,339,463,361,435,385,414,416,394,497,357,597,324,708,294,932,247,1110,219"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="407,570,590,932"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1105,218,996,239,929,256,858,278,786,307,715,342,650,386,593,438,570,468,551,500,524,571,520,569,547,498,566,465,589,435,647,382,713,338,783,302,856,273,928,251,995,234,1110,216"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="614,547,770,955"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1106,232,1035,264,948,307,904,335,862,365,822,400,788,438,755,491,730,549,726,546,750,488,784,435,819,396,858,361,901,330,945,303,1033,259,1111,230"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="794,547,950,955"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1113,253,1069,292,1023,335,979,384,943,438,919,491,900,549,896,546,914,490,938,435,975,381,1019,331,1066,288,1108,256"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="975,547,1092,955"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1119,338,1087,437,1062,549,1058,546,1082,436,1115,342"/>
+<area shape="rect" id="Node000008" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="1116,530,1289,972"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1173,426,1177,506,1179,532,1174,529,1172,506,1170,430"/>
+<area shape="rect" id="Node000009" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="1314,547,1478,955"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1236,260,1272,296,1309,338,1342,385,1369,436,1387,490,1398,549,1393,546,1382,492,1364,438,1338,388,1305,341,1269,300,1235,265"/>
+<area shape="rect" id="Node000010" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="1502,547,1620,955"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1238,230,1309,260,1387,304,1426,332,1463,362,1497,397,1525,435,1550,489,1565,549,1560,546,1545,491,1520,438,1493,400,1460,366,1423,336,1384,309,1306,265,1238,235"/>
+<area shape="rect" id="Node000011" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="1645,539,1792,963"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1239,221,1330,247,1439,289,1494,317,1548,351,1598,390,1641,435,1672,484,1694,540,1689,538,1667,486,1637,438,1594,394,1545,355,1492,322,1437,294,1329,252,1239,226"/>
+<area shape="rect" id="Node000012" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="1816,547,1973,955"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1239,209,1369,221,1449,235,1534,255,1619,284,1702,323,1778,373,1812,402,1843,435,1862,460,1876,488,1895,549,1890,546,1871,490,1857,463,1839,438,1808,406,1775,377,1699,328,1617,289,1532,261,1448,240,1369,227,1240,214"/>
+<area shape="rect" id="Node000013" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="1997,547,2163,955"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1239,217,1419,246,1649,293,1764,323,1867,357,1951,394,1984,414,2009,435,2029,459,2045,487,2068,549,2063,546,2040,489,2024,463,2005,439,1981,418,1949,399,1865,362,1762,328,1648,298,1418,251,1239,222"/>
+<area shape="rect" id="Node000014" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="2189,547,2291,955"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1239,213,1455,235,1594,254,1740,278,1883,308,2012,343,2069,364,2118,386,2158,409,2189,435,2208,460,2224,487,2243,549,2238,546,2219,489,2204,463,2185,439,2155,414,2115,390,2067,369,2011,349,1882,313,1739,283,1593,259,1454,241,1240,218"/>
+</map>

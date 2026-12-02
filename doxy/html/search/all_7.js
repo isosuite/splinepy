@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['h1_0',['h1',['../structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData.html#a74553021dc63dd47aa8b838f9312c599',1,'splinepy::proximity::detail::SearchData::SLSQPData']]],
+  ['h12_1',['h12',['../slsqp_8c.html#a28c37f92c3ee05f871d6e3c58a67ef7a',1,'slsqp.c']]],
+  ['h2_2',['h2',['../structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData.html#ac2d9b75feeec68992c955b63e813e7ce',1,'splinepy::proximity::detail::SearchData::SLSQPData']]],
+  ['h3_3',['h3',['../structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData.html#adafe1d7389480b1a329b70b3c2baed11',1,'splinepy::proximity::detail::SearchData::SLSQPData']]],
+  ['h4_4',['h4',['../structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData.html#a40b544b5f22197434cf4bb2ccca5c8a6',1,'splinepy::proximity::detail::SearchData::SLSQPData']]],
+  ['hasbvh_5',['HasBvh',['../classsplinepy_1_1proximity_1_1Proximity.html#a37c6af0f4bb80b88f60e56ac1d90f420',1,'splinepy::proximity::Proximity']]],
+  ['hasinitialguess_6',['HasInitialGuess',['../classsplinepy_1_1proximity_1_1Proximity.html#a98bd6628f615ec98a7eef621b75208ad',1,'splinepy::proximity::Proximity']]],
+  ['hasknotvectors_7',['HasKnotVectors',['../structsplinepy_1_1core_1_1SplineData.html#ab23294599cf9286a6669d480a8149e24',1,'splinepy::core::SplineData::HasKnotVectors()'],['../structsplinepy_1_1core_1_1SplineView.html#a63e84ff84e19959f8f21ec246ba44a33',1,'splinepy::core::SplineView::HasKnotVectors()']]],
+  ['heap_5f_8',['heap_',['../classsplinepy_1_1core_1_1ScratchArray.html#ac005704bd2332924e50088ab2e2e4709',1,'splinepy::core::ScratchArray']]],
+  ['hfti_9',['hfti',['../slsqp_8c.html#a932017376b1cfdcfb236231b5a68aa23',1,'slsqp.c']]],
+  ['hierarchicalbatchview_10',['HierarchicalBatchView',['../namespacesplinepy_1_1core.html#a2e7afd05dbf8b3029fa224526eb7f1ce',1,'splinepy::core']]],
+  ['hierarchicalsplineview_11',['HierarchicalSplineView',['../structsplinepy_1_1core_1_1HierarchicalSplineView.html',1,'splinepy::core']]],
+  ['hierarchy_12',['hierarchy',['../structsplinepy_1_1core_1_1HierarchicalSplineView.html#acc41de8da2b1bd05749baa2cfe863051',1,'splinepy::core::HierarchicalSplineView::hierarchy'],['../structsplinepy_1_1core_1_1ThbRefinementData.html#a5d27a727bb29a0d8344622aef1390392',1,'splinepy::core::ThbRefinementData::hierarchy']]],
+  ['hierarchy_2ecpp_13',['hierarchy.cpp',['../hierarchy_8cpp.html',1,'']]],
+  ['hierarchy_2ehpp_14',['hierarchy.hpp',['../hierarchy_8hpp.html',1,'']]],
+  ['hierarchy_2fdetail_2fgrid_2ehpp_15',['grid.hpp',['../hierarchy_2detail_2grid_8hpp.html',1,'']]],
+  ['hierarchydata_16',['HierarchyData',['../structsplinepy_1_1core_1_1HierarchyData.html',1,'splinepy::core']]],
+  ['hierarchyproximities_17',['HierarchyProximities',['../namespacesplinepy_1_1core.html#a037894dc63aad6690fc212a0fa587e6b',1,'splinepy::core']]],
+  ['hierarchyproximitydata_18',['HierarchyProximityData',['../structsplinepy_1_1core_1_1HierarchyProximityData.html',1,'splinepy::core']]],
+  ['hierarchyproximityoutput_19',['HierarchyProximityOutput',['../structsplinepy_1_1core_1_1HierarchyProximityOutput.html',1,'splinepy::core']]],
+  ['hierarchytobspline_20',['HierarchyToBSpline',['../namespacesplinepy_1_1core.html#ac5fd516f05babc8a38c4c4f120f42d86',1,'splinepy::core']]],
+  ['hierarchyview_21',['HierarchyView',['../structsplinepy_1_1core_1_1HierarchyView.html',1,'splinepy::core']]]
+];

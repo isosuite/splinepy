@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1TileParameterDerivative" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::TileParameterDerivative</compoundname>
+    <includes refid="plan_8hpp" local="no">plan.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TileParameterDerivative_1ab9c0eefa9d67beb1100df75adf2fbb71" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t cell</definition>
+        <argsstring></argsstring>
+        <name>cell</name>
+        <qualifiedname>splinepy::core::TileParameterDerivative::cell</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="19" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TileParameterDerivative_1abdba7e2cd6b4a62cd2fc71cab7d1b751" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t parameter</definition>
+        <argsstring></argsstring>
+        <name>parameter</name>
+        <qualifiedname>splinepy::core::TileParameterDerivative::parameter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="20" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TileParameterDerivative_1a9b194e36bbce23934a78c58723569748" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacesplinepy_1_1core_1ad0f250a9da136445fccff605e63e4b27" kindref="member">SplineBatchView</ref></type>
+        <definition>SplineBatchView patches</definition>
+        <argsstring></argsstring>
+        <name>patches</name>
+        <qualifiedname>splinepy::core::TileParameterDerivative::patches</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="21" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>TileParameterDerivative</label>
+        <link refid="structsplinepy_1_1core_1_1TileParameterDerivative"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+patches</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="2">
+        <label>Span&lt; const SplineView &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; const SplineView &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="18" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" bodystart="18" bodyend="22"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1TileParameterDerivative_1ab9c0eefa9d67beb1100df75adf2fbb71" prot="public" virt="non-virtual"><scope>splinepy::core::TileParameterDerivative</scope><name>cell</name></member>
+      <member refid="structsplinepy_1_1core_1_1TileParameterDerivative_1abdba7e2cd6b4a62cd2fc71cab7d1b751" prot="public" virt="non-virtual"><scope>splinepy::core::TileParameterDerivative</scope><name>parameter</name></member>
+      <member refid="structsplinepy_1_1core_1_1TileParameterDerivative_1a9b194e36bbce23934a78c58723569748" prot="public" virt="non-virtual"><scope>splinepy::core::TileParameterDerivative</scope><name>patches</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

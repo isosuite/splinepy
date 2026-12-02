@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_41b668e9275061b2af1811d766f5b837" kind="dir">
+    <compoundname>benchmarks</compoundname>
+    <innerfile refid="benchmark__compose_8cpp">benchmark_compose.cpp</innerfile>
+    <innerfile refid="benchmark__queries_8cpp">benchmark_queries.cpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/benchmarks/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,26 @@
+splinepy.helpme.create.Creator
+==============================
+
+.. currentmodule:: splinepy.helpme.create
+
+.. autoclass:: Creator
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       Creator.converted
+     
+   
+   
+
+   
+   
+   

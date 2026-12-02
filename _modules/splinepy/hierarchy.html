@@ -1,0 +1,1228 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>splinepy.hierarchy &#8212; splinepy 0.3.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=883df730" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../_static/documentation_options.js?v=e259d695"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/splinepy/hierarchy';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link href="../../_static/style.css" rel="stylesheet" type="text/css">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/splinepy_name.png" class="logo__image only-light" alt="splinepy 0.3.0 documentation - Home"/>
+    <img src="../../_static/splinepy_name.png" class="logo__image only-dark pst-js-only" alt="splinepy 0.3.0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../spline_intro.html">
+    Introduction to Splines
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/isosuite/splinepy">
+    Github
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../CONTRIBUTING.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/isosuite/splinepy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/splinepy/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../spline_intro.html">
+    Introduction to Splines
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/isosuite/splinepy">
+    Github
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../CONTRIBUTING.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference.html">
+    API Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/isosuite/splinepy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/splinepy/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">splinepy.hierarchy</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for splinepy.hierarchy</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Hierarchical B-splines with leaf-local tensor extraction."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span> <span class="k">as</span> <span class="n">_contextmanager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span> <span class="k">as</span> <span class="n">_partial</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span> <span class="k">as</span> <span class="n">_product</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">index</span> <span class="k">as</span> <span class="n">_index</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span> <span class="k">as</span> <span class="n">_settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy</span><span class="w"> </span><span class="kn">import</span> <span class="n">splinepy_core</span> <span class="k">as</span> <span class="n">_core</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy.spline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spline</span> <span class="k">as</span> <span class="n">_Spline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy.spline</span><span class="w"> </span><span class="kn">import</span> <span class="n">_run_proximity</span>
+
+<span class="n">_INT32_MAX</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">iinfo</span><span class="p">(</span><span class="n">_np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">.</span><span class="n">max</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_integers</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+    <span class="n">array</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">array</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">"iu"</span> <span class="ow">or</span> <span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="n">array</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must contain nonnegative integers"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">array</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="n">array</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">_INT32_MAX</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> exceeds the int32 range"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"C"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_thread_count</span><span class="p">(</span><span class="n">nthreads</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">_settings</span><span class="o">.</span><span class="n">NTHREADS</span> <span class="k">if</span> <span class="n">nthreads</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">nthreads</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_from_hierarchy</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">degrees</span><span class="p">,</span> <span class="n">levels</span><span class="p">,</span> <span class="n">leaf_cells</span><span class="p">,</span> <span class="n">control_points</span><span class="p">,</span> <span class="n">weights</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_hierarchy</span><span class="p">(</span>
+        <span class="n">degrees</span><span class="p">,</span> <span class="n">levels</span><span class="p">,</span> <span class="n">leaf_cells</span><span class="p">,</span> <span class="n">control_points</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="HierarchySpline">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.html#splinepy.hierarchy.HierarchySpline">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HierarchySpline</span><span class="p">(</span><span class="n">_core</span><span class="o">.</span><span class="n">HierarchyCore</span><span class="p">,</span> <span class="n">_Spline</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Hierarchical spline with axis-zero-fastest coefficients.</span>
+
+<span class="sd">    The base of :class:`HBSpline`, :class:`THBSpline` and their rational</span>
+<span class="sd">    variants. Construct a single-level spline from tensor data or use</span>
+<span class="sd">    :meth:`from_hierarchy` when the leaf partition and active coefficients</span>
+<span class="sd">    are already known.</span>
+<span class="sd">    """</span>
+
+    <span class="n">_truncate</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">_rational</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">,</span> <span class="n">knot_vectors</span><span class="p">,</span> <span class="n">control_points</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">degrees</span> <span class="o">=</span> <span class="n">_integers</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="s2">"degrees"</span><span class="p">)</span>
+        <span class="n">knots</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="n">knot_vectors</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">degrees</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">degrees</span><span class="o">.</span><span class="n">size</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">knots</span><span class="p">)</span> <span class="o">!=</span> <span class="n">degrees</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expected one degree and knot vector per parametric axis"</span><span class="p">)</span>
+        <span class="n">span_counts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">raw_degree</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="n">knots</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+            <span class="n">degree</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw_degree</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">axis</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">axis</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">degree</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid knot vector length"</span><span class="p">)</span>
+            <span class="n">domain_knots</span> <span class="o">=</span> <span class="n">axis</span><span class="p">[</span><span class="n">degree</span> <span class="p">:</span> <span class="n">axis</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="n">degree</span><span class="p">]</span>
+            <span class="n">span_counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">domain_knots</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="n">domain_knots</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="n">cells</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+            <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="o">*</span><span class="n">index</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">_product</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">span_counts</span><span class="p">))],</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">degrees</span><span class="o">.</span><span class="n">size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_initialize</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="p">(</span><span class="n">knots</span><span class="p">,),</span> <span class="n">cells</span><span class="p">,</span> <span class="n">control_points</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">,</span> <span class="n">levels</span><span class="p">,</span> <span class="n">leaf_cells</span><span class="p">,</span> <span class="n">control_points</span><span class="p">,</span> <span class="n">weights</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rational</span> <span class="o">!=</span> <span class="p">(</span><span class="n">weights</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"weights are required for a rational hierarchy"</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rational</span>
+                <span class="k">else</span> <span class="s2">"use the rational hierarchy class to supply weights"</span>
+            <span class="p">)</span>
+        <span class="c1"># the native hierarchy copies its inputs and owns its caches</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set</span><span class="p">(</span>
+            <span class="n">_integers</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="s2">"degrees"</span><span class="p">),</span>
+            <span class="n">levels</span><span class="p">,</span>
+            <span class="n">_integers</span><span class="p">(</span><span class="n">leaf_cells</span><span class="p">,</span> <span class="s2">"leaf cells"</span><span class="p">),</span>
+            <span class="n">control_points</span><span class="p">,</span>
+            <span class="n">weights</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_truncate</span><span class="p">,</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="HierarchySpline.from_hierarchy">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.from_hierarchy.html#splinepy.hierarchy.HierarchySpline.from_hierarchy">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_hierarchy</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span> <span class="n">degrees</span><span class="p">,</span> <span class="n">levels</span><span class="p">,</span> <span class="n">leaf_cells</span><span class="p">,</span> <span class="n">control_points</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="kc">None</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Build from nested knots, leaf cells and active coefficients.</span>
+
+<span class="sd">        Each leaf row gives its level and one zero-based nonempty span index</span>
+<span class="sd">        per axis. Coefficients are ordered by level, then by tensor index with</span>
+<span class="sd">        axis zero varying fastest. :meth:`active_keys` returns the packed keys</span>
+<span class="sd">        in the same order.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        degrees : array-like</span>
+<span class="sd">            Spline degree along each axis.</span>
+<span class="sd">        levels : sequence of sequences</span>
+<span class="sd">            Knot vectors indexed by level and axis.</span>
+<span class="sd">        leaf_cells : array-like</span>
+<span class="sd">            Leaf level and nonempty span indices.</span>
+<span class="sd">        control_points : array-like</span>
+<span class="sd">            Coefficients in active basis order.</span>
+<span class="sd">        weights : array-like, optional</span>
+<span class="sd">            Rational weights in active basis order.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spline : HierarchySpline</span>
+<span class="sd">            Constructed hierarchy.</span>
+<span class="sd">        """</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="n">_core</span><span class="o">.</span><span class="n">HierarchyCore</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_initialize</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="n">levels</span><span class="p">,</span> <span class="n">leaf_cells</span><span class="p">,</span> <span class="n">control_points</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__reduce__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_from_hierarchy</span><span class="p">,</span> <span class="p">(</span>
+            <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">degrees</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">leaf_cells</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">control_points</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_rational</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="HierarchySpline.edit_control_points">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.edit_control_points.html#splinepy.hierarchy.HierarchySpline.edit_control_points">[docs]</a>
+    <span class="nd">@_contextmanager</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">edit_control_points</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Edit a copy of the active coefficients and commit on clean exit.</span>
+
+<span class="sd">        Rows follow active_functions. A refinement or another edit during the</span>
+<span class="sd">        block invalidates the working copy.</span>
+<span class="sd">        """</span>
+        <span class="n">version</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">control_points</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">yield</span> <span class="n">points</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span> <span class="o">!=</span> <span class="n">version</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"hierarchy changed while editing control points"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">control_points</span> <span class="o">=</span> <span class="n">points</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.copy">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.copy.html#splinepy.hierarchy.HierarchySpline.copy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">saved_data</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Returns an independent copy.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        saved_data : bool, optional</span>
+<span class="sd">            Copy show_options and shallow copy spline_data.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spline : HierarchySpline</span>
+<span class="sd">        """</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="n">_from_hierarchy</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">__reduce__</span><span class="p">()[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">saved_data</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_copy_saved_data</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">new</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.active_keys">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.active_keys.html#splinepy.hierarchy.HierarchySpline.active_keys">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">active_keys</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="n">levels</span><span class="p">,</span> <span class="n">leaf_cells</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return the packed active keys for the prescribed leaf partition.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        degrees : array-like</span>
+<span class="sd">            Spline degree along each axis.</span>
+<span class="sd">        levels : sequence of sequences</span>
+<span class="sd">            Knot vectors indexed by level and axis.</span>
+<span class="sd">        leaf_cells : array-like</span>
+<span class="sd">            Leaf level and nonempty span indices.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        keys : numpy.ndarray</span>
+<span class="sd">            Read-only packed keys in coefficient order.</span>
+<span class="sd">        """</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">active</span> <span class="o">=</span> <span class="n">_core</span><span class="o">.</span><span class="n">_hierarchy_layout</span><span class="p">(</span>
+            <span class="n">_integers</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="s2">"degrees"</span><span class="p">),</span>
+            <span class="nb">tuple</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">level</span><span class="p">)</span> <span class="k">for</span> <span class="n">level</span> <span class="ow">in</span> <span class="n">levels</span><span class="p">),</span>
+            <span class="n">_integers</span><span class="p">(</span><span class="n">leaf_cells</span><span class="p">,</span> <span class="s2">"leaf cells"</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">active</span><span class="o">.</span><span class="n">setflags</span><span class="p">(</span><span class="n">write</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">active</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.from_bspline">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.from_bspline.html#splinepy.hierarchy.HierarchySpline.from_bspline">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_bspline</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">spline</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Copy a BSpline or NURBS into a single-level hierarchy.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        spline : BSpline or NURBS</span>
+<span class="sd">            Tensor spline to convert.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spline : HierarchySpline</span>
+<span class="sd">            Single-level hierarchy with the same geometry.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">spline</span><span class="o">.</span><span class="n">has_knot_vectors</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"from_bspline expects a BSpline or NURBS"</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="bp">cls</span>
+        <span class="k">if</span> <span class="n">spline</span><span class="o">.</span><span class="n">is_rational</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_rational</span><span class="p">:</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="n">RationalTHBSpline</span> <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_truncate</span> <span class="k">else</span> <span class="n">RationalHBSpline</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">spline</span><span class="o">.</span><span class="n">is_rational</span><span class="p">:</span>
+            <span class="n">weights</span> <span class="o">=</span> <span class="n">spline</span><span class="o">.</span><span class="n">weights</span>
+        <span class="k">elif</span> <span class="n">target</span><span class="o">.</span><span class="n">_rational</span><span class="p">:</span>
+            <span class="n">weights</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">spline</span><span class="o">.</span><span class="n">control_points</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">target</span><span class="p">(</span>
+            <span class="n">spline</span><span class="o">.</span><span class="n">degrees</span><span class="p">,</span>
+            <span class="n">spline</span><span class="o">.</span><span class="n">knot_vectors</span><span class="p">,</span>
+            <span class="n">spline</span><span class="o">.</span><span class="n">control_points</span><span class="p">,</span>
+            <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parametric_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="p">[</span>
+                    <span class="n">axis</span><span class="p">[</span><span class="n">p</span><span class="p">]</span>
+                    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">degrees</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="p">],</span>
+                <span class="p">[</span>
+                    <span class="n">axis</span><span class="p">[</span><span class="o">-</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+                    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">degrees</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="p">],</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">extract</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Access leaf Bezier and multipatch exports.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        None</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        extractor : HierarchyExtractor</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">splinepy.helpme.extract</span><span class="w"> </span><span class="kn">import</span> <span class="n">HierarchyExtractor</span>
+
+        <span class="k">return</span> <span class="n">HierarchyExtractor</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_visualization_spline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">global_parameters</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="c1"># A finest-level tensor volume exposes the outer boundary without</span>
+        <span class="c1"># rendering unmatched hanging faces from the leaf multipatch.</span>
+        <span class="c1"># Stored data is given in the parameters of the hierarchy.</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_spline_data"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">para_dim</span> <span class="o">==</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">global_parameters</span> <span class="ow">or</span> <span class="n">data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">spline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create</span><span class="o">.</span><span class="n">converted</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">spline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">extract</span><span class="o">.</span><span class="n">multipatch</span><span class="p">()</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_show_options"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">show_options</span><span class="o">.</span><span class="n">copy_valid_options</span><span class="p">(</span><span class="n">spline</span><span class="o">.</span><span class="n">show_options</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">spline</span><span class="o">.</span><span class="n">spline_data</span><span class="o">.</span><span class="n">_saved</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">_saved</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">spline</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_cells</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="n">knot_levels</span><span class="p">,</span> <span class="n">extraction</span><span class="p">):</span>
+        <span class="n">levels</span> <span class="o">=</span> <span class="n">extraction</span><span class="p">[</span><span class="s2">"levels"</span><span class="p">]</span>
+        <span class="n">cells</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">levels</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">degrees</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">cells</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">levels</span>
+        <span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">knots</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">knot_levels</span><span class="p">):</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">levels</span> <span class="o">==</span> <span class="n">level</span>
+            <span class="n">pairs</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="n">knots</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="p">(</span><span class="n">raw_degree</span><span class="p">,</span> <span class="n">vector</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pairs</span><span class="p">):</span>
+                <span class="n">degree</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw_degree</span><span class="p">)</span>
+                <span class="n">breaks</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">vector</span><span class="p">[</span><span class="n">degree</span> <span class="p">:</span> <span class="n">vector</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="n">degree</span><span class="p">])</span>
+                <span class="n">cells</span><span class="p">[</span><span class="n">mask</span><span class="p">,</span> <span class="n">axis</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span>
+                    <span class="n">breaks</span><span class="p">,</span> <span class="n">extraction</span><span class="p">[</span><span class="s2">"bounds"</span><span class="p">][</span><span class="n">mask</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">axis</span><span class="p">]</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="n">cells</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">leaf_cells</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Read-only rows of level and span indices, in packed leaf order.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        None</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        cells : numpy.ndarray</span>
+<span class="sd">        """</span>
+        <span class="n">cells</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cells</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">degrees</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">extraction</span><span class="p">)</span>
+        <span class="n">cells</span><span class="o">.</span><span class="n">setflags</span><span class="p">(</span><span class="n">write</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cells</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_admissibility_class</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"admissibility class must be an integer"</span><span class="p">)</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">_index</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="n">_INT32_MAX</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"admissibility class must be a positive int32"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_leaf_indices</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">count</span><span class="p">):</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">elements</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">indices</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="p">(</span><span class="n">indices</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="n">indices</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">"iu"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"elements must contain integer leaf indices"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">indices</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">indices</span> <span class="o">&gt;=</span> <span class="n">count</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"leaf index out of bounds"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">indices</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">_np</span><span class="o">.</span><span class="n">uintp</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<div class="viewcode-block" id="HierarchySpline.is_admissible">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.is_admissible.html#splinepy.hierarchy.HierarchySpline.is_admissible">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_admissible</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check whether nonzero functions span at most m consecutive levels.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        m : int, optional</span>
+<span class="sd">            Maximum number of consecutive contributing levels.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        admissible : bool</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_admissible</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_admissibility_class</span><span class="p">(</span><span class="n">m</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.admissible_closure">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.admissible_closure.html#splinepy.hierarchy.HierarchySpline.admissible_closure">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">admissible_closure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">marked</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return sorted current leaf indices whose splits satisfy class m.</span>
+
+<span class="sd">        Each returned leaf is split once. A partition that needs deeper splits</span>
+<span class="sd">        to reach the requested class raises an error. :meth:`refine` can</span>
+<span class="sd">        apply multiple generations of grading.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        marked : array-like</span>
+<span class="sd">            Current leaf indices to split.</span>
+<span class="sd">        m : int, optional</span>
+<span class="sd">            Required admissibility class.</span>
+<span class="sd">        nthreads : int, optional</span>
+<span class="sd">            Number of worker threads.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        indices : numpy.ndarray</span>
+<span class="sd">            Sorted current leaf indices, including those added for grading.</span>
+<span class="sd">        """</span>
+        <span class="n">admissible</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_admissibility_class</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+        <span class="n">marked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_leaf_indices</span><span class="p">(</span><span class="n">marked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">leaves</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_admissible_closure</span><span class="p">(</span><span class="n">marked</span><span class="p">,</span> <span class="n">admissible</span><span class="p">,</span> <span class="n">_thread_count</span><span class="p">(</span><span class="n">nthreads</span><span class="p">))</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_marked_leaves</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">elements</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">where</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">where</span><span class="p">))</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"specify exactly one of elements, box, or where"</span><span class="p">)</span>
+        <span class="n">degrees</span><span class="p">,</span> <span class="n">knot_levels</span><span class="p">,</span> <span class="n">leaves</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">degrees</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">leaves</span>
+        <span class="n">extraction</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">extraction</span>
+        <span class="n">candidates</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">leaves</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">uintp</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">level</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">level</span> <span class="o">=</span> <span class="n">_index</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">level</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">knot_levels</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"leaf level out of bounds"</span><span class="p">)</span>
+            <span class="n">candidates</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">[</span><span class="n">extraction</span><span class="p">[</span><span class="s2">"levels"</span><span class="p">]</span> <span class="o">==</span> <span class="n">level</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">elements</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">elements</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">elements</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">elements</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">level</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">coordinates</span> <span class="o">=</span> <span class="n">_integers</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="s2">"element coordinates"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">coordinates</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">para_dim</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">"element coordinates must match the parametric dimension"</span>
+                    <span class="p">)</span>
+                <span class="n">cells</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cells</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="n">knot_levels</span><span class="p">,</span> <span class="n">extraction</span><span class="p">)[</span><span class="n">candidates</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span>
+                <span class="n">lookup</span> <span class="o">=</span> <span class="p">{</span>
+                    <span class="nb">tuple</span><span class="p">(</span><span class="n">cell</span><span class="p">):</span> <span class="n">leaf</span>
+                    <span class="k">for</span> <span class="n">cell</span><span class="p">,</span> <span class="n">leaf</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="p">}</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">_np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span>
+                        <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+                            <span class="p">[</span><span class="n">lookup</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">cell</span><span class="p">)]</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">coordinates</span><span class="p">],</span>
+                            <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">uintp</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="p">)</span>
+                <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="s2">"element coordinates do not identify a current leaf"</span>
+                    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+            <span class="k">return</span> <span class="n">candidates</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_leaf_indices</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">candidates</span><span class="o">.</span><span class="n">size</span><span class="p">)]</span>
+
+        <span class="n">bounds</span> <span class="o">=</span> <span class="n">extraction</span><span class="p">[</span><span class="s2">"bounds"</span><span class="p">][</span><span class="n">candidates</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">box</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">para_dim</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="n">_np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">box</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="n">_np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">box</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"box must contain finite, increasing lower and upper bounds"</span>
+                <span class="p">)</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="p">((</span><span class="n">bounds</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">box</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">bounds</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">centers</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">bounds</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">bounds</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">where</span><span class="p">(</span><span class="n">centers</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s2">"b"</span> <span class="ow">or</span> <span class="n">mask</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">candidates</span><span class="o">.</span><span class="n">size</span><span class="p">,):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"where must return one boolean per candidate leaf"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">candidates</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+
+<div class="viewcode-block" id="HierarchySpline.refine">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.refine.html#splinepy.hierarchy.HierarchySpline.refine">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">refine</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">elements</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">level</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">box</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">where</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">admissible</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Split marked leaves in place and return this spline.</span>
+
+<span class="sd">        Use current leaf indices, a parametric box with positive overlap, or a</span>
+<span class="sd">        callback that returns a boolean mask from leaf centers. With a level,</span>
+<span class="sd">        indices are relative to leaves on that level and coordinate rows are</span>
+<span class="sd">        also accepted. Use admissible=None for exactly the requested splits.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        elements : array-like, optional</span>
+<span class="sd">            Indices of marked leaves, or span-index rows when level is set.</span>
+<span class="sd">        level : int, optional</span>
+<span class="sd">            Restrict selection to this level.</span>
+<span class="sd">        box : array-like, optional</span>
+<span class="sd">            Lower and upper bounds of a parametric selection box.</span>
+<span class="sd">        where : callable, optional</span>
+<span class="sd">            Function returning a boolean mask from candidate leaf centers.</span>
+<span class="sd">        admissible : int or None, optional</span>
+<span class="sd">            Required admissibility class. None disables grading.</span>
+<span class="sd">        nthreads : int, optional</span>
+<span class="sd">            Number of worker threads.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spline : HierarchySpline</span>
+<span class="sd">            The updated hierarchy.</span>
+<span class="sd">        """</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">admissible</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_admissibility_class</span><span class="p">(</span><span class="n">admissible</span><span class="p">)</span>
+        <span class="n">layout</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span>
+        <span class="n">marked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_marked_leaves</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span> <span class="o">!=</span> <span class="n">layout</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"hierarchy changed while selecting leaves"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">marked</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_refine</span><span class="p">(</span><span class="n">marked</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">_thread_count</span><span class="p">(</span><span class="n">nthreads</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.proximities">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.proximities.html#splinepy.hierarchy.HierarchySpline.proximities">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">proximities</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">queries</span><span class="p">,</span>
+        <span class="n">initial_guess_sample_resolutions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">tolerance</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_iterations</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">return_verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_starts</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="n">initial_guess_sample_resolutions</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">initial_guess_sample_resolutions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">degrees</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">_np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span> <span class="o">+</span> <span class="mi">3</span>
+        <span class="k">return</span> <span class="n">_run_proximity</span><span class="p">(</span>
+            <span class="n">_partial</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_proximities</span><span class="p">,</span>
+                <span class="n">resolutions</span><span class="o">=</span><span class="n">_integers</span><span class="p">(</span><span class="n">initial_guess_sample_resolutions</span><span class="p">,</span> <span class="s2">"resolutions"</span><span class="p">),</span>
+                <span class="n">max_starts</span><span class="o">=</span><span class="n">max_starts</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">para_dim</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span>
+            <span class="n">queries</span><span class="p">,</span>
+            <span class="n">tolerance</span><span class="p">,</span>
+            <span class="n">max_iterations</span><span class="p">,</span>
+            <span class="n">nthreads</span><span class="p">,</span>
+            <span class="n">return_verbose</span><span class="p">,</span>
+            <span class="n">out</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.evaluate">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.evaluate.html#splinepy.hierarchy.HierarchySpline.evaluate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">,</span> <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">(</span><span class="n">queries</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">nthreads</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_derivative_orders</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">orders</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">orders</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># the values</span>
+            <span class="k">return</span> <span class="n">_np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">para_dim</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">orders</span> <span class="o">=</span> <span class="n">_integers</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="s2">"orders"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">orders</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">orders</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="k">if</span> <span class="n">orders</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">orders</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="n">orders</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">para_dim</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"orders must have shape (para_dim,) or (m, para_dim)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">orders</span>
+
+<div class="viewcode-block" id="HierarchySpline.derivative">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.derivative.html#splinepy.hierarchy.HierarchySpline.derivative">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">derivative</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">,</span> <span class="n">orders</span><span class="p">,</span> <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_evaluate</span><span class="p">(</span>
+            <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">queries</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"C"</span><span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_derivative_orders</span><span class="p">(</span><span class="n">orders</span><span class="p">),</span>
+            <span class="n">_thread_count</span><span class="p">(</span><span class="n">nthreads</span><span class="p">),</span>
+            <span class="n">out</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.jacobian">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.jacobian.html#splinepy.hierarchy.HierarchySpline.jacobian">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">jacobian</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">,</span> <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">queries</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">queries</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"C"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jacobian</span><span class="p">(</span><span class="n">queries</span><span class="p">,</span> <span class="n">_thread_count</span><span class="p">(</span><span class="n">nthreads</span><span class="p">),</span> <span class="n">out</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_basis_query</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">,</span> <span class="n">orders</span><span class="p">,</span> <span class="n">nthreads</span><span class="p">,</span> <span class="n">out_basis</span><span class="p">,</span> <span class="n">out_support</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">return_support</span>
+    <span class="p">):</span>
+        <span class="n">queries</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">queries</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">_np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"C"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">out</span> <span class="ow">in</span> <span class="p">(</span><span class="n">out_basis</span><span class="p">,</span> <span class="n">out_support</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">out</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"out must be a NumPy array"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">out_basis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">out_support</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">_np</span><span class="o">.</span><span class="n">shares_memory</span><span class="p">(</span><span class="n">out_basis</span><span class="p">,</span> <span class="n">out_support</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"basis and support output arrays must not overlap"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_basis</span><span class="p">(</span>
+            <span class="n">queries</span><span class="p">,</span>
+            <span class="n">orders</span><span class="p">,</span>
+            <span class="n">_thread_count</span><span class="p">(</span><span class="n">nthreads</span><span class="p">),</span>
+            <span class="n">out_basis</span><span class="p">,</span>
+            <span class="n">out_support</span><span class="p">,</span>
+            <span class="n">return_support</span><span class="p">,</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="HierarchySpline.basis_derivative_and_support">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.basis_derivative_and_support.html#splinepy.hierarchy.HierarchySpline.basis_derivative_and_support">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">basis_derivative_and_support</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">,</span> <span class="n">orders</span><span class="p">,</span> <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">out</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"out must contain two arrays"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_basis_query</span><span class="p">(</span>
+            <span class="n">queries</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_derivative_orders</span><span class="p">(</span><span class="n">orders</span><span class="p">),</span>
+            <span class="n">nthreads</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">out</span><span class="p">,</span>
+            <span class="n">return_support</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.basis_and_support">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.basis_and_support.html#splinepy.hierarchy.HierarchySpline.basis_and_support">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">basis_and_support</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">,</span> <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_derivative_and_support</span><span class="p">(</span><span class="n">queries</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">nthreads</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.basis">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.basis.html#splinepy.hierarchy.HierarchySpline.basis">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">basis</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">,</span> <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_derivative</span><span class="p">(</span><span class="n">queries</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">nthreads</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.support">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.support.html#splinepy.hierarchy.HierarchySpline.support">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">support</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">,</span> <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_basis_query</span><span class="p">(</span>
+            <span class="n">queries</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">nthreads</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="n">return_support</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="HierarchySpline.basis_derivative">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HierarchySpline.basis_derivative.html#splinepy.hierarchy.HierarchySpline.basis_derivative">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">basis_derivative</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">,</span> <span class="n">orders</span><span class="p">,</span> <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_basis_query</span><span class="p">(</span>
+            <span class="n">queries</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_derivative_orders</span><span class="p">(</span><span class="n">orders</span><span class="p">),</span>
+            <span class="n">nthreads</span><span class="p">,</span>
+            <span class="n">out</span><span class="p">,</span>
+            <span class="kc">None</span><span class="p">,</span>
+            <span class="n">return_support</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="HBSpline">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.HBSpline.html#splinepy.hierarchy.HBSpline">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HBSpline</span><span class="p">(</span><span class="n">HierarchySpline</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Polynomial hierarchical B-spline."""</span></div>
+
+
+
+<div class="viewcode-block" id="RationalHBSpline">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.RationalHBSpline.html#splinepy.hierarchy.RationalHBSpline">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RationalHBSpline</span><span class="p">(</span><span class="n">HBSpline</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Rational hierarchical B-spline."""</span>
+
+    <span class="n">_rational</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+
+<div class="viewcode-block" id="THBSpline">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.THBSpline.html#splinepy.hierarchy.THBSpline">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">THBSpline</span><span class="p">(</span><span class="n">HierarchySpline</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Polynomial truncated hierarchical B-spline."""</span>
+
+    <span class="n">_truncate</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rationalthb</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Copy this hierarchy as a rational THB spline with the same geometry.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        None</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spline : RationalTHBSpline</span>
+<span class="sd">        """</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_rational</span> <span class="k">else</span> <span class="n">_np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">control_points</span><span class="p">))</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">RationalTHBSpline</span><span class="o">.</span><span class="n">from_hierarchy</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">degrees</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">leaf_cells</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">control_points</span><span class="p">,</span>
+            <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">,</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="THBSpline.coarsen">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.THBSpline.coarsen.html#splinepy.hierarchy.THBSpline.coarsen">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">coarsen</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">elements</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">level</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">box</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">where</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">admissible</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"l2"</span><span class="p">,</span>
+        <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">,</span>
+        <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_iterations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Merge complete marked sibling groups in place and return this spline.</span>
+
+<span class="sd">        Mark current leaves using the same selectors as :meth:`refine`.</span>
+<span class="sd">        Incomplete groups are left alone. The proposed partition must satisfy</span>
+<span class="sd">        the requested admissibility class, or use admissible=None.</span>
+
+<span class="sd">        Coefficients are projected in parametric L2, using homogeneous</span>
+<span class="sd">        coordinates for rational splines. With method="exact", the merge is</span>
+<span class="sd">        accepted only if the old coefficients lie in the coarser space to</span>
+<span class="sd">        the given relative tolerance on each homogeneous component.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        elements : array-like, optional</span>
+<span class="sd">            Indices of marked leaves, or span-index rows when level is set.</span>
+<span class="sd">        level : int, optional</span>
+<span class="sd">            Restrict selection to this level.</span>
+<span class="sd">        box : array-like, optional</span>
+<span class="sd">            Lower and upper bounds of a parametric selection box.</span>
+<span class="sd">        where : callable, optional</span>
+<span class="sd">            Function returning a boolean mask from candidate leaf centers.</span>
+<span class="sd">        admissible : int or None, optional</span>
+<span class="sd">            Required admissibility class. None skips the admissibility check.</span>
+<span class="sd">        method : {"l2", "exact"}, optional</span>
+<span class="sd">            Coefficient transfer method.</span>
+<span class="sd">        tolerance : float, optional</span>
+<span class="sd">            Relative tolerance for accepting an exact transfer.</span>
+<span class="sd">        nthreads : int, optional</span>
+<span class="sd">            Number of worker threads.</span>
+<span class="sd">        max_iterations : int or None, optional</span>
+<span class="sd">            CG iteration limit per homogeneous component for both methods.</span>
+<span class="sd">            None or -1 uses max(100, 2 * number of target coefficients).</span>
+<span class="sd">            Exhausting the limit raises RuntimeError before updating the spline.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spline : THBSpline</span>
+<span class="sd">            The updated hierarchy.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"l2"</span><span class="p">,</span> <span class="s2">"exact"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"method must be 'l2' or 'exact'"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">tolerance</span><span class="p">)</span> <span class="ow">or</span> <span class="n">tolerance</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"tolerance must be finite and positive"</span><span class="p">)</span>
+        <span class="n">max_iterations</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">max_iterations</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_index</span><span class="p">(</span><span class="n">max_iterations</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">max_iterations</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span> <span class="ow">and</span> <span class="n">max_iterations</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_iterations must be positive, -1, or None"</span><span class="p">)</span>
+        <span class="n">grade</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">admissible</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_admissibility_class</span><span class="p">(</span><span class="n">admissible</span><span class="p">)</span>
+        <span class="n">layout</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span>
+        <span class="n">marked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_marked_leaves</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span> <span class="o">!=</span> <span class="n">layout</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"hierarchy changed while selecting leaves"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">marked</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_coarsen</span><span class="p">(</span>
+            <span class="n">marked</span><span class="p">,</span>
+            <span class="n">grade</span><span class="p">,</span>
+            <span class="n">method</span> <span class="o">==</span> <span class="s2">"exact"</span><span class="p">,</span>
+            <span class="n">tolerance</span><span class="p">,</span>
+            <span class="n">max_iterations</span><span class="p">,</span>
+            <span class="n">_thread_count</span><span class="p">(</span><span class="n">nthreads</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RationalTHBSpline">
+<a class="viewcode-back" href="../../_generated/splinepy.hierarchy.RationalTHBSpline.html#splinepy.hierarchy.RationalTHBSpline">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RationalTHBSpline</span><span class="p">(</span><span class="n">THBSpline</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Rational truncated hierarchical B-spline."""</span>
+
+    <span class="n">_rational</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2022, Jaewook Lee.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

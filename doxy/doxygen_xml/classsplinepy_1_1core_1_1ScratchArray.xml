@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1ScratchArray" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::ScratchArray</compoundname>
+    <includes refid="scratch_8hpp" local="no">scratch.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+      <param>
+        <type>std::size_t</type>
+        <declname>N</declname>
+        <defname>N</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ScratchArray_1a33a3fa3f5bb2d013a877f963c06b6ba7" prot="private" static="no" mutable="no">
+        <type>T</type>
+        <definition>T stack_[N]</definition>
+        <argsstring>[N]</argsstring>
+        <name>stack_</name>
+        <qualifiedname>splinepy::core::ScratchArray::stack_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="40" column="5" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ScratchArray_1ac005704bd2332924e50088ab2e2e4709" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; T &gt;</type>
+        <definition>Buffer&lt;T&gt; heap_</definition>
+        <argsstring></argsstring>
+        <name>heap_</name>
+        <qualifiedname>splinepy::core::ScratchArray::heap_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="41" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t size_</definition>
+        <argsstring></argsstring>
+        <name>size_</name>
+        <qualifiedname>splinepy::core::ScratchArray::size_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="42" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ScratchArray</definition>
+        <argsstring>(std::size_t n)</argsstring>
+        <name>ScratchArray</name>
+        <qualifiedname>splinepy::core::ScratchArray::ScratchArray</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="22" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="22" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1a50181727ec3b7e81a3e423d5b4e01667" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ScratchArray</definition>
+        <argsstring>(const ScratchArray &amp;)=delete</argsstring>
+        <name>ScratchArray</name>
+        <qualifiedname>splinepy::core::ScratchArray::ScratchArray</qualifiedname>
+        <param>
+          <type>const ScratchArray &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="28" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1a29795729987ef24485e7a9c455aa118a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" kindref="member">ScratchArray</ref> &amp;</type>
+        <definition>ScratchArray &amp; operator=</definition>
+        <argsstring>(const ScratchArray &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>splinepy::core::ScratchArray::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" kindref="member">ScratchArray</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="29" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1a9eaee4e9a7b7b5ea5372a3c7aae5b262" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * data</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>splinepy::core::ScratchArray::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="31" column="5" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="31" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1a350019eabadc6614a86aab52ae90af14" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const T *</type>
+        <definition>const T * data</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>splinepy::core::ScratchArray::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="32" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1a4f7434932a5e343fc55ba86506da43c7" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>splinepy::core::ScratchArray::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="33" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="33" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1a7e32aa0676f4e9de3bbd83065decdd6d" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; T &gt;</type>
+        <definition>Span&lt; T &gt; span</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>span</name>
+        <qualifiedname>splinepy::core::ScratchArray::span</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="34" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="34" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1aa1553a9d8aa1a44096d64261f4348416" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const T &gt;</type>
+        <definition>Span&lt; const T &gt; span</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>span</name>
+        <qualifiedname>splinepy::core::ScratchArray::span</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="35" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1af712f68b496e834694e2e0e721a8769c" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>T &amp;</type>
+        <definition>T &amp; operator[]</definition>
+        <argsstring>(std::size_t i) noexcept</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>splinepy::core::ScratchArray::operator[]</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="36" column="5" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="36" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ScratchArray_1af305b07d97b259d456d028079ac95a24" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const T &amp;</type>
+        <definition>const T &amp; operator[]</definition>
+        <argsstring>(std::size_t i) const noexcept</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>splinepy::core::ScratchArray::operator[]</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="37" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="37" bodyend="37"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Uninitialized scratch of n trivially constructible elements: on the stack up to N elements, otherwise an aligned heap <ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>. For small per-call arrays whose size is bounded in practice (degrees, parametric dimension) in code that has no arena at hand. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ScratchArray&lt; T, N &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1ScratchArray"/>
+      </node>
+      <node id="2">
+        <label>ScratchArray&lt; int64_t, kStackParaDim &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1ScratchArray"/>
+        <childnode refid="1" relation="template-instance">
+          <edgelabel>&lt; int64_t, kStackParaDim &gt;</edgelabel>
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ScratchArray&lt; T, N &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1ScratchArray"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" line="16" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp" bodystart="16" bodyend="43"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1a9eaee4e9a7b7b5ea5372a3c7aae5b262" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>data</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1a350019eabadc6614a86aab52ae90af14" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>data</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1ac005704bd2332924e50088ab2e2e4709" prot="private" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>heap_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1a29795729987ef24485e7a9c455aa118a" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>operator=</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1af712f68b496e834694e2e0e721a8769c" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>operator[]</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1af305b07d97b259d456d028079ac95a24" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>operator[]</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>ScratchArray</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1a50181727ec3b7e81a3e423d5b4e01667" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>ScratchArray</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1a4f7434932a5e343fc55ba86506da43c7" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>size</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" prot="private" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>size_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1a7e32aa0676f4e9de3bbd83065decdd6d" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>span</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1aa1553a9d8aa1a44096d64261f4348416" prot="public" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>span</name></member>
+      <member refid="classsplinepy_1_1core_1_1ScratchArray_1a33a3fa3f5bb2d013a877f963c06b6ba7" prot="private" virt="non-virtual"><scope>splinepy::core::ScratchArray</scope><name>stack_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.argmin
+=======================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.argmin

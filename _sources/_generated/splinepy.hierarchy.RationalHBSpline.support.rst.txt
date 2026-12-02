@@ -1,0 +1,6 @@
+splinepy.hierarchy.RationalHBSpline.support
+===========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: RationalHBSpline.support

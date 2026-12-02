@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1AxisStep" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::AxisStep</compoundname>
+    <includes refid="axis__map_8hpp" local="no">axis_map.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1AxisStep_1a195d3f5576f1c8b039cff255b07a3aee" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t axis</definition>
+        <argsstring></argsstring>
+        <name>axis</name>
+        <qualifiedname>splinepy::core::AxisStep::axis</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="106" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1AxisStep_1a1d299e01aa5dbfe739908c6c7e0bf489" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structsplinepy_1_1core_1_1AxisMap" kindref="compound">AxisMap</ref> *</type>
+        <definition>const AxisMap* map</definition>
+        <argsstring></argsstring>
+        <name>map</name>
+        <qualifiedname>splinepy::core::AxisStep::map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="107" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One map along one axis. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>AxisStep</label>
+        <link refid="structsplinepy_1_1core_1_1AxisStep"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+map</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AxisMap</label>
+        <link refid="structsplinepy_1_1core_1_1AxisMap"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+knots</edgelabel>
+          <edgelabel>+values</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+first</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="105" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="105" bodyend="108"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1AxisStep_1a195d3f5576f1c8b039cff255b07a3aee" prot="public" virt="non-virtual"><scope>splinepy::core::AxisStep</scope><name>axis</name></member>
+      <member refid="structsplinepy_1_1core_1_1AxisStep_1a1d299e01aa5dbfe739908c6c7e0bf489" prot="public" virt="non-virtual"><scope>splinepy::core::AxisStep</scope><name>map</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

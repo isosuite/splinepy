@@ -1,0 +1,6 @@
+splinepy.bspline.BSpline.thb
+============================
+
+.. currentmodule:: splinepy.bspline
+
+.. autoproperty:: BSpline.thb

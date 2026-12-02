@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::MemoryArena::Checkpoint</compoundname>
+    <includes refid="memory__arena_8hpp" local="no">memory_arena.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint_1ab5eb1dff50c6b023c3319e6dd4a2437c" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t block_index</definition>
+        <argsstring></argsstring>
+        <name>block_index</name>
+        <qualifiedname>splinepy::core::MemoryArena::Checkpoint::block_index</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="30" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="30" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint_1a9833d9b3a2214829ca64bc93bfd14fa6" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t block_offset</definition>
+        <argsstring></argsstring>
+        <name>block_offset</name>
+        <qualifiedname>splinepy::core::MemoryArena::Checkpoint::block_offset</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="31" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="31" bodyend="31"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>MemoryArena::Checkpoint</label>
+        <link refid="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="29" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="29" bodyend="32"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint_1ab5eb1dff50c6b023c3319e6dd4a2437c" prot="public" virt="non-virtual"><scope>splinepy::core::MemoryArena::Checkpoint</scope><name>block_index</name></member>
+      <member refid="structsplinepy_1_1core_1_1MemoryArena_1_1Checkpoint_1a9833d9b3a2214829ca64bc93bfd14fa6" prot="public" virt="non-virtual"><scope>splinepy::core::MemoryArena::Checkpoint</scope><name>block_offset</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

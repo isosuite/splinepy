@@ -1,0 +1,20 @@
+<map id="ThbCacheData" name="ThbCacheData">
+<area shape="rect" id="Node000001" title="Each leaf has a row&#45;major block of (offsets[e+1]&#45;offsets[e]) by local_size. Columns follow tensor ord..." alt="" coords="291,1896,412,2035"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="5,917,151,1324"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="41,1327,36,1427,36,1537,50,1648,63,1702,80,1755,96,1786,116,1814,166,1863,222,1902,279,1934,273,1934,220,1907,163,1868,112,1818,91,1788,75,1757,58,1704,45,1649,31,1537,30,1426,41,1322"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="290,5,411,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="277,267,242,301,203,342,167,388,139,438,117,496,99,556,85,619,75,681,65,804,64,917,59,917,59,804,70,681,80,618,93,555,111,494,134,436,163,385,199,338,238,297,279,262"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="158,917,283,1324"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="283,338,266,386,251,437,229,560,216,685,211,807,212,917,206,917,206,806,211,685,224,559,246,436,261,385,284,333"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="304,1348,428,1756"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="355,426,366,1349,361,1348,350,429"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="458,486,581,893"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="416,392,460,513,455,514,416,398"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="568,1351,722,1753"/>
+<area shape="poly" id="edge11_Node000007_Node000003" title=" " alt="" coords="421,264,469,308,517,360,561,420,595,485,633,595,660,709,678,826,687,942,691,1055,689,1163,676,1352,671,1351,684,1163,686,1055,682,942,672,826,655,710,628,596,590,487,557,423,513,364,466,312,422,269"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="168,1321,155,1426,148,1536,150,1592,156,1647,166,1702,182,1755,201,1795,225,1833,282,1900,277,1901,221,1837,196,1798,177,1757,161,1703,151,1648,145,1592,143,1536,149,1425,167,1327"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="355,1753,356,1780,354,1879,349,1877,351,1780,353,1757"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="512,891,483,1504,461,1872,446,1896,426,1917,423,1913,441,1893,456,1871,477,1503,508,894"/>
+<area shape="poly" id="edge10_Node000007_Node000006" title=" " alt="" coords="520,890,533,1102,546,1214,565,1324,567,1336,562,1334,560,1325,541,1215,528,1102,518,895"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="574,1751,540,1816,497,1873,465,1904,428,1929,425,1924,461,1900,494,1870,535,1814,570,1755"/>
+</map>

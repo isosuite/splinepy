@@ -1,0 +1,6 @@
+splinepy.multipatch.Multipatch.elevate\_degrees
+===============================================
+
+.. currentmodule:: splinepy.multipatch
+
+.. automethod:: Multipatch.elevate_degrees

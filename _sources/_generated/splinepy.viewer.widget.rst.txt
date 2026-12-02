@@ -1,0 +1,33 @@
+.. _splinepy.viewer.widget:
+
+splinepy.viewer.widget
+======================
+
+.. automodule:: splinepy.viewer.widget
+
+   
+   
+   
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+      :toctree:
+      :template:
+   
+      ViewerWidget
+   
+   
+
+   
+   
+   
+
+
+

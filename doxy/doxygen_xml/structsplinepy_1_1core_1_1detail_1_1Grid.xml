@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1detail_1_1Grid" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::detail::Grid</compoundname>
+    <includes refid="hierarchy_2detail_2grid_8hpp" local="no">grid.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>class Traits</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1Grid_1a5c2dc50ab114ebc9795275e345e7546d" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; <ref refid="structsplinepy_1_1core_1_1detail_1_1Axis" kindref="compound">Axis</ref> &gt;</type>
+        <definition>Span&lt;Axis&gt; axes</definition>
+        <argsstring></argsstring>
+        <name>axes</name>
+        <qualifiedname>splinepy::core::detail::Grid::axes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="20" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1Grid_1aa33dcb090618e90b60760d2fdaa156fa" prot="public" static="no" mutable="no">
+        <type>Traits::CellLayout</type>
+        <definition>Traits::CellLayout cells</definition>
+        <argsstring></argsstring>
+        <name>cells</name>
+        <qualifiedname>splinepy::core::detail::Grid::cells</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="21" column="31" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1Grid_1aae5dd41501246750d1df0e0e7234f76b" prot="public" static="no" mutable="no">
+        <type>Traits::FunctionLayout</type>
+        <definition>Traits::FunctionLayout functions</definition>
+        <argsstring></argsstring>
+        <name>functions</name>
+        <qualifiedname>splinepy::core::detail::Grid::functions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="22" column="35" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1Grid_1a290547cd90252f6e41f0d4564928a64b" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t dim</definition>
+        <argsstring></argsstring>
+        <name>dim</name>
+        <qualifiedname>splinepy::core::detail::Grid::dim</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="23" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1Grid_1ac64d92baa08f2542a455defd51f18ab0" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t levels</definition>
+        <argsstring></argsstring>
+        <name>levels</name>
+        <qualifiedname>splinepy::core::detail::Grid::levels</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="24" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1detail_1_1Grid_1a1c170e7d6ff6e389ebc35ef0c39fd668" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; <ref refid="structsplinepy_1_1core_1_1detail_1_1Axis" kindref="compound">Axis</ref> &gt;</type>
+        <definition>Span&lt; Axis &gt; At</definition>
+        <argsstring>(int32_t level) const</argsstring>
+        <name>At</name>
+        <qualifiedname>splinepy::core::detail::Grid::At</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="26" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="26" bodyend="28"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Grid&lt; Traits &gt;</label>
+        <link refid="structsplinepy_1_1core_1_1detail_1_1Grid"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+axes</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="4">
+        <label>Span&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="5" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Span&lt; splinepy::core::detail::Axis &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::detail::Axis &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Axis</label>
+        <link refid="structsplinepy_1_1core_1_1detail_1_1Axis"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+boundaries</edgelabel>
+          <edgelabel>+first_knot</edgelabel>
+          <edgelabel>+knot_cells</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="19" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="19" bodyend="29"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1a1c170e7d6ff6e389ebc35ef0c39fd668" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Grid</scope><name>At</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1a5c2dc50ab114ebc9795275e345e7546d" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Grid</scope><name>axes</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1aa33dcb090618e90b60760d2fdaa156fa" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Grid</scope><name>cells</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1a290547cd90252f6e41f0d4564928a64b" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Grid</scope><name>dim</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1aae5dd41501246750d1df0e0e7234f76b" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Grid</scope><name>functions</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Grid_1ac64d92baa08f2542a455defd51f18ab0" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Grid</scope><name>levels</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

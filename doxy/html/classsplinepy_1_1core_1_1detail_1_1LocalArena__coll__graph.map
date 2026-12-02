@@ -1,0 +1,7 @@
+<map id="LocalArena" name="LocalArena">
+<area shape="rect" id="Node000001" title="Scratch arena for a single&#45;threaded kernel call: thread 0 of the caller&#39;s workspace if options provid..." alt="" coords="39,810,148,971"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1WorkspaceRef.html" title="Borrows options.workspace when one is given. Otherwise the calling thread&#39;s default workspace is used..." alt="" coords="28,553,158,737"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,734,96,793,91,792,93,739"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Workspace.html" title="Multi&#45;threaded workspace holding independent MemoryArena instances per worker thread...." alt="" coords="5,5,181,480"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,476,96,536,91,535,93,482"/>
+</map>

@@ -1,0 +1,6 @@
+splinepy.helpme.extract.MultipatchExtractor.boundaries
+======================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: MultipatchExtractor.boundaries

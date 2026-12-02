@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1py_1_1ContiguousAdapter" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::py::ContiguousAdapter</compoundname>
+    <includes refid="nb__common_8hpp" local="no">nb_common.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" prot="public" static="no" mutable="no">
+        <type>nb::object</type>
+        <definition>nb::object keepalive</definition>
+        <argsstring></argsstring>
+        <name>keepalive</name>
+        <qualifiedname>splinepy::py::ContiguousAdapter::keepalive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="130" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="130" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" prot="public" static="no" mutable="no">
+        <type>nb::ndarray&lt; const T, nb::c_contig &gt;</type>
+        <definition>nb::ndarray&lt;const T, nb::c_contig&gt; array</definition>
+        <argsstring></argsstring>
+        <name>array</name>
+        <qualifiedname>splinepy::py::ContiguousAdapter::array</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="131" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="131" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ContiguousAdapter_1aee6cdbc04eb04f9a6f77b575630f4e17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ContiguousAdapter</definition>
+        <argsstring>()=default</argsstring>
+        <name>ContiguousAdapter</name>
+        <qualifiedname>splinepy::py::ContiguousAdapter::ContiguousAdapter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="133" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ContiguousAdapter_1aefcace64db5f4ba61315acc13b0be31f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ContiguousAdapter</definition>
+        <argsstring>(nb::handle obj, const char *dtype_name)</argsstring>
+        <name>ContiguousAdapter</name>
+        <qualifiedname>splinepy::py::ContiguousAdapter::ContiguousAdapter</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>obj</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>dtype_name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="135" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="135" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ContiguousAdapter_1a4ae7e1f6885eb47c11062cc74e6a6e19" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const T *</type>
+        <definition>const T * data</definition>
+        <argsstring>() const</argsstring>
+        <name>data</name>
+        <qualifiedname>splinepy::py::ContiguousAdapter::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="145" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="145" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ContiguousAdapter_1a259cb5a711406a8c3e5d937eb9350cca" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>splinepy::py::ContiguousAdapter::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="146" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="146" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ContiguousAdapter_1ad479aa204bc92f1e62727eb1fb847163" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t ndim</definition>
+        <argsstring>() const</argsstring>
+        <name>ndim</name>
+        <qualifiedname>splinepy::py::ContiguousAdapter::ndim</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="147" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="147" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ContiguousAdapter_1a1b02512c4120870b724503e651d27085" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t shape</definition>
+        <argsstring>(size_t i) const</argsstring>
+        <name>shape</name>
+        <qualifiedname>splinepy::py::ContiguousAdapter::shape</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="148" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="148" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1py_1_1ContiguousAdapter_1af0725aeced6f015de299c927bec942c3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ProtectOutput</definition>
+        <argsstring>(nb::handle out)</argsstring>
+        <name>ProtectOutput</name>
+        <qualifiedname>splinepy::py::ContiguousAdapter::ProtectOutput</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>Preserve an input only when a caller-provided output overlaps it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="151" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="151" bodyend="157"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Read-only C-contiguous view of a Python array-like as element type T. An input that already is a C-contiguous array of T is borrowed as is, with no copy and no call into Python. Anything else goes through numpy.ascontiguousarray(obj, dtype_name). keepalive holds the borrowed input or the converted array. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ContiguousAdapter&lt; T &gt;</label>
+        <link refid="structsplinepy_1_1py_1_1ContiguousAdapter"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="129" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="129" bodyend="158"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" prot="public" virt="non-virtual"><scope>splinepy::py::ContiguousAdapter</scope><name>array</name></member>
+      <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aee6cdbc04eb04f9a6f77b575630f4e17" prot="public" virt="non-virtual"><scope>splinepy::py::ContiguousAdapter</scope><name>ContiguousAdapter</name></member>
+      <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aefcace64db5f4ba61315acc13b0be31f" prot="public" virt="non-virtual"><scope>splinepy::py::ContiguousAdapter</scope><name>ContiguousAdapter</name></member>
+      <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a4ae7e1f6885eb47c11062cc74e6a6e19" prot="public" virt="non-virtual"><scope>splinepy::py::ContiguousAdapter</scope><name>data</name></member>
+      <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" prot="public" virt="non-virtual"><scope>splinepy::py::ContiguousAdapter</scope><name>keepalive</name></member>
+      <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1ad479aa204bc92f1e62727eb1fb847163" prot="public" virt="non-virtual"><scope>splinepy::py::ContiguousAdapter</scope><name>ndim</name></member>
+      <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1af0725aeced6f015de299c927bec942c3" prot="public" virt="non-virtual"><scope>splinepy::py::ContiguousAdapter</scope><name>ProtectOutput</name></member>
+      <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a1b02512c4120870b724503e651d27085" prot="public" virt="non-virtual"><scope>splinepy::py::ContiguousAdapter</scope><name>shape</name></member>
+      <member refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a259cb5a711406a8c3e5d937eb9350cca" prot="public" virt="non-virtual"><scope>splinepy::py::ContiguousAdapter</scope><name>size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

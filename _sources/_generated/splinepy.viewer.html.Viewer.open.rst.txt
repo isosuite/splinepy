@@ -1,0 +1,6 @@
+splinepy.viewer.html.Viewer.open
+================================
+
+.. currentmodule:: splinepy.viewer.html
+
+.. automethod:: Viewer.open

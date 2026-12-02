@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.observe
+===========================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.observe

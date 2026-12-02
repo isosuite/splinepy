@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.parametric\_bounds
+===============================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.parametric_bounds

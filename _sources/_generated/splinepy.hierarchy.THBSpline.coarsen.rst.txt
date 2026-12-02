@@ -1,0 +1,6 @@
+splinepy.hierarchy.THBSpline.coarsen
+====================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: THBSpline.coarsen

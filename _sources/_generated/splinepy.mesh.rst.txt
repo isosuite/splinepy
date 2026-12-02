@@ -1,0 +1,43 @@
+.. _splinepy.mesh:
+
+splinepy.mesh
+=============
+
+.. automodule:: splinepy.mesh
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      boundary_faces
+      grid_edges
+      grid_elements
+      grid_hexas
+      grid_ids
+      grid_quads
+      make_mesh
+      merge
+      merge_vertices
+      to_triangles
+      unique_edges
+      vertex_normals
+   
+   
+
+   
+   
+   
+
+   
+   
+   
+
+
+

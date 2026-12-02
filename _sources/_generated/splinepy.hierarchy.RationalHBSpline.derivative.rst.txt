@@ -1,0 +1,6 @@
+splinepy.hierarchy.RationalHBSpline.derivative
+==============================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: RationalHBSpline.derivative

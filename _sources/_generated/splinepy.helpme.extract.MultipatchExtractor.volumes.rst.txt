@@ -1,0 +1,6 @@
+splinepy.helpme.extract.MultipatchExtractor.volumes
+===================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: MultipatchExtractor.volumes

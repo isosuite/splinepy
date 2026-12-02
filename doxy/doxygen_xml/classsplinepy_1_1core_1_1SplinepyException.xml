@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1SplinepyException" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::SplinepyException</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">runtime_error</basecompoundref>
+    <includes refid="common_8hpp" local="no">common.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1SplinepyException_1abf8c6fcb7d9c9fa39e283d086f0bb345" prot="private" static="no" mutable="no">
+        <type><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51" kindref="member">Status</ref></type>
+        <definition>Status status_</definition>
+        <argsstring></argsstring>
+        <name>status_</name>
+        <qualifiedname>splinepy::core::SplinepyException::status_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" line="52" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1SplinepyException_1a508f0c30e98ee503f7a016bb3744aba6" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>SplinepyException</definition>
+        <argsstring>(const std::string &amp;message, Status status=Status::kInvalidArgument)</argsstring>
+        <name>SplinepyException</name>
+        <qualifiedname>splinepy::core::SplinepyException::SplinepyException</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51" kindref="member">Status</ref></type>
+          <declname>status</declname>
+          <defval><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51a80fdc050363ea6925fa2e7eb7f0a94a0" kindref="member">Status::kInvalidArgument</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" line="39" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" bodystart="39" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1SplinepyException_1ab75164dca4362192da77f1536da6eb96" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>SplinepyException</definition>
+        <argsstring>(const char *message, Status status=Status::kInvalidArgument)</argsstring>
+        <name>SplinepyException</name>
+        <qualifiedname>splinepy::core::SplinepyException::SplinepyException</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51" kindref="member">Status</ref></type>
+          <declname>status</declname>
+          <defval><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51a80fdc050363ea6925fa2e7eb7f0a94a0" kindref="member">Status::kInvalidArgument</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" line="44" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" bodystart="44" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1SplinepyException_1a103fcc107574dcc9d716a2021a8e3a2c" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51" kindref="member">Status</ref></type>
+        <definition>Status status</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>status</name>
+        <qualifiedname>splinepy::core::SplinepyException::status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" line="49" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>SplinepyException</label>
+        <link refid="classsplinepy_1_1core_1_1SplinepyException"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>runtime_error</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>SplinepyException</label>
+        <link refid="classsplinepy_1_1core_1_1SplinepyException"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>runtime_error</label>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" line="37" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/common.hpp" bodystart="37" bodyend="53"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1SplinepyException_1a508f0c30e98ee503f7a016bb3744aba6" prot="public" virt="non-virtual"><scope>splinepy::core::SplinepyException</scope><name>SplinepyException</name></member>
+      <member refid="classsplinepy_1_1core_1_1SplinepyException_1ab75164dca4362192da77f1536da6eb96" prot="public" virt="non-virtual"><scope>splinepy::core::SplinepyException</scope><name>SplinepyException</name></member>
+      <member refid="classsplinepy_1_1core_1_1SplinepyException_1a103fcc107574dcc9d716a2021a8e3a2c" prot="public" virt="non-virtual"><scope>splinepy::core::SplinepyException</scope><name>status</name></member>
+      <member refid="classsplinepy_1_1core_1_1SplinepyException_1abf8c6fcb7d9c9fa39e283d086f0bb345" prot="private" virt="non-virtual"><scope>splinepy::core::SplinepyException</scope><name>status_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

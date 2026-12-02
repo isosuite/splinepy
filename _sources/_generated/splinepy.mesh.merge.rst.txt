@@ -1,0 +1,6 @@
+splinepy.mesh.merge
+===================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: merge

@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.Status.OUT\_OF\_BOUNDS
+==============================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoattribute:: Status.OUT_OF_BOUNDS

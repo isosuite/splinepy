@@ -1,0 +1,6 @@
+splinepy.viewer.html.Viewer.video
+=================================
+
+.. currentmodule:: splinepy.viewer.html
+
+.. automethod:: Viewer.video

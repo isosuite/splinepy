@@ -1,0 +1,6 @@
+splinepy.hierarchy.RationalTHBSpline.sample
+===========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: RationalTHBSpline.sample

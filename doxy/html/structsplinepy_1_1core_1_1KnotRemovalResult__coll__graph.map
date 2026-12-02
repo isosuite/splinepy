@@ -1,0 +1,20 @@
+<map id="KnotRemovalResult" name="KnotRemovalResult">
+<area shape="rect" id="Node000001" title=" " alt="" coords="394,2080,534,2153"/>
+<area shape="rect" id="Node000002" href="$structsplinepy_1_1core_1_1SplineData.html" title="A spline that owns its memory. Per&#45;axis values live inline like in the view; each knot vector,..." alt="" coords="283,1823,438,2007"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="409,2005,441,2066,436,2064,406,2010"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="17,1379,183,1720"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="168,1717,194,1759,221,1798,245,1824,272,1850,267,1851,241,1828,217,1801,189,1762,168,1722"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1AxisArray.html" title="Up to kMaxParaDim values, one per parametric axis, stored inline. All per&#45;axis data of a view goes th..." alt="" coords="5,519,171,860"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="91,872,101,1379,95,1379,90,877"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="219,1348,374,1750"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="292,1747,303,1799,305,1808,300,1807,297,1800,290,1752"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="402,486,526,893"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="458,891,435,1425,420,1663,406,1800,404,1808,399,1805,400,1799,415,1663,429,1425,455,895"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="401,867,386,895,370,907,362,911,356,918,333,967,315,1018,301,1070,291,1124,279,1231,278,1332,272,1331,274,1230,285,1123,296,1069,310,1016,328,965,352,916,359,907,367,902,382,891,404,863"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="396,5,517,413"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="383,274,344,316,301,367,263,425,234,487,218,556,211,648,211,757,216,876,239,1124,268,1349,263,1349,234,1125,211,876,205,757,205,648,213,556,228,485,258,422,297,364,340,313,386,269"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="458,425,461,462,461,487,456,486,456,462,457,430"/>
+<area shape="rect" id="Node000008" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="507,917,632,1324"/>
+<area shape="poly" id="edge10_Node000008_Node000007" title=" " alt="" coords="522,364,543,436,563,559,574,685,579,807,580,918,575,917,574,807,569,686,557,560,538,437,521,370"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="573,1322,569,1530,554,1751,536,1906,522,1973,496,2057,492,2067,489,2063,491,2055,517,1972,531,1905,548,1750,564,1530,570,1327"/>
+</map>

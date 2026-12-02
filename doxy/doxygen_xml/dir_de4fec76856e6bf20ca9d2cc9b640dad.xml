@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_de4fec76856e6bf20ca9d2cc9b640dad" kind="dir">
+    <compoundname>queries</compoundname>
+    <innerdir refid="dir_0d6a3c095db1b374910d18520dee705f">detail</innerdir>
+    <innerfile refid="basis_8cpp">basis.cpp</innerfile>
+    <innerfile refid="basis_8hpp">basis.hpp</innerfile>
+    <innerfile refid="derivative_8cpp">derivative.cpp</innerfile>
+    <innerfile refid="derivative_8hpp">derivative.hpp</innerfile>
+    <innerfile refid="evaluate_8cpp">evaluate.cpp</innerfile>
+    <innerfile refid="evaluate_8hpp">evaluate.hpp</innerfile>
+    <innerfile refid="jacobian_8cpp">jacobian.cpp</innerfile>
+    <innerfile refid="jacobian_8hpp">jacobian.hpp</innerfile>
+    <innerfile refid="queries_8hpp">queries.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/"/>
+  </compounddef>
+</doxygen>

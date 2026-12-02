@@ -1,0 +1,50 @@
+﻿.. _splinepy:
+
+splinepy
+========
+
+.. automodule:: splinepy
+
+   
+   
+   
+
+   
+   
+   
+
+   
+   
+   
+
+   
+   
+   
+
+
+
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :template:
+   :recursive:
+
+   bezier
+   bspline
+   cli
+   helpme
+   hierarchy
+   io
+   knot_vector
+   mesh
+   microstructure
+   multipatch
+   nurbs
+   rational_bezier
+   settings
+   spline
+   splinepy_core
+   utils
+   viewer
+

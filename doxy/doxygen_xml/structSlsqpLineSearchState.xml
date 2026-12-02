@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structSlsqpLineSearchState" kind="struct" language="C++" prot="public">
+    <compoundname>SlsqpLineSearchState</compoundname>
+    <includes refid="slsqp_8h" local="no">slsqp.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1a1031d0e0a97a340abfe0a6ab9e831045" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double a</definition>
+        <argsstring></argsstring>
+        <name>a</name>
+        <qualifiedname>SlsqpLineSearchState::a</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1a1510a66dacf9cf3586de5fc89ae2a073" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double b</definition>
+        <argsstring></argsstring>
+        <name>b</name>
+        <qualifiedname>SlsqpLineSearchState::b</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1a1a504b30e219236d93a00a3e0adfa44f" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double d__</definition>
+        <argsstring></argsstring>
+        <name>d__</name>
+        <qualifiedname>SlsqpLineSearchState::d__</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1ab17e17fb32b792781b807505e7f60c9c" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double e</definition>
+        <argsstring></argsstring>
+        <name>e</name>
+        <qualifiedname>SlsqpLineSearchState::e</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1aed08c8478a62910aab06ba708a0e5b5f" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double u</definition>
+        <argsstring></argsstring>
+        <name>u</name>
+        <qualifiedname>SlsqpLineSearchState::u</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="20" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1a3b90d5a73541ab9402511d87bed076ef" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double v</definition>
+        <argsstring></argsstring>
+        <name>v</name>
+        <qualifiedname>SlsqpLineSearchState::v</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="22" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1afb3248bab1c7ee0ad97e9d4c275b4c67" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double w</definition>
+        <argsstring></argsstring>
+        <name>w</name>
+        <qualifiedname>SlsqpLineSearchState::w</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="24" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1af88b946fb90d5f08b5fb740c70e98c10" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double x</definition>
+        <argsstring></argsstring>
+        <name>x</name>
+        <qualifiedname>SlsqpLineSearchState::x</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="26" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1af8f2477e2b2b1ba7f9c7395ff5404f05" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double fv</definition>
+        <argsstring></argsstring>
+        <name>fv</name>
+        <qualifiedname>SlsqpLineSearchState::fv</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="28" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1a15178d0b6c339a93de12ddce99639886" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double fw</definition>
+        <argsstring></argsstring>
+        <name>fw</name>
+        <qualifiedname>SlsqpLineSearchState::fw</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="31" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structSlsqpLineSearchState_1aa7e88347476ef454086e7c3cd9865460" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double fx</definition>
+        <argsstring></argsstring>
+        <name>fx</name>
+        <qualifiedname>SlsqpLineSearchState::fx</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="222" column="34" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>SlsqpLineSearchState</label>
+        <link refid="structSlsqpLineSearchState"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" line="221" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp/slsqp.h" bodystart="221" bodyend="223"/>
+    <listofallmembers>
+      <member refid="structSlsqpLineSearchState_1a1031d0e0a97a340abfe0a6ab9e831045" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>a</name></member>
+      <member refid="structSlsqpLineSearchState_1a1510a66dacf9cf3586de5fc89ae2a073" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>b</name></member>
+      <member refid="structSlsqpLineSearchState_1a1a504b30e219236d93a00a3e0adfa44f" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>d__</name></member>
+      <member refid="structSlsqpLineSearchState_1ab17e17fb32b792781b807505e7f60c9c" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>e</name></member>
+      <member refid="structSlsqpLineSearchState_1af8f2477e2b2b1ba7f9c7395ff5404f05" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>fv</name></member>
+      <member refid="structSlsqpLineSearchState_1a15178d0b6c339a93de12ddce99639886" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>fw</name></member>
+      <member refid="structSlsqpLineSearchState_1aa7e88347476ef454086e7c3cd9865460" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>fx</name></member>
+      <member refid="structSlsqpLineSearchState_1aed08c8478a62910aab06ba708a0e5b5f" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>u</name></member>
+      <member refid="structSlsqpLineSearchState_1a3b90d5a73541ab9402511d87bed076ef" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>v</name></member>
+      <member refid="structSlsqpLineSearchState_1afb3248bab1c7ee0ad97e9d4c275b4c67" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>w</name></member>
+      <member refid="structSlsqpLineSearchState_1af88b946fb90d5f08b5fb740c70e98c10" prot="public" virt="non-virtual"><scope>SlsqpLineSearchState</scope><name>x</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

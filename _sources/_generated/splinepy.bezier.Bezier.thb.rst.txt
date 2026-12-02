@@ -1,0 +1,6 @@
+splinepy.bezier.Bezier.thb
+==========================
+
+.. currentmodule:: splinepy.bezier
+
+.. autoproperty:: Bezier.thb

@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.copy
+=================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.copy

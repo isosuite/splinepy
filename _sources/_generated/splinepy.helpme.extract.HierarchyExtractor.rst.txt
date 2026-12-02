@@ -1,0 +1,41 @@
+splinepy.helpme.extract.HierarchyExtractor
+==========================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. autoclass:: HierarchyExtractor
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       HierarchyExtractor.bases
+     
+     
+       HierarchyExtractor.basis_data
+     
+     
+       HierarchyExtractor.beziers
+     
+     
+       HierarchyExtractor.boundaries
+     
+     
+       HierarchyExtractor.multipatch
+     
+     
+       HierarchyExtractor.spline
+     
+   
+   
+
+   
+   
+   

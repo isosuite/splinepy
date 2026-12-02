@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1py_1_1ProximityHandle" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::py::ProximityHandle</compoundname>
+    <includes refid="nb__spline_8hpp" local="no">nb_spline.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1py_1_1ProximityHandle_1a41da7fbb68ff69c52b6730393b468997" prot="private" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1SplineData" kindref="compound">splinepy::core::SplineData</ref></type>
+        <definition>splinepy::core::SplineData geometry_</definition>
+        <argsstring></argsstring>
+        <name>geometry_</name>
+        <qualifiedname>splinepy::py::ProximityHandle::geometry_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" line="51" column="30" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1py_1_1ProximityHandle_1af70a758c2b65406eb131f1d1718ec09f" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classsplinepy_1_1proximity_1_1Proximity" kindref="compound">splinepy::proximity::Proximity</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;splinepy::proximity::Proximity&gt; proximity_</definition>
+        <argsstring></argsstring>
+        <name>proximity_</name>
+        <qualifiedname>splinepy::py::ProximityHandle::proximity_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" line="52" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1py_1_1ProximityHandle_1af1ef82f4a8cb7810bc32cce00a5c0e04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ProximityHandle</definition>
+        <argsstring>(nb::handle spline, nb::object resolutions, std::string guess, int nthreads, std::vector&lt; std::string &gt; chain, bool guard, int max_starts)</argsstring>
+        <name>ProximityHandle</name>
+        <qualifiedname>splinepy::py::ProximityHandle::ProximityHandle</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>resolutions</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>guess</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::string &gt;</type>
+          <declname>chain</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>guard</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>max_starts</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" line="33" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="825" bodyend="878"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1py_1_1ProximityHandle_1aaa358c2a01f58b81fb47ae3d1c8b0903" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int ParaDim</definition>
+        <argsstring>() const</argsstring>
+        <name>ParaDim</name>
+        <qualifiedname>splinepy::py::ProximityHandle::ParaDim</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" line="41" column="7" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" bodystart="41" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1py_1_1ProximityHandle_1aef6f9581b5fbe9ebe1178958db29d389" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int Dim</definition>
+        <argsstring>() const</argsstring>
+        <name>Dim</name>
+        <qualifiedname>splinepy::py::ProximityHandle::Dim</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" line="42" column="7" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" bodystart="42" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1py_1_1ProximityHandle_1af2878b745d9529f558a0dd805ce4aade" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Query</definition>
+        <argsstring>(nb::object queries, double tolerance, int max_iterations, int nthreads, nb::tuple out) const</argsstring>
+        <name>Query</name>
+        <qualifiedname>splinepy::py::ProximityHandle::Query</qualifiedname>
+        <param>
+          <type>nb::object</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>tolerance</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>max_iterations</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::tuple</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" line="44" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="880" bodyend="938"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ProximityHandle</label>
+        <link refid="classsplinepy_1_1py_1_1ProximityHandle"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-geometry_</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; splinepy::core::Buffer&lt; double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Buffer&lt; double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>SplineData</label>
+        <link refid="structsplinepy_1_1core_1_1SplineData"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+degrees</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+knot_vectors</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>+control_points</edgelabel>
+          <edgelabel>+weights</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" line="31" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" bodystart="31" bodyend="53"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1py_1_1ProximityHandle_1aef6f9581b5fbe9ebe1178958db29d389" prot="public" virt="non-virtual"><scope>splinepy::py::ProximityHandle</scope><name>Dim</name></member>
+      <member refid="classsplinepy_1_1py_1_1ProximityHandle_1a41da7fbb68ff69c52b6730393b468997" prot="private" virt="non-virtual"><scope>splinepy::py::ProximityHandle</scope><name>geometry_</name></member>
+      <member refid="classsplinepy_1_1py_1_1ProximityHandle_1aaa358c2a01f58b81fb47ae3d1c8b0903" prot="public" virt="non-virtual"><scope>splinepy::py::ProximityHandle</scope><name>ParaDim</name></member>
+      <member refid="classsplinepy_1_1py_1_1ProximityHandle_1af70a758c2b65406eb131f1d1718ec09f" prot="private" virt="non-virtual"><scope>splinepy::py::ProximityHandle</scope><name>proximity_</name></member>
+      <member refid="classsplinepy_1_1py_1_1ProximityHandle_1af1ef82f4a8cb7810bc32cce00a5c0e04" prot="public" virt="non-virtual"><scope>splinepy::py::ProximityHandle</scope><name>ProximityHandle</name></member>
+      <member refid="classsplinepy_1_1py_1_1ProximityHandle_1af2878b745d9529f558a0dd805ce4aade" prot="public" virt="non-virtual"><scope>splinepy::py::ProximityHandle</scope><name>Query</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

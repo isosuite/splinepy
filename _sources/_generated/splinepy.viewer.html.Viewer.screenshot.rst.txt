@@ -1,0 +1,6 @@
+splinepy.viewer.html.Viewer.screenshot
+======================================
+
+.. currentmodule:: splinepy.viewer.html
+
+.. automethod:: Viewer.screenshot

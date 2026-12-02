@@ -1,0 +1,6 @@
+splinepy.viewer.scene.scene\_from\_mesh
+=======================================
+
+.. currentmodule:: splinepy.viewer.scene
+
+.. autofunction:: scene_from_mesh

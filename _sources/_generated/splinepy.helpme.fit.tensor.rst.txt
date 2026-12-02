@@ -1,0 +1,6 @@
+splinepy.helpme.fit.tensor
+==========================
+
+.. currentmodule:: splinepy.helpme.fit
+
+.. autofunction:: tensor

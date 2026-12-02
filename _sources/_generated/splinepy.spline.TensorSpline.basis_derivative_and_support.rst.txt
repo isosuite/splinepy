@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.basis\_derivative\_and\_support
+============================================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.basis_derivative_and_support

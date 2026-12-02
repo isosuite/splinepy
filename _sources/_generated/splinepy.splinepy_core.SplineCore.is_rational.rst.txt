@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.SplineCore.is\_rational
+===============================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: SplineCore.is_rational

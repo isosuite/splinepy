@@ -1,0 +1,6 @@
+splinepy.hierarchy.THBSpline.copy
+=================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: THBSpline.copy

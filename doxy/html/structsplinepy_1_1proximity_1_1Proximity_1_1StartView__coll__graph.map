@@ -1,0 +1,7 @@
+<map id="Proximity::StartView" name="Proximity::StartView">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,988,174,1083"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="12,486,168,893"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,890,92,971,87,971,88,895"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="39,5,141,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,425,92,486,87,486,90,430"/>
+</map>

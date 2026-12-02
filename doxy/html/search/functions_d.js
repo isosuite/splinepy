@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['nativeof_0',['NativeOf',['../namespacesplinepy_1_1py.html#a2a735ee2ab7487a6468da9140ff23698',1,'splinepy::py']]],
+  ['nativespline_1',['NativeSpline',['../structsplinepy_1_1py_1_1NativeSpline.html#ae84208eecebaacbc53fa24630d8262d1',1,'splinepy::py::NativeSpline']]],
+  ['nb_5fmodule_2',['NB_MODULE',['../splinepy__core_8cpp.html#a91b9b59b97cd59956543525fe04903c7',1,'splinepy_core.cpp']]],
+  ['ndim_3',['ndim',['../structsplinepy_1_1py_1_1ContiguousAdapter.html#ad479aa204bc92f1e62727eb1fb847163',1,'splinepy::py::ContiguousAdapter']]],
+  ['nested_4',['Nested',['../structsplinepy_1_1core_1_1Scratch.html#a16d599294bea10c366f6889c39be3a0e',1,'splinepy::core::Scratch']]],
+  ['newblock_5',['NewBlock',['../classsplinepy_1_1core_1_1MemoryArena.html#a57e13b96281bd86487c0b5ab12d3f87f',1,'splinepy::core::MemoryArena::NewBlock()'],['../classsplinepy_1_1proximity_1_1detail_1_1MemoryArena.html#a57e13b96281bd86487c0b5ab12d3f87f',1,'splinepy::proximity::detail::MemoryArena::NewBlock()']]],
+  ['newton_6',['Newton',['../classsplinepy_1_1proximity_1_1Proximity.html#afe619d7bce1df59d28a96ba9514c5498',1,'splinepy::proximity::Proximity']]],
+  ['nnls_7',['nnls',['../slsqp_8c.html#a418a33363f316eb90f63962554971f91',1,'slsqp.c']]],
+  ['nodedistancesquared_8',['NodeDistanceSquared',['../classsplinepy_1_1core_1_1ElementBvh.html#a423bb5e88e757789cb80ef77183d414c',1,'splinepy::core::ElementBvh']]],
+  ['numcontrolpoints_9',['NumControlPoints',['../classsplinepy_1_1core_1_1MicrostructurePlan.html#af61b0ffc0537ded68ea65c765ebeacf5',1,'splinepy::core::MicrostructurePlan::NumControlPoints()'],['../structsplinepy_1_1core_1_1SplineData.html#a6e8bb8d283b3235633fbe97526a78a62',1,'splinepy::core::SplineData::NumControlPoints()']]],
+  ['numcontrolpointsperaxis_10',['NumControlPointsPerAxis',['../structsplinepy_1_1core_1_1SplineView.html#ac838536c4d1c5ea4c70325f9e40f7d52',1,'splinepy::core::SplineView']]],
+  ['numelements_11',['NumElements',['../classsplinepy_1_1core_1_1ElementBvh.html#a99597646a2103aa8b911488d35beef50',1,'splinepy::core::ElementBvh']]],
+  ['numqueries_12',['NumQueries',['../namespacesplinepy_1_1core_1_1detail.html#a41bf0b0313e0a4a4b7cf8322e3a2c7d7',1,'splinepy::core::detail']]],
+  ['numreusedbases_13',['NumReusedBases',['../classsplinepy_1_1core_1_1MicrostructurePlan.html#afbfcda42a3a6b3e548c5ad35d54dd8ed',1,'splinepy::core::MicrostructurePlan']]],
+  ['numsupports_14',['NumSupports',['../structsplinepy_1_1core_1_1SplineView.html#a37a45bb2e0780803c8936ce46d6bd9e1',1,'splinepy::core::SplineView']]],
+  ['numthreadarenas_15',['NumThreadArenas',['../classsplinepy_1_1core_1_1Workspace.html#a23cb00cfeb961b471e9b866b2929af50',1,'splinepy::core::Workspace']]]
+];

@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1AxisMap" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::AxisMap</compoundname>
+    <includes refid="axis__map_8hpp" local="no">axis_map.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1AxisMap_1a192432a474907a70b37aa10ddabc0c97" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t degree</definition>
+        <argsstring></argsstring>
+        <name>degree</name>
+        <qualifiedname>splinepy::core::AxisMap::degree</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="24" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="24" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1AxisMap_1a395d15e7c2b09961c1bfd1da6179b64c" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t width</definition>
+        <argsstring></argsstring>
+        <name>width</name>
+        <qualifiedname>splinepy::core::AxisMap::width</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="25" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="25" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1AxisMap_1aa5d2aa46fa8906308fc8d5d4a6af6df7" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool identity</definition>
+        <argsstring></argsstring>
+        <name>identity</name>
+        <qualifiedname>splinepy::core::AxisMap::identity</qualifiedname>
+        <initializer>{true}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="26" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="26" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1AxisMap_1a17905bb86c10c39454e7fa8ac0be0e03" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; knots</definition>
+        <argsstring></argsstring>
+        <name>knots</name>
+        <qualifiedname>splinepy::core::AxisMap::knots</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="27" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1AxisMap_1aaf057a537c7ff5eda76d2954c0687a7b" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int32_t &gt;</type>
+        <definition>Buffer&lt;int32_t&gt; first</definition>
+        <argsstring></argsstring>
+        <name>first</name>
+        <qualifiedname>splinepy::core::AxisMap::first</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="28" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1AxisMap_1a776190c940c2289601d997f08dbd07c7" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; values</definition>
+        <argsstring></argsstring>
+        <name>values</name>
+        <qualifiedname>splinepy::core::AxisMap::values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="29" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1AxisMap_1a072e209b683850441bd0affa75fd22cf" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t Rows</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>Rows</name>
+        <qualifiedname>splinepy::core::AxisMap::Rows</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="31" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="31" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1AxisMap_1ad1ef406e9952d06c7939d57e9e83ac22" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const double *</type>
+        <definition>const double * Row</definition>
+        <argsstring>(int64_t i) const noexcept</argsstring>
+        <name>Row</name>
+        <qualifiedname>splinepy::core::AxisMap::Row</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="32" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="32" bodyend="34"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A change of basis along one parametric axis that keeps the function: knot insertion, degree elevation, Bezier decomposition. New control point i is. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>sum_k Row(i)[k] * old control point (first[i] + k), k &lt; width,</para>
+<para>with width = old degree + 1, because a control point is the blossom of one polynomial piece at its knots, and a piece depends on width old points. The map depends on the knots only, so it is built once for a layout and applied to any control net of that layout in a single pass. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>AxisMap</label>
+        <link refid="structsplinepy_1_1core_1_1AxisMap"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+knots</edgelabel>
+          <edgelabel>+values</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+first</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="2">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="23" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="23" bodyend="35"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1AxisMap_1a192432a474907a70b37aa10ddabc0c97" prot="public" virt="non-virtual"><scope>splinepy::core::AxisMap</scope><name>degree</name></member>
+      <member refid="structsplinepy_1_1core_1_1AxisMap_1aaf057a537c7ff5eda76d2954c0687a7b" prot="public" virt="non-virtual"><scope>splinepy::core::AxisMap</scope><name>first</name></member>
+      <member refid="structsplinepy_1_1core_1_1AxisMap_1aa5d2aa46fa8906308fc8d5d4a6af6df7" prot="public" virt="non-virtual"><scope>splinepy::core::AxisMap</scope><name>identity</name></member>
+      <member refid="structsplinepy_1_1core_1_1AxisMap_1a17905bb86c10c39454e7fa8ac0be0e03" prot="public" virt="non-virtual"><scope>splinepy::core::AxisMap</scope><name>knots</name></member>
+      <member refid="structsplinepy_1_1core_1_1AxisMap_1ad1ef406e9952d06c7939d57e9e83ac22" prot="public" virt="non-virtual"><scope>splinepy::core::AxisMap</scope><name>Row</name></member>
+      <member refid="structsplinepy_1_1core_1_1AxisMap_1a072e209b683850441bd0affa75fd22cf" prot="public" virt="non-virtual"><scope>splinepy::core::AxisMap</scope><name>Rows</name></member>
+      <member refid="structsplinepy_1_1core_1_1AxisMap_1a776190c940c2289601d997f08dbd07c7" prot="public" virt="non-virtual"><scope>splinepy::core::AxisMap</scope><name>values</name></member>
+      <member refid="structsplinepy_1_1core_1_1AxisMap_1a395d15e7c2b09961c1bfd1da6179b64c" prot="public" virt="non-virtual"><scope>splinepy::core::AxisMap</scope><name>width</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

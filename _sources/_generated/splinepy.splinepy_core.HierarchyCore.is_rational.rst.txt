@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.HierarchyCore.is\_rational
+==================================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: HierarchyCore.is_rational

@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacesplinepy_1_1core_1_1kernels" kind="namespace" language="C++">
+    <compoundname>splinepy::core::kernels</compoundname>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1kernels_1ac00cb60d7a11d542c04700280992abdd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> int32_t</type>
+        <definition>SPLINEPY_HD int32_t FindSpan</definition>
+        <argsstring>(int32_t n_cps, int32_t p, double u, const double *knots) noexcept</argsstring>
+        <name>FindSpan</name>
+        <qualifiedname>splinepy::core::kernels::FindSpan</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>n_cps</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>knots</declname>
+        </param>
+        <briefdescription>
+<para>Knot span index i with u in [knots[i], knots[i+1]), clamped to the first and the last span of the domain that is not empty: unclamped knots may repeat an end of the domain. The NURBS Book, Algorithm A2.1. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" line="17" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" bodystart="17" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1kernels_1ac011a8fff777708677cd9318ee020531" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> constexpr int32_t</type>
+        <definition>SPLINEPY_HD constexpr int32_t BSplineBasisScratch</definition>
+        <argsstring>(int32_t p) noexcept</argsstring>
+        <name>BSplineBasisScratch</name>
+        <qualifiedname>splinepy::core::kernels::BSplineBasisScratch</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="structsplinepy_1_1core_1_1Scratch" kindref="compound">Scratch</ref> doubles BSplineBasis needs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" line="47" column="31" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" bodystart="47" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1kernels_1aced420942c0a58280e06e1eafb2d73d2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void BSplineBasis</definition>
+        <argsstring>(int32_t span, double u, int32_t p, const double *knots, double *out, double *scratch) noexcept</argsstring>
+        <name>BSplineBasis</name>
+        <qualifiedname>splinepy::core::kernels::BSplineBasis</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>span</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>knots</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>scratch</declname>
+        </param>
+        <briefdescription>
+<para>The p + 1 non-zero B-spline basis functions at u. The NURBS Book, A2.2. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" line="52" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" bodystart="52" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1kernels_1a554bfe8d5aec84e27e87a2945ca53ade" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> constexpr int32_t</type>
+        <definition>SPLINEPY_HD constexpr int32_t BSplineBasisDerivativesScratch</definition>
+        <argsstring>(int32_t p) noexcept</argsstring>
+        <name>BSplineBasisDerivativesScratch</name>
+        <qualifiedname>splinepy::core::kernels::BSplineBasisDerivativesScratch</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="structsplinepy_1_1core_1_1Scratch" kindref="compound">Scratch</ref> doubles BSplineBasisDerivatives needs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" line="76" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" bodystart="76" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1kernels_1aee781ffe6335eb8bd20ec2c2ebc6e60b" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void BSplineBasisDerivatives</definition>
+        <argsstring>(int32_t span, double u, int32_t p, int32_t max_order, const double *knots, double *out, double *scratch) noexcept</argsstring>
+        <name>BSplineBasisDerivatives</name>
+        <qualifiedname>splinepy::core::kernels::BSplineBasisDerivatives</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>span</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>max_order</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>knots</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>scratch</declname>
+        </param>
+        <briefdescription>
+<para>Basis functions and derivatives up to max_order, row k at out[k * (p + 1)]. Rows above p are zero. The NURBS Book, A2.3. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" line="82" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" bodystart="82" bodyend="157"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1kernels_1a8eb2af01ab6a00ce7212f20bc43b76db" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void Bernstein</definition>
+        <argsstring>(int32_t p, double t, double *out) noexcept</argsstring>
+        <name>Bernstein</name>
+        <qualifiedname>splinepy::core::kernels::Bernstein</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>t</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>The p + 1 Bernstein polynomials of degree p at t. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" line="160" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" bodystart="160" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1kernels_1a57be10314bab87888baf7c343ac13044" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void BernsteinDerivatives</definition>
+        <argsstring>(int32_t p, double t, int32_t max_order, double *out) noexcept</argsstring>
+        <name>BernsteinDerivatives</name>
+        <qualifiedname>splinepy::core::kernels::BernsteinDerivatives</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>t</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>max_order</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>Bernstein polynomials and derivatives up to max_order, row k at out[k * (p + 1)]. Rows above p are zero. Uses d/dt B_{i,n} = n (B_{i-1,n-1} - B_{i,n-1}), applied k times to the degree p - k basis. The value recursion passes through every lower degree, so one pass provides all of them. No scratch beyond out is needed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" line="179" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" bodystart="179" bodyend="230"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Pointer based 1D basis kernels shared by the <ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref> API in <ref refid="bspline__basis_8hpp" kindref="compound">bspline_basis.hpp</ref> and <ref refid="bernstein_8hpp" kindref="compound">bernstein.hpp</ref> and by the query kernels. They neither allocate nor throw, and take caller provided scratch, so they can run on a device too. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/basis_kernels.hpp" line="11" column="1"/>
+  </compounddef>
+</doxygen>

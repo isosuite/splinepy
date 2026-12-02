@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.Status.INVALID\_ARGUMENT
+================================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoattribute:: Status.INVALID_ARGUMENT

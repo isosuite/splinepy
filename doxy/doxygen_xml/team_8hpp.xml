@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="team_8hpp" kind="file" language="C++">
+    <compoundname>team.hpp</compoundname>
+    <includes local="no">atomic</includes>
+    <includes local="no">condition_variable</includes>
+    <includes local="no">cstddef</includes>
+    <includes local="no">exception</includes>
+    <includes local="no">mutex</includes>
+    <includes refid="parallel__for_8hpp" local="yes">splinepy/core/concurrency/parallel_for.hpp</includes>
+    <includedby refid="compose_8cpp" local="yes">compose.cpp</includedby>
+    <incdepgraph>
+      <node id="7">
+        <label>splinepy/core/concurrency/parallel_for.hpp</label>
+        <link refid="parallel__for_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>team.hpp</label>
+        <link refid="team_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>splinepy/core/concurrency/thread_pool.hpp</label>
+        <link refid="thread__pool_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>algorithm</label>
+      </node>
+      <node id="2">
+        <label>atomic</label>
+      </node>
+      <node id="3">
+        <label>condition_variable</label>
+      </node>
+      <node id="4">
+        <label>cstddef</label>
+      </node>
+      <node id="5">
+        <label>exception</label>
+      </node>
+      <node id="6">
+        <label>mutex</label>
+      </node>
+      <node id="9">
+        <label>thread</label>
+      </node>
+      <node id="11">
+        <label>type_traits</label>
+      </node>
+      <node id="12">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>compose.cpp</label>
+        <link refid="compose_8cpp"/>
+      </node>
+      <node id="1">
+        <label>team.hpp</label>
+        <link refid="team_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classsplinepy_1_1core_1_1TeamState" prot="public">splinepy::core::TeamState</innerclass>
+    <innerclass refid="classsplinepy_1_1core_1_1Team" prot="public">splinepy::core::Team</innerclass>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1core">splinepy::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;atomic&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;condition_variable&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;exception&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;mutex&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="parallel__for_8hpp" kindref="compound">splinepy/core/concurrency/parallel_for.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1core" kindref="compound">splinepy::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="classsplinepy_1_1core_1_1TeamState" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1TeamState_1a724a56a9853253772e1613306ab3df0c" kindref="member">TeamState</ref><sp/>{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="26" refid="classsplinepy_1_1core_1_1TeamState_1a724a56a9853253772e1613306ab3df0c" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a724a56a9853253772e1613306ab3df0c" kindref="member">TeamState</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>size)<sp/>:<sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a50218915641ec8f39877c2565e95a604" kindref="member">size_</ref>(size)<sp/>{}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30" refid="classsplinepy_1_1core_1_1TeamState_1a4d39b52cadecdd58f9b8c3cced0fe65c" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a4d39b52cadecdd58f9b8c3cced0fe65c" kindref="member">ArriveAndWait</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_lock&lt;std::mutex&gt;<sp/>lock(<ref refid="classsplinepy_1_1core_1_1TeamState_1a281b5ec791338d4378e22ef44a51b4a1" kindref="member">mutex_</ref>);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::size_t<sp/>generation<sp/>=<sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1aa7fe309dc3c5943d860bccbd44eba5cd" kindref="member">generation_</ref>;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(++<ref refid="classsplinepy_1_1core_1_1TeamState_1a30d873c46ad927270317641827b05049" kindref="member">arrived_</ref><sp/>==<sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a50218915641ec8f39877c2565e95a604" kindref="member">size_</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a30d873c46ad927270317641827b05049" kindref="member">arrived_</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>++<ref refid="classsplinepy_1_1core_1_1TeamState_1aa7fe309dc3c5943d860bccbd44eba5cd" kindref="member">generation_</ref>;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a5eb1f373ea25b73577b6e0205ad7b399" kindref="member">cv_</ref>.notify_all();</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a5eb1f373ea25b73577b6e0205ad7b399" kindref="member">cv_</ref>.wait(lock,<sp/>[&amp;]<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1aa7fe309dc3c5943d860bccbd44eba5cd" kindref="member">generation_</ref><sp/>!=<sp/>generation<sp/>||<sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1ab6fe37aaf06c41be6dfaec01d28810b3" kindref="member">left_</ref>;<sp/>});</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="classsplinepy_1_1core_1_1TeamState_1a92db7ac83505ad0d3cdb863c5030bc1f" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a92db7ac83505ad0d3cdb863c5030bc1f" kindref="member">Leave</ref>(std::exception_ptr<sp/>error)<sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1ad09aea4d56fa15d3c0f1389237084b52" kindref="member">Fail</ref>(std::move(error));</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>std::lock_guard&lt;std::mutex&gt;<sp/>lock(<ref refid="classsplinepy_1_1core_1_1TeamState_1a281b5ec791338d4378e22ef44a51b4a1" kindref="member">mutex_</ref>);</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1ab6fe37aaf06c41be6dfaec01d28810b3" kindref="member">left_</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a5eb1f373ea25b73577b6e0205ad7b399" kindref="member">cv_</ref>.notify_all();</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="classsplinepy_1_1core_1_1TeamState_1ad09aea4d56fa15d3c0f1389237084b52" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1ad09aea4d56fa15d3c0f1389237084b52" kindref="member">Fail</ref>(std::exception_ptr<sp/>error)<sp/>{</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>std::lock_guard&lt;std::mutex&gt;<sp/>lock(<ref refid="classsplinepy_1_1core_1_1TeamState_1a281b5ec791338d4378e22ef44a51b4a1" kindref="member">mutex_</ref>);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classsplinepy_1_1core_1_1TeamState_1a0e6e9146d7b769ab324c6665d38eaec9" kindref="member">error_</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a0e6e9146d7b769ab324c6665d38eaec9" kindref="member">error_</ref><sp/>=<sp/>std::move(error);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a224b80688098a5968c231c185b47884f" kindref="member">failed_</ref>.store(</highlight><highlight class="keyword">true</highlight><highlight class="normal">,<sp/>std::memory_order_relaxed);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58" refid="classsplinepy_1_1core_1_1TeamState_1a365c0e4f912940e9cf7d844d06986445" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a365c0e4f912940e9cf7d844d06986445" kindref="member">Failed</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a224b80688098a5968c231c185b47884f" kindref="member">failed_</ref>.load(std::memory_order_relaxed);<sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60" refid="classsplinepy_1_1core_1_1TeamState_1a9a9ba3dab2e7201b430d92d60bbabec3" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a9a9ba3dab2e7201b430d92d60bbabec3" kindref="member">RethrowIfFailed</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classsplinepy_1_1core_1_1TeamState_1a0e6e9146d7b769ab324c6665d38eaec9" kindref="member">error_</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::rethrow_exception(<ref refid="classsplinepy_1_1core_1_1TeamState_1a0e6e9146d7b769ab324c6665d38eaec9" kindref="member">error_</ref>);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="67" refid="classsplinepy_1_1core_1_1TeamState_1a281b5ec791338d4378e22ef44a51b4a1" refkind="member"><highlight class="normal"><sp/><sp/>std::mutex<sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a281b5ec791338d4378e22ef44a51b4a1" kindref="member">mutex_</ref>;</highlight></codeline>
+<codeline lineno="68" refid="classsplinepy_1_1core_1_1TeamState_1a5eb1f373ea25b73577b6e0205ad7b399" refkind="member"><highlight class="normal"><sp/><sp/>std::condition_variable<sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a5eb1f373ea25b73577b6e0205ad7b399" kindref="member">cv_</ref>;</highlight></codeline>
+<codeline lineno="69" refid="classsplinepy_1_1core_1_1TeamState_1a50218915641ec8f39877c2565e95a604" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a50218915641ec8f39877c2565e95a604" kindref="member">size_</ref>;</highlight></codeline>
+<codeline lineno="70" refid="classsplinepy_1_1core_1_1TeamState_1a30d873c46ad927270317641827b05049" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a30d873c46ad927270317641827b05049" kindref="member">arrived_</ref>{0};</highlight></codeline>
+<codeline lineno="71" refid="classsplinepy_1_1core_1_1TeamState_1aa7fe309dc3c5943d860bccbd44eba5cd" refkind="member"><highlight class="normal"><sp/><sp/>std::size_t<sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1aa7fe309dc3c5943d860bccbd44eba5cd" kindref="member">generation_</ref>{0};</highlight></codeline>
+<codeline lineno="72" refid="classsplinepy_1_1core_1_1TeamState_1ab6fe37aaf06c41be6dfaec01d28810b3" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1ab6fe37aaf06c41be6dfaec01d28810b3" kindref="member">left_</ref>{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="73" refid="classsplinepy_1_1core_1_1TeamState_1a224b80688098a5968c231c185b47884f" refkind="member"><highlight class="normal"><sp/><sp/>std::atomic&lt;bool&gt;<sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a224b80688098a5968c231c185b47884f" kindref="member">failed_</ref>{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="74" refid="classsplinepy_1_1core_1_1TeamState_1a0e6e9146d7b769ab324c6665d38eaec9" refkind="member"><highlight class="normal"><sp/><sp/>std::exception_ptr<sp/><ref refid="classsplinepy_1_1core_1_1TeamState_1a0e6e9146d7b769ab324c6665d38eaec9" kindref="member">error_</ref>;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79" refid="classsplinepy_1_1core_1_1Team" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1Team_1a06f074d7f124fb7acb9b57c6a9880d8c" kindref="member">Team</ref><sp/>{</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="82" refid="classsplinepy_1_1core_1_1Team_1a13003f594320786dd05d23a423641824" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a06f074d7f124fb7acb9b57c6a9880d8c" kindref="member">Team</ref><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a13003f594320786dd05d23a423641824" kindref="member">Solo</ref>()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a06f074d7f124fb7acb9b57c6a9880d8c" kindref="member">Team</ref>(0,<sp/>1,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);<sp/>}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84" refid="classsplinepy_1_1core_1_1Team_1a06f074d7f124fb7acb9b57c6a9880d8c" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a06f074d7f124fb7acb9b57c6a9880d8c" kindref="member">Team</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>size,<sp/><ref refid="classsplinepy_1_1core_1_1TeamState" kindref="compound">TeamState</ref>*<sp/>state)</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classsplinepy_1_1core_1_1Team_1aafd0c2f55b73e7a1d4bd1174fdebbcf8" kindref="member">id_</ref>(id),</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a6947fa5d6ba628dd62d59ffbad8b8d80" kindref="member">size_</ref>(size),</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a778a6fa1983a4dd5950df6e4079338c6" kindref="member">state_</ref>(state)<sp/>{}</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89" refid="classsplinepy_1_1core_1_1Team_1a0dc63cd377901a07931769b5efcecf5d" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a0dc63cd377901a07931769b5efcecf5d" kindref="member">Id</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Team_1aafd0c2f55b73e7a1d4bd1174fdebbcf8" kindref="member">id_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Function&gt;</highlight></codeline>
+<codeline lineno="95" refid="classsplinepy_1_1core_1_1Team_1a79c55769c8a202eb3da76e7dda08b3e0" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a79c55769c8a202eb3da76e7dda08b3e0" kindref="member">For</ref>(std::size_t<sp/>count,<sp/>Function&amp;&amp;<sp/>fn)<sp/>{</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classsplinepy_1_1core_1_1Team_1a778a6fa1983a4dd5950df6e4079338c6" kindref="member">state_</ref><sp/>==<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(std::size_t<sp/>k<sp/>=<sp/>0;<sp/>k<sp/>&lt;<sp/>count;<sp/>++k)<sp/>{</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fn(k);</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classsplinepy_1_1core_1_1Team_1a778a6fa1983a4dd5950df6e4079338c6" kindref="member">state_</ref>-&gt;Failed())<sp/>{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>k<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="classsplinepy_1_1core_1_1Team_1aafd0c2f55b73e7a1d4bd1174fdebbcf8" kindref="member">id_</ref>);<sp/>k<sp/>&lt;<sp/>count;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>k<sp/>+=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="classsplinepy_1_1core_1_1Team_1a6947fa5d6ba628dd62d59ffbad8b8d80" kindref="member">size_</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>fn(k);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(...)<sp/>{</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a778a6fa1983a4dd5950df6e4079338c6" kindref="member">state_</ref>-&gt;Fail(std::current_exception());</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a778a6fa1983a4dd5950df6e4079338c6" kindref="member">state_</ref>-&gt;ArriveAndWait();</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="116" refid="classsplinepy_1_1core_1_1Team_1aafd0c2f55b73e7a1d4bd1174fdebbcf8" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Team_1aafd0c2f55b73e7a1d4bd1174fdebbcf8" kindref="member">id_</ref>;</highlight></codeline>
+<codeline lineno="117" refid="classsplinepy_1_1core_1_1Team_1a6947fa5d6ba628dd62d59ffbad8b8d80" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Team_1a6947fa5d6ba628dd62d59ffbad8b8d80" kindref="member">size_</ref>;</highlight></codeline>
+<codeline lineno="118" refid="classsplinepy_1_1core_1_1Team_1a778a6fa1983a4dd5950df6e4079338c6" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState" kindref="compound">TeamState</ref>*<sp/><ref refid="classsplinepy_1_1core_1_1Team_1a778a6fa1983a4dd5950df6e4079338c6" kindref="member">state_</ref>;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Body&gt;</highlight></codeline>
+<codeline lineno="127" refid="namespacesplinepy_1_1core_1ac86b6d10e01233e98b7d2ab8bc5f3cb7" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1ac86b6d10e01233e98b7d2ab8bc5f3cb7" kindref="member">RunTeam</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nthreads,<sp/>Body&amp;&amp;<sp/>body)<sp/>{</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>n<sp/>=<sp/><ref refid="namespacesplinepy_1_1core_1a5dd5b32becbb53291e0aba1cedac2474" kindref="member">ResolveThreadCount</ref>(nthreads);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(n<sp/>==<sp/>1)<sp/>{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Team" kindref="compound">Team</ref><sp/>solo<sp/>=<sp/><ref refid="classsplinepy_1_1core_1_1Team_1a13003f594320786dd05d23a423641824" kindref="member">Team::Solo</ref>();</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>body(solo);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1TeamState" kindref="compound">TeamState</ref><sp/>state(n);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>the<sp/>barrier<sp/>needs<sp/>all<sp/>n<sp/>members<sp/>running<sp/>at<sp/>once:<sp/>without<sp/>them,<sp/>one</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>member<sp/>does<sp/>everything</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>together<sp/>=<sp/><ref refid="namespacesplinepy_1_1core_1a2663501886744ddcbe9c791ded44bc02" kindref="member">RunOnThreads</ref>(n,<sp/>[&amp;](</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Team" kindref="compound">Team</ref><sp/>team(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>n,<sp/>&amp;state);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>body(team);</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(...)<sp/>{</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>state.<ref refid="classsplinepy_1_1core_1_1TeamState_1a92db7ac83505ad0d3cdb863c5030bc1f" kindref="member">Leave</ref>(std::current_exception());</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/>});</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!together)<sp/>{</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Team" kindref="compound">Team</ref><sp/>solo<sp/>=<sp/><ref refid="classsplinepy_1_1core_1_1Team_1a13003f594320786dd05d23a423641824" kindref="member">Team::Solo</ref>();</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>body(solo);</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/>state.<ref refid="classsplinepy_1_1core_1_1TeamState_1a9a9ba3dab2e7201b430d92d60bbabec3" kindref="member">RethrowIfFailed</ref>();</highlight></codeline>
+<codeline lineno="151"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::core</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp"/>
+  </compounddef>
+</doxygen>

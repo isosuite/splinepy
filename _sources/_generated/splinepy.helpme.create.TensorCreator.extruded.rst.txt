@@ -1,0 +1,6 @@
+splinepy.helpme.create.TensorCreator.extruded
+=============================================
+
+.. currentmodule:: splinepy.helpme.create
+
+.. automethod:: TensorCreator.extruded

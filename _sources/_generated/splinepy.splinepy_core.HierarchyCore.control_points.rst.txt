@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.HierarchyCore.control\_points
+=====================================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: HierarchyCore.control_points

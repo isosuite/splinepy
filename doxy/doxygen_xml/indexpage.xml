@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="indexpage" kind="page">
+    <compoundname>index</compoundname>
+    <title>splinepy C++ core</title>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><anchor id="index_1md_markdown_2cpp__readme"/></para>
+<para>The C++17 core provides spline evaluation, manipulation, Bézier algebra, and proximity queries. Python uses the same kernels through nanobind.</para>
+<para><heading level="1">Build and test without Python bindings</heading>
+</para>
+<para>Run these commands from the repository root:</para>
+<para><programlisting filename=".bash"><codeline><highlight class="normal">cmake<sp/>-S<sp/>.<sp/>-B<sp/>build-core<sp/>-DCMAKE_BUILD_TYPE=Release<sp/>-DSPLINEPY_COMPILE_PYTHON=OFF<sp/>-DSPLINEPY_CORE_BUILD_TESTS=ON</highlight></codeline>
+<codeline><highlight class="normal">cmake<sp/>--build<sp/>build-core<sp/>--parallel</highlight></codeline>
+<codeline><highlight class="normal">ctest<sp/>--test-dir<sp/>build-core<sp/>--output-on-failure<sp/>--no-tests=error</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="markdown/cpp_readme.md"/>
+  </compounddef>
+</doxygen>

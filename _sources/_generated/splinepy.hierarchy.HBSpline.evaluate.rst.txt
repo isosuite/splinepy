@@ -1,0 +1,6 @@
+splinepy.hierarchy.HBSpline.evaluate
+====================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HBSpline.evaluate

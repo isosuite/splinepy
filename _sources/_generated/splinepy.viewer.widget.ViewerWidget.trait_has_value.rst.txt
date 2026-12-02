@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.trait\_has\_value
+=====================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.trait_has_value

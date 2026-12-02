@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_9d4ba4b7f46e26018fa158dd67286025" kind="dir">
+    <compoundname>hierarchy</compoundname>
+    <innerdir refid="dir_e319c6d563d235bc87c0d7269fdfd05e">detail</innerdir>
+    <innerfile refid="coarsen_8cpp">coarsen.cpp</innerfile>
+    <innerfile refid="coarsen_8hpp">coarsen.hpp</innerfile>
+    <innerfile refid="export_8cpp">export.cpp</innerfile>
+    <innerfile refid="export_8hpp">export.hpp</innerfile>
+    <innerfile refid="extraction_8hpp">extraction.hpp</innerfile>
+    <innerfile refid="hierarchy_8cpp">hierarchy.cpp</innerfile>
+    <innerfile refid="hierarchy_8hpp">hierarchy.hpp</innerfile>
+    <innerfile refid="key_8cpp">key.cpp</innerfile>
+    <innerfile refid="key_8hpp">key.hpp</innerfile>
+    <innerfile refid="core_2hierarchy_2proximity_8cpp">core/hierarchy/proximity.cpp</innerfile>
+    <innerfile refid="core_2hierarchy_2proximity_8hpp">core/hierarchy/proximity.hpp</innerfile>
+    <innerfile refid="queries_8cpp">queries.cpp</innerfile>
+    <innerfile refid="refine_8cpp">refine.cpp</innerfile>
+    <innerfile refid="refine_8hpp">refine.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/"/>
+  </compounddef>
+</doxygen>

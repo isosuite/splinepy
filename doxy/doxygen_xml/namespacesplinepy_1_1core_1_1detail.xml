@@ -1,0 +1,1847 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacesplinepy_1_1core_1_1detail" kind="namespace" language="C++">
+    <compoundname>splinepy::core::detail</compoundname>
+    <innerclass refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis" prot="public">splinepy::core::detail::CompositionBasis</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1detail_1_1Axis" prot="public">splinepy::core::detail::Axis</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1detail_1_1Grid" prot="public">splinepy::core::detail::Grid</innerclass>
+    <innerclass refid="classsplinepy_1_1core_1_1detail_1_1LocalArena" prot="public">splinepy::core::detail::LocalArena</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots" prot="public">splinepy::core::detail::InteriorKnots</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1detail_1_1AxisTables" prot="public">splinepy::core::detail::AxisTables</innerclass>
+    <innerclass refid="classsplinepy_1_1core_1_1detail_1_1QueryBases" prot="public">splinepy::core::detail::QueryBases</innerclass>
+    <innerclass refid="classsplinepy_1_1core_1_1detail_1_1SubOrders" prot="public">splinepy::core::detail::SubOrders</innerclass>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespacesplinepy_1_1core_1_1detail_1a80ca3ef8cee24c8ea01ec80ecf1ca9ce" prot="public" static="no">
+        <type>void(*)(void *context, int id)</type>
+        <definition>using PoolTask =  void (*)(void* context, int id)</definition>
+        <argsstring></argsstring>
+        <name>PoolTask</name>
+        <qualifiedname>splinepy::core::detail::PoolTask</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/thread_pool.hpp" line="10" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/thread_pool.hpp" bodystart="10" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespacesplinepy_1_1core_1_1detail_1a4466fb7180d455127d60a80eedd1b2b5" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t kKernelMaxParaDim</definition>
+        <argsstring></argsstring>
+        <name>kKernelMaxParaDim</name>
+        <qualifiedname>splinepy::core::detail::kKernelMaxParaDim</qualifiedname>
+        <initializer>= <ref refid="namespacesplinepy_1_1core_1a9dc7db884d699aabe0ddec1572280ea4" kindref="member">kMaxParaDim</ref> &lt; 4 ? <ref refid="namespacesplinepy_1_1core_1a9dc7db884d699aabe0ddec1572280ea4" kindref="member">kMaxParaDim</ref> : 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="25" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacesplinepy_1_1core_1_1detail_1a7e9e09959a7ccd4a7fd545e24310b8a5" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t kKernelMaxDegree</definition>
+        <argsstring></argsstring>
+        <name>kKernelMaxDegree</name>
+        <qualifiedname>splinepy::core::detail::kKernelMaxDegree</qualifiedname>
+        <initializer>= 31</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="26" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacesplinepy_1_1core_1_1detail_1abb589860347ae590dd6cf903aed7119c" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t kKernelMaxWidth</definition>
+        <argsstring></argsstring>
+        <name>kKernelMaxWidth</name>
+        <qualifiedname>splinepy::core::detail::kKernelMaxWidth</qualifiedname>
+        <initializer>= <ref refid="namespacesplinepy_1_1core_1_1detail_1a7e9e09959a7ccd4a7fd545e24310b8a5" kindref="member">kKernelMaxDegree</ref> + 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="27" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacesplinepy_1_1core_1_1detail_1a5c437b2b26a28f1505ae695c2613d30d" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t kKernelMaxDim</definition>
+        <argsstring></argsstring>
+        <name>kKernelMaxDim</name>
+        <qualifiedname>splinepy::core::detail::kKernelMaxDim</qualifiedname>
+        <initializer>= 16</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="28" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacesplinepy_1_1core_1_1detail_1ae6b8b4bfcaf56cabcb071c7e1c48b4c0" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t kKernelMaxComponents</definition>
+        <argsstring></argsstring>
+        <name>kKernelMaxComponents</name>
+        <qualifiedname>splinepy::core::detail::kKernelMaxComponents</qualifiedname>
+        <initializer>= <ref refid="namespacesplinepy_1_1core_1_1detail_1a5c437b2b26a28f1505ae695c2613d30d" kindref="member">kKernelMaxDim</ref> + 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="29" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacesplinepy_1_1core_1_1detail_1ab35f0c45ad7d6627ca93904e822fbb53" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t kKernelMaxRows</definition>
+        <argsstring></argsstring>
+        <name>kKernelMaxRows</name>
+        <qualifiedname>splinepy::core::detail::kKernelMaxRows</qualifiedname>
+        <initializer>= 8</initializer>
+        <briefdescription>
+<para>derivative rows per axis, i.e. highest order + 1 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="31" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacesplinepy_1_1core_1_1detail_1a3938f1a54dc578e0ca2553f0a3bf8469" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t kKernelMaxTerms</definition>
+        <argsstring></argsstring>
+        <name>kKernelMaxTerms</name>
+        <qualifiedname>splinepy::core::detail::kKernelMaxTerms</qualifiedname>
+        <initializer>= 64</initializer>
+        <briefdescription>
+<para>product of the rows of all axes </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="33" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespacesplinepy_1_1core_1_1detail_1a5c59f2e16c4c6110f85c16b0fa164b9d" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t kStackParaDim</definition>
+        <argsstring></argsstring>
+        <name>kStackParaDim</name>
+        <qualifiedname>splinepy::core::detail::kStackParaDim</qualifiedname>
+        <initializer>= 8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="28" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1aa1d88b5c93e300843fc2a993afe03e98" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis" kindref="compound">CompositionBasis</ref></type>
+        <definition>CompositionBasis BuildCompositionBasis</definition>
+        <argsstring>(Span&lt; const int32_t &gt; outer_degrees, bool outer_rational, const SplineView &amp;inner, const Options &amp;options)</argsstring>
+        <name>BuildCompositionBasis</name>
+        <qualifiedname>splinepy::core::detail::BuildCompositionBasis</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>outer_degrees</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>outer_rational</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>inner</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>The basis of an outer layout (degrees and rationality) composed with inner. <ref refid="structsplinepy_1_1core_1_1Scratch" kindref="compound">Scratch</ref> comes from options&apos; workspace; only the last, largest stage runs on several threads. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Builds the basis with the arenas of options&apos; workspace for all intermediates. Only the last, largest stage runs on several threads. Each is a scalar polynomial over the inner domain with degrees k * inner.degrees, so it is kept as (k, coefficients): the homogeneous inner coordinate q_d and w.</para>
+<para><itemizedlist>
+<listitem><para>q_d, their powers, the 1D Bernstein polynomials C(p, i) q^i (w - q)^(p - i) of every outer axis, then one tensor product step per further axis, the last into the rows. </para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="29" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/compose.cpp" bodystart="60" bodyend="194" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" declline="29" declcolumn="18"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a4b3a12ac8c800ea4545b12d96dbb2fe2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1core_1_1SplineData" kindref="compound">SplineData</ref></type>
+        <definition>SplineData AccumulateComposition</definition>
+        <argsstring>(const SplineView &amp;outer, const SplineView &amp;inner, const CompositionBasis &amp;basis)</argsstring>
+        <name>AccumulateComposition</name>
+        <qualifiedname>splinepy::core::detail::AccumulateComposition</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>outer</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>inner</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis" kindref="compound">CompositionBasis</ref> &amp;</type>
+          <declname>basis</declname>
+        </param>
+        <briefdescription>
+<para>outer o inner from a ready basis of outer&apos;s layout and inner. The basis is only read, so one basis serves any number of outers at once. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>outer o inner from a ready basis: sum_i P_i B_i, with the weights of a rational result divided out. The basis is only read. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="36" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/compose.cpp" bodystart="236" bodyend="279" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" declline="36" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a056683037eef6fd90dc68d52c62c7566" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void MultiplyPolynomialCps</definition>
+        <argsstring>(MemoryArena &amp;arena, int32_t para_dim, Span&lt; const int32_t &gt; deg_a, Span&lt; const int32_t &gt; deg_b, const double *cps_a, int32_t dim_a, const double *cps_b, int32_t dim_b, int32_t res_dim, bool is_dot_product, double *out)</argsstring>
+        <name>MultiplyPolynomialCps</name>
+        <qualifiedname>splinepy::core::detail::MultiplyPolynomialCps</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+          <declname>arena</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>para_dim</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>deg_a</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>deg_b</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>cps_a</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>dim_a</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>cps_b</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>dim_b</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>res_dim</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>is_dot_product</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>Control points of the product of two Bezier polynomials, accumulated over all pairs (i, j) of control points: R_{i+j} += F(i, j) a_i b_j, where F(i, j) = prod_d C(m_d, i_d) C(n_d, j_d) / C(m_d + n_d, i_d + j_d). The first parametric dimension is contiguous in memory and runs in the innermost loop, everything else is enumerated by the two outer loops. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Control points of the product of two Bezier polynomials with para_dim axes, written to out (overwritten, product size * res_dim values). <ref refid="structsplinepy_1_1core_1_1Scratch" kindref="compound">Scratch</ref> comes from arena. With is_dot_product both have dim_a == dim_b and the result is their dot product; otherwise one is scalar. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/multiply.cpp" line="21" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/multiply.cpp" bodystart="21" bodyend="165" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/multiply.hpp" declline="26" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a022721e4e139e196d0af522486e5a5fb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool RunOnPool</definition>
+        <argsstring>(int n, PoolTask task, void *context)</argsstring>
+        <name>RunOnPool</name>
+        <qualifiedname>splinepy::core::detail::RunOnPool</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type><ref refid="namespacesplinepy_1_1core_1_1detail_1a80ca3ef8cee24c8ea01ec80ecf1ca9ce" kindref="member">PoolTask</ref></type>
+          <declname>task</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+<para>See RunOnThreads. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/thread_pool.cpp" line="112" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/thread_pool.cpp" bodystart="112" bodyend="114" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/thread_pool.hpp" declline="13" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1ab7b39f743335ab2b4e9022e7b5422610" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Traits</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structsplinepy_1_1core_1_1detail_1_1Grid" kindref="compound">Grid</ref>&lt; Traits &gt;</type>
+        <definition>Grid&lt; Traits &gt; BuildGrid</definition>
+        <argsstring>(MemoryArena &amp;arena, Span&lt; const int32_t &gt; degrees, Span&lt; const LevelKnotsView &gt; levels)</argsstring>
+        <name>BuildGrid</name>
+        <qualifiedname>splinepy::core::detail::BuildGrid</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+          <declname>arena</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>degrees</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const <ref refid="namespacesplinepy_1_1core_1afa622e9f7cc00f54aa36b04a545557c2" kindref="member">LevelKnotsView</ref> &gt;</type>
+          <declname>levels</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="32" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="32" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a4dc5bb6cba7bb886e5a41fc7c538b5b1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AdvanceIndex</definition>
+        <argsstring>(Span&lt; int32_t &gt; index, Span&lt; const int32_t &gt; first, Span&lt; const int32_t &gt; stop)</argsstring>
+        <name>AdvanceIndex</name>
+        <qualifiedname>splinepy::core::detail::AdvanceIndex</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; int32_t &gt;</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>stop</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="105" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="105" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a613a31f560bb20fdc8d4c26beab1e8a7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t CheckedProduct</definition>
+        <argsstring>(std::size_t a, std::size_t b)</argsstring>
+        <name>CheckedProduct</name>
+        <qualifiedname>splinepy::core::detail::CheckedProduct</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="117" column="20" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="117" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a9ba4a3080e1f402362c21794f609ee7b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t ValidateHierarchyKnots</definition>
+        <argsstring>(int32_t degree, Span&lt; const double &gt; knots)</argsstring>
+        <name>ValidateHierarchyKnots</name>
+        <qualifiedname>splinepy::core::detail::ValidateHierarchyKnots</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>degree</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>knots</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/knots.hpp" line="11" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/knots.hpp" bodystart="11" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a7a9ca58bc89e76f1c16f70fc7e751a84" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ValidateNested</definition>
+        <argsstring>(int32_t degree, Span&lt; const double &gt; coarse, Span&lt; const double &gt; fine)</argsstring>
+        <name>ValidateNested</name>
+        <qualifiedname>splinepy::core::detail::ValidateNested</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>degree</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>coarse</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>fine</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/knots.hpp" line="33" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/knots.hpp" bodystart="33" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a82c8a91370af3ba8bf3ecf074b4af17c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Fn</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="namespacesplinepy_1_1core_1a281cfbbd5f3cb79acc4ac4c0fcd2ecc0" kindref="member">SplineBatchData</ref></type>
+        <definition>SplineBatchData ForEachSpline</definition>
+        <argsstring>(SplineBatchView batch, const Options &amp;options, Fn &amp;&amp;fn)</argsstring>
+        <name>ForEachSpline</name>
+        <qualifiedname>splinepy::core::detail::ForEachSpline</qualifiedname>
+        <param>
+          <type><ref refid="namespacesplinepy_1_1core_1ad0f250a9da136445fccff605e63e4b27" kindref="member">SplineBatchView</ref></type>
+          <declname>batch</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <param>
+          <type>Fn &amp;&amp;</type>
+          <declname>fn</declname>
+        </param>
+        <briefdescription>
+<para>Runs fn(spline, worker_options) for every spline of a batch. Each worker gets single threaded kernels and its own workspace (WorkerOptions), so nothing is shared between workers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="48" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="48" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a9bac6b0f9a5211dfa8a6bd7ca5f46110" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt; double &gt; ControlPoints</definition>
+        <argsstring>(const SplineView &amp;spline)</argsstring>
+        <name>ControlPoints</name>
+        <qualifiedname>splinepy::core::detail::ControlPoints</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para>Contiguous copy of the control points, dim per point. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="63" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="63" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1ae1a3e168b75a08e212d3173738939cd4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ToHomogeneous</definition>
+        <argsstring>(const SplineView &amp;spline, double *homo)</argsstring>
+        <name>ToHomogeneous</name>
+        <qualifiedname>splinepy::core::detail::ToHomogeneous</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>homo</declname>
+        </param>
+        <briefdescription>
+<para>Writes spline control points (and weights if rational) as homogeneous coordinates (dim + 1 per point) to homo. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="80" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="80" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a28fcf85ae0818b2dbcdd4e6a1ac70e30" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt; double &gt; ToHomogeneous</definition>
+        <argsstring>(const SplineView &amp;spline)</argsstring>
+        <name>ToHomogeneous</name>
+        <qualifiedname>splinepy::core::detail::ToHomogeneous</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para>Homogeneous coordinates (dim + 1 per point) of a spline. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="104" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="104" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a9c1b2c674b760cb0f6f308f680e14fc4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref></type>
+        <definition>SplineView PolynomialView</definition>
+        <argsstring>(Span&lt; const int32_t &gt; degrees, const double *cps, int32_t dim, int64_t cp_stride=0)</argsstring>
+        <name>PolynomialView</name>
+        <qualifiedname>splinepy::core::detail::PolynomialView</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>degrees</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>cps</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>dim</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>cp_stride</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>Polynomial Bezier view of dim values per point on the grid of degrees, cp_stride doubles apart (default: dim), e.g. homogeneous coordinates or their weight component. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="114" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="114" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a1e59c2039b2be3c476d757fb94d687d9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void FromHomogeneous</definition>
+        <argsstring>(Span&lt; const double &gt; homo, int64_t n_cps, int32_t dim, bool is_rational, Buffer&lt; double &gt; &amp;out_cps, Buffer&lt; double &gt; &amp;out_weights)</argsstring>
+        <name>FromHomogeneous</name>
+        <qualifiedname>splinepy::core::detail::FromHomogeneous</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>homo</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>n_cps</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>dim</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>is_rational</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt; &amp;</type>
+          <declname>out_cps</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt; &amp;</type>
+          <declname>out_weights</declname>
+        </param>
+        <briefdescription>
+<para>Converts homogeneous coordinates (dim + 1) back into physical coordinates and weights. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="130" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="130" bodyend="157"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a7faeea88e3f8a94aaaeddb32b48f376e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots" kindref="compound">InteriorKnots</ref></type>
+        <definition>InteriorKnots FindInteriorKnots</definition>
+        <argsstring>(Span&lt; const double &gt; kv)</argsstring>
+        <name>FindInteriorKnots</name>
+        <qualifiedname>splinepy::core::detail::FindInteriorKnots</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>kv</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="176" column="22" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="176" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1ad02f63da68ff215bfba3d93ef398f358" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool RationalNetsWithinTolerance</definition>
+        <argsstring>(Span&lt; const double &gt; original, Span&lt; const double &gt; candidate, int32_t width, double tolerance)</argsstring>
+        <name>RationalNetsWithinTolerance</name>
+        <qualifiedname>splinepy::core::detail::RationalNetsWithinTolerance</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>original</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>candidate</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>tolerance</declname>
+        </param>
+        <briefdescription>
+<para>Geometric error bound for two positive-weight homogeneous nets in the same nonnegative, partition-of-unity basis. Centering removes dependence on a translation of the geometry; dividing by the denominator bound removes dependence on the common weight scale. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="198" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="198" bodyend="235"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1ad9d139e5b170f17283db794f18845c84" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool TryRemoveKnotAlongAxisND</definition>
+        <argsstring>(MemoryArena &amp;arena, int32_t para_dim, int32_t coord_dim, Span&lt; const int32_t &gt; degrees, const AxisArray&lt; Span&lt; const double &gt; &gt; &amp;current_kvs, Span&lt; const double &gt; in_cps, int32_t axis, double u_remove, double tolerance, Buffer&lt; double &gt; &amp;out_axis_knots, Buffer&lt; double &gt; &amp;out_cps)</argsstring>
+        <name>TryRemoveKnotAlongAxisND</name>
+        <qualifiedname>splinepy::core::detail::TryRemoveKnotAlongAxisND</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+          <declname>arena</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>para_dim</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>coord_dim</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>degrees</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classsplinepy_1_1core_1_1AxisArray" kindref="compound">AxisArray</ref>&lt; <ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt; &gt; &amp;</type>
+          <declname>current_kvs</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>in_cps</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>axis</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>u_remove</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>tolerance</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt; &amp;</type>
+          <declname>out_axis_knots</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt; &amp;</type>
+          <declname>out_cps</declname>
+        </param>
+        <briefdescription>
+<para>N-D tensor-product single knot removal along axis within tolerance. Returns true if removal succeeded across all rows within tolerance. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="240" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="240" bodyend="478"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a37a39d90b9028dae5956590270734940" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * AlignedAlloc</definition>
+        <argsstring>(std::size_t bytes)</argsstring>
+        <name>AlignedAlloc</name>
+        <qualifiedname>splinepy::core::detail::AlignedAlloc</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <briefdescription>
+<para>Allocates bytes: aligned to a cache line (kDefaultAlignment) from one cache line on, so that arrays vectorize and never share a line with a neighbour, and like malloc below that, where it would only waste memory. Returns nullptr for zero bytes and throws std::bad_alloc on failure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/buffer.hpp" line="29" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/buffer.hpp" bodystart="29" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1ac723f84c40a1037f1548e8fb9d7b6002" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AlignedFree</definition>
+        <argsstring>(void *ptr) noexcept</argsstring>
+        <name>AlignedFree</name>
+        <qualifiedname>splinepy::core::detail::AlignedFree</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>ptr</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/buffer.hpp" line="50" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/buffer.hpp" bodystart="50" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a6e7f0fe326d8e23eb5af9e6efea8bad1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::size_t</type>
+        <definition>std::size_t ByteCount</definition>
+        <argsstring>(std::size_t count)</argsstring>
+        <name>ByteCount</name>
+        <qualifiedname>splinepy::core::detail::ByteCount</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Bytes for count elements of T, throwing std::bad_alloc on overflow. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/buffer.hpp" line="63" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/buffer.hpp" bodystart="63" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a9c625a33d2b1c6de688b94f417079c26" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> double</type>
+        <definition>SPLINEPY_HD double QueryWeight</definition>
+        <argsstring>(double w)</argsstring>
+        <name>QueryWeight</name>
+        <qualifiedname>splinepy::core::detail::QueryWeight</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>w</declname>
+        </param>
+        <briefdescription>
+<para>A weight as queries read it: one that is not positive becomes NaN, so the result of a query that uses it is not finite and the driver reports it (see CheckQueryResult). Kernels themselves never throw. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="38" column="27" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="38" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a69abff5f26f60a359008214af9bef7d7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::atomic&lt; bool &gt; &amp;</type>
+        <definition>std::atomic&lt; bool &gt; &amp; KernelsEnabled</definition>
+        <argsstring>()</argsstring>
+        <name>KernelsEnabled</name>
+        <qualifiedname>splinepy::core::detail::KernelsEnabled</qualifiedname>
+        <briefdescription>
+<para>Whether the specialized kernels may run. Only tests and benchmarks turn them off, to compare against the generic kernels. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="44" column="20" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="44" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a1aa81b1d232ade02d6c3c8b31c33b927" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool FastKernelsApply</definition>
+        <argsstring>(const SplineView &amp;spline)</argsstring>
+        <name>FastKernelsApply</name>
+        <qualifiedname>splinepy::core::detail::FastKernelsApply</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para>Whether the specialized kernels may run for spline. Otherwise the generic kernels handle it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="51" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="51" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a39abe65fa5a35a6fda1696437b8ba314" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Fn</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void DispatchKernel</definition>
+        <argsstring>(const SplineView &amp;spline, Fn &amp;&amp;fn)</argsstring>
+        <name>DispatchKernel</name>
+        <qualifiedname>splinepy::core::detail::DispatchKernel</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>Fn &amp;&amp;</type>
+          <declname>fn</declname>
+        </param>
+        <briefdescription>
+<para>Calls fn(pd, rational, has_knots) with std::integral_constant arguments matching spline. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="81" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="81" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a475c3623ffc3888b1ee8b56ee024e91d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int IntPow</definition>
+        <argsstring>(int base, int exp)</argsstring>
+        <name>IntPow</name>
+        <qualifiedname>splinepy::core::detail::IntPow</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>base</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>exp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="109" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="109" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a1667e804ee3c6de9e04b1f6870d5f7d9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t KernelTermCount</definition>
+        <argsstring>(int32_t para_dim, const int32_t *lo, const int32_t *hi)</argsstring>
+        <name>KernelTermCount</name>
+        <qualifiedname>splinepy::core::detail::KernelTermCount</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>para_dim</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>lo</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>hi</declname>
+        </param>
+        <briefdescription>
+<para>Number of terms of the row ranges [lo, hi] per axis, or 0 if they exceed the kernel limits. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="116" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="116" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a55726f9d662a82bafb39ec295f14e7df" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>bool</type>
+            <declname>HasKnots</declname>
+            <defname>HasKnots</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void AxisTable</definition>
+        <argsstring>(const SplineView &amp;f, int32_t d, double u, int32_t max_order, double *table, int32_t &amp;start)</argsstring>
+        <name>AxisTable</name>
+        <qualifiedname>splinepy::core::detail::AxisTable</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>d</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>max_order</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>table</declname>
+        </param>
+        <param>
+          <type>int32_t &amp;</type>
+          <declname>start</declname>
+        </param>
+        <briefdescription>
+<para>1D basis rows 0 .. max_order along axis d, row k at table[k * (p + 1)]. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="129" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="129" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a94e326ffba350188a8bfbfea4a9b2b24" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>bool</type>
+            <declname>Rational</declname>
+            <defname>Rational</defname>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>NC</declname>
+            <defname>NC</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void LoadPoint</definition>
+        <argsstring>(const SplineView &amp;f, int64_t cp, double *h)</argsstring>
+        <name>LoadPoint</name>
+        <qualifiedname>splinepy::core::detail::LoadPoint</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>cp</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>h</declname>
+        </param>
+        <briefdescription>
+<para>h[0 .. dim) = w * P and h[dim] = w for rational splines, else h = P. h is zero padded up to NC, so the accumulation loops have a fixed trip count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="221" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="221" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1adfea6fa0b5f7c76210653b22136fc055" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>PD</declname>
+            <defname>PD</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>Rational</declname>
+            <defname>Rational</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>HasKnots</declname>
+            <defname>HasKnots</defname>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>NC</declname>
+            <defname>NC</defname>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>ROWS</declname>
+            <defname>ROWS</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void Contract</definition>
+        <argsstring>(const SplineView &amp;f, const AxisTables&lt; PD, HasKnots &gt; &amp;tab, const int32_t *lo, const int32_t *hi, double *acc)</argsstring>
+        <name>Contract</name>
+        <qualifiedname>splinepy::core::detail::Contract</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1detail_1_1AxisTables" kindref="compound">AxisTables</ref>&lt; PD, HasKnots &gt; &amp;</type>
+          <declname>tab</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>lo</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>hi</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>acc</declname>
+        </param>
+        <briefdescription>
+<para>acc[t * NC + c] = sum over supports of prod_d B_d^(lo_d + r_d) * H[c], for every term t = r_0 + n_0 (r_1 + n_1 r_2) with r_d in [0, n_d) and n_d = hi_d - lo_d + 1. H are the (homogeneous) control points, zero padded to NC. If ROWS &gt; 0, every axis has ROWS rows from lo_d (0 if lo is null) and hi is ignored. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="242" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="242" bodyend="316"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a4fc25bace35082ace6834d470e9dc98f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>bool</type>
+            <declname>Rational</declname>
+            <defname>Rational</defname>
+          </param>
+          <param>
+            <type>typename Body</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void WithComponents</definition>
+        <argsstring>(const SplineView &amp;f, Body &amp;&amp;body)</argsstring>
+        <name>WithComponents</name>
+        <qualifiedname>splinepy::core::detail::WithComponents</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>Body &amp;&amp;</type>
+          <declname>body</declname>
+        </param>
+        <briefdescription>
+<para>Calls body(std::integral_constant&lt;int, NC&gt;) with the smallest supported padded component count NC &gt;= dim + Rational. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="321" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="321" bodyend="330"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a91610461f0917c109906ae5a4ffefa53" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> double</type>
+        <definition>SPLINEPY_HD double KernelBinomial</definition>
+        <argsstring>(int32_t n, int32_t k)</argsstring>
+        <name>KernelBinomial</name>
+        <qualifiedname>splinepy::core::detail::KernelBinomial</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>k</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="332" column="27" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="332" bodyend="351"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1ac9767148c1b1595e49bc533b5e008452" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>PD</declname>
+            <defname>PD</defname>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>NC</declname>
+            <defname>NC</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void RationalQuotient</definition>
+        <argsstring>(int32_t dim, const int32_t *hi, double *acc, const bool *needed=nullptr)</argsstring>
+        <name>RationalQuotient</name>
+        <qualifiedname>splinepy::core::detail::RationalQuotient</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>dim</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>hi</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>acc</declname>
+        </param>
+        <param>
+          <type>const bool *</type>
+          <declname>needed</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Turns acc of all terms beta &lt;= hi (lo = 0) from homogeneous sums into derivatives of the rational spline, in place, using C^(beta) = (A^(beta) - sum_{0 &lt; gamma &lt;= beta} binom(beta, gamma) W^(gamma) C^(beta - gamma)) / W^(0). Terms are NC apart and W^(gamma) stays at acc[t * NC + dim]. If needed is given, only terms with needed[t] are converted; the needed terms must be closed under taking lower orders. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="361" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="361" bodyend="404"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a275b14966406df1d5b1fee8d18fca6a7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>PD</declname>
+            <defname>PD</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>Rational</declname>
+            <defname>Rational</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>HasKnots</declname>
+            <defname>HasKnots</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void EvaluateQuery</definition>
+        <argsstring>(const SplineView &amp;f, const double *u, double *out)</argsstring>
+        <name>EvaluateQuery</name>
+        <qualifiedname>splinepy::core::detail::EvaluateQuery</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>out[0 .. dim) = spline(u) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="409" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="409" bodyend="422"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1acdd14c54bba5ab3a0ace19fdac1d6f84" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>PD</declname>
+            <defname>PD</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>Rational</declname>
+            <defname>Rational</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>HasKnots</declname>
+            <defname>HasKnots</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void JacobianQuery</definition>
+        <argsstring>(const SplineView &amp;f, const double *u, double *out)</argsstring>
+        <name>JacobianQuery</name>
+        <qualifiedname>splinepy::core::detail::JacobianQuery</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>out[c * PD + axis] = d spline_c / d u_axis </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="427" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="427" bodyend="456"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1aaf5e3af8d2570ec58e8e6afbe3ff4f14" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>PD</declname>
+            <defname>PD</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>Rational</declname>
+            <defname>Rational</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>HasKnots</declname>
+            <defname>HasKnots</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void DerivativeQuery</definition>
+        <argsstring>(const SplineView &amp;f, const double *u, const int32_t *orders, double *out)</argsstring>
+        <name>DerivativeQuery</name>
+        <qualifiedname>splinepy::core::detail::DerivativeQuery</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>orders</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>out[0 .. dim) = d^orders spline(u). orders must satisfy KernelTermCount (with lo = 0 for rational splines). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="461" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="461" bodyend="496"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a12fa581f894f6abb914414383820f825" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>PD</declname>
+            <defname>PD</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>Rational</declname>
+            <defname>Rational</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>HasKnots</declname>
+            <defname>HasKnots</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void DerivativesQuery</definition>
+        <argsstring>(const SplineView &amp;f, const double *u, const int32_t *hi, int32_t n_orders, const int32_t *orders, const bool *needed, double *out)</argsstring>
+        <name>DerivativesQuery</name>
+        <qualifiedname>splinepy::core::detail::DerivativesQuery</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>hi</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>n_orders</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>orders</declname>
+        </param>
+        <param>
+          <type>const bool *</type>
+          <declname>needed</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>Derivatives of several orders: out[i * dim + c] = d^order_i spline_c(u) with order_i at orders[i * PD]. hi is the highest order per axis and must satisfy KernelTermCount with lo = 0. needed (may be null) marks the terms the rational quotient rule has to convert, see RationalQuotient. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="503" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="503" bodyend="532"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1aa712c4ed0fa315f7d85c2a72097b4e98" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>PD</declname>
+            <defname>PD</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>HasKnots</declname>
+            <defname>HasKnots</defname>
+          </param>
+          <param>
+            <type>typename Fn</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void ForEachSupport</definition>
+        <argsstring>(const SplineView &amp;f, const AxisTables&lt; PD, HasKnots &gt; &amp;tab, const double *const *row, Fn &amp;&amp;fn)</argsstring>
+        <name>ForEachSupport</name>
+        <qualifiedname>splinepy::core::detail::ForEachSupport</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1detail_1_1AxisTables" kindref="compound">AxisTables</ref>&lt; PD, HasKnots &gt; &amp;</type>
+          <declname>tab</declname>
+        </param>
+        <param>
+          <type>const double *const *</type>
+          <declname>row</declname>
+        </param>
+        <param>
+          <type>Fn &amp;&amp;</type>
+          <declname>fn</declname>
+        </param>
+        <briefdescription>
+<para>Calls fn(s, cp, j, b) for every support s of the query, axis 0 fastest, with control point index cp, 1D indices j[PD] and b = prod_d row[d][j[d]]. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="537" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="537" bodyend="563"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a0a5b2663ae982649c084423261a376fe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>PD</declname>
+            <defname>PD</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>HasKnots</declname>
+            <defname>HasKnots</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void RationalBasisDerivativeQuery</definition>
+        <argsstring>(const SplineView &amp;f, const double *u, const int32_t *orders, double *out_basis, int32_t *out_support)</argsstring>
+        <name>RationalBasisDerivativeQuery</name>
+        <qualifiedname>splinepy::core::detail::RationalBasisDerivativeQuery</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>orders</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out_basis</declname>
+        </param>
+        <param>
+          <type>int32_t *</type>
+          <declname>out_support</declname>
+        </param>
+        <briefdescription>
+<para>Derivatives of order <computeroutput>orders</computeroutput> of the rational basis functions at all supports, axis 0 fastest, and their control point indices. orders must satisfy KernelTermCount with lo = 0. Either output may be null. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="569" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="569" bodyend="689"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a568094552a085530582c4c3168bdd926" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>PD</declname>
+            <defname>PD</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>Rational</declname>
+            <defname>Rational</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>HasKnots</declname>
+            <defname>HasKnots</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void BasisQuery</definition>
+        <argsstring>(const SplineView &amp;f, const double *u, const int32_t *orders, double *out_basis, int32_t *out_support)</argsstring>
+        <name>BasisQuery</name>
+        <qualifiedname>splinepy::core::detail::BasisQuery</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>orders</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>out_basis</declname>
+        </param>
+        <param>
+          <type>int32_t *</type>
+          <declname>out_support</declname>
+        </param>
+        <briefdescription>
+<para>Basis values (orders == null or all zero) or polynomial basis derivatives of order <computeroutput>orders</computeroutput> at all supports, axis 0 fastest, and their control point indices. Derivatives of rational basis functions are computed by RationalBasisDerivativeQuery instead. Either output may be null. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="697" column="25" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="697" bodyend="745"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1ae928cb53196c4087d5b2e1f23a4b9c42" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Evaluate1DAxisBasis</definition>
+        <argsstring>(const SplineView &amp;spline, int32_t d, double u, int32_t max_order, int32_t &amp;out_span, int32_t &amp;out_start, Span&lt; double &gt; out_ders)</argsstring>
+        <name>Evaluate1DAxisBasis</name>
+        <qualifiedname>splinepy::core::detail::Evaluate1DAxisBasis</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>d</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>max_order</declname>
+        </param>
+        <param>
+          <type>int32_t &amp;</type>
+          <declname>out_span</declname>
+        </param>
+        <param>
+          <type>int32_t &amp;</type>
+          <declname>out_start</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+          <declname>out_ders</declname>
+        </param>
+        <briefdescription>
+<para>Evaluates 1D basis functions (and optionally derivatives up to max_order) along axis d at parameter value u. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="32" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="32" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a6be0e7dfe8e68c55de7811b656af7198" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void CheckSplineDimensions</definition>
+        <argsstring>(const SplineView &amp;spline)</argsstring>
+        <name>CheckSplineDimensions</name>
+        <qualifiedname>splinepy::core::detail::CheckSplineDimensions</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="72" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="72" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a41bf0b0313e0a4a4b7cf8322e3a2c7d7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t NumQueries</definition>
+        <argsstring>(const SplineView &amp;spline, Span&lt; const double &gt; queries)</argsstring>
+        <name>NumQueries</name>
+        <qualifiedname>splinepy::core::detail::NumQueries</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>queries</declname>
+        </param>
+        <briefdescription>
+<para>number of queries, which must be a multiple of the parametric dimension </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="80" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="80" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1af477ee37eb06dc06674db064793e100e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void CheckOutputSize</definition>
+        <argsstring>(Span&lt; T &gt; out, const int64_t expected, const char *message)</argsstring>
+        <name>CheckOutputSize</name>
+        <qualifiedname>splinepy::core::detail::CheckOutputSize</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; T &gt;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>const int64_t</type>
+          <declname>expected</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="91" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="91" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a9317f364db4c2ca0ff048405bcc5ada3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool CheckDerivativeOrders</definition>
+        <argsstring>(const SplineView &amp;spline, Span&lt; const int32_t &gt; orders)</argsstring>
+        <name>CheckDerivativeOrders</name>
+        <qualifiedname>splinepy::core::detail::CheckDerivativeOrders</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>orders</declname>
+        </param>
+        <briefdescription>
+<para>checks a single derivative multi-index. Returns true if it is all zero. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="98" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="98" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a2da72575e9e38eaa23e4e8ae3fb602db" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t BeginQuery</definition>
+        <argsstring>(const SplineView &amp;spline, Span&lt; const double &gt; queries, const Options &amp;options)</argsstring>
+        <name>BeginQuery</name>
+        <qualifiedname>splinepy::core::detail::BeginQuery</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>Validates the spline if options ask for it and returns the number of queries. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="120" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="120" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a66fd3b758af56e1db931f0811962fb4a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QueryThreads</definition>
+        <argsstring>(const SplineView &amp;spline, int64_t n, int64_t terms, const Options &amp;options)</argsstring>
+        <name>QueryThreads</name>
+        <qualifiedname>splinepy::core::detail::QueryThreads</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>terms</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>Threads worth using for n queries that each sum <computeroutput>terms</computeroutput> derivative terms over the supports, see ThreadsFor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="132" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="132" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a19bf93b9a706894128aa75c85642c899" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AllFinite</definition>
+        <argsstring>(const double *values, std::size_t n) noexcept</argsstring>
+        <name>AllFinite</name>
+        <qualifiedname>splinepy::core::detail::AllFinite</qualifiedname>
+        <param>
+          <type>const double *</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para>Whether all n values are finite: no exponent has all bits set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="143" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="143" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a91cbd75bde35a2129453775fb17449af" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void CheckQueryResult</definition>
+        <argsstring>(const SplineView &amp;spline, Span&lt; const double &gt; queries, const double *out, std::size_t count)</argsstring>
+        <name>CheckQueryResult</name>
+        <qualifiedname>splinepy::core::detail::CheckQueryResult</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>A query reads control points and weights as they are at call time and does not check them first. A control point that is not finite or a weight that is not positive makes the result not finite instead (QueryWeight), so a look at the result finds it; only then the supports are searched for the value to report. Results that are not finite for another reason, like a NaN query, are returned as they are. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="160" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="160" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1adb848ffa14241a453f592ecc6cd8c546" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Query</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void ForEachQuery</definition>
+        <argsstring>(const SplineView &amp;spline, Span&lt; const double &gt; queries, int64_t n, int64_t terms, const Options &amp;options, const double *out, int64_t width, int64_t checked, Query &amp;&amp;query)</argsstring>
+        <name>ForEachQuery</name>
+        <qualifiedname>splinepy::core::detail::ForEachQuery</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>terms</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>checked</declname>
+        </param>
+        <param>
+          <type>Query &amp;&amp;</type>
+          <declname>query</declname>
+        </param>
+        <briefdescription>
+<para>Runs query(pd, rational, knots, q) for every query q with the specialized kernels, where the first three are the std::integral_constant arguments of DispatchKernel. out holds width results per query, of which the first <computeroutput>checked</computeroutput> are checked like in CheckQueryResult, block by block while they are in the cache of the thread that wrote them. checked may be less than width when one bad value spoils the whole query, and zero for no check. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="176" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="176" bodyend="231"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1core_1_1detail_1a276eb425d04d9e7836d53b9847fa8533" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Out</type>
+          </param>
+          <param>
+            <type>typename Width</type>
+          </param>
+          <param>
+            <type>typename Kernel</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void ForEachInBatch</definition>
+        <argsstring>(SplineBatchView batch, Span&lt; const Span&lt; const double &gt; &gt; queries_per_spline, Span&lt; Out &gt; out_per_spline, const Options &amp;options, Width &amp;&amp;out_width, Kernel &amp;&amp;kernel)</argsstring>
+        <name>ForEachInBatch</name>
+        <qualifiedname>splinepy::core::detail::ForEachInBatch</qualifiedname>
+        <param>
+          <type><ref refid="namespacesplinepy_1_1core_1ad0f250a9da136445fccff605e63e4b27" kindref="member">SplineBatchView</ref></type>
+          <declname>batch</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const <ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt; &gt;</type>
+          <declname>queries_per_spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; Out &gt;</type>
+          <declname>out_per_spline</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <param>
+          <type>Width &amp;&amp;</type>
+          <declname>out_width</declname>
+        </param>
+        <param>
+          <type>Kernel &amp;&amp;</type>
+          <declname>kernel</declname>
+        </param>
+        <briefdescription>
+<para>Calls kernel(spline, queries, out, options) for every spline of the batch. queries may hold a single entry, which is then used for all splines. out_width(spline) is the number of outputs per query. With several threads, the queries of all splines are split into one range per thread, so many small splines keep all threads busy; kernel then runs single threaded on parts of a spline&apos;s queries. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="240" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="240" bodyend="317"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Specialized per query kernels for splines with para_dim &lt;= 4 and moderate degree. Every kernel reads a <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref>, which is trivially copyable with its per-axis data inline, uses fixed size local storage only, neither allocates nor throws, and evaluates a single query, so the same source can later run as a device kernel. Splines that do not fit (see FastKernelsApply) use the generic kernels instead. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Tensor products are contracted one axis at a time (sum factorization): the innermost axis is summed for every line of control points first, then the next axis over those partial sums, and so on. </para>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="9" column="1"/>
+  </compounddef>
+</doxygen>

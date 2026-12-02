@@ -1,0 +1,9 @@
+<map id="TensorLayout" name="TensorLayout">
+<area shape="rect" id="Node000001" title="A tensor net of coord_dim values per point, resized along one axis: input and output grids that diffe..." alt="" coords="36,1178,140,1385"/>
+<area shape="rect" id="Node000002" href="$structsplinepy_1_1core_1_1Grid.html" title="Points per axis and strides of a tensor grid, axis 0 fastest: the layout of control points,..." alt="" coords="41,854,136,1083"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,1080,91,1162,86,1161,88,1085"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="5,419,171,759"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,756,91,837,86,837,88,762"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1AxisArray.html" title="Up to kMaxParaDim values, one per parametric axis, stored inline. All per&#45;axis data of a view goes th..." alt="" coords="5,5,171,346"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="88,358,91,419,86,419,88,364"/>
+</map>

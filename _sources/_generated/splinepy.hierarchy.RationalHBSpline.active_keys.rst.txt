@@ -1,0 +1,6 @@
+splinepy.hierarchy.RationalHBSpline.active\_keys
+================================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: RationalHBSpline.active_keys

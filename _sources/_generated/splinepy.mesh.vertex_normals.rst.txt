@@ -1,0 +1,6 @@
+splinepy.mesh.vertex\_normals
+=============================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: vertex_normals

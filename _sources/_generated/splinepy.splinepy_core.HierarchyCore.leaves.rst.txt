@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.HierarchyCore.leaves
+============================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: HierarchyCore.leaves

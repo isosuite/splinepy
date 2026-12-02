@@ -1,0 +1,6 @@
+splinepy.helpme.extract.HierarchyExtractor.beziers
+==================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: HierarchyExtractor.beziers

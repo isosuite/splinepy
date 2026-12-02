@@ -1,0 +1,6 @@
+splinepy.mesh.unique\_edges
+===========================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: unique_edges

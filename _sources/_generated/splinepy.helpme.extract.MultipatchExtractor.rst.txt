@@ -1,0 +1,56 @@
+splinepy.helpme.extract.MultipatchExtractor
+===========================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. autoclass:: MultipatchExtractor
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       MultipatchExtractor.arrow_data
+     
+     
+       MultipatchExtractor.beziers
+     
+     
+       MultipatchExtractor.boundaries
+     
+     
+       MultipatchExtractor.control_edges
+     
+     
+       MultipatchExtractor.control_faces
+     
+     
+       MultipatchExtractor.control_mesh
+     
+     
+       MultipatchExtractor.control_points
+     
+     
+       MultipatchExtractor.control_volumes
+     
+     
+       MultipatchExtractor.edges
+     
+     
+       MultipatchExtractor.faces
+     
+     
+       MultipatchExtractor.volumes
+     
+   
+   
+
+   
+   
+   

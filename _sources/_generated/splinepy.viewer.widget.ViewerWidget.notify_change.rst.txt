@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.notify\_change
+==================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.notify_change

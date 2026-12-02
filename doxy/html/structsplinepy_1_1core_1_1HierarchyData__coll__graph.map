@@ -1,0 +1,10 @@
+<map id="HierarchyData" name="HierarchyData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="120,1067,224,1162"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="5,530,168,972"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,969,129,1042,132,1052,127,1051,123,1044,104,974"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="112,5,232,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="105,343,90,389,77,437,70,483,68,531,62,530,65,483,72,436,85,387,106,337"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="199,547,332,955"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="236,403,245,436,260,548,255,547,240,437,236,408"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="247,952,237,1000,222,1044,218,1054,214,1050,218,1042,232,999,244,957"/>
+</map>

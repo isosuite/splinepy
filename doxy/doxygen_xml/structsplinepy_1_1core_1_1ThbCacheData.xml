@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1ThbCacheData" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::ThbCacheData</compoundname>
+    <includes refid="extraction_8hpp" local="no">extraction.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1ac7bbb1bcf7e374fe7570f00ae20d33cb" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t local_size</definition>
+        <argsstring></argsstring>
+        <name>local_size</name>
+        <qualifiedname>splinepy::core::ThbCacheData::local_size</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="11" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="11" bodyend="11"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1a5160822c57dcd82c7594a87144cc78fc" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; std::size_t &gt;</type>
+        <definition>Buffer&lt;std::size_t&gt; offsets</definition>
+        <argsstring></argsstring>
+        <name>offsets</name>
+        <qualifiedname>splinepy::core::ThbCacheData::offsets</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="12" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1af222d5b50f9a05f0a58a40f1cf0dea31" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int64_t &gt;</type>
+        <definition>Buffer&lt;int64_t&gt; active_indices</definition>
+        <argsstring></argsstring>
+        <name>active_indices</name>
+        <qualifiedname>splinepy::core::ThbCacheData::active_indices</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="13" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1a53e1cd93c1360ab22ea620455b363b32" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int32_t &gt;</type>
+        <definition>Buffer&lt;int32_t&gt; active_levels</definition>
+        <argsstring></argsstring>
+        <name>active_levels</name>
+        <qualifiedname>splinepy::core::ThbCacheData::active_levels</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="14" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1a776190c940c2289601d997f08dbd07c7" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; values</definition>
+        <argsstring></argsstring>
+        <name>values</name>
+        <qualifiedname>splinepy::core::ThbCacheData::values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="15" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1afa63fdad8805db2164600207c6868b73" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int32_t &gt;</type>
+        <definition>Buffer&lt;int32_t&gt; leaf_levels</definition>
+        <argsstring></argsstring>
+        <name>leaf_levels</name>
+        <qualifiedname>splinepy::core::ThbCacheData::leaf_levels</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="16" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1af5070416e6397017a557080e74116854" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int32_t &gt;</type>
+        <definition>Buffer&lt;int32_t&gt; first_knots</definition>
+        <argsstring></argsstring>
+        <name>first_knots</name>
+        <qualifiedname>splinepy::core::ThbCacheData::first_knots</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="17" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1afc0363f4ed00abec1159500845005a13" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; bounds</definition>
+        <argsstring></argsstring>
+        <name>bounds</name>
+        <qualifiedname>splinepy::core::ThbCacheData::bounds</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="18" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1a9263f199cc2de1315628ccbe2f34ed05" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int32_t &gt;</type>
+        <definition>Buffer&lt;int32_t&gt; axis_bits</definition>
+        <argsstring></argsstring>
+        <name>axis_bits</name>
+        <qualifiedname>splinepy::core::ThbCacheData::axis_bits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="19" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1a2f0c01481f73f565653232c89510efd1" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; <ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt; &gt;</type>
+        <definition>Buffer&lt;Buffer&lt;double&gt; &gt; finest_breaks</definition>
+        <argsstring></argsstring>
+        <name>finest_breaks</name>
+        <qualifiedname>splinepy::core::ThbCacheData::finest_breaks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="20" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1acbc6bc7daff989191cf9a557eaf55dff" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t level_bits</definition>
+        <argsstring></argsstring>
+        <name>level_bits</name>
+        <qualifiedname>splinepy::core::ThbCacheData::level_bits</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="21" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="21" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1ad7f48525787d861e7078bbaa4ec2acff" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t key_bits</definition>
+        <argsstring></argsstring>
+        <name>key_bits</name>
+        <qualifiedname>splinepy::core::ThbCacheData::key_bits</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="22" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="22" bodyend="22"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbCacheData_1a4f1d40b2201d53ae6f03776292e87b13" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t max_axis_bits</definition>
+        <argsstring></argsstring>
+        <name>max_axis_bits</name>
+        <qualifiedname>splinepy::core::ThbCacheData::max_axis_bits</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="23" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="23" bodyend="23"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Each leaf has a row-major block of (offsets[e+1]-offsets[e]) by local_size. Columns follow tensor order on the leaf, axis zero fastest. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThbCacheData</label>
+        <link refid="structsplinepy_1_1core_1_1ThbCacheData"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+offsets</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+active_indices</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+active_levels</edgelabel>
+          <edgelabel>+axis_bits</edgelabel>
+          <edgelabel>+first_knots</edgelabel>
+          <edgelabel>+leaf_levels</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>+bounds</edgelabel>
+          <edgelabel>+values</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>+finest_breaks</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Buffer&lt; splinepy::core::Buffer&lt; double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Buffer&lt; double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Buffer&lt; std::size_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; std::size_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="10" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="10" bodyend="24"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1af222d5b50f9a05f0a58a40f1cf0dea31" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>active_indices</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a53e1cd93c1360ab22ea620455b363b32" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>active_levels</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a9263f199cc2de1315628ccbe2f34ed05" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>axis_bits</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1afc0363f4ed00abec1159500845005a13" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>bounds</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a2f0c01481f73f565653232c89510efd1" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>finest_breaks</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1af5070416e6397017a557080e74116854" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>first_knots</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1ad7f48525787d861e7078bbaa4ec2acff" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>key_bits</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1afa63fdad8805db2164600207c6868b73" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>leaf_levels</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1acbc6bc7daff989191cf9a557eaf55dff" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>level_bits</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1ac7bbb1bcf7e374fe7570f00ae20d33cb" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>local_size</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a4f1d40b2201d53ae6f03776292e87b13" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>max_axis_bits</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a5160822c57dcd82c7594a87144cc78fc" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>offsets</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbCacheData_1a776190c940c2289601d997f08dbd07c7" prot="public" virt="non-virtual"><scope>splinepy::core::ThbCacheData</scope><name>values</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

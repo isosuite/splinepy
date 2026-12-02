@@ -1,0 +1,6 @@
+splinepy.viewer.scene.to\_json
+==============================
+
+.. currentmodule:: splinepy.viewer.scene
+
+.. autofunction:: to_json

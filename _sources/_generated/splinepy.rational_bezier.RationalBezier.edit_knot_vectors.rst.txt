@@ -1,0 +1,6 @@
+splinepy.rational\_bezier.RationalBezier.edit\_knot\_vectors
+============================================================
+
+.. currentmodule:: splinepy.rational_bezier
+
+.. automethod:: RationalBezier.edit_knot_vectors

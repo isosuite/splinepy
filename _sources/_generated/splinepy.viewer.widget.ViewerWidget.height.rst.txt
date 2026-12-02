@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.height
+==========================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. autoattribute:: ViewerWidget.height

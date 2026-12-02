@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_ea91a2a72b7cbbf988d2bd2cd1d23e49" kind="dir">
+    <compoundname>bindings</compoundname>
+    <innerdir refid="dir_1c7602968eb74db5d15e2c7169dcedee">python</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/"/>
+  </compounddef>
+</doxygen>

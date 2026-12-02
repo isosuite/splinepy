@@ -1,0 +1,6 @@
+splinepy.bezier.Bezier.prepare\_proximity
+=========================================
+
+.. currentmodule:: splinepy.bezier
+
+.. automethod:: Bezier.prepare_proximity

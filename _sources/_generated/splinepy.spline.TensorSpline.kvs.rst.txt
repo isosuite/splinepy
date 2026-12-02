@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.kvs
+================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.kvs

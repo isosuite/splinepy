@@ -1,0 +1,6 @@
+splinepy.bezier.Bezier.compose\_batch
+=====================================
+
+.. currentmodule:: splinepy.bezier
+
+.. automethod:: Bezier.compose_batch

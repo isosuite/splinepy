@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1HierarchyProximityData" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::HierarchyProximityData</compoundname>
+    <includes refid="core_2hierarchy_2proximity_8hpp" local="no">proximity.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyProximityData_1a235941dbb92a4197261c6efd0528a1b0" prot="public" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1ThbGeometryData" kindref="compound">ThbGeometryData</ref></type>
+        <definition>ThbGeometryData bezier</definition>
+        <argsstring></argsstring>
+        <name>bezier</name>
+        <qualifiedname>splinepy::core::HierarchyProximityData::bezier</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="9" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyProximityData_1ae1ed4446f19659d2958ad8818310c430" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1ElementBvh" kindref="compound">ElementBvh</ref></type>
+        <definition>ElementBvh bvh</definition>
+        <argsstring></argsstring>
+        <name>bvh</name>
+        <qualifiedname>splinepy::core::HierarchyProximityData::bvh</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="10" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="10" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>HierarchyProximityData</label>
+        <link refid="structsplinepy_1_1core_1_1HierarchyProximityData"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+bezier</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+bvh</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>Buffer&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Buffer&lt; splinepy::core::ElementBvh::Node &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="8" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::ElementBvh::Node &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>ElementBvh</label>
+        <link refid="classsplinepy_1_1core_1_1ElementBvh"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-elements_per_axis_</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>-box_lower_</edgelabel>
+          <edgelabel>-box_upper_</edgelabel>
+          <edgelabel>-node_lower_</edgelabel>
+          <edgelabel>-node_upper_</edgelabel>
+          <edgelabel>-param_lower_</edgelabel>
+          <edgelabel>-param_upper_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>-nodes_</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>-element_order_</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Node</label>
+        <link refid="structsplinepy_1_1core_1_1ElementBvh_1_1Node"/>
+      </node>
+      <node id="2">
+        <label>ThbGeometryData</label>
+        <link refid="structsplinepy_1_1core_1_1ThbGeometryData"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+points</edgelabel>
+          <edgelabel>+weights</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="8" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="8" bodyend="11"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1HierarchyProximityData_1a235941dbb92a4197261c6efd0528a1b0" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyProximityData</scope><name>bezier</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyProximityData_1ae1ed4446f19659d2958ad8818310c430" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyProximityData</scope><name>bvh</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

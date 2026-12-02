@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1LeafCellView" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::LeafCellView</compoundname>
+    <includes refid="hierarchy_8hpp" local="no">hierarchy.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1LeafCellView_1a89eb5b8aeacf564f248d836e4ea62f8e" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t level</definition>
+        <argsstring></argsstring>
+        <name>level</name>
+        <qualifiedname>splinepy::core::LeafCellView::level</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="51" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1LeafCellView_1a37f8ccebf1d8e00be85e772a9d41fcbf" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+        <definition>Span&lt;const int32_t&gt; indices</definition>
+        <argsstring></argsstring>
+        <name>indices</name>
+        <qualifiedname>splinepy::core::LeafCellView::indices</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="52" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Cells use zero-based indices of nonempty spans at their level. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>LeafCellView</label>
+        <link refid="structsplinepy_1_1core_1_1LeafCellView"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+indices</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="2">
+        <label>Span&lt; const int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; const int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="50" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" bodystart="50" bodyend="53"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1LeafCellView_1a37f8ccebf1d8e00be85e772a9d41fcbf" prot="public" virt="non-virtual"><scope>splinepy::core::LeafCellView</scope><name>indices</name></member>
+      <member refid="structsplinepy_1_1core_1_1LeafCellView_1a89eb5b8aeacf564f248d836e4ea62f8e" prot="public" virt="non-virtual"><scope>splinepy::core::LeafCellView</scope><name>level</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

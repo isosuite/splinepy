@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacesplinepy_1_1py_1_1_0d315326165364155143013221033045251153272267336055" kind="namespace" language="C++">
+    <compoundname>splinepy::py</compoundname>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" line="28" column="1"/>
+  </compounddef>
+</doxygen>

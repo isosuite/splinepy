@@ -1,0 +1,138 @@
+splinepy.bezier.BezierBase
+==========================
+
+.. currentmodule:: splinepy.bezier
+
+.. autoclass:: BezierBase
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       BezierBase.basis
+     
+     
+       BezierBase.basis_and_support
+     
+     
+       BezierBase.basis_derivative
+     
+     
+       BezierBase.basis_derivative_and_support
+     
+     
+       BezierBase.clear
+     
+     
+       BezierBase.compose
+     
+     
+       BezierBase.compose_batch
+     
+     
+       BezierBase.composition_derivative
+     
+     
+       BezierBase.composition_derivative_batch
+     
+     
+       BezierBase.copy
+     
+     
+       BezierBase.derivative
+     
+     
+       BezierBase.derivative_spline
+     
+     
+       BezierBase.edit_knot_vectors
+     
+     
+       BezierBase.elevate_degrees
+     
+     
+       BezierBase.evaluate
+     
+     
+       BezierBase.extract_dim
+     
+     
+       BezierBase.greville_abscissae
+     
+     
+       BezierBase.jacobian
+     
+     
+       BezierBase.mapper
+     
+     
+       BezierBase.prepare_proximity
+     
+     
+       BezierBase.proximities
+     
+     
+       BezierBase.reduce_degrees
+     
+     
+       BezierBase.sample
+     
+     
+       BezierBase.show
+     
+     
+       BezierBase.split
+     
+     
+       BezierBase.support
+     
+     
+       BezierBase.todict
+     
+     
+       BezierBase.validate
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+   
+   

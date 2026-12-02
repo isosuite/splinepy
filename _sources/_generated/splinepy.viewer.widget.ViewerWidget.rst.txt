@@ -1,0 +1,165 @@
+splinepy.viewer.widget.ViewerWidget
+===================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. autoclass:: ViewerWidget
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       ViewerWidget.add_class
+     
+     
+       ViewerWidget.add_traits
+     
+     
+       ViewerWidget.blur
+     
+     
+       ViewerWidget.class_own_trait_events
+     
+     
+       ViewerWidget.class_own_traits
+     
+     
+       ViewerWidget.class_trait_names
+     
+     
+       ViewerWidget.class_traits
+     
+     
+       ViewerWidget.close
+     
+     
+       ViewerWidget.close_all
+     
+     
+       ViewerWidget.focus
+     
+     
+       ViewerWidget.get_manager_state
+     
+     
+       ViewerWidget.get_state
+     
+     
+       ViewerWidget.get_view_spec
+     
+     
+       ViewerWidget.handle_comm_opened
+     
+     
+       ViewerWidget.handle_control_comm_opened
+     
+     
+       ViewerWidget.has_trait
+     
+     
+       ViewerWidget.hold_sync
+     
+     
+       ViewerWidget.hold_trait_notifications
+     
+     
+       ViewerWidget.notify_change
+     
+     
+       ViewerWidget.observe
+     
+     
+       ViewerWidget.on_msg
+     
+     
+       ViewerWidget.on_trait_change
+     
+     
+       ViewerWidget.on_widget_constructed
+     
+     
+       ViewerWidget.open
+     
+     
+       ViewerWidget.remove_class
+     
+     
+       ViewerWidget.send
+     
+     
+       ViewerWidget.send_state
+     
+     
+       ViewerWidget.set_scene
+     
+     
+       ViewerWidget.set_state
+     
+     
+       ViewerWidget.set_trait
+     
+     
+       ViewerWidget.setup_instance
+     
+     
+       ViewerWidget.trait_defaults
+     
+     
+       ViewerWidget.trait_events
+     
+     
+       ViewerWidget.trait_has_value
+     
+     
+       ViewerWidget.trait_metadata
+     
+     
+       ViewerWidget.trait_names
+     
+     
+       ViewerWidget.trait_values
+     
+     
+       ViewerWidget.traits
+     
+     
+       ViewerWidget.unobserve
+     
+     
+       ViewerWidget.unobserve_all
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      
+         ViewerWidget.height
+      
+      
+      
+      
+      
+      
+         ViewerWidget.scene_json
+      
+      
+      
+      
+      
+   
+   

@@ -1,0 +1,6 @@
+splinepy.helpme.create.TensorCreator.determinant\_spline
+========================================================
+
+.. currentmodule:: splinepy.helpme.create
+
+.. automethod:: TensorCreator.determinant_spline

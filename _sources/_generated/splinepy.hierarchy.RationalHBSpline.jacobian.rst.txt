@@ -1,0 +1,6 @@
+splinepy.hierarchy.RationalHBSpline.jacobian
+============================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: RationalHBSpline.jacobian

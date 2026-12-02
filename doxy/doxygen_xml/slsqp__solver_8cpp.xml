@@ -1,0 +1,482 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="slsqp__solver_8cpp" kind="file" language="C++">
+    <compoundname>slsqp_solver.cpp</compoundname>
+    <includes local="no">cmath</includes>
+    <includes refid="search_8hpp" local="yes">splinepy/proximity/detail/search.hpp</includes>
+    <incdepgraph>
+      <node id="14">
+        <label>splinepy/core/common.hpp</label>
+        <link refid="common_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>splinepy/core/error.hpp</label>
+        <link refid="error_8hpp"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>splinepy/core/memory/buffer.hpp</label>
+        <link refid="buffer_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>splinepy/core/memory/dynamic_buffer.hpp</label>
+        <link refid="dynamic__buffer_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>splinepy/core/memory/memory_arena.hpp</label>
+        <link refid="memory__arena_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>splinepy/core/memory/span.hpp</label>
+        <link refid="span_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>splinepy/core/model/axis_array.hpp</label>
+        <link refid="axis__array_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>splinepy/core/model/spline_view.hpp</label>
+        <link refid="spline__view_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>splinepy/core/options.hpp</label>
+        <link refid="options_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>splinepy/core/spatial/element_bvh.hpp</label>
+        <link refid="element__bvh_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>splinepy/proximity/detail/search.hpp</label>
+        <link refid="search_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>splinepy/proximity/proximity.hpp</label>
+        <link refid="proximity_2proximity_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>splinepy/proximity/slsqp/slsqp.h</label>
+        <link refid="slsqp_8h"/>
+      </node>
+      <node id="1">
+        <label>slsqp_solver.cpp</label>
+        <link refid="slsqp__solver_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>algorithm</label>
+      </node>
+      <node id="8">
+        <label>cassert</label>
+      </node>
+      <node id="2">
+        <label>cmath</label>
+      </node>
+      <node id="9">
+        <label>cstddef</label>
+      </node>
+      <node id="10">
+        <label>cstdint</label>
+      </node>
+      <node id="19">
+        <label>cstdlib</label>
+      </node>
+      <node id="11">
+        <label>cstring</label>
+      </node>
+      <node id="31">
+        <label>functional</label>
+      </node>
+      <node id="20">
+        <label>initializer_list</label>
+      </node>
+      <node id="21">
+        <label>iterator</label>
+      </node>
+      <node id="12">
+        <label>limits</label>
+      </node>
+      <node id="5">
+        <label>memory</label>
+      </node>
+      <node id="13">
+        <label>new</label>
+      </node>
+      <node id="27">
+        <label>sstream</label>
+      </node>
+      <node id="15">
+        <label>stdexcept</label>
+      </node>
+      <node id="16">
+        <label>string</label>
+      </node>
+      <node id="6">
+        <label>type_traits</label>
+      </node>
+      <node id="17">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1proximity">splinepy::proximity</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment">MIT<sp/>License</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"></highlight></codeline>
+<codeline lineno="4"><highlight class="comment">Copyright<sp/>(c)<sp/>2021<sp/>Jaewook<sp/>Lee</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"></highlight></codeline>
+<codeline lineno="6"><highlight class="comment">Permission<sp/>is<sp/>hereby<sp/>granted,<sp/>free<sp/>of<sp/>charge,<sp/>to<sp/>any<sp/>person<sp/>obtaining<sp/>a<sp/>copy</highlight></codeline>
+<codeline lineno="7"><highlight class="comment">of<sp/>this<sp/>software<sp/>and<sp/>associated<sp/>documentation<sp/>files<sp/>(the<sp/>&quot;Software&quot;),<sp/>to<sp/>deal</highlight></codeline>
+<codeline lineno="8"><highlight class="comment">in<sp/>the<sp/>Software<sp/>without<sp/>restriction,<sp/>including<sp/>without<sp/>limitation<sp/>the<sp/>rights</highlight></codeline>
+<codeline lineno="9"><highlight class="comment">to<sp/>use,<sp/>copy,<sp/>modify,<sp/>merge,<sp/>publish,<sp/>distribute,<sp/>sublicense,<sp/>and/or<sp/>sell</highlight></codeline>
+<codeline lineno="10"><highlight class="comment">copies<sp/>of<sp/>the<sp/>Software,<sp/>and<sp/>to<sp/>permit<sp/>persons<sp/>to<sp/>whom<sp/>the<sp/>Software<sp/>is</highlight></codeline>
+<codeline lineno="11"><highlight class="comment">furnished<sp/>to<sp/>do<sp/>so,<sp/>subject<sp/>to<sp/>the<sp/>following<sp/>conditions:</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"></highlight></codeline>
+<codeline lineno="13"><highlight class="comment">The<sp/>above<sp/>copyright<sp/>notice<sp/>and<sp/>this<sp/>permission<sp/>notice<sp/>shall<sp/>be<sp/>included<sp/>in<sp/>all</highlight></codeline>
+<codeline lineno="14"><highlight class="comment">copies<sp/>or<sp/>substantial<sp/>portions<sp/>of<sp/>the<sp/>Software.</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"></highlight></codeline>
+<codeline lineno="16"><highlight class="comment">THE<sp/>SOFTWARE<sp/>IS<sp/>PROVIDED<sp/>&quot;AS<sp/>IS&quot;,<sp/>WITHOUT<sp/>WARRANTY<sp/>OF<sp/>ANY<sp/>KIND,<sp/>EXPRESS<sp/>OR</highlight></codeline>
+<codeline lineno="17"><highlight class="comment">IMPLIED,<sp/>INCLUDING<sp/>BUT<sp/>NOT<sp/>LIMITED<sp/>TO<sp/>THE<sp/>WARRANTIES<sp/>OF<sp/>MERCHANTABILITY,</highlight></codeline>
+<codeline lineno="18"><highlight class="comment">FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE<sp/>AND<sp/>NONINFRINGEMENT.<sp/>IN<sp/>NO<sp/>EVENT<sp/>SHALL<sp/>THE</highlight></codeline>
+<codeline lineno="19"><highlight class="comment">AUTHORS<sp/>OR<sp/>COPYRIGHT<sp/>HOLDERS<sp/>BE<sp/>LIABLE<sp/>FOR<sp/>ANY<sp/>CLAIM,<sp/>DAMAGES<sp/>OR<sp/>OTHER</highlight></codeline>
+<codeline lineno="20"><highlight class="comment">LIABILITY,<sp/>WHETHER<sp/>IN<sp/>AN<sp/>ACTION<sp/>OF<sp/>CONTRACT,<sp/>TORT<sp/>OR<sp/>OTHERWISE,<sp/>ARISING<sp/>FROM,</highlight></codeline>
+<codeline lineno="21"><highlight class="comment">OUT<sp/>OF<sp/>OR<sp/>IN<sp/>CONNECTION<sp/>WITH<sp/>THE<sp/>SOFTWARE<sp/>OR<sp/>THE<sp/>USE<sp/>OR<sp/>OTHER<sp/>DEALINGS<sp/>IN<sp/>THE</highlight></codeline>
+<codeline lineno="22"><highlight class="comment">SOFTWARE.</highlight></codeline>
+<codeline lineno="23"><highlight class="comment">*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Bound<sp/>constrained<sp/>SLSQP<sp/>(see<sp/>slsqp.c),<sp/>applied<sp/>to<sp/>J.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cmath&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="search_8hpp" kindref="compound">splinepy/proximity/detail/search.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1proximity" kindref="compound">splinepy::proximity</ref><sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1proximity_1_1detail" kindref="compound">detail</ref>;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a93088a93384ad640541aadfe81ea4055" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a93088a93384ad640541aadfe81ea4055" kindref="member">SearchData::SLSQPData::Setup</ref>(<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ac244d0fbe1763e6f3b7394b12426960e" kindref="member">SearchData</ref>&amp;<sp/>d)<sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>no<sp/>constraints,<sp/>only<sp/>bounds</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a742204794ea328ba293fe59cec79b990" kindref="member">m</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a487e32cf264952c428d632759a257845" kindref="member">meq</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a8e48dcc59e4b8bbe40fe5b58321e4e72" kindref="member">la</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a76f11d9a0a47b94f72c2d0e77fb32240" kindref="member">n</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a44c52cb01c136bc648b605fa6f7195cf" kindref="member">para_dim</ref>;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a711aad4cbe735871dd9e91ab575c878b" kindref="member">x</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a8d9943ffbe64217c6addc372d7b6461d" kindref="member">current_guess</ref>.data();</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a3085279a86965e5710343f18e4169f34" kindref="member">xl</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ae7aa968275769a947900ef999e63bbeb" kindref="member">lower_bound</ref>.data();</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a6937a21ebbadaaab6e73fedb14ecf383" kindref="member">xu</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a4d5e77831d373c8c4b6de4846bd650b7" kindref="member">upper_bound</ref>.data();</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a2e13cbaaba1951fdfe9e83d8b031e802" kindref="member">f</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1adc172d1e36beba828621464c6fb95e52" kindref="member">status</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a229fe836529a54bc8a7d390148d7a488" kindref="member">J</ref>;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>unused<sp/>without<sp/>constraints,<sp/>but<sp/>slsqp()<sp/>offsets<sp/>into<sp/>them</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ac5d97016e21972e630c7e5161990b267" kindref="member">c</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1aea6cbf02337e048d7c122992c32977d5" kindref="member">arena</ref>-&gt;<ref refid="classsplinepy_1_1core_1_1MemoryArena_1aa02a6bd93f40ddb8517be8ce1dfae183" kindref="member">AllocateSpan</ref>&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;(1).data();</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1af2a333b1670df64a88d3a2f22210d155" kindref="member">a</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1aea6cbf02337e048d7c122992c32977d5" kindref="member">arena</ref>-&gt;<ref refid="classsplinepy_1_1core_1_1MemoryArena_1aa02a6bd93f40ddb8517be8ce1dfae183" kindref="member">AllocateSpan</ref>&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;(<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a76f11d9a0a47b94f72c2d0e77fb32240" kindref="member">n</ref><sp/>+<sp/>1).data();</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>filled<sp/>by<sp/>CopyDerivative()<sp/>before<sp/>each<sp/>call</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a10e0ec04d7cad64bdd9b8667fa9e2f03" kindref="member">g_space</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1aea6cbf02337e048d7c122992c32977d5" kindref="member">arena</ref>-&gt;<ref refid="classsplinepy_1_1core_1_1MemoryArena_1aa02a6bd93f40ddb8517be8ce1dfae183" kindref="member">AllocateSpan</ref>&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;(<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a76f11d9a0a47b94f72c2d0e77fb32240" kindref="member">n</ref><sp/>+<sp/>1);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a10e0ec04d7cad64bdd9b8667fa9e2f03" kindref="member">g_space</ref>[<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a76f11d9a0a47b94f72c2d0e77fb32240" kindref="member">n</ref>]<sp/>=<sp/>0.0;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1af72286acf4184005499476fbc853146f" kindref="member">g</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a10e0ec04d7cad64bdd9b8667fa9e2f03" kindref="member">g_space</ref>.data();</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>since<sp/>SLSQP<sp/>uses<sp/>true<sp/>J<sp/>value,<sp/>we<sp/>adjust<sp/>the<sp/>tolerance<sp/>accordingly</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a3f5829fb406b1eb98443802e65c97fc5" kindref="member">acc</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a3ecaa16aedf841897170094e7dee39b7" kindref="member">options</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a97eab6d709b80585fe9e8a54b1e3da27" kindref="member">tolerance</ref><sp/>*<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a3ecaa16aedf841897170094e7dee39b7" kindref="member">options</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a97eab6d709b80585fe9e8a54b1e3da27" kindref="member">tolerance</ref><sp/>*<sp/>0.5;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1aab6f168571c2073e01e240524b8a3da0" kindref="member">iter</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a3ecaa16aedf841897170094e7dee39b7" kindref="member">options</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a53380b3b14c20bdfcb3bc9970c421231" kindref="member">max_iter</ref>;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a1ea5d0cb93f22f7d0fdf804bd68c3326" kindref="member">mode</ref><sp/>=<sp/>0;<sp/></highlight><highlight class="comment">//<sp/>initialize</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>work<sp/>spaces,<sp/>see<sp/>slsqp.c</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>n1_<sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a76f11d9a0a47b94f72c2d0e77fb32240" kindref="member">n</ref><sp/>+<sp/>1;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>mineq<sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a742204794ea328ba293fe59cec79b990" kindref="member">m</ref><sp/>-<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a487e32cf264952c428d632759a257845" kindref="member">meq</ref><sp/>+<sp/>n1_<sp/>+<sp/>n1_;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a26ea56cf6c724847af1b6264df4bd584" kindref="member">l_w</ref><sp/>=<sp/>(3<sp/>*<sp/>n1_<sp/>+<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a742204794ea328ba293fe59cec79b990" kindref="member">m</ref>)<sp/>*<sp/>(n1_<sp/>+<sp/>1)<sp/>+<sp/>(n1_<sp/>-<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a487e32cf264952c428d632759a257845" kindref="member">meq</ref><sp/>+<sp/>1)<sp/>*<sp/>(mineq<sp/>+<sp/>2)<sp/>+<sp/>2<sp/>*<sp/>mineq</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+<sp/>(n1_<sp/>+<sp/>mineq)<sp/>*<sp/>(n1_<sp/>-<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a487e32cf264952c428d632759a257845" kindref="member">meq</ref>)<sp/>+<sp/>2<sp/>*<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a487e32cf264952c428d632759a257845" kindref="member">meq</ref><sp/>+<sp/>n1_<sp/>+<sp/>(((<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a76f11d9a0a47b94f72c2d0e77fb32240" kindref="member">n</ref><sp/>+<sp/>1)<sp/>*<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a76f11d9a0a47b94f72c2d0e77fb32240" kindref="member">n</ref>)<sp/>/<sp/>2)</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+<sp/>2<sp/>*<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a742204794ea328ba293fe59cec79b990" kindref="member">m</ref><sp/>+<sp/>3<sp/>*<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a76f11d9a0a47b94f72c2d0e77fb32240" kindref="member">n</ref><sp/>+<sp/>3<sp/>*<sp/>n1_<sp/>+<sp/>1;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ad2e01ee1bc877db5f0f4a15457a6bd24" kindref="member">w_space</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1aea6cbf02337e048d7c122992c32977d5" kindref="member">arena</ref>-&gt;<ref refid="classsplinepy_1_1core_1_1MemoryArena_1aa02a6bd93f40ddb8517be8ce1dfae183" kindref="member">AllocateSpan</ref>&lt;</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">&gt;(<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a26ea56cf6c724847af1b6264df4bd584" kindref="member">l_w</ref>);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a1abaf67e7fe299b33a5cc25a3cec2175" kindref="member">w</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ad2e01ee1bc877db5f0f4a15457a6bd24" kindref="member">w_space</ref>.data();</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a8054c99c8cf35848471c5451704eabb7" kindref="member">l_jw</ref><sp/>=<sp/>mineq;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a68aff43d419cd3efe2746beb732e4eee" kindref="member">jw_space</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1aea6cbf02337e048d7c122992c32977d5" kindref="member">arena</ref>-&gt;<ref refid="classsplinepy_1_1core_1_1MemoryArena_1aa02a6bd93f40ddb8517be8ce1dfae183" kindref="member">AllocateSpan</ref>&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;(<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a8054c99c8cf35848471c5451704eabb7" kindref="member">l_jw</ref>);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a9b765b5c11c80cfe07ebe734342518f4" kindref="member">jw</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a68aff43d419cd3efe2746beb732e4eee" kindref="member">jw_space</ref>.data();</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>internal<sp/>states</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a20f4c4490bc8ecbdd1ffcb79acce6035" kindref="member">alpha</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a21dc9c125e26e5af3ff2e487cf27cdcd" kindref="member">f0</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a1119eb164c502475d0c2a2a636db8658" kindref="member">gs</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a74553021dc63dd47aa8b838f9312c599" kindref="member">h1</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ac2d9b75feeec68992c955b63e813e7ce" kindref="member">h2</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1adafe1d7389480b1a329b70b3c2baed11" kindref="member">h3</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a40b544b5f22197434cf4bb2ccca5c8a6" kindref="member">h4</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a87accd1af8e0aff4b818d891374f7cec" kindref="member">t</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a2a6d90c736b9e880fad815952157136f" kindref="member">t0</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a2687e4b3cb5da7dbd00e565343f66c6c" kindref="member">tol</ref><sp/>=<sp/>0.0;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ad1e4e0fdfec2d2565dc9264b0dda0949" kindref="member">iexact</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1ad00efd267e46ea73ed393603ad19214b" kindref="member">incons</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1abf5d5fdad910ea4587ea51c772db9b8d" kindref="member">ireset</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a1bf60589bdebcb735025fb81a1d0f42e" kindref="member">itermx</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a41ebd28ef1d7c6ade45642cb6acc1039" kindref="member">line</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1acf4b6cea27655a9d2012c09c64d6ca9e" kindref="member">n1</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1aa5d111dfc5a6d5317ca02bed02649f46" kindref="member">n2</ref><sp/>=<sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1aeb30d83ca1f02849b55625bb3756843d" kindref="member">n3</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a8cc48c8409eb352b7a172166bdc3d880" kindref="member">line_search</ref><sp/>=<sp/>{};</highlight></codeline>
+<codeline lineno="75"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77" refid="classsplinepy_1_1proximity_1_1Proximity_1a668526a67aa14ac8146b29d7481c1be8" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1a668526a67aa14ac8146b29d7481c1be8" kindref="member">Proximity::PrepareIterationSlsqp</ref>(<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData" kindref="compound">SearchData</ref>&amp;<sp/>d)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>precautious<sp/>step<sp/>based<sp/>on</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>https://github.com/scipy/scipy/issues/11403</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><ref refid="namespacesplinepy_1_1proximity_1_1detail_1acec58b74441a36c7e20157b2d4e9cfc7" kindref="member">ClipGuess</ref>(d);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab661610bbf7483e6010bdcaa0a4a15a6" kindref="member">SLSQP</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a1ea5d0cb93f22f7d0fdf804bd68c3326" kindref="member">mode</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>0:<sp/></highlight><highlight class="comment">//<sp/>first<sp/>call</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1a91f8c8c9192ea82394eec41c62e0bdd9" kindref="member">ComputeCostAndDerivatives</ref>(d,<sp/>1);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1ad6079c763a612e7ccb2c93603b827787" kindref="member">ComputeStatus</ref>(d,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);<sp/></highlight><highlight class="comment">//<sp/>strictly<sp/>not<sp/>required</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab661610bbf7483e6010bdcaa0a4a15a6" kindref="member">SLSQP</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a31213bda23c39a6ff0f55300c587c261" kindref="member">CopyDerivative</ref>(d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab503981ddaf9466e5c21196ac56fc9d6" kindref="member">djdu</ref>);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab661610bbf7483e6010bdcaa0a4a15a6" kindref="member">SLSQP</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a2e13cbaaba1951fdfe9e83d8b031e802" kindref="member">f</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1adc172d1e36beba828621464c6fb95e52" kindref="member">status</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a229fe836529a54bc8a7d390148d7a488" kindref="member">J</ref>;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>1:<sp/></highlight><highlight class="comment">//<sp/>objective</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1a91f8c8c9192ea82394eec41c62e0bdd9" kindref="member">ComputeCostAndDerivatives</ref>(d,<sp/>0);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab661610bbf7483e6010bdcaa0a4a15a6" kindref="member">SLSQP</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a2e13cbaaba1951fdfe9e83d8b031e802" kindref="member">f</ref><sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1adc172d1e36beba828621464c6fb95e52" kindref="member">status</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a229fe836529a54bc8a7d390148d7a488" kindref="member">J</ref>;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>-1:<sp/></highlight><highlight class="comment">//<sp/>gradient</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1a91f8c8c9192ea82394eec41c62e0bdd9" kindref="member">ComputeCostAndDerivatives</ref>(d,<sp/>1);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab661610bbf7483e6010bdcaa0a4a15a6" kindref="member">SLSQP</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a31213bda23c39a6ff0f55300c587c261" kindref="member">CopyDerivative</ref>(d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab503981ddaf9466e5c21196ac56fc9d6" kindref="member">djdu</ref>);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="100"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102" refid="classsplinepy_1_1proximity_1_1Proximity_1acd520de8da67168e889ab90b455abc5d" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1acd520de8da67168e889ab90b455abc5d" kindref="member">Proximity::Slsqp</ref>(<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData" kindref="compound">SearchData</ref>&amp;<sp/>d)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1adc172d1e36beba828621464c6fb95e52" kindref="member">status</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab8695fef7f8cc08585fc3003ccfdce5e" kindref="member">stop_iteration</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>s<sp/>=<sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab661610bbf7483e6010bdcaa0a4a15a6" kindref="member">SLSQP</ref>;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/>s.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData_1a93088a93384ad640541aadfe81ea4055" kindref="member">Setup</ref>(d);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1a668526a67aa14ac8146b29d7481c1be8" kindref="member">PrepareIterationSlsqp</ref>(d);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1ad6079c763a612e7ccb2c93603b827787" kindref="member">ComputeStatus</ref>(d,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>set<sp/>convergence<sp/>goal<sp/>based<sp/>on<sp/>the<sp/>first<sp/>round</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a3ecaa16aedf841897170094e7dee39b7" kindref="member">options</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a539b73efce03233e5b3f3dc4444dc8c7" kindref="member">convergence_goal</ref><sp/>=<sp/><ref refid="namespacesplinepy_1_1proximity_1_1detail_1a3ebdc31aadaf0a9761e8691fafb8dc52" kindref="member">ConvergenceGoal</ref>(d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1adc172d1e36beba828621464c6fb95e52" kindref="member">status</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a149038624de5f33350db5b3b83fe9af0" kindref="member">convergence_norm</ref>,</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a3ecaa16aedf841897170094e7dee39b7" kindref="member">options</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a97eab6d709b80585fe9e8a54b1e3da27" kindref="member">tolerance</ref>,</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a3ecaa16aedf841897170094e7dee39b7" kindref="member">options</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1a97eab6d709b80585fe9e8a54b1e3da27" kindref="member">tolerance</ref>);</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i{};</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">true</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="slsqp_8c_1aa0ad1b3062084a46bc9790ddb718b62a" kindref="member">slsqp</ref>(&amp;s.m,</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.meq,</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.la,</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.n,</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.x,</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.xl,</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.xu,</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.f,</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.c,</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.g,</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.a,</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.acc,</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.iter,</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.mode,</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.w,</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.l_w,</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s.jw,</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.l_jw,</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.alpha,</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.f0,</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.gs,</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.h1,</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.h2,</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.h3,</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.h4,</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.t,</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.t0,</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.tol,</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.iexact,</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.incons,</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.ireset,</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.itermx,</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.line,</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.n1,</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.n2,</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.n3,</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s.line_search);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1a668526a67aa14ac8146b29d7481c1be8" kindref="member">PrepareIterationSlsqp</ref>(d);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(std::abs(s.mode)<sp/>!=<sp/>1)<sp/>{</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/>d.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1adc172d1e36beba828621464c6fb95e52" kindref="member">status</ref>.<ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1ab8695fef7f8cc08585fc3003ccfdce5e" kindref="member">stop_iteration</ref><sp/>=<sp/>++i;</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>once<sp/>slsqp<sp/>finds<sp/>solution<sp/>within<sp/>the<sp/>tolerance,<sp/>it<sp/>evaluates<sp/>g<sp/>once<sp/>more,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>so<sp/>this<sp/>is<sp/>probably<sp/>not<sp/>required.<sp/>just<sp/>to<sp/>be<sp/>safe.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1proximity_1_1Proximity_1ad6079c763a612e7ccb2c93603b827787" kindref="member">ComputeStatus</ref>(d,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="167"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::proximity</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/slsqp_solver.cpp"/>
+  </compounddef>
+</doxygen>

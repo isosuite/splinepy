@@ -1,0 +1,6 @@
+splinepy.helpme.check.TensorChecker.valid\_queries
+==================================================
+
+.. currentmodule:: splinepy.helpme.check
+
+.. automethod:: TensorChecker.valid_queries

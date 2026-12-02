@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.setfield
+=========================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.setfield

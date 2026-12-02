@@ -1,0 +1,46 @@
+.. _splinepy.viewer:
+
+splinepy.viewer
+===============
+
+.. automodule:: splinepy.viewer
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      show
+   
+   
+
+   
+   
+   
+
+   
+   
+   
+
+
+
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :template:
+   :recursive:
+
+   camera
+   compat
+   html
+   scene
+   texture
+   widget
+

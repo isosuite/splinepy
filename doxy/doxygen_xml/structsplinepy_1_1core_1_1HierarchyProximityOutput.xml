@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1HierarchyProximityOutput" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::HierarchyProximityOutput</compoundname>
+    <includes refid="core_2hierarchy_2proximity_8hpp" local="no">proximity.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyProximityOutput_1aebb84cef5b445fe9a1ac364705179cae" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+        <definition>Span&lt;double&gt; parameters</definition>
+        <argsstring></argsstring>
+        <name>parameters</name>
+        <qualifiedname>splinepy::core::HierarchyProximityOutput::parameters</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="23" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyProximityOutput_1adada6e549455ad3ee223725b1a1190f2" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+        <definition>Span&lt;double&gt; points</definition>
+        <argsstring></argsstring>
+        <name>points</name>
+        <qualifiedname>splinepy::core::HierarchyProximityOutput::points</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="24" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyProximityOutput_1a293aee6665669c67ad33f12c31b4bfc3" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+        <definition>Span&lt;double&gt; differences</definition>
+        <argsstring></argsstring>
+        <name>differences</name>
+        <qualifiedname>splinepy::core::HierarchyProximityOutput::differences</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="25" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyProximityOutput_1aac6e253689bd3c5ec7bad18fbd30e4c4" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+        <definition>Span&lt;double&gt; distances</definition>
+        <argsstring></argsstring>
+        <name>distances</name>
+        <qualifiedname>splinepy::core::HierarchyProximityOutput::distances</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="26" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyProximityOutput_1af688e617bb10784158b183d07817bddc" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+        <definition>Span&lt;double&gt; residuals</definition>
+        <argsstring></argsstring>
+        <name>residuals</name>
+        <qualifiedname>splinepy::core::HierarchyProximityOutput::residuals</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="27" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyProximityOutput_1a38e47d33c5d3d90f40c022f749a1543f" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+        <definition>Span&lt;double&gt; first_derivatives</definition>
+        <argsstring></argsstring>
+        <name>first_derivatives</name>
+        <qualifiedname>splinepy::core::HierarchyProximityOutput::first_derivatives</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="28" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyProximityOutput_1af00185a41764268dab088cb57e0fe40b" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+        <definition>Span&lt;double&gt; second_derivatives</definition>
+        <argsstring></argsstring>
+        <name>second_derivatives</name>
+        <qualifiedname>splinepy::core::HierarchyProximityOutput::second_derivatives</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="29" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Caller-owned results with one row per query. Only parameters is required; an empty span is not filled. The derivatives are given together or not at all. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>HierarchyProximityOutput</label>
+        <link refid="structsplinepy_1_1core_1_1HierarchyProximityOutput"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+differences</edgelabel>
+          <edgelabel>+distances</edgelabel>
+          <edgelabel>+first_derivatives</edgelabel>
+          <edgelabel>+parameters</edgelabel>
+          <edgelabel>+points</edgelabel>
+          <edgelabel>+residuals</edgelabel>
+          <edgelabel>+second_derivatives</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="2">
+        <label>Span&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" line="22" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/proximity.hpp" bodystart="22" bodyend="30"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1a293aee6665669c67ad33f12c31b4bfc3" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyProximityOutput</scope><name>differences</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1aac6e253689bd3c5ec7bad18fbd30e4c4" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyProximityOutput</scope><name>distances</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1a38e47d33c5d3d90f40c022f749a1543f" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyProximityOutput</scope><name>first_derivatives</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1aebb84cef5b445fe9a1ac364705179cae" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyProximityOutput</scope><name>parameters</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1adada6e549455ad3ee223725b1a1190f2" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyProximityOutput</scope><name>points</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1af688e617bb10784158b183d07817bddc" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyProximityOutput</scope><name>residuals</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyProximityOutput_1af00185a41764268dab088cb57e0fe40b" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyProximityOutput</scope><name>second_derivatives</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

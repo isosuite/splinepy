@@ -1,0 +1,112 @@
+splinepy.hierarchy.RationalTHBSpline
+====================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. autoclass:: RationalTHBSpline
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       RationalTHBSpline.active_keys
+     
+     
+       RationalTHBSpline.admissible_closure
+     
+     
+       RationalTHBSpline.basis
+     
+     
+       RationalTHBSpline.basis_and_support
+     
+     
+       RationalTHBSpline.basis_derivative
+     
+     
+       RationalTHBSpline.basis_derivative_and_support
+     
+     
+       RationalTHBSpline.coarsen
+     
+     
+       RationalTHBSpline.copy
+     
+     
+       RationalTHBSpline.derivative
+     
+     
+       RationalTHBSpline.edit_control_points
+     
+     
+       RationalTHBSpline.evaluate
+     
+     
+       RationalTHBSpline.from_bspline
+     
+     
+       RationalTHBSpline.from_hierarchy
+     
+     
+       RationalTHBSpline.is_admissible
+     
+     
+       RationalTHBSpline.jacobian
+     
+     
+       RationalTHBSpline.mapper
+     
+     
+       RationalTHBSpline.proximities
+     
+     
+       RationalTHBSpline.refine
+     
+     
+       RationalTHBSpline.sample
+     
+     
+       RationalTHBSpline.show
+     
+     
+       RationalTHBSpline.support
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+   
+   

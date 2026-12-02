@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="scratch_8hpp" kind="file" language="C++">
+    <compoundname>scratch.hpp</compoundname>
+    <includes local="no">cstddef</includes>
+    <includes local="no">type_traits</includes>
+    <includes refid="buffer_8hpp" local="yes">splinepy/core/memory/buffer.hpp</includes>
+    <includes refid="span_8hpp" local="yes">splinepy/core/memory/span.hpp</includes>
+    <includedby refid="axis__map_8cpp" local="yes">axis_map.cpp</includedby>
+    <includedby refid="bernstein_8cpp" local="yes">bernstein.cpp</includedby>
+    <includedby refid="bspline__basis_8cpp" local="yes">bspline_basis.cpp</includedby>
+    <includedby refid="export_8cpp" local="yes">export.cpp</includedby>
+    <includedby refid="query__helpers_8hpp" local="yes">query_helpers.hpp</includedby>
+    <incdepgraph>
+      <node id="13">
+        <label>splinepy/core/common.hpp</label>
+        <link refid="common_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>splinepy/core/memory/buffer.hpp</label>
+        <link refid="buffer_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>scratch.hpp</label>
+        <link refid="scratch_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>splinepy/core/memory/span.hpp</label>
+        <link refid="span_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>algorithm</label>
+      </node>
+      <node id="6">
+        <label>cassert</label>
+      </node>
+      <node id="2">
+        <label>cstddef</label>
+      </node>
+      <node id="14">
+        <label>cstdint</label>
+      </node>
+      <node id="7">
+        <label>cstdlib</label>
+      </node>
+      <node id="8">
+        <label>initializer_list</label>
+      </node>
+      <node id="9">
+        <label>iterator</label>
+      </node>
+      <node id="10">
+        <label>limits</label>
+      </node>
+      <node id="11">
+        <label>new</label>
+      </node>
+      <node id="15">
+        <label>stdexcept</label>
+      </node>
+      <node id="16">
+        <label>string</label>
+      </node>
+      <node id="3">
+        <label>type_traits</label>
+      </node>
+      <node id="12">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="5">
+        <label>export.cpp</label>
+        <link refid="export_8cpp"/>
+      </node>
+      <node id="2">
+        <label>axis_map.cpp</label>
+        <link refid="axis__map_8cpp"/>
+      </node>
+      <node id="3">
+        <label>bernstein.cpp</label>
+        <link refid="bernstein_8cpp"/>
+      </node>
+      <node id="4">
+        <label>bspline_basis.cpp</label>
+        <link refid="bspline__basis_8cpp"/>
+      </node>
+      <node id="1">
+        <label>scratch.hpp</label>
+        <link refid="scratch_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>basis.cpp</label>
+        <link refid="basis_8cpp"/>
+      </node>
+      <node id="8">
+        <label>derivative.cpp</label>
+        <link refid="derivative_8cpp"/>
+      </node>
+      <node id="6">
+        <label>query_helpers.hpp</label>
+        <link refid="query__helpers_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>evaluate.cpp</label>
+        <link refid="evaluate_8cpp"/>
+      </node>
+      <node id="10">
+        <label>jacobian.cpp</label>
+        <link refid="jacobian_8cpp"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classsplinepy_1_1core_1_1ScratchArray" prot="public">splinepy::core::ScratchArray</innerclass>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1core">splinepy::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;type_traits&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="buffer_8hpp" kindref="compound">splinepy/core/memory/buffer.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="span_8hpp" kindref="compound">splinepy/core/memory/span.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1core" kindref="compound">splinepy::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T,<sp/>std::</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>N&gt;</highlight></codeline>
+<codeline lineno="16" refid="classsplinepy_1_1core_1_1ScratchArray" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" kindref="member">ScratchArray</ref><sp/>{</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static_assert</highlight><highlight class="normal">(std::is_trivially_default_constructible_v&lt;T&gt;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;&amp;<sp/>std::is_trivially_destructible_v&lt;T&gt;,</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;ScratchArray<sp/>holds<sp/>trivial<sp/>elements<sp/>only&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="22" refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" kindref="member">ScratchArray</ref>(std::size_t<sp/>n)<sp/>:<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" kindref="member">size_</ref>(n)<sp/>{</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(n<sp/>&gt;<sp/>N)<sp/>{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1ac005704bd2332924e50088ab2e2e4709" kindref="member">heap_</ref><sp/>=<sp/><ref refid="classsplinepy_1_1core_1_1Buffer_1ae8075ca363f6398ee267920d39a401b4" kindref="member">Buffer&lt;T&gt;::Uninitialized</ref>(n);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="classsplinepy_1_1core_1_1ScratchArray_1a50181727ec3b7e81a3e423d5b4e01667" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a50181727ec3b7e81a3e423d5b4e01667" kindref="member">ScratchArray</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" kindref="member">ScratchArray</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29" refid="classsplinepy_1_1core_1_1ScratchArray_1a29795729987ef24485e7a9c455aa118a" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" kindref="member">ScratchArray</ref>&amp;<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a29795729987ef24485e7a9c455aa118a" kindref="member">operator=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a55906f1256471e448a0225d394f75085" kindref="member">ScratchArray</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31" refid="classsplinepy_1_1core_1_1ScratchArray_1a9eaee4e9a7b7b5ea5372a3c7aae5b262" refkind="member"><highlight class="normal"><sp/><sp/>T*<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a9eaee4e9a7b7b5ea5372a3c7aae5b262" kindref="member">data</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" kindref="member">size_</ref><sp/>&gt;<sp/>N<sp/>?<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1ac005704bd2332924e50088ab2e2e4709" kindref="member">heap_</ref>.data()<sp/>:<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a33a3fa3f5bb2d013a877f963c06b6ba7" kindref="member">stack_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="32" refid="classsplinepy_1_1core_1_1ScratchArray_1a350019eabadc6614a86aab52ae90af14" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a350019eabadc6614a86aab52ae90af14" kindref="member">data</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" kindref="member">size_</ref><sp/>&gt;<sp/>N<sp/>?<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1ac005704bd2332924e50088ab2e2e4709" kindref="member">heap_</ref>.data()<sp/>:<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a33a3fa3f5bb2d013a877f963c06b6ba7" kindref="member">stack_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="33" refid="classsplinepy_1_1core_1_1ScratchArray_1a4f7434932a5e343fc55ba86506da43c7" refkind="member"><highlight class="normal"><sp/><sp/>std::size_t<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a4f7434932a5e343fc55ba86506da43c7" kindref="member">size</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" kindref="member">size_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="34" refid="classsplinepy_1_1core_1_1ScratchArray_1a7e32aa0676f4e9de3bbd83065decdd6d" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;T&gt;</ref><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a7e32aa0676f4e9de3bbd83065decdd6d" kindref="member">span</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;T&gt;</ref>(<ref refid="classsplinepy_1_1core_1_1ScratchArray_1a9eaee4e9a7b7b5ea5372a3c7aae5b262" kindref="member">data</ref>(),<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" kindref="member">size_</ref>);<sp/>}</highlight></codeline>
+<codeline lineno="35" refid="classsplinepy_1_1core_1_1ScratchArray_1aa1553a9d8aa1a44096d64261f4348416" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const T&gt;</ref><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1aa1553a9d8aa1a44096d64261f4348416" kindref="member">span</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;const T&gt;</ref>(<ref refid="classsplinepy_1_1core_1_1ScratchArray_1a9eaee4e9a7b7b5ea5372a3c7aae5b262" kindref="member">data</ref>(),<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" kindref="member">size_</ref>);<sp/>}</highlight></codeline>
+<codeline lineno="36" refid="classsplinepy_1_1core_1_1ScratchArray_1af712f68b496e834694e2e0e721a8769c" refkind="member"><highlight class="normal"><sp/><sp/>T&amp;<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1af712f68b496e834694e2e0e721a8769c" kindref="member">operator[]</ref>(std::size_t<sp/>i)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a9eaee4e9a7b7b5ea5372a3c7aae5b262" kindref="member">data</ref>()[i];<sp/>}</highlight></codeline>
+<codeline lineno="37" refid="classsplinepy_1_1core_1_1ScratchArray_1af305b07d97b259d456d028079ac95a24" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1af305b07d97b259d456d028079ac95a24" kindref="member">operator[]</ref>(std::size_t<sp/>i)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a9eaee4e9a7b7b5ea5372a3c7aae5b262" kindref="member">data</ref>()[i];<sp/>}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="40" refid="classsplinepy_1_1core_1_1ScratchArray_1a33a3fa3f5bb2d013a877f963c06b6ba7" refkind="member"><highlight class="normal"><sp/><sp/>T<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1a33a3fa3f5bb2d013a877f963c06b6ba7" kindref="member">stack_</ref>[N];</highlight></codeline>
+<codeline lineno="41" refid="classsplinepy_1_1core_1_1ScratchArray_1ac005704bd2332924e50088ab2e2e4709" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;T&gt;</ref><sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1ac005704bd2332924e50088ab2e2e4709" kindref="member">heap_</ref>;</highlight></codeline>
+<codeline lineno="42" refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" refkind="member"><highlight class="normal"><sp/><sp/>std::size_t<sp/><ref refid="classsplinepy_1_1core_1_1ScratchArray_1add803b988a784ef4f9d3a88a7d6e37f2" kindref="member">size_</ref>;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::core</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/scratch.hpp"/>
+  </compounddef>
+</doxygen>

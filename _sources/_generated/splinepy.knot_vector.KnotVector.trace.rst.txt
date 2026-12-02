@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.trace
+======================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.trace

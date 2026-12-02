@@ -1,0 +1,6 @@
+splinepy.multipatch.Multipatch.n\_default\_threads
+==================================================
+
+.. currentmodule:: splinepy.multipatch
+
+.. autoattribute:: Multipatch.n_default_threads

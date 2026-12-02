@@ -1,0 +1,6 @@
+splinepy.hierarchy.RationalTHBSpline.basis
+==========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: RationalTHBSpline.basis
