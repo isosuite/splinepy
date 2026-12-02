@@ -1,4 +1,4 @@
-name: test wheels and artifact up/downloads
+name: wheels
 
 on:
   pull_request

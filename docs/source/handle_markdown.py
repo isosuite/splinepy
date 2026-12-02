@@ -146,7 +146,7 @@ def process_file(file: str, relative_links: bool = True, return_content: bool = 
                     )
                     continue
                 if item[1].startswith(("http", "#")):  # skip http links and anchors
-                    if "badge" in item[1]:
+                    if "badge" in item[1] or "shields.io" in item[1]:
                         continue
                     line = line.replace(  # noqa: PLW2901
                         f"[{item[0]}]({item[1]})",
