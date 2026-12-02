@@ -1,0 +1,86 @@
+name: release
+
+# Pushing a tag vX.Y.Z on main publishes splinepy X.Y.Z to PyPI and creates the
+# GitHub release. Running the workflow by hand only builds the wheels.
+# Wheel targets are set in pyproject.toml under [tool.cibuildwheel].
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Tag is on main and matches the version and changelog
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' splinepy/_version.py)
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
+          [ "$GITHUB_REF_NAME" = "v$version" ] \
+            || { echo "::error::$GITHUB_REF_NAME does not match version $version"; exit 1; }
+          grep -q "^## \[$version\]" CHANGELOG.md \
+            || { echo "::error::CHANGELOG.md has no [$version] section"; exit 1; }
+
+  wheels:
+    needs: check
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pypa/cibuildwheel@v4.1.0
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-${{ matrix.os }}
+          path: wheelhouse/*.whl
+
+  sdist:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python docs/source/handle_markdown.py -b # absolute links for PyPI
+      - run: pipx run build --sdist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-sdist
+          path: dist/*
+
+  publish:
+    needs: [wheels, sdist]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # trusted publishing
+      contents: write # GitHub release
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true # a rerun after a failed release step
+      - name: GitHub release with the changelog section as notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v head="## [$version]" '
+            index($0, head) == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on' CHANGELOG.md > notes.md
+          prerelease=$([[ $version =~ (a|b|rc)[0-9]+$ ]] && echo --prerelease || true)
+          gh release create "$GITHUB_REF_NAME" dist/* --notes-file notes.md --verify-tag $prerelease

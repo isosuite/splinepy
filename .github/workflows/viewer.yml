@@ -1,4 +1,4 @@
-name: Viewer bundle
+name: viewer
 
 on:
   push:

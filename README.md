@@ -3,8 +3,10 @@
 ![txt_logo](docs/source/_static/splinepy_name.png)
 **splinepy - Library for prototyping spline geometries of arbitrary dimensions and degrees, and IGA**
 
-[![workflow](https://github.com/isosuite/splinepy/actions/workflows/main.yml/badge.svg)](https://github.com/isosuite/splinepy/actions)
-[![PyPI version](https://badge.fury.io/py/splinepy.svg)](https://badge.fury.io/py/splinepy)
+[![tests](https://github.com/isosuite/splinepy/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/isosuite/splinepy/actions/workflows/test.yml)
+[![PyPI](https://img.shields.io/pypi/v/splinepy)](https://pypi.org/project/splinepy/)
+[![Python](https://img.shields.io/pypi/pyversions/splinepy)](https://pypi.org/project/splinepy/)
+[![docs](https://github.com/isosuite/splinepy/actions/workflows/docs.yml/badge.svg?branch=main)](https://isosuite.github.io/splinepy/)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/isosuite/try-splinepy/main)
 
 ![gallery](docs/source/_static/gallery.png)
@@ -81,7 +83,7 @@ nurbs.show()
 ### 2. Modifications
 All the splines can be modified. For example, by
 1. directly accessing properties,
-2. [elevating degrees](https://isosuite.github.io/splinepy/_generated/splinepy.spline.Spline.elevate_degrees.html),
+2. [elevating degrees](https://isosuite.github.io/splinepy/_generated/splinepy.spline.TensorSpline.elevate_degrees.html),
 3. [inserting knots](https://isosuite.github.io/splinepy/_generated/splinepy.bspline.BSplineBase.insert_knots.html#splinepy.bspline.BSplineBase.insert_knots),
 4. [reducing degrees](https://isosuite.github.io/splinepy/_generated/splinepy.bspline.BSplineBase.reduce_degrees.html) and [removing knots](https://isosuite.github.io/splinepy/_generated/splinepy.bspline.BSplineBase.remove_knots.html) with a specified tolerance
 5. [refining locally](https://isosuite.github.io/splinepy/_generated/splinepy.hierarchy.THBSpline.html) with hierarchical splines (HB and THB)
@@ -165,7 +167,7 @@ import numpy as np
 
 assert np.allclose(queries, para_coordinates)
 ```
-For repeated searches on the same geometry, [prepare](https://isosuite.github.io/splinepy/_generated/splinepy.spline.Spline.prepare_proximity.html) the search once and reuse it:
+For repeated searches on the same geometry, [prepare](https://isosuite.github.io/splinepy/_generated/splinepy.spline.TensorSpline.prepare_proximity.html) the search once and reuse it:
 ```python
 # builds the search tree once - "bvh" (default) or "grid"
 search = nurbs.prepare_proximity()

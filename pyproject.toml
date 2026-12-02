@@ -61,6 +61,7 @@ input = "splinepy/_version.py"
 test-extras = ["test"]
 test-command = "pytest {project}/tests"
 before-all = "python {project}/docs/source/handle_markdown.py -b"
+skip = ["cp314t-*"]  # no free-threaded wheels yet
 
 [tool.cibuildwheel.macos]
 archs = ["arm64"]
@@ -73,7 +74,7 @@ archs = ["x86_64"]
 build = ["cp*-many*"]
 
 [tool.cibuildwheel.windows]
-skip = "pp*"
+archs = ["AMD64"]
 
 [tool.ruff]
 line-length = 88
