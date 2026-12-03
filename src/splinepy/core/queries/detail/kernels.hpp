@@ -222,14 +222,15 @@ SPLINEPY_HD inline void LoadPoint(const SplineView& f, int64_t cp, double* h) {
   const double* point = f.control_points_data + cp * f.cp_stride;
   const double w =
       Rational ? QueryWeight(f.weights_data[cp * f.weight_stride]) : 1.0;
+  // A fixed trip count with the bound inside: a loop over f.dim becomes a
+  // memcpy call per control point for non-rational splines.
+  const int32_t dim = f.dim;
+  const int64_t stride = f.dim_stride;
   for (int c = 0; c < NC; ++c) {
-    h[c] = 0.0;
-  }
-  for (int32_t c = 0; c < f.dim; ++c) {
-    h[c] = w * point[c * f.dim_stride];
+    h[c] = c < dim ? w * point[c * stride] : 0.0;
   }
   if constexpr (Rational) {
-    h[f.dim] = w;
+    h[dim] = w;
   }
 }
 
