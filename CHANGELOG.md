@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Evaluation, derivatives and Jacobians of non-rational splines are 2-4x faster in the Linux wheels (about 15% on macOS): GCC turned the control point load into a `memcpy` call per control point. A degree 12 Bezier derivative takes 3 ms instead of 14 ms for 10,000 points.
+- The C++ core links the thread library itself, so standalone builds link on glibc older than 2.34.
+
 ## [0.3.0] - 2026-12-02
 
 ### Added
