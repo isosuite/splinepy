@@ -6,7 +6,7 @@
     "build": "esbuild viewer.js --bundle --minify --format=esm --outfile=../static/viewer.bundle.js"
   },
   "devDependencies": {
-    "esbuild": "0.24.0",
+    "esbuild": "0.28.2",
     "three": "0.170.0"
   }
 }
