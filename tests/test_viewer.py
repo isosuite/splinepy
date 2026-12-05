@@ -418,6 +418,44 @@ def test_set_scene_changes_the_panel_count():
         assert len(page.evaluate("viewer.handles")) == 3
 
 
+@pytest.mark.usefixtures("chromium")
+def test_viewer_handle_survives_rebuilds_and_dispose():
+    """hidden UI stays hidden in rebuilt panels, a failed rebuild leaves
+    nothing behind and the next update recovers, updates after dispose do
+    nothing"""
+    from splinepy.viewer import scene as _scene
+
+    s = _surface()
+    one = viewer.show(s)
+    two = _scene.to_json(viewer.show(s, s, titles=["a", "b"]).scene)
+    count = "document.querySelectorAll('#v canvas').length"
+    shown = (
+        "[...document.querySelectorAll('#v .spv-ui')]"
+        ".filter(e => e.style.display !== 'none').length"
+    )
+    broken = (
+        "s => viewer.setScene({options: {}, panels: [JSON.parse(s).panels[0], {}]})"
+        ".then(() => 'built', () => 'failed')"
+    )
+    with one._page(480, 240, 1) as page:
+        assert page.evaluate(shown) > 0
+        page.evaluate("viewer.setUI(false)")
+        page.evaluate("s => viewer.setScene(JSON.parse(s))", two)
+        assert page.evaluate(count) == 2
+        assert page.evaluate(shown) == 0
+        assert page.evaluate(broken, two) == "failed"
+        assert page.evaluate("document.getElementById('v').children.length") == 0
+        page.evaluate("s => viewer.setScene(JSON.parse(s))", two)
+        assert page.evaluate(count) == 2
+        assert page.evaluate(shown) == 0
+        page.evaluate("s => { viewer.dispose(); return viewer.setScene(JSON.parse(s)); }", two)
+        assert page.evaluate(count) == 0
+        assert page.evaluate("document.getElementById('v').children.length") == 0
+        failed = "splinepyViewer.renderScene(v, {}).then(() => 'built', () => 'failed')"
+        assert page.evaluate(failed) == "failed"
+        assert page.evaluate("document.getElementById('v').children.length") == 0
+
+
 def test_spline_show_returns_a_viewer():
     assert isinstance(_surface().show(control_points=False), viewer.Viewer)
 
