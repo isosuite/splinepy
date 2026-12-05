@@ -1,0 +1,4 @@
+reviews:
+  auto_review:
+    # PRs into main are reviewed by default; also review PRs into develop
+    base_branches: ["develop"]
