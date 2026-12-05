@@ -636,16 +636,19 @@ function layoutKey(scene) {
 export async function renderScene(el, scene) {
   const handle = {};
   let inner = null, layout = null, ui = true, disposed = false, queue = Promise.resolve();
+  // the handle shows the renderer's methods only while there is a renderer
+  const expose = (built) => {
+    for (const k of Object.keys(handle)) delete handle[k];
+    Object.assign(handle, built, { setScene, setUI, dispose });
+  };
   const mount = async (s) => {
     // forget the old renderer before building: layout === null sends the next
     // update here again, so a failed build is never left as the target
-    inner?.dispose(); inner = layout = null; el.replaceChildren();
+    inner?.dispose(); inner = layout = null; el.replaceChildren(); expose();
     const built = await build(el, s);
     if (disposed) return built.dispose();
     if (!ui) built.setUI(false);
-    inner = built; layout = layoutKey(s);
-    for (const k of Object.keys(handle)) delete handle[k];
-    Object.assign(handle, inner, { setScene, setUI, dispose });
+    inner = built; layout = layoutKey(s); expose(inner);
   };
   const apply = (s) => (disposed ? undefined : layoutKey(s) === layout ? inner.setScene(s) : mount(s));
   function setScene(s) {
@@ -654,7 +657,7 @@ export async function renderScene(el, scene) {
     return run;
   }
   const setUI = (on) => { ui = on; inner?.setUI(on); };
-  const dispose = () => { disposed = true; inner?.dispose(); inner = layout = null; };
+  const dispose = () => { disposed = true; inner?.dispose(); inner = layout = null; expose(); };
   await mount(scene);
   return handle;
 }

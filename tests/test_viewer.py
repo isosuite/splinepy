@@ -444,11 +444,18 @@ def test_viewer_handle_survives_rebuilds_and_dispose():
         assert page.evaluate(count) == 2
         assert page.evaluate(shown) == 0
         assert page.evaluate(broken, two) == "failed"
+        assert page.evaluate("Object.keys(viewer).sort()") == [
+            "dispose",
+            "setScene",
+            "setUI",
+        ]
         assert page.evaluate("document.getElementById('v').children.length") == 0
         page.evaluate("s => viewer.setScene(JSON.parse(s))", two)
         assert page.evaluate(count) == 2
         assert page.evaluate(shown) == 0
-        page.evaluate("s => { viewer.dispose(); return viewer.setScene(JSON.parse(s)); }", two)
+        page.evaluate(
+            "s => { viewer.dispose(); return viewer.setScene(JSON.parse(s)); }", two
+        )
         assert page.evaluate(count) == 0
         assert page.evaluate("document.getElementById('v').children.length") == 0
         failed = "splinepyViewer.renderScene(v, {}).then(() => 'built', () => 'failed')"
