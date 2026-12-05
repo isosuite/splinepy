@@ -5,7 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.1] - 2026-12-05
+
+### Added
+- Linux aarch64 wheels, and musllinux (Alpine) wheels for x86_64 and aarch64.
 
 ### Fixed
 - Evaluation, derivatives and Jacobians of non-rational splines are 2-4x faster in the Linux wheels (about 15% on macOS): GCC turned the control point load into a `memcpy` call per control point. A degree 12 Bezier derivative takes 3 ms instead of 14 ms for 10,000 points.
@@ -239,6 +242,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial stable release series
 
+[0.3.1]: https://github.com/isosuite/splinepy/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/isosuite/splinepy/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/isosuite/splinepy/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/isosuite/splinepy/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/isosuite/splinepy/compare/v0.1.2...v0.1.3
