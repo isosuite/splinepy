@@ -48,6 +48,9 @@ target_include_directories(
                            $<INSTALL_INTERFACE:include>)
 
 target_compile_features(splinepy_core_lib PUBLIC cxx_std_17)
+# the thread pool; glibc before 2.34 keeps pthread_create in libpthread
+find_package(Threads REQUIRED)
+target_link_libraries(splinepy_core_lib PUBLIC Threads::Threads)
 set_target_properties(splinepy_core_lib PROPERTIES POSITION_INDEPENDENT_CODE ON)
 if(MSVC)
   target_compile_options(splinepy_core_lib PRIVATE /W4)
