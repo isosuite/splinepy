@@ -1,0 +1,6 @@
+splinepy.helpme.create.TensorCreator.parametric\_view
+=====================================================
+
+.. currentmodule:: splinepy.helpme.create
+
+.. automethod:: TensorCreator.parametric_view

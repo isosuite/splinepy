@@ -1,0 +1,6 @@
+splinepy.helpme.visualize.options.SplineShowOption.clear
+========================================================
+
+.. currentmodule:: splinepy.helpme.visualize.options
+
+.. automethod:: SplineShowOption.clear

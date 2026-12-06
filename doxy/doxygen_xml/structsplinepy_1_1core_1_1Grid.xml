@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1Grid" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::Grid</compoundname>
+    <includes refid="model_2grid_8hpp" local="no">grid.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1Grid_1ae4c5e409128f3c9958dad670c145dd69" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray" kindref="compound">AxisArray</ref>&lt; int64_t &gt;</type>
+        <definition>AxisArray&lt;int64_t&gt; n</definition>
+        <argsstring></argsstring>
+        <name>n</name>
+        <qualifiedname>splinepy::core::Grid::n</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="15" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1Grid_1a9a3f7fd8667f811f5a111920f5f2a468" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray" kindref="compound">AxisArray</ref>&lt; int64_t &gt;</type>
+        <definition>AxisArray&lt;int64_t&gt; stride</definition>
+        <argsstring></argsstring>
+        <name>stride</name>
+        <qualifiedname>splinepy::core::Grid::stride</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="16" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1Grid_1a54d2158f6808e2cc402feddc76d6240b" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <qualifiedname>splinepy::core::Grid::size</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="17" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="17" bodyend="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1Grid_1ac9458fbc282411d7bbf8806fe5a0b863" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Grid</definition>
+        <argsstring>()=default</argsstring>
+        <name>Grid</name>
+        <qualifiedname>splinepy::core::Grid::Grid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="19" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1Grid_1a42edc4d0515202dc1c53589fafbe3ead" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t Axes</definition>
+        <argsstring>() const</argsstring>
+        <name>Axes</name>
+        <qualifiedname>splinepy::core::Grid::Axes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="35" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1Grid_1a4a83edf75a4ef2ab738309eab75187c6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1core_1_1Grid_1ac9458fbc282411d7bbf8806fe5a0b863" kindref="member">Grid</ref></type>
+        <definition>Grid Resized</definition>
+        <argsstring>(int32_t axis, int64_t count) const</argsstring>
+        <name>Resized</name>
+        <qualifiedname>splinepy::core::Grid::Resized</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>axis</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>The same grid with count points along axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="38" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="38" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1Grid_1a9c74b1b2e831e731bf638da7b0f99395" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1core_1_1Grid_1ac9458fbc282411d7bbf8806fe5a0b863" kindref="member">Grid</ref></type>
+        <definition>Grid Without</definition>
+        <argsstring>(int32_t axis) const</argsstring>
+        <name>Without</name>
+        <qualifiedname>splinepy::core::Grid::Without</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+<para>The grid of the other axes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="43" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="43" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1Grid_1ac0b0894067041a8f87835fa664ac3125" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t Lines</definition>
+        <argsstring>(int32_t axis) const</argsstring>
+        <name>Lines</name>
+        <qualifiedname>splinepy::core::Grid::Lines</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+<para>Number of lines along axis, one per point of the other axes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="48" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="48" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1Grid_1ad3ea03552de557cc6f55920026a04dde" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t Map</definition>
+        <argsstring>(int64_t i, Span&lt; const int64_t &gt; strides) const</argsstring>
+        <name>Map</name>
+        <qualifiedname>splinepy::core::Grid::Map</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int64_t &gt;</type>
+          <declname>strides</declname>
+        </param>
+        <briefdescription>
+<para>Point i of this grid as an index with other strides, e.g. a patch&apos;s local point in the full net. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="58" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="58" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1Grid_1a8c3416c2ab192541761779498e6ae32a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t LineStart</definition>
+        <argsstring>(int32_t axis, int64_t r) const</argsstring>
+        <name>LineStart</name>
+        <qualifiedname>splinepy::core::Grid::LineStart</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>axis</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+<para>Index of the first point of line r along axis, lines ordered like the points of Without(axis). Grids that only differ along axis share r. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="69" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="69" bodyend="78"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1Grid_1a19a5ef8535ae33c2b2176b31853d418b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Count</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structsplinepy_1_1core_1_1Grid_1ac9458fbc282411d7bbf8806fe5a0b863" kindref="member">Grid</ref></type>
+        <definition>static Grid Of</definition>
+        <argsstring>(int32_t axes, Count &amp;&amp;count)</argsstring>
+        <name>Of</name>
+        <qualifiedname>splinepy::core::Grid::Of</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>axes</declname>
+        </param>
+        <param>
+          <type>Count &amp;&amp;</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>count(d) gives the points along axis d. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="23" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="23" bodyend="33"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Points per axis and strides of a tensor grid, axis 0 fastest: the layout of control points, of one element&apos;s supports, or of a resized net. Trivially copyable, no allocation. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Grid</label>
+        <link refid="structsplinepy_1_1core_1_1Grid"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+n</edgelabel>
+          <edgelabel>+stride</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="2">
+        <label>AxisArray&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="14" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="14" bodyend="79"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1Grid_1a42edc4d0515202dc1c53589fafbe3ead" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>Axes</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1ac9458fbc282411d7bbf8806fe5a0b863" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>Grid</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1ac0b0894067041a8f87835fa664ac3125" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>Lines</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1a8c3416c2ab192541761779498e6ae32a" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>LineStart</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1ad3ea03552de557cc6f55920026a04dde" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>Map</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1ae4c5e409128f3c9958dad670c145dd69" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>n</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1a19a5ef8535ae33c2b2176b31853d418b" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>Of</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1a4a83edf75a4ef2ab738309eab75187c6" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>Resized</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1a54d2158f6808e2cc402feddc76d6240b" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>size</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1a9a3f7fd8667f811f5a111920f5f2a468" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>stride</name></member>
+      <member refid="structsplinepy_1_1core_1_1Grid_1a9c74b1b2e831e731bf638da7b0f99395" prot="public" virt="non-virtual"><scope>splinepy::core::Grid</scope><name>Without</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

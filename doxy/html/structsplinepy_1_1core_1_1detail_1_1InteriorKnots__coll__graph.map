@@ -1,0 +1,10 @@
+<map id="InteriorKnots" name="InteriorKnots">
+<area shape="rect" id="Node000001" title="Unique interior knots of a knot vector and their multiplicities." alt="" coords="112,921,286,994"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1DynamicBuffer.html" title=" " alt="" coords="5,463,187,848"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,846,184,906,179,905,160,851"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1DynamicBuffer.html" title="Growable aligned storage for building a result whose size is known only after the work...." alt="" coords="126,5,272,390"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="153,403,142,464,137,463,152,408"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1DynamicBuffer.html" title=" " alt="" coords="212,463,394,848"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="246,402,262,464,257,463,245,408"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="259,846,240,898,235,909,231,905,235,896,255,850"/>
+</map>

@@ -1,0 +1,6 @@
+splinepy.rational\_bezier.RationalBezier.rationalthb
+====================================================
+
+.. currentmodule:: splinepy.rational_bezier
+
+.. autoproperty:: RationalBezier.rationalthb

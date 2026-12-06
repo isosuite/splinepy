@@ -1,0 +1,6 @@
+splinepy.mesh.to\_triangles
+===========================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: to_triangles

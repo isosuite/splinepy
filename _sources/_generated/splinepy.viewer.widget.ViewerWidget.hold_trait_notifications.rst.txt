@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.hold\_trait\_notifications
+==============================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.hold_trait_notifications

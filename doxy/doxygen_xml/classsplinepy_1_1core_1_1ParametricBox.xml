@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1ParametricBox" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::ParametricBox</compoundname>
+    <includes refid="interfaces_8hpp" local="no">interfaces.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ParametricBox_1ac65ec1d4daa5120147ec73ea2d155191" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double values_[2 *kMaxParaDim]</definition>
+        <argsstring>[2 *kMaxParaDim]</argsstring>
+        <name>values_</name>
+        <qualifiedname>splinepy::core::ParametricBox::values_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="29" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ParametricBox_1aba4b2b9be76538d29b7da0e9df4f5013" prot="private" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t para_dim_</definition>
+        <argsstring></argsstring>
+        <name>para_dim_</name>
+        <qualifiedname>splinepy::core::ParametricBox::para_dim_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="30" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ParametricBox_1aa9aca9374ebaaa5c5f24dfd9070159ee" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ParametricBox</definition>
+        <argsstring>(int32_t para_dim)</argsstring>
+        <name>ParametricBox</name>
+        <qualifiedname>splinepy::core::ParametricBox::ParametricBox</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>para_dim</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="16" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="16" bodyend="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ParametricBox_1a7af7038110ca9b6727706e69afeb1c81" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>double &amp;</type>
+        <definition>double &amp; operator[]</definition>
+        <argsstring>(std::size_t i) noexcept</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>splinepy::core::ParametricBox::operator[]</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="18" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="18" bodyend="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ParametricBox_1a63e4fa94d4e321504964d884fcae47e9" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const double &amp;</type>
+        <definition>const double &amp; operator[]</definition>
+        <argsstring>(std::size_t i) const noexcept</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>splinepy::core::ParametricBox::operator[]</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="19" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="19" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ParametricBox_1a42a8240cc29ff67761821cc0ce04edf8" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const double *</type>
+        <definition>const double * data</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>splinepy::core::ParametricBox::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="20" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="20" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ParametricBox_1a4f7434932a5e343fc55ba86506da43c7" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>splinepy::core::ParametricBox::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="21" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="21" bodyend="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ParametricBox_1af00978df1f7e552ed6d1597f47fdacde" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const double *</type>
+        <definition>const double * begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>splinepy::core::ParametricBox::begin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="24" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="24" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ParametricBox_1a7d7043d9aef0067e384ba17e114fe86c" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const double *</type>
+        <definition>const double * end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>splinepy::core::ParametricBox::end</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="25" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="25" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ParametricBox_1aa7ec21de44cbb118c132b86d80acef69" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+        <definition>Span&lt; const double &gt; cspan</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cspan</name>
+        <qualifiedname>splinepy::core::ParametricBox::cspan</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="26" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="26" bodyend="26"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The parametric bounds of a spline: the lower bound of every axis, then the upper bounds. Held inline, like all per-axis values. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ParametricBox</label>
+        <link refid="classsplinepy_1_1core_1_1ParametricBox"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" line="14" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/interfaces.hpp" bodystart="14" bodyend="31"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1af00978df1f7e552ed6d1597f47fdacde" prot="public" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>begin</name></member>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1aa7ec21de44cbb118c132b86d80acef69" prot="public" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>cspan</name></member>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1a42a8240cc29ff67761821cc0ce04edf8" prot="public" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>data</name></member>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1a7d7043d9aef0067e384ba17e114fe86c" prot="public" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>end</name></member>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1a7af7038110ca9b6727706e69afeb1c81" prot="public" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>operator[]</name></member>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1a63e4fa94d4e321504964d884fcae47e9" prot="public" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>operator[]</name></member>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1aba4b2b9be76538d29b7da0e9df4f5013" prot="private" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>para_dim_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1aa9aca9374ebaaa5c5f24dfd9070159ee" prot="public" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>ParametricBox</name></member>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1a4f7434932a5e343fc55ba86506da43c7" prot="public" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>size</name></member>
+      <member refid="classsplinepy_1_1core_1_1ParametricBox_1ac65ec1d4daa5120147ec73ea2d155191" prot="private" virt="non-virtual"><scope>splinepy::core::ParametricBox</scope><name>values_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

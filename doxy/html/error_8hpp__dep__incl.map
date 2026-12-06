@@ -1,0 +1,52 @@
+<map id="error.hpp" name="error.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="508,5,588,33"/>
+<area shape="rect" id="Node000002" href="$nb__multipatch_8cpp.html" title=" " alt="" coords="5,232,147,260"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="491,33,421,55,344,83,268,122,197,164,95,234,92,230,194,160,266,117,342,79,420,50,496,31"/>
+<area shape="rect" id="Node000003" href="$nb__spline_8cpp.html" title=" " alt="" coords="546,232,656,260"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="527,43,504,76,484,111,475,148,476,166,484,183,496,199,512,211,550,232,545,231,509,216,492,202,479,186,471,167,469,148,479,109,499,73,522,46"/>
+<area shape="rect" id="Node000004" href="$nb__spline__extensions_8cpp.html" title=" " alt="" coords="171,232,360,260"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="491,38,446,57,393,83,341,116,297,158,285,176,277,196,269,234,265,230,272,195,280,174,293,155,338,112,391,78,444,52,496,36"/>
+<area shape="rect" id="Node000005" href="$proximity_2proximity_8cpp.html" title=" " alt="" coords="823,232,932,260"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="603,29,660,45,725,71,789,107,819,129,845,155,858,174,867,195,877,234,873,231,862,197,853,177,841,158,815,133,786,111,723,75,658,50,603,34"/>
+<area shape="rect" id="Node000006" href="$proximity_2proximity_8hpp.html" title=" " alt="" coords="585,81,695,109"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="577,40,626,81,621,80,575,45"/>
+<area shape="rect" id="Node000018" href="$query__helpers_8hpp.html" title=" " alt="" coords="1260,81,1401,109"/>
+<area shape="poly" id="edge24_Node000001_Node000018" title=" " alt="" coords="603,23,1262,85,1258,89,603,28"/>
+<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="635,122,607,234,603,230,631,125"/>
+<area shape="poly" id="edge16_Node000006_Node000005" title=" " alt="" coords="710,109,762,127,811,154,831,173,849,193,873,233,868,231,845,197,828,176,808,159,760,132,710,114"/>
+<area shape="rect" id="Node000007" href="$grid__guess_8hpp.html" title=" " alt="" coords="678,157,797,184"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="670,116,723,157,717,156,668,121"/>
+<area shape="rect" id="Node000009" href="$nb__spline_8hpp.html" title=" " alt="" coords="307,157,418,184"/>
+<area shape="poly" id="edge10_Node000006_Node000009" title=" " alt="" coords="578,112,413,159,412,154,573,114"/>
+<area shape="rect" id="Node000011" href="$core_2hierarchy_2proximity_8cpp.html" title=" " alt="" coords="493,157,603,184"/>
+<area shape="poly" id="edge15_Node000006_Node000011" title=" " alt="" coords="614,117,566,159,563,154,609,119"/>
+<area shape="rect" id="Node000012" href="$search_8hpp.html" title=" " alt="" coords="1034,157,1126,184"/>
+<area shape="poly" id="edge17_Node000006_Node000012" title=" " alt="" coords="711,105,1036,161,1031,162,711,111"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="702,191,626,234,625,229,697,193"/>
+<area shape="rect" id="Node000008" href="$grid__guess_8cpp.html" title=" " alt="" coords="681,232,799,260"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="740,198,742,234,737,230,737,202"/>
+<area shape="poly" id="edge11_Node000009_Node000002" title=" " alt="" coords="297,191,128,234,127,229,296,186"/>
+<area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="420,187,561,232,556,232,419,192"/>
+<area shape="poly" id="edge13_Node000009_Node000004" title=" " alt="" coords="336,193,284,234,281,230,331,195"/>
+<area shape="rect" id="Node000010" href="$splinepy__core_8cpp.html" title=" " alt="" coords="384,232,522,260"/>
+<area shape="poly" id="edge14_Node000009_Node000010" title=" " alt="" coords="392,192,440,232,435,231,390,197"/>
+<area shape="poly" id="edge20_Node000012_Node000005" title=" " alt="" coords="1032,190,914,234,913,229,1027,190"/>
+<area shape="rect" id="Node000013" href="$dogleg_8cpp.html" title=" " alt="" coords="1476,232,1569,260"/>
+<area shape="poly" id="edge18_Node000012_Node000013" title=" " alt="" coords="1142,182,1305,206,1464,230,1479,235,1473,234,1464,235,1304,211,1141,187"/>
+<area shape="rect" id="Node000014" href="$newton__lm_8cpp.html" title=" " alt="" coords="956,232,1076,260"/>
+<area shape="poly" id="edge19_Node000012_Node000014" title=" " alt="" coords="1061,195,1029,234,1026,230,1056,197"/>
+<area shape="rect" id="Node000015" href="$search_8cpp.html" title=" " alt="" coords="1100,232,1191,260"/>
+<area shape="poly" id="edge21_Node000012_Node000015" title=" " alt="" coords="1103,194,1136,233,1131,231,1101,198"/>
+<area shape="rect" id="Node000016" href="$slsqp__solver_8cpp.html" title=" " alt="" coords="1214,232,1343,260"/>
+<area shape="poly" id="edge22_Node000012_Node000016" title=" " alt="" coords="1130,188,1246,232,1240,231,1129,193"/>
+<area shape="rect" id="Node000017" href="$starts_8cpp.html" title=" " alt="" coords="1367,232,1452,260"/>
+<area shape="poly" id="edge23_Node000012_Node000017" title=" " alt="" coords="1142,183,1355,230,1369,235,1364,235,1354,235,1141,188"/>
+<area shape="rect" id="Node000019" href="$basis_8cpp.html" title=" " alt="" coords="1407,157,1489,184"/>
+<area shape="poly" id="edge25_Node000018_Node000019" title=" " alt="" coords="1365,114,1430,157,1425,156,1363,120"/>
+<area shape="rect" id="Node000020" href="$derivative_8cpp.html" title=" " alt="" coords="1514,157,1628,184"/>
+<area shape="poly" id="edge26_Node000018_Node000020" title=" " alt="" coords="1388,111,1530,156,1525,156,1388,116"/>
+<area shape="rect" id="Node000021" href="$evaluate_8cpp.html" title=" " alt="" coords="1150,157,1255,184"/>
+<area shape="poly" id="edge27_Node000018_Node000021" title=" " alt="" coords="1297,116,1226,159,1224,154,1292,117"/>
+<area shape="rect" id="Node000022" href="$jacobian_8cpp.html" title=" " alt="" coords="1279,157,1382,184"/>
+<area shape="poly" id="edge28_Node000018_Node000022" title=" " alt="" coords="1333,123,1333,158,1329,154,1329,126"/>
+</map>

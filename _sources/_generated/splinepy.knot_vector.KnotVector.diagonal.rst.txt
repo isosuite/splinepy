@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.diagonal
+=========================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.diagonal

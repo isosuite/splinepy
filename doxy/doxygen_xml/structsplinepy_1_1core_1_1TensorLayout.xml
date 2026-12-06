@@ -1,0 +1,245 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1TensorLayout" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::TensorLayout</compoundname>
+    <includes refid="model_2grid_8hpp" local="no">grid.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TensorLayout_1a195d3f5576f1c8b039cff255b07a3aee" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t axis</definition>
+        <argsstring></argsstring>
+        <name>axis</name>
+        <qualifiedname>splinepy::core::TensorLayout::axis</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="84" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="84" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TensorLayout_1ab71f04ff7b5f53605bdc2ba6a2c11795" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t coord_dim</definition>
+        <argsstring></argsstring>
+        <name>coord_dim</name>
+        <qualifiedname>splinepy::core::TensorLayout::coord_dim</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="85" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="85" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TensorLayout_1ab57ce5126cb412ff72a471d22bf00bbc" prot="public" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1Grid" kindref="compound">Grid</ref></type>
+        <definition>Grid in</definition>
+        <argsstring></argsstring>
+        <name>in</name>
+        <qualifiedname>splinepy::core::TensorLayout::in</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="86" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TensorLayout_1a95d32fbb3d349d0381b6fad9a0a78610" prot="public" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1Grid" kindref="compound">Grid</ref></type>
+        <definition>Grid out</definition>
+        <argsstring></argsstring>
+        <name>out</name>
+        <qualifiedname>splinepy::core::TensorLayout::out</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="86" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TensorLayout_1a1f105a2fef08064bf23fb5a9ac9c26c8" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t num_rows</definition>
+        <argsstring></argsstring>
+        <name>num_rows</name>
+        <qualifiedname>splinepy::core::TensorLayout::num_rows</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="87" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="87" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TensorLayout_1a2c63e797b238ddd6519601286c97e8a0" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t in_s</definition>
+        <argsstring></argsstring>
+        <name>in_s</name>
+        <qualifiedname>splinepy::core::TensorLayout::in_s</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="88" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="88" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TensorLayout_1a324a803af203911de05329a057031a59" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t out_s</definition>
+        <argsstring></argsstring>
+        <name>out_s</name>
+        <qualifiedname>splinepy::core::TensorLayout::out_s</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="89" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="89" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1TensorLayout_1a2281196c9eb0073d2a9f70760eaf467b" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t out_total</definition>
+        <argsstring></argsstring>
+        <name>out_total</name>
+        <qualifiedname>splinepy::core::TensorLayout::out_total</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="90" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="90" bodyend="90"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1TensorLayout_1a85f23d31bd0140451e4ccb09800ad323" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename InN</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structsplinepy_1_1core_1_1TensorLayout" kindref="compound">TensorLayout</ref></type>
+        <definition>static TensorLayout Make</definition>
+        <argsstring>(int32_t para_dim, int32_t axis, int32_t coord_dim, InN &amp;&amp;in_n_of, int64_t out_axis_n)</argsstring>
+        <name>Make</name>
+        <qualifiedname>splinepy::core::TensorLayout::Make</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>para_dim</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>axis</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>coord_dim</declname>
+        </param>
+        <param>
+          <type>InN &amp;&amp;</type>
+          <declname>in_n_of</declname>
+        </param>
+        <param>
+          <type>int64_t</type>
+          <declname>out_axis_n</declname>
+        </param>
+        <briefdescription>
+<para>in_n_of(d) gives the input points along axis d. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="94" column="23" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="94" bodyend="110"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1TensorLayout_1a24d6ba8a7aa7524d15e07abcc1657d3b" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void RowBases</definition>
+        <argsstring>(int64_t r, int64_t &amp;in_base, int64_t &amp;out_base) const noexcept</argsstring>
+        <name>RowBases</name>
+        <qualifiedname>splinepy::core::TensorLayout::RowBases</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>r</declname>
+        </param>
+        <param>
+          <type>int64_t &amp;</type>
+          <declname>in_base</declname>
+        </param>
+        <param>
+          <type>int64_t &amp;</type>
+          <declname>out_base</declname>
+        </param>
+        <briefdescription>
+<para>Offsets (in doubles) of the first entry of row r in the input and output nets. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="114" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="114" bodyend="117"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A tensor net of coord_dim values per point, resized along one axis: input and output grids that differ only there. Distances are in doubles. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>TensorLayout</label>
+        <link refid="structsplinepy_1_1core_1_1TensorLayout"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+in</edgelabel>
+          <edgelabel>+out</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Grid</label>
+        <link refid="structsplinepy_1_1core_1_1Grid"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+n</edgelabel>
+          <edgelabel>+stride</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" line="83" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/grid.hpp" bodystart="83" bodyend="118"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1a195d3f5576f1c8b039cff255b07a3aee" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>axis</name></member>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1ab71f04ff7b5f53605bdc2ba6a2c11795" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>coord_dim</name></member>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1ab57ce5126cb412ff72a471d22bf00bbc" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>in</name></member>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1a2c63e797b238ddd6519601286c97e8a0" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>in_s</name></member>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1a85f23d31bd0140451e4ccb09800ad323" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>Make</name></member>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1a1f105a2fef08064bf23fb5a9ac9c26c8" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>num_rows</name></member>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1a95d32fbb3d349d0381b6fad9a0a78610" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>out</name></member>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1a324a803af203911de05329a057031a59" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>out_s</name></member>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1a2281196c9eb0073d2a9f70760eaf467b" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>out_total</name></member>
+      <member refid="structsplinepy_1_1core_1_1TensorLayout_1a24d6ba8a7aa7524d15e07abcc1657d3b" prot="public" virt="non-virtual"><scope>splinepy::core::TensorLayout</scope><name>RowBases</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

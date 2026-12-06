@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="key_8cpp" kind="file" language="C++">
+    <compoundname>key.cpp</compoundname>
+    <includes refid="key_8hpp" local="yes">splinepy/core/hierarchy/key.hpp</includes>
+    <incdepgraph>
+      <node id="4">
+        <label>splinepy/core/common.hpp</label>
+        <link refid="common_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>key.cpp</label>
+        <link refid="key_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>splinepy/core/hierarchy/key.hpp</label>
+        <link refid="key_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>splinepy/core/memory/span.hpp</label>
+        <link refid="span_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>cassert</label>
+      </node>
+      <node id="5">
+        <label>cstddef</label>
+      </node>
+      <node id="3">
+        <label>cstdint</label>
+      </node>
+      <node id="11">
+        <label>iterator</label>
+      </node>
+      <node id="6">
+        <label>stdexcept</label>
+      </node>
+      <node id="7">
+        <label>string</label>
+      </node>
+      <node id="12">
+        <label>type_traits</label>
+      </node>
+      <node id="8">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1core">splinepy::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="key_8hpp" kindref="compound">splinepy/core/hierarchy/key.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1core" kindref="compound">splinepy::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5" refid="namespacesplinepy_1_1core_1aa933b3ccc527026672e699df5de449be" refkind="member"><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1CellKeyLayout64" kindref="compound">CellKeyLayout64</ref><sp/><ref refid="namespacesplinepy_1_1core_1aa933b3ccc527026672e699df5de449be" kindref="member">MakeCellKeyLayout64</ref>(<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const int32_t&gt;</ref><sp/>counts,</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/>num_levels,</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;int32_t&gt;</ref><sp/>axis_bits)<sp/>{</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(counts.<ref refid="classsplinepy_1_1core_1_1Span_1af34f0f34e77bda4a88ebd9b127634992" kindref="member">empty</ref>()<sp/>||<sp/>counts.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()<sp/>&gt;<sp/>INT32_MAX</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>||<sp/>counts.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()<sp/>!=<sp/>axis_bits.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()<sp/>||<sp/>num_levels<sp/>&lt;<sp/>1)<sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1SplinepyException" kindref="compound">SplinepyException</ref>(</highlight><highlight class="stringliteral">&quot;Invalid<sp/>cell<sp/>key<sp/>dimensions&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>level_bits<sp/>=<sp/><ref refid="namespacesplinepy_1_1core_1a0b04acc041c83f1f8a6a79f3b9e257f2" kindref="member">BitWidth</ref>(num_levels<sp/>-<sp/>1);</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1core_1_1CellKeyLayout64" kindref="compound">CellKeyLayout64</ref><sp/>layout{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int32_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(counts.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()),</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>level_bits,</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0,</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>level_bits,</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>axis_bits};</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(std::size_t<sp/>axis<sp/>=<sp/>0;<sp/>axis<sp/>&lt;<sp/>counts.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>();<sp/>++axis)<sp/>{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(counts[axis]<sp/>&lt;<sp/>1)<sp/>{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1SplinepyException" kindref="compound">SplinepyException</ref>(</highlight><highlight class="stringliteral">&quot;Cell<sp/>key<sp/>axes<sp/>must<sp/>have<sp/>positive<sp/>extent&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>bits<sp/>=<sp/><ref refid="namespacesplinepy_1_1core_1a0b04acc041c83f1f8a6a79f3b9e257f2" kindref="member">BitWidth</ref>(counts[axis]<sp/>-<sp/>1);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(bits<sp/>&gt;<sp/>64<sp/>-<sp/>layout.<ref refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ad058980805d20b3bf152abbbd079af46" kindref="member">total_bits</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1SplinepyException" kindref="compound">SplinepyException</ref>(</highlight><highlight class="stringliteral">&quot;Cell<sp/>key<sp/>exceeds<sp/>64<sp/>bits&quot;</highlight><highlight class="normal">,<sp/><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51aae60bf440c4faca4528665f8b34bf000" kindref="member">Status::kOutOfBounds</ref>);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>axis_bits[axis]<sp/>=<sp/>bits;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(bits<sp/>&gt;<sp/>layout.<ref refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a4f1d40b2201d53ae6f03776292e87b13" kindref="member">max_axis_bits</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>layout.<ref refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a4f1d40b2201d53ae6f03776292e87b13" kindref="member">max_axis_bits</ref><sp/>=<sp/>bits;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>layout.<ref refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ad058980805d20b3bf152abbbd079af46" kindref="member">total_bits</ref><sp/>+=<sp/>bits;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>layout;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="namespacesplinepy_1_1core_1a448bd34007b6cd91cc72df97dcaeb97a" refkind="member"><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1FunctionKeyLayout64" kindref="compound">FunctionKeyLayout64</ref><sp/><ref refid="namespacesplinepy_1_1core_1a448bd34007b6cd91cc72df97dcaeb97a" kindref="member">MakeFunctionKeyLayout64</ref>(int64_t<sp/>count,<sp/>int32_t<sp/>num_levels)<sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(count<sp/>&lt;<sp/>1<sp/>||<sp/>num_levels<sp/>&lt;<sp/>1)<sp/>{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1SplinepyException" kindref="compound">SplinepyException</ref>(</highlight><highlight class="stringliteral">&quot;Invalid<sp/>function<sp/>key<sp/>dimensions&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>level_bits<sp/>=<sp/><ref refid="namespacesplinepy_1_1core_1a0b04acc041c83f1f8a6a79f3b9e257f2" kindref="member">BitWidth</ref>(num_levels<sp/>-<sp/>1);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>index_bits<sp/>=<sp/><ref refid="namespacesplinepy_1_1core_1a0b04acc041c83f1f8a6a79f3b9e257f2" kindref="member">BitWidth</ref>(count<sp/>-<sp/>1);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(level_bits<sp/>+<sp/>index_bits<sp/>&gt;<sp/>64)<sp/>{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1SplinepyException" kindref="compound">SplinepyException</ref>(</highlight><highlight class="stringliteral">&quot;Function<sp/>key<sp/>exceeds<sp/>64<sp/>bits&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51aae60bf440c4faca4528665f8b34bf000" kindref="member">Status::kOutOfBounds</ref>);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{level_bits,<sp/>index_bits,<sp/>level_bits<sp/>+<sp/>index_bits};</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::core</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.cpp"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,18 @@
+<map id="SubOrders" name="SubOrders">
+<area shape="rect" id="Node000001" title="Multi&#45;indices beta &lt;= orders of the rational quotient rule (first axis fastest), computed once per ke..." alt="" coords="202,1446,328,1586"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="5,966,162,1373"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,1352,201,1421,207,1432,202,1432,196,1424,161,1357"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="151,486,253,893"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="145,807,126,861,108,918,98,967,93,966,103,916,121,859,146,802"/>
+<area shape="rect" id="Node000008" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="187,966,343,1373"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="231,905,241,967,236,966,230,910"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1ScratchArray.html" title=" " alt="" coords="367,1058,512,1281"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="403,1279,373,1353,337,1424,330,1434,326,1430,332,1421,368,1351,399,1283"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="323,486,447,893"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="409,890,428,1042,422,1041,407,895"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="324,5,446,413"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="385,425,388,486,382,486,385,430"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1ScratchArray.html" title="Uninitialized scratch of n trivially constructible elements: on the stack up to N elements,..." alt="" coords="472,530,621,848"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="509,860,467,1059,462,1057,507,865"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="267,1371,267,1431,263,1429,263,1375"/>
+</map>

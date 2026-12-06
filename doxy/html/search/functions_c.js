@@ -1,0 +1,18 @@
+var searchData=
+[
+  ['main_0',['main',['../benchmark__compose_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;benchmark_compose.cpp'],['../benchmark__queries_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;benchmark_queries.cpp']]],
+  ['make_1',['Make',['../structsplinepy_1_1core_1_1TensorLayout.html#a85f23d31bd0140451e4ccb09800ad323',1,'splinepy::core::TensorLayout']]],
+  ['makecellkeylayout64_2',['MakeCellKeyLayout64',['../namespacesplinepy_1_1core.html#aa933b3ccc527026672e699df5de449be',1,'splinepy::core']]],
+  ['makefunctionkeylayout64_3',['MakeFunctionKeyLayout64',['../namespacesplinepy_1_1core.html#a448bd34007b6cd91cc72df97dcaeb97a',1,'splinepy::core']]],
+  ['makegridguess_4',['MakeGridGuess',['../namespacesplinepy_1_1proximity.html#a28011581fed61e78f1be4eabd39ca994',1,'splinepy::proximity']]],
+  ['makeinitialguess_5',['MakeInitialGuess',['../classsplinepy_1_1proximity_1_1Proximity.html#a824fceede3ea78d2c38f08ede312d6ee',1,'splinepy::proximity::Proximity']]],
+  ['makenumpyarray1d_6',['MakeNumPyArray1D',['../namespacesplinepy_1_1py.html#aedb850e1eb507b68c536389d9f083a7f',1,'splinepy::py']]],
+  ['map_7',['Map',['../classsplinepy_1_1core_1_1BezierDecomposition.html#a5b3e4b540aaeb5817f0cfadebbbb6298',1,'splinepy::core::BezierDecomposition::Map()'],['../structsplinepy_1_1core_1_1Grid.html#ad3ea03552de557cc6f55920026a04dde',1,'splinepy::core::Grid::Map()']]],
+  ['matvec_8',['MatVec',['../namespacesplinepy_1_1proximity_1_1detail.html#ab2252054160383e47e1d0d9d7ad12067',1,'splinepy::proximity::detail']]],
+  ['maxdiagonal_9',['MaxDiagonal',['../namespacesplinepy_1_1proximity_1_1detail.html#aa85d6df54b94b0f4f3998033e2bcafa2',1,'splinepy::proximity::detail']]],
+  ['memoryarena_10',['MemoryArena',['../classsplinepy_1_1core_1_1MemoryArena.html#a0bc8a51d823ca59f65a15900ffeac3fe',1,'splinepy::core::MemoryArena::MemoryArena(std::size_t block_size=kDefaultBlockSize, std::size_t alignment=kDefaultAlignment)'],['../classsplinepy_1_1core_1_1MemoryArena.html#aeed1a47fc2143551eb5751eb5d061117',1,'splinepy::core::MemoryArena::MemoryArena(const MemoryArena &amp;)=delete'],['../classsplinepy_1_1core_1_1MemoryArena.html#a53c8b5c85da9b75c37998f612a50fbef',1,'splinepy::core::MemoryArena::MemoryArena(MemoryArena &amp;&amp;) noexcept=default'],['../classsplinepy_1_1proximity_1_1detail_1_1MemoryArena.html#a0bc8a51d823ca59f65a15900ffeac3fe',1,'splinepy::proximity::detail::MemoryArena::MemoryArena(std::size_t block_size=kDefaultBlockSize, std::size_t alignment=kDefaultAlignment)'],['../classsplinepy_1_1proximity_1_1detail_1_1MemoryArena.html#aeed1a47fc2143551eb5751eb5d061117',1,'splinepy::proximity::detail::MemoryArena::MemoryArena(const MemoryArena &amp;)=delete'],['../classsplinepy_1_1proximity_1_1detail_1_1MemoryArena.html#a53c8b5c85da9b75c37998f612a50fbef',1,'splinepy::proximity::detail::MemoryArena::MemoryArena(MemoryArena &amp;&amp;) noexcept=default']]],
+  ['microstructureplan_11',['MicrostructurePlan',['../classsplinepy_1_1core_1_1MicrostructurePlan.html#a28bd1ef9e83bd584c56e428b49979aa0',1,'splinepy::core::MicrostructurePlan']]],
+  ['missingtomultiplicity_12',['MissingToMultiplicity',['../structsplinepy_1_1core_1_1detail_1_1InteriorKnots.html#a9d10c6ca0d9b51cc3917233c74e7d908',1,'splinepy::core::detail::InteriorKnots']]],
+  ['multiply_13',['Multiply',['../namespacesplinepy_1_1core.html#a6398bf2334c72677089c1ed9d55a6424',1,'splinepy::core']]],
+  ['multiplypolynomialcps_14',['MultiplyPolynomialCps',['../namespacesplinepy_1_1core_1_1detail.html#a056683037eef6fd90dc68d52c62c7566',1,'splinepy::core::detail']]]
+];

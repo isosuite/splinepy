@@ -1,0 +1,226 @@
+splinepy.knot\_vector.KnotVector
+================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. autoclass:: KnotVector
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       KnotVector.all
+     
+     
+       KnotVector.any
+     
+     
+       KnotVector.argmax
+     
+     
+       KnotVector.argmin
+     
+     
+       KnotVector.argpartition
+     
+     
+       KnotVector.argsort
+     
+     
+       KnotVector.astype
+     
+     
+       KnotVector.byteswap
+     
+     
+       KnotVector.choose
+     
+     
+       KnotVector.clip
+     
+     
+       KnotVector.compress
+     
+     
+       KnotVector.conj
+     
+     
+       KnotVector.conjugate
+     
+     
+       KnotVector.copy
+     
+     
+       KnotVector.cumprod
+     
+     
+       KnotVector.cumsum
+     
+     
+       KnotVector.diagonal
+     
+     
+       KnotVector.dot
+     
+     
+       KnotVector.dump
+     
+     
+       KnotVector.dumps
+     
+     
+       KnotVector.fill
+     
+     
+       KnotVector.find_span
+     
+     
+       KnotVector.flatten
+     
+     
+       KnotVector.getfield
+     
+     
+       KnotVector.item
+     
+     
+       KnotVector.max
+     
+     
+       KnotVector.mean
+     
+     
+       KnotVector.min
+     
+     
+       KnotVector.multiplicities
+     
+     
+       KnotVector.nonzero
+     
+     
+       KnotVector.numpy
+     
+     
+       KnotVector.partition
+     
+     
+       KnotVector.prod
+     
+     
+       KnotVector.put
+     
+     
+       KnotVector.ravel
+     
+     
+       KnotVector.repeat
+     
+     
+       KnotVector.reshape
+     
+     
+       KnotVector.resize
+     
+     
+       KnotVector.round
+     
+     
+       KnotVector.scale
+     
+     
+       KnotVector.searchsorted
+     
+     
+       KnotVector.setfield
+     
+     
+       KnotVector.setflags
+     
+     
+       KnotVector.sort
+     
+     
+       KnotVector.squeeze
+     
+     
+       KnotVector.std
+     
+     
+       KnotVector.sum
+     
+     
+       KnotVector.swapaxes
+     
+     
+       KnotVector.take
+     
+     
+       KnotVector.to_device
+     
+     
+       KnotVector.tobytes
+     
+     
+       KnotVector.tofile
+     
+     
+       KnotVector.tolist
+     
+     
+       KnotVector.tostring
+     
+     
+       KnotVector.trace
+     
+     
+       KnotVector.transpose
+     
+     
+       KnotVector.unique
+     
+     
+       KnotVector.var
+     
+     
+       KnotVector.view
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+   
+   

@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.HierarchyCore.degrees
+=============================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: HierarchyCore.degrees

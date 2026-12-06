@@ -1,0 +1,25 @@
+<map id="QueryBases" name="QueryBases">
+<area shape="rect" id="Node000001" title="The 1D bases (and their derivatives) of one query along every axis, and the decoding of a flat suppor..." alt="" coords="495,2636,612,2887"/>
+<area shape="rect" id="Node000002" href="$structsplinepy_1_1core_1_1SplineView.html" title="Non&#45;owning lightweight view of a spline geometry. Does not own or manage memory." alt="" coords="222,2156,437,2563"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,2560,426,2611,454,2651,486,2691,481,2690,450,2655,422,2613,397,2565"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="5,1354,171,1694"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="131,1692,190,1903,256,2131,258,2140,253,2140,251,2132,185,1904,131,1697"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1AxisArray.html" title="Up to kMaxParaDim values, one per parametric axis, stored inline. All per&#45;axis data of a view goes th..." alt="" coords="33,519,199,860"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="69,877,65,917,55,1031,53,1120,65,1324,68,1355,62,1355,60,1325,48,1120,49,1031,60,917,69,872"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="247,1348,413,1700"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="141,872,148,917,153,1007,156,1123,163,1237,170,1286,180,1323,211,1382,250,1437,244,1438,206,1385,176,1325,165,1287,158,1238,151,1123,147,1007,143,917,141,877"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="331,1698,332,2139,327,2138,329,1703"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="280,486,436,893"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="351,890,339,1332,333,1331,350,895"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="528,5,630,413"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="515,255,475,290,431,332,391,382,360,438,347,486,342,485,356,436,386,379,427,329,471,286,517,251"/>
+<area shape="rect" id="Node000008" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="430,917,587,1324"/>
+<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="524,373,513,437,499,560,493,686,493,807,496,918,491,917,488,807,488,686,494,560,508,436,525,367"/>
+<area shape="rect" id="Node000009" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="595,1724,712,2132"/>
+<area shape="poly" id="edge11_Node000009_Node000007" title=" " alt="" coords="631,425,635,436,645,637,651,985,656,1725,651,1724,645,985,639,637,630,437,631,430"/>
+<area shape="rect" id="Node000010" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="680,917,846,1324"/>
+<area shape="poly" id="edge13_Node000010_Node000007" title=" " alt="" coords="638,286,697,379,722,431,742,485,766,594,779,706,784,816,783,917,777,917,779,816,774,707,761,595,736,486,717,433,692,381,639,291"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="504,1322,500,1724,496,1928,500,2132,517,2391,540,2620,535,2619,512,2391,494,2132,491,1928,494,1724,503,1327"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="632,2130,573,2620,568,2619,627,2133"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="787,1321,798,1441,805,1578,807,1730,803,1892,792,2061,770,2232,737,2401,715,2483,689,2564,661,2626,624,2682,620,2678,656,2623,685,2562,710,2482,731,2400,765,2231,786,2060,798,1892,802,1730,799,1578,793,1442,786,1326"/>
+</map>

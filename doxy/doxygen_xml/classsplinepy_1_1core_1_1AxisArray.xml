@@ -1,0 +1,657 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1AxisArray" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::AxisArray</compoundname>
+    <includes refid="axis__array_8hpp" local="no">axis_array.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1AxisArray_1afb9ded5f49336ae503bb9f2035ea902b" prot="public" static="no">
+        <type>T</type>
+        <definition>using value_type =  T</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>splinepy::core::AxisArray::value_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="39" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>splinepy::core::AxisArray::size_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="40" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" prot="public" static="no">
+        <type>T *</type>
+        <definition>using pointer =  T*</definition>
+        <argsstring></argsstring>
+        <name>pointer</name>
+        <qualifiedname>splinepy::core::AxisArray::pointer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="41" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" prot="public" static="no">
+        <type>const T *</type>
+        <definition>using const_pointer =  const T*</definition>
+        <argsstring></argsstring>
+        <name>const_pointer</name>
+        <qualifiedname>splinepy::core::AxisArray::const_pointer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="42" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1AxisArray_1a0c5a1541ecf7ad17925583cf6abd2c65" prot="public" static="no">
+        <type>T &amp;</type>
+        <definition>using reference =  T&amp;</definition>
+        <argsstring></argsstring>
+        <name>reference</name>
+        <qualifiedname>splinepy::core::AxisArray::reference</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="43" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" prot="public" static="no">
+        <type>const T &amp;</type>
+        <definition>using const_reference =  const T&amp;</definition>
+        <argsstring></argsstring>
+        <name>const_reference</name>
+        <qualifiedname>splinepy::core::AxisArray::const_reference</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="44" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" prot="private" static="no" mutable="no">
+        <type>T</type>
+        <definition>T values_[SPLINEPY_MAX_PARA_DIM]</definition>
+        <argsstring>[SPLINEPY_MAX_PARA_DIM]</argsstring>
+        <name>values_</name>
+        <qualifiedname>splinepy::core::AxisArray::values_</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="149" column="5" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="149" bodyend="149"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" prot="private" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t size_</definition>
+        <argsstring></argsstring>
+        <name>size_</name>
+        <qualifiedname>splinepy::core::AxisArray::size_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="150" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="150" bodyend="150"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a8e9f8fe7c0c44bb2ea50f47617c46e43" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>AxisArray</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>AxisArray</name>
+        <qualifiedname>splinepy::core::AxisArray::AxisArray</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="46" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1aefa3b8734f6b3aaca07273eb419ab608" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>AxisArray</definition>
+        <argsstring>(Span&lt; const T &gt; values)</argsstring>
+        <name>AxisArray</name>
+        <qualifiedname>splinepy::core::AxisArray::AxisArray</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const T &gt;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+<para>Copies values, which must fit kMaxParaDim. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="49" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a053e4fc1f22c6849ba02f8f4b3c55ee8" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>AxisArray</definition>
+        <argsstring>(const T *data, size_type n)</argsstring>
+        <name>AxisArray</name>
+        <qualifiedname>splinepy::core::AxisArray::AxisArray</qualifiedname>
+        <param>
+          <type>const T *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para>Copies n values from data, which must fit kMaxParaDim. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="52" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="52" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1afd4c928d332ae12d35a02d9cddf38a76" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>AxisArray</definition>
+        <argsstring>(std::initializer_list&lt; T &gt; values)</argsstring>
+        <name>AxisArray</name>
+        <qualifiedname>splinepy::core::AxisArray::AxisArray</qualifiedname>
+        <param>
+          <type>std::initializer_list&lt; T &gt;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="56" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="56" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a216fbb69fc72f5f7e8ce7e99b373bab5" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Container</type>
+          </param>
+        </templateparamlist>
+        <type>constexpr</type>
+        <definition>AxisArray</definition>
+        <argsstring>(const Container &amp;values)</argsstring>
+        <name>AxisArray</name>
+        <qualifiedname>splinepy::core::AxisArray::AxisArray</qualifiedname>
+        <param>
+          <type>const Container &amp;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+<para>Copies the values of a contiguous container, e.g. a <ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="68" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="68" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a5402db45a4bcf099c482d599011850e3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void assign</definition>
+        <argsstring>(Span&lt; const T &gt; values)</argsstring>
+        <name>assign</name>
+        <qualifiedname>splinepy::core::AxisArray::assign</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const T &gt;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+<para>Copies values, which must fit kMaxParaDim. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="73" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="73" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a57f0e1a7344633f4e778c8de89953177" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Iterator</type>
+          </param>
+          <param>
+            <type>typename</type>
+            <defval>std::enable_if_t&lt;!std::is_integral_v&lt;Iterator&gt;&gt;</defval>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void assign</definition>
+        <argsstring>(Iterator first, Iterator last)</argsstring>
+        <name>assign</name>
+        <qualifiedname>splinepy::core::AxisArray::assign</qualifiedname>
+        <param>
+          <type>Iterator</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>Iterator</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Copies [first, last), which must fit kMaxParaDim. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="83" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="83" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1add6f07ffb2fed3379e6f536584d574e8" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void resize</definition>
+        <argsstring>(size_type n)</argsstring>
+        <name>resize</name>
+        <qualifiedname>splinepy::core::AxisArray::resize</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para>Sets the size. New values are left as they are; write them before reading. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="92" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="92" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a96d391a5b8907ff5b9adf72774583f90" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void clear</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear</name>
+        <qualifiedname>splinepy::core::AxisArray::clear</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="99" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="99" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1aead72bdc28ba080457675a6026e9bb94" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref></type>
+        <definition>const_pointer data</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>splinepy::core::AxisArray::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="101" column="27" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="101" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a9a494eb1b606e6889614b02de281e7d9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref></type>
+        <definition>pointer data</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>splinepy::core::AxisArray::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="102" column="21" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="102" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+        <definition>size_type size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>splinepy::core::AxisArray::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="103" column="23" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="103" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1af34f0f34e77bda4a88ebd9b127634992" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>splinepy::core::AxisArray::empty</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="106" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="106" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1ae0e9a2bf76321136c6dd42e9dde7e12c" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" kindref="member">const_reference</ref></type>
+        <definition>const_reference operator[]</definition>
+        <argsstring>(size_type i) const noexcept</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>splinepy::core::AxisArray::operator[]</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="108" column="29" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="108" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a253b442a96cfd8add265a762e2e8279a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1a0c5a1541ecf7ad17925583cf6abd2c65" kindref="member">reference</ref></type>
+        <definition>reference operator[]</definition>
+        <argsstring>(size_type i) noexcept</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>splinepy::core::AxisArray::operator[]</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="112" column="23" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="112" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a0de7a6ca58edde0f247b74e778f91475" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" kindref="member">const_reference</ref></type>
+        <definition>const_reference front</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>front</name>
+        <qualifiedname>splinepy::core::AxisArray::front</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="117" column="29" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="117" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1aa405ef89e55d40458ea87b35e5733eaf" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" kindref="member">const_reference</ref></type>
+        <definition>const_reference back</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>back</name>
+        <qualifiedname>splinepy::core::AxisArray::back</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="118" column="29" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="118" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a0fbe740bca687d8c10bfe58fc005f808" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref></type>
+        <definition>const_pointer begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>splinepy::core::AxisArray::begin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="122" column="27" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="122" bodyend="122"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a8ced26482fa922d948fc78467566a7c1" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref></type>
+        <definition>const_pointer end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>splinepy::core::AxisArray::end</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="123" column="27" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="123" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1ae3060f2691a712b4c3be21ecd555836e" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref></type>
+        <definition>pointer begin</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>splinepy::core::AxisArray::begin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="124" column="21" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="124" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a46eed44e157e22cf595f5bbb0a8bd565" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref></type>
+        <definition>pointer end</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>splinepy::core::AxisArray::end</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="125" column="21" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="125" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a0339e73820c07c77b4e4bf7ebc985913" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; T &gt;</type>
+        <definition>Span&lt; T &gt; span</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>span</name>
+        <qualifiedname>splinepy::core::AxisArray::span</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="127" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="127" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1aff40930c3edad68561c299b107ba0b67" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const T &gt;</type>
+        <definition>Span&lt; const T &gt; cspan</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cspan</name>
+        <qualifiedname>splinepy::core::AxisArray::cspan</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="128" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="128" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1ad1a9fce2428d0fcbe40cbe3ebca71829" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>operator Span&lt; const T &gt;</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator Span&lt; const T &gt;</name>
+        <qualifiedname>splinepy::core::AxisArray::operator Span&lt; const T &gt;</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="131" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="131" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1ae076d9ae4d2c505a967270b2e696d19b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const T &gt;</type>
+        <definition>Span&lt; const T &gt; subspan</definition>
+        <argsstring>(size_type offset, size_type count=dynamic_extent) const</argsstring>
+        <name>subspan</name>
+        <qualifiedname>splinepy::core::AxisArray::subspan</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>count</declname>
+          <defval><ref refid="namespacesplinepy_1_1core_1a20b5958ea9d94fd81116196444fea043" kindref="member">dynamic_extent</ref></defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="133" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="133" bodyend="136"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisArray_1a65b7c993f90f085a71d8a9b3b4ac253a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void ThrowTooManyAxes</definition>
+        <argsstring>(size_type n)</argsstring>
+        <name>ThrowTooManyAxes</name>
+        <qualifiedname>splinepy::core::AxisArray::ThrowTooManyAxes</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="139" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="139" bodyend="145"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Up to kMaxParaDim values, one per parametric axis, stored inline. All per-axis data of a view goes through this type, so that a dynamic build only has to change it. Reads like a <ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref> and converts to one. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="5">
+        <label>AxisArray&lt; int &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="1" relation="template-instance">
+          <edgelabel>&lt; int &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="1" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="1" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AxisArray&lt; splinepy::core::Span&lt; const double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="1" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Span&lt; const double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="34" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="34" bodyend="151"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a5402db45a4bcf099c482d599011850e3" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>assign</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a57f0e1a7344633f4e778c8de89953177" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>assign</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a8e9f8fe7c0c44bb2ea50f47617c46e43" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>AxisArray</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1aefa3b8734f6b3aaca07273eb419ab608" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>AxisArray</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a053e4fc1f22c6849ba02f8f4b3c55ee8" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>AxisArray</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1afd4c928d332ae12d35a02d9cddf38a76" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>AxisArray</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a216fbb69fc72f5f7e8ce7e99b373bab5" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>AxisArray</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1aa405ef89e55d40458ea87b35e5733eaf" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>back</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a0fbe740bca687d8c10bfe58fc005f808" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>begin</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1ae3060f2691a712b4c3be21ecd555836e" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>begin</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a96d391a5b8907ff5b9adf72774583f90" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>clear</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>const_pointer</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>const_reference</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1aff40930c3edad68561c299b107ba0b67" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>cspan</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1aead72bdc28ba080457675a6026e9bb94" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>data</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a9a494eb1b606e6889614b02de281e7d9" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>data</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1af34f0f34e77bda4a88ebd9b127634992" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>empty</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a8ced26482fa922d948fc78467566a7c1" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>end</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a46eed44e157e22cf595f5bbb0a8bd565" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>end</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a0de7a6ca58edde0f247b74e778f91475" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>front</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1ad1a9fce2428d0fcbe40cbe3ebca71829" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>operator Span&lt; const T &gt;</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1ae0e9a2bf76321136c6dd42e9dde7e12c" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>operator[]</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a253b442a96cfd8add265a762e2e8279a" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>operator[]</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>pointer</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a0c5a1541ecf7ad17925583cf6abd2c65" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>reference</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1add6f07ffb2fed3379e6f536584d574e8" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>resize</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>size</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" prot="private" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>size_</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>size_type</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a0339e73820c07c77b4e4bf7ebc985913" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>span</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1ae076d9ae4d2c505a967270b2e696d19b" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>subspan</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a65b7c993f90f085a71d8a9b3b4ac253a" prot="private" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>ThrowTooManyAxes</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1afb9ded5f49336ae503bb9f2035ea902b" prot="public" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>value_type</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" prot="private" virt="non-virtual"><scope>splinepy::core::AxisArray</scope><name>values_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

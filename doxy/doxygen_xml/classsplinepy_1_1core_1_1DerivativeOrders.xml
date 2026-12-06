@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1DerivativeOrders" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::DerivativeOrders</compoundname>
+    <includes refid="derivative_8hpp" local="no">derivative.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DerivativeOrders_1a34447b9eafd18ccc70a52cbe74eb8274" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t para_dim_</definition>
+        <argsstring></argsstring>
+        <name>para_dim_</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::para_dim_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="43" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DerivativeOrders_1ac7115b75de098aac7ce06cf9ad879b6a" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool rational_</definition>
+        <argsstring></argsstring>
+        <name>rational_</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::rational_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="44" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DerivativeOrders_1a9cea14cdbd6f9e876804652c3f0fc6ac" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray" kindref="compound">AxisArray</ref>&lt; int32_t &gt;</type>
+        <definition>AxisArray&lt;int32_t&gt; axis_orders_</definition>
+        <argsstring></argsstring>
+        <name>axis_orders_</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::axis_orders_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="45" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DerivativeOrders_1a8f1ace66b12962f0dce52d958d8885ef" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int32_t &gt;</type>
+        <definition>Buffer&lt;int32_t&gt; terms_</definition>
+        <argsstring></argsstring>
+        <name>terms_</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::terms_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="46" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DerivativeOrders_1a978078e327deca5e1392c6ccb8bcd577" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; std::size_t &gt;</type>
+        <definition>Buffer&lt;std::size_t&gt; output_indices_</definition>
+        <argsstring></argsstring>
+        <name>output_indices_</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::output_indices_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="47" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DerivativeOrders_1aaf14703e8a8e29a8e67e10788780287b" prot="private" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t kernel_terms_</definition>
+        <argsstring></argsstring>
+        <name>kernel_terms_</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::kernel_terms_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="51" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" bodystart="51" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DerivativeOrders_1a59827802af2eba110b5235dbf3a243d5" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int32_t &gt;</type>
+        <definition>Buffer&lt;int32_t&gt; requested_</definition>
+        <argsstring></argsstring>
+        <name>requested_</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::requested_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="52" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DerivativeOrders_1a475ccf1a2bfff666c0f594b64dd1fded" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; bool &gt;</type>
+        <definition>Buffer&lt;bool&gt; needed_</definition>
+        <argsstring></argsstring>
+        <name>needed_</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::needed_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="53" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DerivativeOrders_1a894e85acb9d37820d0ccfd349825e0db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DerivativeOrders</definition>
+        <argsstring>(Span&lt; const int32_t &gt; orders, std::size_t para_dim, bool rational, bool kernels=true)</argsstring>
+        <name>DerivativeOrders</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::DerivativeOrders</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>orders</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>para_dim</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>rational</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>kernels</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>kernels: also keep the form the specialized kernels read. Callers already past the kernel limits have no use for it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="31" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.cpp" bodystart="88" bodyend="168"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classsplinepy_1_1core_1_1DerivativeOrders_1aafcf2dac240b3fd977e8f3d1c79e9d1d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Derivative</definition>
+        <argsstring>(const SplineView &amp;spline, Span&lt; const double &gt; queries, const DerivativeOrders &amp;orders, Span&lt; double &gt; out, const Options &amp;options={})</argsstring>
+        <name>Derivative</name>
+        <qualifiedname>splinepy::core::DerivativeOrders::Derivative</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classsplinepy_1_1core_1_1DerivativeOrders_1a894e85acb9d37820d0ccfd349825e0db" kindref="member">DerivativeOrders</ref> &amp;</type>
+          <declname>orders</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Output layout is (query, requested order, physical component). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="37" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.cpp" bodystart="170" bodyend="392"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Reusable schedule for flattened derivative multi-indices. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>DerivativeOrders</label>
+        <link refid="classsplinepy_1_1core_1_1DerivativeOrders"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-axis_orders_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>-requested_</edgelabel>
+          <edgelabel>-terms_</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-output_indices_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>-needed_</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="2">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="7">
+        <label>Buffer&lt; bool &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="5" relation="template-instance">
+          <edgelabel>&lt; bool &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="5" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; std::size_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="5" relation="template-instance">
+          <edgelabel>&lt; std::size_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" line="27" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/derivative.hpp" bodystart="27" bodyend="54"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a9cea14cdbd6f9e876804652c3f0fc6ac" prot="private" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>axis_orders_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1aafcf2dac240b3fd977e8f3d1c79e9d1d" prot="private" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>Derivative</name></member>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a894e85acb9d37820d0ccfd349825e0db" prot="public" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>DerivativeOrders</name></member>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1aaf14703e8a8e29a8e67e10788780287b" prot="private" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>kernel_terms_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a475ccf1a2bfff666c0f594b64dd1fded" prot="private" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>needed_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a978078e327deca5e1392c6ccb8bcd577" prot="private" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>output_indices_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a34447b9eafd18ccc70a52cbe74eb8274" prot="private" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>para_dim_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1ac7115b75de098aac7ce06cf9ad879b6a" prot="private" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>rational_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a59827802af2eba110b5235dbf3a243d5" prot="private" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>requested_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DerivativeOrders_1a8f1ace66b12962f0dce52d958d8885ef" prot="private" virt="non-virtual"><scope>splinepy::core::DerivativeOrders</scope><name>terms_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

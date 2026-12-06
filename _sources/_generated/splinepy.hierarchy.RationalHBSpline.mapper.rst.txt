@@ -1,0 +1,6 @@
+splinepy.hierarchy.RationalHBSpline.mapper
+==========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: RationalHBSpline.mapper

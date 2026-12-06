@@ -1,0 +1,696 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1ElementBvh" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::ElementBvh</compoundname>
+    <includes refid="element__bvh_8hpp" local="no">element_bvh.hpp</includes>
+    <innerclass refid="structsplinepy_1_1core_1_1ElementBvh_1_1Node" prot="private">splinepy::core::ElementBvh::Node</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1aba4b2b9be76538d29b7da0e9df4f5013" prot="private" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t para_dim_</definition>
+        <argsstring></argsstring>
+        <name>para_dim_</name>
+        <qualifiedname>splinepy::core::ElementBvh::para_dim_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="191" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="191" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a0e95290d940ff52810af280b68cc66e2" prot="private" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t dim_</definition>
+        <argsstring></argsstring>
+        <name>dim_</name>
+        <qualifiedname>splinepy::core::ElementBvh::dim_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="192" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="192" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a76fb2e3a9061bc90339985fb658f6b95" prot="private" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t num_elements_</definition>
+        <argsstring></argsstring>
+        <name>num_elements_</name>
+        <qualifiedname>splinepy::core::ElementBvh::num_elements_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="193" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="193" bodyend="193"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a2dd81c85c0b7f68b59750ae4441f7da4" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool valid_</definition>
+        <argsstring></argsstring>
+        <name>valid_</name>
+        <qualifiedname>splinepy::core::ElementBvh::valid_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="194" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="194" bodyend="194"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a592f01b9efed5563b74bb2312be12502" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int32_t &gt;</type>
+        <definition>Buffer&lt;int32_t&gt; elements_per_axis_</definition>
+        <argsstring></argsstring>
+        <name>elements_per_axis_</name>
+        <qualifiedname>splinepy::core::ElementBvh::elements_per_axis_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="196" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="196" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1ad7488355604f31c4c88c3addfddcab23" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; param_lower_</definition>
+        <argsstring></argsstring>
+        <name>param_lower_</name>
+        <qualifiedname>splinepy::core::ElementBvh::param_lower_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="197" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="197" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1ab828d251bb966fbf81d866de846ba5b3" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; param_upper_</definition>
+        <argsstring></argsstring>
+        <name>param_upper_</name>
+        <qualifiedname>splinepy::core::ElementBvh::param_upper_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="197" column="23" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="197" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a47a3cca22202859ed575eb26c86cd52c" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; box_lower_</definition>
+        <argsstring></argsstring>
+        <name>box_lower_</name>
+        <qualifiedname>splinepy::core::ElementBvh::box_lower_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="198" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a7763344face864e087d007e7a3226d54" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; box_upper_</definition>
+        <argsstring></argsstring>
+        <name>box_upper_</name>
+        <qualifiedname>splinepy::core::ElementBvh::box_upper_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="198" column="21" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1ad7303de007e82637973c35871188c42d" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; <ref refid="structsplinepy_1_1core_1_1ElementBvh_1_1Node" kindref="compound">Node</ref> &gt;</type>
+        <definition>Buffer&lt;Node&gt; nodes_</definition>
+        <argsstring></argsstring>
+        <name>nodes_</name>
+        <qualifiedname>splinepy::core::ElementBvh::nodes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="200" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="200" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a575456024e022d9310c830e0f215710e" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; node_lower_</definition>
+        <argsstring></argsstring>
+        <name>node_lower_</name>
+        <qualifiedname>splinepy::core::ElementBvh::node_lower_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="201" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a0f7357f96e266086f7c663007865ee63" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; node_upper_</definition>
+        <argsstring></argsstring>
+        <name>node_upper_</name>
+        <qualifiedname>splinepy::core::ElementBvh::node_upper_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="201" column="22" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a4776b85ea3b00c53481d4c063ce21e6d" prot="private" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t num_nodes_</definition>
+        <argsstring></argsstring>
+        <name>num_nodes_</name>
+        <qualifiedname>splinepy::core::ElementBvh::num_nodes_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="202" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="202" bodyend="202"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1ElementBvh_1a3a6143ed7a8564965bff455e5207fefc" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int64_t &gt;</type>
+        <definition>Buffer&lt;int64_t&gt; element_order_</definition>
+        <argsstring></argsstring>
+        <name>element_order_</name>
+        <qualifiedname>splinepy::core::ElementBvh::element_order_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="203" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="203" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1a0f6afa494308e8b757107e644371b689" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ElementBvh</definition>
+        <argsstring>()=default</argsstring>
+        <name>ElementBvh</name>
+        <qualifiedname>splinepy::core::ElementBvh::ElementBvh</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="30" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1afb4857cdf53037d8f645a0b1135a29d3" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ElementBvh</definition>
+        <argsstring>(const SplineView &amp;spline)</argsstring>
+        <name>ElementBvh</name>
+        <qualifiedname>splinepy::core::ElementBvh::ElementBvh</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para>Builds boxes for all non-empty knot spans. The spline is not referenced afterwards. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="34" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.cpp" bodystart="18" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1a69484d66c750a75893022bb6ecbb24c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>ElementBvh</definition>
+        <argsstring>(int32_t para_dim, int32_t dim, std::size_t controls_per_element, Span&lt; const double &gt; bounds, Span&lt; const double &gt; control_points)</argsstring>
+        <name>ElementBvh</name>
+        <qualifiedname>splinepy::core::ElementBvh::ElementBvh</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>para_dim</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>dim</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>controls_per_element</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>bounds</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>control_points</declname>
+        </param>
+        <briefdescription>
+<para>Builds from contiguous Bezier controls in element order. Parameter bounds have shape (elements, 2, para_dim). The caller guarantees positive weights for rational elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="39" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.cpp" bodystart="119" bodyend="171"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1a472f705194218179e9cf26ffb288da6c" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool IsValid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>IsValid</name>
+        <qualifiedname>splinepy::core::ElementBvh::IsValid</qualifiedname>
+        <briefdescription>
+<para>False if the box bound is not guaranteed (non-positive weights) or the spline has no elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="47" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1aafc3f49baabe9ab280a246202977cf56" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t ParaDim</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>ParaDim</name>
+        <qualifiedname>splinepy::core::ElementBvh::ParaDim</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="49" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1aacf584bccf59ed5273356b826d644379" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t Dim</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>Dim</name>
+        <qualifiedname>splinepy::core::ElementBvh::Dim</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="50" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="50" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1a99597646a2103aa8b911488d35beef50" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t NumElements</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>NumElements</name>
+        <qualifiedname>splinepy::core::ElementBvh::NumElements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="51" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="51" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1ad7704a095bb04cd3b81f0172abbbdce1" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+        <definition>Span&lt; const int32_t &gt; ElementsPerAxis</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>ElementsPerAxis</name>
+        <qualifiedname>splinepy::core::ElementBvh::ElementsPerAxis</qualifiedname>
+        <briefdescription>
+<para>Number of elements along each parametric dimension. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="54" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="54" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1a3bc7b969cef850056fcae1fc557537b1" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ElementBounds</definition>
+        <argsstring>(const int64_t element, double *lower, double *upper) const noexcept</argsstring>
+        <name>ElementBounds</name>
+        <qualifiedname>splinepy::core::ElementBvh::ElementBounds</qualifiedname>
+        <param>
+          <type>const int64_t</type>
+          <declname>element</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>lower</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>upper</declname>
+        </param>
+        <briefdescription>
+<para>Parametric bounds of an element. Both pointers need para_dim entries. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="59" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="59" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1a9fd983f7484c1a7f46f86a1fdb50cacd" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double ElementDistanceSquared</definition>
+        <argsstring>(const int64_t element, const double *point) const noexcept</argsstring>
+        <name>ElementDistanceSquared</name>
+        <qualifiedname>splinepy::core::ElementBvh::ElementDistanceSquared</qualifiedname>
+        <param>
+          <type>const int64_t</type>
+          <declname>element</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>point</declname>
+        </param>
+        <briefdescription>
+<para>Squared distance between a physical point and the box of an element. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="67" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="67" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1ac7cf04dedf918b713b037d91cc123b31" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Visitor</type>
+          </param>
+        </templateparamlist>
+        <type>int64_t</type>
+        <definition>int64_t Traverse</definition>
+        <argsstring>(const double *point, Visitor &amp;&amp;visitor, const int64_t max_visits=std::numeric_limits&lt; int64_t &gt;::max()) const</argsstring>
+        <name>Traverse</name>
+        <qualifiedname>splinepy::core::ElementBvh::Traverse</qualifiedname>
+        <param>
+          <type>const double *</type>
+          <declname>point</declname>
+        </param>
+        <param>
+          <type>Visitor &amp;&amp;</type>
+          <declname>visitor</declname>
+        </param>
+        <param>
+          <type>const int64_t</type>
+          <declname>max_visits</declname>
+          <defval>std::numeric_limits&lt; int64_t &gt;<ref refid="slsqp_8c_1affe776513b24d84b39af8ab0930fef7f" kindref="member">::max</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>Visits elements by increasing lower distance bound until none can be closer than the bound the visitor reports. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>visitor(element, lower_bound_squared) is called for each element that may improve, and returns the smallest squared distance known so far (an upper bound for the answer). Traversal stops as soon as the next lower bound exceeds that, or after <computeroutput>max_visits</computeroutput> calls. Returns the number of calls. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="82" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="82" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1ad1f6ed778807dce98b2fa355059e360b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Visitor</type>
+          </param>
+        </templateparamlist>
+        <type>int64_t</type>
+        <definition>int64_t Traverse</definition>
+        <argsstring>(const double *point, Visitor &amp;&amp;visitor, MemoryArena &amp;arena, const int64_t max_visits=std::numeric_limits&lt; int64_t &gt;::max()) const</argsstring>
+        <name>Traverse</name>
+        <qualifiedname>splinepy::core::ElementBvh::Traverse</qualifiedname>
+        <param>
+          <type>const double *</type>
+          <declname>point</declname>
+        </param>
+        <param>
+          <type>Visitor &amp;&amp;</type>
+          <declname>visitor</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+          <declname>arena</declname>
+        </param>
+        <param>
+          <type>const int64_t</type>
+          <declname>max_visits</declname>
+          <defval>std::numeric_limits&lt; int64_t &gt;<ref refid="slsqp_8c_1affe776513b24d84b39af8ab0930fef7f" kindref="member">::max</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>Allocates scratch in the caller’s arena. The caller controls its scope. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="92" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="92" bodyend="152"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1aa4c31ed90277881dd3803eae35d10bfa" prot="private" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double BoxDistanceSquared</definition>
+        <argsstring>(const double *lower, const double *upper, const double *point, const int32_t dim) noexcept</argsstring>
+        <name>BoxDistanceSquared</name>
+        <qualifiedname>splinepy::core::ElementBvh::BoxDistanceSquared</qualifiedname>
+        <param>
+          <type>const double *</type>
+          <declname>lower</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>upper</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>point</declname>
+        </param>
+        <param>
+          <type>const int32_t</type>
+          <declname>dim</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="162" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="162" bodyend="173"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1a09cda41b991d4ee2fdb22d49a0143c21" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double BoxDistanceSquared</definition>
+        <argsstring>(const double *lower, const double *upper, const double *point) const noexcept</argsstring>
+        <name>BoxDistanceSquared</name>
+        <qualifiedname>splinepy::core::ElementBvh::BoxDistanceSquared</qualifiedname>
+        <param>
+          <type>const double *</type>
+          <declname>lower</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>upper</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>point</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="175" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="175" bodyend="179"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1a423bb5e88e757789cb80ef77183d414c" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double NodeDistanceSquared</definition>
+        <argsstring>(const int64_t node, const double *point) const noexcept</argsstring>
+        <name>NodeDistanceSquared</name>
+        <qualifiedname>splinepy::core::ElementBvh::NodeDistanceSquared</qualifiedname>
+        <param>
+          <type>const int64_t</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>point</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="181" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="181" bodyend="186"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1a2c9401e6f9c4d9f36f048a1959006153" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void BuildTree</definition>
+        <argsstring>()</argsstring>
+        <name>BuildTree</name>
+        <qualifiedname>splinepy::core::ElementBvh::BuildTree</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="188" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.cpp" bodystart="173" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1ElementBvh_1aed0165d6d812c53c3c4501ed2c1b7cb0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t BuildNode</definition>
+        <argsstring>(const int64_t begin, const int64_t end)</argsstring>
+        <name>BuildNode</name>
+        <qualifiedname>splinepy::core::ElementBvh::BuildNode</qualifiedname>
+        <param>
+          <type>const int64_t</type>
+          <declname>begin</declname>
+        </param>
+        <param>
+          <type>const int64_t</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="189" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.cpp" bodystart="190" bodyend="247"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Bounding volume hierarchy over the elements (knot spans) of a spline. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Each element is bounded by the axis aligned box of the control points that support it. By the convex hull property this box contains the element, as long as the weights of rational splines are positive. Use <ref refid="classsplinepy_1_1core_1_1ElementBvh_1a472f705194218179e9cf26ffb288da6c" kindref="member">IsValid()</ref> to check this.</para>
+<para>The hierarchy is only meant to prune: it answers &quot;which elements can hold a
+point closer than d to this query&quot; without sampling the spline. Dimensions are runtime values with no upper limit. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ElementBvh</label>
+        <link refid="classsplinepy_1_1core_1_1ElementBvh"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-elements_per_axis_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>-box_lower_</edgelabel>
+          <edgelabel>-box_upper_</edgelabel>
+          <edgelabel>-node_lower_</edgelabel>
+          <edgelabel>-node_upper_</edgelabel>
+          <edgelabel>-param_lower_</edgelabel>
+          <edgelabel>-param_upper_</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>-nodes_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>-element_order_</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Buffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Buffer&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; splinepy::core::ElementBvh::Node &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::ElementBvh::Node &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Node</label>
+        <link refid="structsplinepy_1_1core_1_1ElementBvh_1_1Node"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" line="28" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/spatial/element_bvh.hpp" bodystart="28" bodyend="204"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a47a3cca22202859ed575eb26c86cd52c" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>box_lower_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a7763344face864e087d007e7a3226d54" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>box_upper_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1aa4c31ed90277881dd3803eae35d10bfa" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>BoxDistanceSquared</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a09cda41b991d4ee2fdb22d49a0143c21" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>BoxDistanceSquared</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1aed0165d6d812c53c3c4501ed2c1b7cb0" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>BuildNode</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a2c9401e6f9c4d9f36f048a1959006153" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>BuildTree</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1aacf584bccf59ed5273356b826d644379" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>Dim</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a0e95290d940ff52810af280b68cc66e2" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>dim_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a3a6143ed7a8564965bff455e5207fefc" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>element_order_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a3bc7b969cef850056fcae1fc557537b1" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>ElementBounds</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a0f6afa494308e8b757107e644371b689" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>ElementBvh</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1afb4857cdf53037d8f645a0b1135a29d3" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>ElementBvh</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a69484d66c750a75893022bb6ecbb24c9" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>ElementBvh</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a9fd983f7484c1a7f46f86a1fdb50cacd" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>ElementDistanceSquared</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a592f01b9efed5563b74bb2312be12502" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>elements_per_axis_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1ad7704a095bb04cd3b81f0172abbbdce1" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>ElementsPerAxis</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a472f705194218179e9cf26ffb288da6c" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>IsValid</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a575456024e022d9310c830e0f215710e" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>node_lower_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a0f7357f96e266086f7c663007865ee63" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>node_upper_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a423bb5e88e757789cb80ef77183d414c" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>NodeDistanceSquared</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1ad7303de007e82637973c35871188c42d" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>nodes_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a76fb2e3a9061bc90339985fb658f6b95" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>num_elements_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a4776b85ea3b00c53481d4c063ce21e6d" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>num_nodes_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a99597646a2103aa8b911488d35beef50" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>NumElements</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1aba4b2b9be76538d29b7da0e9df4f5013" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>para_dim_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1aafc3f49baabe9ab280a246202977cf56" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>ParaDim</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1ad7488355604f31c4c88c3addfddcab23" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>param_lower_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1ab828d251bb966fbf81d866de846ba5b3" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>param_upper_</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1ac7cf04dedf918b713b037d91cc123b31" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>Traverse</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1ad1f6ed778807dce98b2fa355059e360b" prot="public" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>Traverse</name></member>
+      <member refid="classsplinepy_1_1core_1_1ElementBvh_1a2dd81c85c0b7f68b59750ae4441f7da4" prot="private" virt="non-virtual"><scope>splinepy::core::ElementBvh</scope><name>valid_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

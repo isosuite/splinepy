@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.conjugate
+==========================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.conjugate

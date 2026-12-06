@@ -1,0 +1,6 @@
+splinepy.bspline.BSplineBase.prepare\_proximity
+===============================================
+
+.. currentmodule:: splinepy.bspline
+
+.. automethod:: BSplineBase.prepare_proximity

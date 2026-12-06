@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1detail_1_1InteriorKnots" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::detail::InteriorKnots</compoundname>
+    <includes refid="manipulation__helpers_8hpp" local="no">manipulation_helpers.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1InteriorKnots_1a02f05ed65147765847ca6337618db19d" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer" kindref="compound">DynamicBuffer</ref>&lt; double &gt;</type>
+        <definition>DynamicBuffer&lt;double&gt; knots</definition>
+        <argsstring></argsstring>
+        <name>knots</name>
+        <qualifiedname>splinepy::core::detail::InteriorKnots::knots</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="161" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1InteriorKnots_1ad1357ddb82623af559f3c32279469193" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer" kindref="compound">DynamicBuffer</ref>&lt; int32_t &gt;</type>
+        <definition>DynamicBuffer&lt;int32_t&gt; mults</definition>
+        <argsstring></argsstring>
+        <name>mults</name>
+        <qualifiedname>splinepy::core::detail::InteriorKnots::mults</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="162" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="162" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1detail_1_1InteriorKnots_1a9d10c6ca0d9b51cc3917233c74e7d908" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer" kindref="compound">DynamicBuffer</ref>&lt; double &gt;</type>
+        <definition>DynamicBuffer&lt; double &gt; MissingToMultiplicity</definition>
+        <argsstring>(int32_t p) const</argsstring>
+        <name>MissingToMultiplicity</name>
+        <qualifiedname>splinepy::core::detail::InteriorKnots::MissingToMultiplicity</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+<para>The knots to insert so that every interior knot has multiplicity p, which decomposes the spline into Bezier segments. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="166" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="166" bodyend="173"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Unique interior knots of a knot vector and their multiplicities. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>InteriorKnots</label>
+        <link refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+knots</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+mults</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>DynamicBuffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+      </node>
+      <node id="2">
+        <label>DynamicBuffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>DynamicBuffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="160" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="160" bodyend="174"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots_1a02f05ed65147765847ca6337618db19d" prot="public" virt="non-virtual"><scope>splinepy::core::detail::InteriorKnots</scope><name>knots</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots_1a9d10c6ca0d9b51cc3917233c74e7d908" prot="public" virt="non-virtual"><scope>splinepy::core::detail::InteriorKnots</scope><name>MissingToMultiplicity</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1InteriorKnots_1ad1357ddb82623af559f3c32279469193" prot="public" virt="non-virtual"><scope>splinepy::core::detail::InteriorKnots</scope><name>mults</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

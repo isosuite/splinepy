@@ -1,0 +1,40 @@
+splinepy.splinepy\_core.Status
+==============================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoclass:: Status
+   :show-inheritance:
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+         Status.OK
+      
+      
+         Status.INVALID_ARGUMENT
+      
+      
+         Status.DIMENSION_MISMATCH
+      
+      
+         Status.OUT_OF_BOUNDS
+      
+      
+         Status.NOT_CONVERGED
+      
+      
+         Status.DEGENERATE
+      
+   
+   

@@ -1,0 +1,6 @@
+splinepy.helpme.extract.MultipatchExtractor.control\_edges
+==========================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: MultipatchExtractor.control_edges

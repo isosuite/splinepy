@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.extract
+==========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. autoproperty:: HierarchySpline.extract

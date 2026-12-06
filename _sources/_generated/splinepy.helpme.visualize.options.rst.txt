@@ -1,0 +1,33 @@
+.. _splinepy.helpme.visualize.options:
+
+splinepy.helpme.visualize.options
+=================================
+
+.. automodule:: splinepy.helpme.visualize.options
+
+   
+   
+   
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+      :toctree:
+      :template:
+   
+      SplineShowOption
+   
+   
+
+   
+   
+   
+
+
+

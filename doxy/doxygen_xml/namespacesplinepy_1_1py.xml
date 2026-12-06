@@ -1,0 +1,1170 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacesplinepy_1_1py" kind="namespace" language="C++">
+    <compoundname>splinepy::py</compoundname>
+    <innerclass refid="structsplinepy_1_1py_1_1ContiguousAdapter" prot="public">splinepy::py::ContiguousAdapter</innerclass>
+    <innerclass refid="classsplinepy_1_1py_1_1OutArray" prot="public">splinepy::py::OutArray</innerclass>
+    <innerclass refid="structsplinepy_1_1py_1_1SplineArrays" prot="public">splinepy::py::SplineArrays</innerclass>
+    <innerclass refid="structsplinepy_1_1py_1_1NativeSpline" prot="public">splinepy::py::NativeSpline</innerclass>
+    <innerclass refid="structsplinepy_1_1py_1_1ViewList" prot="public">splinepy::py::ViewList</innerclass>
+    <innerclass refid="classsplinepy_1_1py_1_1ProximityHandle" prot="public">splinepy::py::ProximityHandle</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a44c56c46054fc3b52ab534ce8f76e025" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool ByteRangesOverlap</definition>
+        <argsstring>(const void *a, size_t a_size, const void *b, size_t b_size)</argsstring>
+        <name>ByteRangesOverlap</name>
+        <qualifiedname>splinepy::py::ByteRangesOverlap</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>a_size</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>b_size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="29" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="29" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a290773ff6ec85e08e92f2e6e153f3131" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Test</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool AnyOutput</definition>
+        <argsstring>(nb::handle out, Test &amp;&amp;test)</argsstring>
+        <name>AnyOutput</name>
+        <qualifiedname>splinepy::py::AnyOutput</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>Test &amp;&amp;</type>
+          <declname>test</declname>
+        </param>
+        <briefdescription>
+<para>Calls test(data, nbytes) on out, an array or a tuple or list of arrays, until one returns true. Byte ranges cover differently typed views of one allocation too. None and invalid outputs are skipped: <ref refid="classsplinepy_1_1py_1_1OutArray" kindref="compound">OutArray</ref> reports those. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="43" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="43" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a80f7effd14c65bec72299fc3009ac1f2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool OverlapsOutput</definition>
+        <argsstring>(const void *data, size_t bytes, nb::handle out)</argsstring>
+        <name>OverlapsOutput</name>
+        <qualifiedname>splinepy::py::OverlapsOutput</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>nb::handle</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="63" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="63" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a61c66ee85ccfcdbb3c8c195a929a6636" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>nb::ndarray&lt; nb::numpy, double, nb::c_contig, nb::device::cpu &gt;</type>
+        <definition>nb::ndarray&lt; nb::numpy, double, nb::c_contig, nb::device::cpu &gt; ProximityOutput</definition>
+        <argsstring>(nb::handle slot, std::initializer_list&lt; size_t &gt; shape, bool optional=false)</argsstring>
+        <name>ProximityOutput</name>
+        <qualifiedname>splinepy::py::ProximityOutput</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>slot</declname>
+        </param>
+        <param>
+          <type>std::initializer_list&lt; size_t &gt;</type>
+          <declname>shape</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>optional</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>One slot of a tuple of proximity outputs. An optional slot may be None. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="71" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="71" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a27f4e61c1a162ccbb3e48d493ef4e902" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void CheckOutputsDisjoint</definition>
+        <argsstring>(nb::handle out)</argsstring>
+        <name>CheckOutputsDisjoint</name>
+        <qualifiedname>splinepy::py::CheckOutputsDisjoint</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>Kernels fill the arrays of a tuple or list of outputs independently. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="86" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="86" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a775729be8ca2c78b64d0f43db71951e1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool OverlapsOutput</definition>
+        <argsstring>(const void *data, size_t bytes, splinepy::core::Span&lt; const double &gt; out)</argsstring>
+        <name>OverlapsOutput</name>
+        <qualifiedname>splinepy::py::OverlapsOutput</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span</ref>&lt; const double &gt;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="101" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="101" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1aa75aff662fbf912418a9c6c1d9afd34a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Out</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void CheckOutputStorage</definition>
+        <argsstring>(const splinepy::core::SplineView &amp;view, const Out &amp;out)</argsstring>
+        <name>CheckOutputStorage</name>
+        <qualifiedname>splinepy::py::CheckOutputStorage</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref> &amp;</type>
+          <declname>view</declname>
+        </param>
+        <param>
+          <type>const Out &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>A kernel reads coefficients while it writes results, so out (a Python output or an already checked span) must not share their storage. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="113" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="113" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a2a3c95e64541b64f2a8a61e64e6bc8b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename Storage</type>
+          </param>
+          <param>
+            <type>typename Deleter</type>
+          </param>
+        </templateparamlist>
+        <type>nb::ndarray&lt; nb::numpy, T &gt;</type>
+        <definition>nb::ndarray&lt; nb::numpy, T &gt; WrapOwnedArray</definition>
+        <argsstring>(Storage &amp;storage, splinepy::core::Span&lt; const size_t &gt; shape, Deleter deleter)</argsstring>
+        <name>WrapOwnedArray</name>
+        <qualifiedname>splinepy::py::WrapOwnedArray</qualifiedname>
+        <param>
+          <type>Storage &amp;</type>
+          <declname>storage</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span</ref>&lt; const size_t &gt;</type>
+          <declname>shape</declname>
+        </param>
+        <param>
+          <type>Deleter</type>
+          <declname>deleter</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="162" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="162" bodyend="174"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a8b3fbc461604ad6a8f6dc27755536692" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>nb::ndarray&lt; nb::numpy, T &gt;</type>
+        <definition>nb::ndarray&lt; nb::numpy, T &gt; WrapBuffer</definition>
+        <argsstring>(splinepy::core::Buffer&lt; std::remove_const_t&lt; T &gt; &gt; &amp;storage, splinepy::core::Span&lt; const size_t &gt; shape)</argsstring>
+        <name>WrapBuffer</name>
+        <qualifiedname>splinepy::py::WrapBuffer</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">splinepy::core::Buffer</ref>&lt; std::remove_const_t&lt; T &gt; &gt; &amp;</type>
+          <declname>storage</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span</ref>&lt; const size_t &gt;</type>
+          <declname>shape</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="178" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="178" bodyend="183"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a316c03880748e7d52edd8d1e1319f009" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t ArraySize</definition>
+        <argsstring>(splinepy::core::Span&lt; const size_t &gt; shape)</argsstring>
+        <name>ArraySize</name>
+        <qualifiedname>splinepy::py::ArraySize</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span</ref>&lt; const size_t &gt;</type>
+          <declname>shape</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="185" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="185" bodyend="194"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a7e02e87bb3d386292bc07e9338cba859" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>nb::ndarray&lt; nb::numpy, T &gt;</type>
+        <definition>nb::ndarray&lt; nb::numpy, T &gt; AllocateNumPyArray</definition>
+        <argsstring>(splinepy::core::Span&lt; const size_t &gt; shape)</argsstring>
+        <name>AllocateNumPyArray</name>
+        <qualifiedname>splinepy::py::AllocateNumPyArray</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span</ref>&lt; const size_t &gt;</type>
+          <declname>shape</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="198" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="198" bodyend="203"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1ae5042b11ba771bc203a55c17e796fd4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>nb::object</type>
+        <definition>nb::object TakeNumPyBuffer</definition>
+        <argsstring>(splinepy::core::Buffer&lt; T &gt; &amp;buffer, std::initializer_list&lt; size_t &gt; shape)</argsstring>
+        <name>TakeNumPyBuffer</name>
+        <qualifiedname>splinepy::py::TakeNumPyBuffer</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">splinepy::core::Buffer</ref>&lt; T &gt; &amp;</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>std::initializer_list&lt; size_t &gt;</type>
+          <declname>shape</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="206" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="206" bodyend="212"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1aa7241cf837797a8681e53e5ad389da4b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Kernel</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto Released</definition>
+        <argsstring>(Kernel &amp;&amp;kernel)</argsstring>
+        <name>Released</name>
+        <qualifiedname>splinepy::py::Released</qualifiedname>
+        <param>
+          <type>Kernel &amp;&amp;</type>
+          <declname>kernel</declname>
+        </param>
+        <briefdescription>
+<para>The result of kernel(), computed without the GIL. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="216" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="216" bodyend="219"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a3bc759a8b8854974c3f2358535000a0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>nb::object</type>
+        <definition>nb::object CopyNumPyArray</definition>
+        <argsstring>(const T *data, splinepy::core::Span&lt; const size_t &gt; shape)</argsstring>
+        <name>CopyNumPyArray</name>
+        <qualifiedname>splinepy::py::CopyNumPyArray</qualifiedname>
+        <param>
+          <type>const T *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span</ref>&lt; const size_t &gt;</type>
+          <declname>shape</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="222" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="222" bodyend="229"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1aedb850e1eb507b68c536389d9f083a7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>nb::object</type>
+        <definition>nb::object MakeNumPyArray1D</definition>
+        <argsstring>(splinepy::core::Span&lt; const T &gt; span)</argsstring>
+        <name>MakeNumPyArray1D</name>
+        <qualifiedname>splinepy::py::MakeNumPyArray1D</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span</ref>&lt; const T &gt;</type>
+          <declname>span</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="232" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="232" bodyend="235"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a82d0bd58ed0657bb2bafc5b8ae40a05d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; nb::object, nb::object &gt;</type>
+        <definition>std::pair&lt; nb::object, nb::object &gt; SplitOutPair</definition>
+        <argsstring>(const nb::object &amp;out)</argsstring>
+        <name>SplitOutPair</name>
+        <qualifiedname>splinepy::py::SplitOutPair</qualifiedname>
+        <param>
+          <type>const nb::object &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>out for functions with two results (e.g. basis and support): None or a sequence of two arrays. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="291" column="18" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="291" bodyend="301"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a2a735ee2ab7487a6468da9140ff23698" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1py_1_1NativeSpline" kindref="compound">NativeSpline</ref> &amp;</type>
+        <definition>NativeSpline &amp; NativeOf</definition>
+        <argsstring>(nb::handle spline)</argsstring>
+        <name>NativeOf</name>
+        <qualifiedname>splinepy::py::NativeOf</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para>The native part of a Python spline; raises TypeError for other objects. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="350" column="21" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="350" bodyend="356"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a7d6b5a05c2a5d11b6928f7ec4f6f45b5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1py_1_1SplineArrays" kindref="compound">SplineArrays</ref></type>
+        <definition>SplineArrays Pin</definition>
+        <argsstring>(nb::handle spline)</argsstring>
+        <name>Pin</name>
+        <qualifiedname>splinepy::py::Pin</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para>The arrays of a Python spline, pinned for the duration of a call. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="359" column="21" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="359" bodyend="359"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a8e9bdf0098fa2e3f95213085b72f0c09" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void init_nb_hierarchy</definition>
+        <argsstring>(nb::module_ &amp;module)</argsstring>
+        <name>init_nb_hierarchy</name>
+        <qualifiedname>splinepy::py::init_nb_hierarchy</qualifiedname>
+        <param>
+          <type>nb::module_ &amp;</type>
+          <declname>module</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_hierarchy.cpp" line="743" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_hierarchy.cpp" bodystart="743" bodyend="820" declfile="/home/runner/work/splinepy/splinepy/src/bindings/python/splinepy_core.cpp" declline="37" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a39c71190d420f503c7ed1ba926ed77ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object BoundaryCenters</definition>
+        <argsstring>(nb::handle patches, int nthreads)</argsstring>
+        <name>BoundaryCenters</name>
+        <qualifiedname>splinepy::py::BoundaryCenters</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>patches</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <briefdescription>
+<para>Centers of all boundary faces of all patches, (n_patches * 2 * para_dim, dim), in one call. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" line="557" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" bodystart="557" bodyend="581"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1ae8e02f6c76ef492ec58b9d89d13e6d83" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object InterfacesFromBoundaryCenters</definition>
+        <argsstring>(nb::ndarray&lt; const double, nb::c_contig &gt; py_center_vertices, double tolerance, int parametric_dimension)</argsstring>
+        <name>InterfacesFromBoundaryCenters</name>
+        <qualifiedname>splinepy::py::InterfacesFromBoundaryCenters</qualifiedname>
+        <param>
+          <type>nb::ndarray&lt; const double, nb::c_contig &gt;</type>
+          <declname>py_center_vertices</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>tolerance</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>parametric_dimension</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" line="583" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" bodystart="583" bodyend="613"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1adb702c44c73e86f91335ffa7de3236ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int AddBoundariesFromContinuity</definition>
+        <argsstring>(const nb::list &amp;boundary_splines, nb::ndarray&lt; const int32_t, nb::c_contig &gt; boundary_interfaces, nb::ndarray&lt; int32_t, nb::c_contig &gt; global_interfaces, double tolerance, int n_threads)</argsstring>
+        <name>AddBoundariesFromContinuity</name>
+        <qualifiedname>splinepy::py::AddBoundariesFromContinuity</qualifiedname>
+        <param>
+          <type>const nb::list &amp;</type>
+          <declname>boundary_splines</declname>
+        </param>
+        <param>
+          <type>nb::ndarray&lt; const int32_t, nb::c_contig &gt;</type>
+          <declname>boundary_interfaces</declname>
+        </param>
+        <param>
+          <type>nb::ndarray&lt; int32_t, nb::c_contig &gt;</type>
+          <declname>global_interfaces</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>tolerance</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>n_threads</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" line="615" column="5" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" bodystart="615" bodyend="631"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1aa453d26431b5b36ae1c66da23cad79a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object InterfaceOrientations</definition>
+        <argsstring>(const nb::list &amp;spline_list, nb::ndarray&lt; const int32_t, nb::c_contig &gt; interfaces, double tolerance, int nthreads)</argsstring>
+        <name>InterfaceOrientations</name>
+        <qualifiedname>splinepy::py::InterfaceOrientations</qualifiedname>
+        <param>
+          <type>const nb::list &amp;</type>
+          <declname>spline_list</declname>
+        </param>
+        <param>
+          <type>nb::ndarray&lt; const int32_t, nb::c_contig &gt;</type>
+          <declname>interfaces</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>tolerance</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" line="634" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" bodystart="634" bodyend="662"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1aadce400118539a34fb146b65d5cc1fa0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void init_nb_multipatch</definition>
+        <argsstring>(nb::module_ &amp;m)</argsstring>
+        <name>init_nb_multipatch</name>
+        <qualifiedname>splinepy::py::init_nb_multipatch</qualifiedname>
+        <param>
+          <type>nb::module_ &amp;</type>
+          <declname>m</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" line="664" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.cpp" bodystart="664" bodyend="718"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a4d287c8667d74874a59655eee6eb0735" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void init_nb_multipatch</definition>
+        <argsstring>(nanobind::module_ &amp;m)</argsstring>
+        <name>init_nb_multipatch</name>
+        <qualifiedname>splinepy::py::init_nb_multipatch</qualifiedname>
+        <param>
+          <type>nanobind::module_ &amp;</type>
+          <declname>m</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.hpp" line="7" column="6" declfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_multipatch.hpp" declline="7" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1ae01c282525b7825440ee3e8f2e34fe8d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SetSplineData</definition>
+        <argsstring>(nb::handle spline, core::SplineData &amp;&amp;data)</argsstring>
+        <name>SetSplineData</name>
+        <qualifiedname>splinepy::py::SetSplineData</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="structsplinepy_1_1core_1_1SplineData" kindref="compound">core::SplineData</ref> &amp;&amp;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="488" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="488" bodyend="490" declfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" declline="24" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a36b62c90ec94a58cdefb5b057cd61e42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object SplineFromData</definition>
+        <argsstring>(core::SplineData &amp;&amp;data)</argsstring>
+        <name>SplineFromData</name>
+        <qualifiedname>splinepy::py::SplineFromData</qualifiedname>
+        <param>
+          <type><ref refid="structsplinepy_1_1core_1_1SplineData" kindref="compound">core::SplineData</ref> &amp;&amp;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="492" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="492" bodyend="505" declfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" declline="28" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1ad1159657ef7d99832b737b5158b4f548" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object Evaluate</definition>
+        <argsstring>(nb::handle spline, nb::object queries, int nthreads, nb::object out, bool check_bounds)</argsstring>
+        <name>Evaluate</name>
+        <qualifiedname>splinepy::py::Evaluate</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>check_bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="507" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="507" bodyend="519"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a405bed3dfd0d06351aeb56c2e38ecaeb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object Derivative</definition>
+        <argsstring>(nb::handle spline, nb::object queries, nb::object orders, int nthreads, nb::object out, bool check_bounds)</argsstring>
+        <name>Derivative</name>
+        <qualifiedname>splinepy::py::Derivative</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>orders</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>check_bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="521" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="521" bodyend="554"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a792e7877ab253bc281f8eadb0b1165ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object Jacobian</definition>
+        <argsstring>(nb::handle spline, nb::object queries, int nthreads, nb::object out, bool check_bounds)</argsstring>
+        <name>Jacobian</name>
+        <qualifiedname>splinepy::py::Jacobian</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>check_bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="556" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="556" bodyend="571"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a9a3beccd06245de18c1d34fb51fc61e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object Basis</definition>
+        <argsstring>(nb::handle spline, nb::object queries, int nthreads, nb::object out, bool check_bounds)</argsstring>
+        <name>Basis</name>
+        <qualifiedname>splinepy::py::Basis</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>check_bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="573" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="573" bodyend="585"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a9db81c4adbaebe97a0148e421b766108" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; nb::object, nb::object &gt;</type>
+        <definition>std::pair&lt; nb::object, nb::object &gt; BasisAndSupport</definition>
+        <argsstring>(nb::handle spline, nb::object queries, int nthreads, nb::object out, bool check_bounds)</argsstring>
+        <name>BasisAndSupport</name>
+        <qualifiedname>splinepy::py::BasisAndSupport</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>check_bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="587" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="587" bodyend="605"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a26509c4ff48666f8d4bbea2faaa58b04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object BasisDerivative</definition>
+        <argsstring>(nb::handle spline, nb::object queries, nb::object orders, int nthreads, nb::object out, bool check_bounds)</argsstring>
+        <name>BasisDerivative</name>
+        <qualifiedname>splinepy::py::BasisDerivative</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>orders</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>check_bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="638" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="638" bodyend="646"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1adc2082cbc3d0414e86825eb328f27d95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; nb::object, nb::object &gt;</type>
+        <definition>std::pair&lt; nb::object, nb::object &gt; BasisDerivativeAndSupport</definition>
+        <argsstring>(nb::handle spline, nb::object queries, nb::object orders, int nthreads, nb::object out, bool check_bounds)</argsstring>
+        <name>BasisDerivativeAndSupport</name>
+        <qualifiedname>splinepy::py::BasisDerivativeAndSupport</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>orders</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>check_bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="648" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="648" bodyend="659"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a1629ba517bae19f20680a64986158535" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object Support</definition>
+        <argsstring>(nb::handle spline, nb::object queries, int nthreads, nb::object out, bool check_bounds)</argsstring>
+        <name>Support</name>
+        <qualifiedname>splinepy::py::Support</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>queries</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>check_bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="661" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="661" bodyend="673"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a8d286744a297780ad5de2c8c6f000a40" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object Sample</definition>
+        <argsstring>(nb::handle spline, nb::object resolutions, int nthreads, nb::object out)</argsstring>
+        <name>Sample</name>
+        <qualifiedname>splinepy::py::Sample</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>resolutions</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nthreads</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="675" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="675" bodyend="723"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a41808faba18658703b394699a951f436" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ElevateDegrees</definition>
+        <argsstring>(nb::handle spline, nb::object para_dims)</argsstring>
+        <name>ElevateDegrees</name>
+        <qualifiedname>splinepy::py::ElevateDegrees</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>para_dims</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="725" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="725" bodyend="733"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a6124e44ebdbc79b0b759efaa1a6a1cd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::list</type>
+        <definition>nb::list ReduceDegrees</definition>
+        <argsstring>(nb::handle spline, nb::object para_dims, double tolerance)</argsstring>
+        <name>ReduceDegrees</name>
+        <qualifiedname>splinepy::py::ReduceDegrees</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>nb::object</type>
+          <declname>para_dims</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>tolerance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="736" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="736" bodyend="761"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a2adebadf9e38d9e87fbb439a5e208d56" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::list</type>
+        <definition>nb::list GrevilleAbscissae</definition>
+        <argsstring>(nb::handle spline, const double tolerance)</argsstring>
+        <name>GrevilleAbscissae</name>
+        <qualifiedname>splinepy::py::GrevilleAbscissae</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>tolerance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="763" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="763" bodyend="775"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1af9f83d720bba638fdb91a8c51f06f0d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1py_1_1SplineArrays" kindref="compound">SplineArrays</ref></type>
+        <definition>SplineArrays PinValid</definition>
+        <argsstring>(nb::handle spline)</argsstring>
+        <name>PinValid</name>
+        <qualifiedname>splinepy::py::PinValid</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespacesplinepy_1_1py_1a7d6b5a05c2a5d11b6928f7ec4f6f45b5" kindref="member">Pin()</ref> of a spline whose layout is complete and valid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="778" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="778" bodyend="784"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a615819f6ee5ff06b912716175f943d24" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object ParametricBounds</definition>
+        <argsstring>(nb::handle spline)</argsstring>
+        <name>ParametricBounds</name>
+        <qualifiedname>splinepy::py::ParametricBounds</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para>Lower and upper parametric bounds, shape (2, para_dim). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="787" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="787" bodyend="792"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1ac300734161ed7188101ea6f71e965bf0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object ControlMeshResolutions</definition>
+        <argsstring>(nb::handle spline)</argsstring>
+        <name>ControlMeshResolutions</name>
+        <qualifiedname>splinepy::py::ControlMeshResolutions</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para>Control points per axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="795" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="795" bodyend="802"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a2529342dd5d4f2f93c020ff4d06c2fde" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>nb::list</type>
+        <definition>nb::list UniqueKnots</definition>
+        <argsstring>(nb::handle spline)</argsstring>
+        <name>UniqueKnots</name>
+        <qualifiedname>splinepy::py::UniqueKnots</qualifiedname>
+        <param>
+          <type>nb::handle</type>
+          <declname>spline</declname>
+        </param>
+        <briefdescription>
+<para>Distinct knots of every axis inside its domain; its bounds for a Bezier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="805" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="805" bodyend="823"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a65a90912bc197b40d3c2b6f1b290d845" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void init_nb_spline</definition>
+        <argsstring>(nb::module_ &amp;m)</argsstring>
+        <name>init_nb_spline</name>
+        <qualifiedname>splinepy::py::init_nb_spline</qualifiedname>
+        <param>
+          <type>nb::module_ &amp;</type>
+          <declname>m</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" line="961" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.cpp" bodystart="961" bodyend="1075" declfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline.hpp" declline="55" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1py_1a69d9ee1be55da6dc28ccdfdf2b12a527" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void init_nb_spline_extensions</definition>
+        <argsstring>(nb::module_ &amp;m)</argsstring>
+        <name>init_nb_spline_extensions</name>
+        <qualifiedname>splinepy::py::init_nb_spline_extensions</qualifiedname>
+        <param>
+          <type>nb::module_ &amp;</type>
+          <declname>m</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline_extensions.cpp" line="654" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline_extensions.cpp" bodystart="654" bodyend="795" declfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_spline_extensions.hpp" declline="9" declcolumn="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="24" column="1"/>
+  </compounddef>
+</doxygen>

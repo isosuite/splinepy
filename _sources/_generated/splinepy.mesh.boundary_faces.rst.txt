@@ -1,0 +1,6 @@
+splinepy.mesh.boundary\_faces
+=============================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: boundary_faces

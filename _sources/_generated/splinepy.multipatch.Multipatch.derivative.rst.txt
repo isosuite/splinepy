@@ -1,0 +1,6 @@
+splinepy.multipatch.Multipatch.derivative
+=========================================
+
+.. currentmodule:: splinepy.multipatch
+
+.. automethod:: Multipatch.derivative

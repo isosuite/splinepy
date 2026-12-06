@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1Options" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::Options</compoundname>
+    <includes refid="options_8hpp" local="no">options.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1Options_1a4f77e49d6d6b815f9996e52d7afd9631" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool validate</definition>
+        <argsstring></argsstring>
+        <name>validate</name>
+        <qualifiedname>splinepy::core::Options::validate</qualifiedname>
+        <initializer>{true}</initializer>
+        <briefdescription>
+<para>Whether to validate inputs prior to kernel execution. Defaults to true per project design decisions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" line="12" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" bodystart="12" bodyend="12"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1Options_1a2b6a46c4274b223ea03fb4a7b80f4a5a" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int nthreads</definition>
+        <argsstring></argsstring>
+        <name>nthreads</name>
+        <qualifiedname>splinepy::core::Options::nthreads</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+<para>Number of worker threads for parallelized evaluation (std::thread). 0 and 1 run sequentially on the calling thread, a negative value uses one thread per hardware thread (see ResolveThreadCount). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" line="17" column="7" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" bodystart="17" bodyend="17"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1Options_1a97eab6d709b80585fe9e8a54b1e3da27" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double tolerance</definition>
+        <argsstring></argsstring>
+        <name>tolerance</name>
+        <qualifiedname>splinepy::core::Options::tolerance</qualifiedname>
+        <initializer>{<ref refid="namespacesplinepy_1_1core_1a7710f1583dd516df65487d0b384388f9" kindref="member">kDefaultTolerance</ref>}</initializer>
+        <briefdescription>
+<para>Numerical and geometric tolerance for knots, roots, and inversions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" line="20" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" bodystart="20" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1Options_1adfe2eed13a785f0f46cd747d68353308" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref> *</type>
+        <definition>Workspace* workspace</definition>
+        <argsstring></argsstring>
+        <name>workspace</name>
+        <qualifiedname>splinepy::core::Options::workspace</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+<para>Optional workspace providing per-worker memory arenas. If null, kernels use a default workspace of the calling thread that persists across calls. A workspace must not be shared by kernel calls running concurrently. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" line="25" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" bodystart="25" bodyend="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Options</label>
+        <link refid="structsplinepy_1_1core_1_1Options"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+workspace</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Workspace</label>
+        <link refid="classsplinepy_1_1core_1_1Workspace"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" line="9" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/options.hpp" bodystart="9" bodyend="26"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1Options_1a2b6a46c4274b223ea03fb4a7b80f4a5a" prot="public" virt="non-virtual"><scope>splinepy::core::Options</scope><name>nthreads</name></member>
+      <member refid="structsplinepy_1_1core_1_1Options_1a97eab6d709b80585fe9e8a54b1e3da27" prot="public" virt="non-virtual"><scope>splinepy::core::Options</scope><name>tolerance</name></member>
+      <member refid="structsplinepy_1_1core_1_1Options_1a4f77e49d6d6b815f9996e52d7afd9631" prot="public" virt="non-virtual"><scope>splinepy::core::Options</scope><name>validate</name></member>
+      <member refid="structsplinepy_1_1core_1_1Options_1adfe2eed13a785f0f46cd747d68353308" prot="public" virt="non-virtual"><scope>splinepy::core::Options</scope><name>workspace</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

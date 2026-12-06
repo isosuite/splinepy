@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.HierarchyCore.levels
+============================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: HierarchyCore.levels

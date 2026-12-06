@@ -1,0 +1,33 @@
+.. _splinepy.knot_vector:
+
+splinepy.knot\_vector
+=====================
+
+.. automodule:: splinepy.knot_vector
+
+   
+   
+   
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+      :toctree:
+      :template:
+   
+      KnotVector
+   
+   
+
+   
+   
+   
+
+
+

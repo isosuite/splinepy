@@ -1,0 +1,7 @@
+<map id="TileParameterDerivative" name="TileParameterDerivative">
+<area shape="rect" id="Node000001" title=" " alt="" coords="12,921,182,1016"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="5,486,189,848"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,846,100,905,95,903,96,851"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="46,5,148,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,424,100,486,95,486,97,430"/>
+</map>

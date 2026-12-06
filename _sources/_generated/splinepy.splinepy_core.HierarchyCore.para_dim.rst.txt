@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.HierarchyCore.para\_dim
+===============================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: HierarchyCore.para_dim

@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.mapper
+===================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.mapper

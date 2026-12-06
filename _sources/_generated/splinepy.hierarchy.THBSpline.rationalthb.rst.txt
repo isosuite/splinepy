@@ -1,0 +1,6 @@
+splinepy.hierarchy.THBSpline.rationalthb
+========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. autoproperty:: THBSpline.rationalthb

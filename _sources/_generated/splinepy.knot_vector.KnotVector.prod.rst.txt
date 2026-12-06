@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.prod
+=====================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.prod

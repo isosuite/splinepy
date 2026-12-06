@@ -1,0 +1,6 @@
+splinepy.helpme.create.TensorCreator.revolved
+=============================================
+
+.. currentmodule:: splinepy.helpme.create
+
+.. automethod:: TensorCreator.revolved

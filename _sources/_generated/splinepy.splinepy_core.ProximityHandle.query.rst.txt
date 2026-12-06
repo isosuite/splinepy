@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.ProximityHandle.query
+=============================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoattribute:: ProximityHandle.query

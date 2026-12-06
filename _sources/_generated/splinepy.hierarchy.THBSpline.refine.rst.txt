@@ -1,0 +1,6 @@
+splinepy.hierarchy.THBSpline.refine
+===================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: THBSpline.refine

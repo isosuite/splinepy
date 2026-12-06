@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1ThbBasisData" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::ThbBasisData</compoundname>
+    <includes refid="extraction_8hpp" local="no">extraction.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbBasisData_1a5160822c57dcd82c7594a87144cc78fc" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; std::size_t &gt;</type>
+        <definition>Buffer&lt;std::size_t&gt; offsets</definition>
+        <argsstring></argsstring>
+        <name>offsets</name>
+        <qualifiedname>splinepy::core::ThbBasisData::offsets</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="43" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbBasisData_1a50a2d9dde667ac2e91d047a416e44cfb" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; int64_t &gt;</type>
+        <definition>Buffer&lt;int64_t&gt; support</definition>
+        <argsstring></argsstring>
+        <name>support</name>
+        <qualifiedname>splinepy::core::ThbBasisData::support</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="44" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbBasisData_1a776190c940c2289601d997f08dbd07c7" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; values</definition>
+        <argsstring></argsstring>
+        <name>values</name>
+        <qualifiedname>splinepy::core::ThbBasisData::values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="45" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThbBasisData</label>
+        <link refid="structsplinepy_1_1core_1_1ThbBasisData"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+offsets</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+support</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+values</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Buffer&lt; std::size_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; std::size_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" line="42" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp" bodystart="42" bodyend="46"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1ThbBasisData_1a5160822c57dcd82c7594a87144cc78fc" prot="public" virt="non-virtual"><scope>splinepy::core::ThbBasisData</scope><name>offsets</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbBasisData_1a50a2d9dde667ac2e91d047a416e44cfb" prot="public" virt="non-virtual"><scope>splinepy::core::ThbBasisData</scope><name>support</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbBasisData_1a776190c940c2289601d997f08dbd07c7" prot="public" virt="non-virtual"><scope>splinepy::core::ThbBasisData</scope><name>values</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

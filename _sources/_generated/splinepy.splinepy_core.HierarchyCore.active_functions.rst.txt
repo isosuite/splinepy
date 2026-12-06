@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.HierarchyCore.active\_functions
+=======================================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: HierarchyCore.active_functions

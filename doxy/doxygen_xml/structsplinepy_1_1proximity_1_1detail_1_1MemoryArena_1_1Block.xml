@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block" kind="struct" language="C++" prot="private">
+    <compoundname>splinepy::proximity::detail::MemoryArena::Block</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block_1a7ffa1ead07b4c04a9fe94bc8f6772787" prot="public" static="no" mutable="no">
+        <type>Buffer&lt; uint8_t &gt;</type>
+        <definition>Buffer&lt;uint8_t&gt; buffer</definition>
+        <argsstring></argsstring>
+        <name>buffer</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Block::buffer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="224" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="224" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block_1afe4250469344e85893111b93fddc96ca" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t offset</definition>
+        <argsstring></argsstring>
+        <name>offset</name>
+        <qualifiedname>splinepy::proximity::detail::MemoryArena::Block::offset</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="225" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="225" bodyend="225"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>MemoryArena::Block</label>
+        <link refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+buffer</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="2">
+        <label>Buffer&lt; uint8_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; uint8_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" line="223" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/memory_arena.hpp" bodystart="223" bodyend="226"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block_1a7ffa1ead07b4c04a9fe94bc8f6772787" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Block</scope><name>buffer</name></member>
+      <member refid="structsplinepy_1_1proximity_1_1detail_1_1MemoryArena_1_1Block_1afe4250469344e85893111b93fddc96ca" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::MemoryArena::Block</scope><name>offset</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

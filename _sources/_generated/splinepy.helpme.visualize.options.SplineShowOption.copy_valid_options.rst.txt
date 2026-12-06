@@ -1,0 +1,6 @@
+splinepy.helpme.visualize.options.SplineShowOption.copy\_valid\_options
+=======================================================================
+
+.. currentmodule:: splinepy.helpme.visualize.options
+
+.. automethod:: SplineShowOption.copy_valid_options

@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.HierarchyCore.extraction
+================================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: HierarchyCore.extraction

@@ -1,0 +1,404 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1detail_1_1QueryBases" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::detail::QueryBases</compoundname>
+    <includes refid="query__helpers_8hpp" local="no">query_helpers.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1af1c2477d57278160ed930f783ed39c79" prot="private" static="no" mutable="no">
+        <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+        <definition>const SplineView&amp; spline_</definition>
+        <argsstring></argsstring>
+        <name>spline_</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::spline_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="415" column="20" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="415" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1aeb5529f1536782b417916fc316117656" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int64_t &gt;</type>
+        <definition>Span&lt;const int64_t&gt; cp_strides_</definition>
+        <argsstring></argsstring>
+        <name>cp_strides_</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::cp_strides_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="416" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="416" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a8e8996aca75626aa96a82629fbb821e9" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; int32_t &gt;</type>
+        <definition>Span&lt;int32_t&gt; starts_</definition>
+        <argsstring></argsstring>
+        <name>starts_</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::starts_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="417" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="417" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a84019f3e3e83b3872386819d20cfb2ea" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double * &gt;</type>
+        <definition>Span&lt;const double*&gt; rows_</definition>
+        <argsstring></argsstring>
+        <name>rows_</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::rows_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="418" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="418" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1ad76e807bbc4c011520f0ec847fb5f71f" prot="private" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t starts_buffer_[kStackParaDim]</definition>
+        <argsstring>[kStackParaDim]</argsstring>
+        <name>starts_buffer_</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::starts_buffer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="419" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="419" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a8d83f58a1b7e267019d15b8ad4b0739e" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double table_buffer_[128]</definition>
+        <argsstring>[128]</argsstring>
+        <name>table_buffer_</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::table_buffer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="420" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="420" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a82345728244925b1ddadcd023b622623" prot="private" static="no" mutable="no">
+        <type>const double *</type>
+        <definition>const double* rows_buffer_[kStackParaDim]</definition>
+        <argsstring>[kStackParaDim]</argsstring>
+        <name>rows_buffer_</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::rows_buffer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="421" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="421" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a7deb7838b757df19d976097614eec774" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename OrderOf</type>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>QueryBases</definition>
+        <argsstring>(MemoryArena &amp;arena, const SplineView &amp;spline, Span&lt; const int64_t &gt; cp_strides, const double *u, OrderOf &amp;&amp;order_of)</argsstring>
+        <name>QueryBases</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::QueryBases</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+          <declname>arena</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int64_t &gt;</type>
+          <declname>cp_strides</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>OrderOf &amp;&amp;</type>
+          <declname>order_of</declname>
+        </param>
+        <briefdescription>
+<para>order_of(d) is the highest derivative order needed along axis d. The table holds all rows up to it; rows above the degree are zero, so the products below need no order check. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="328" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="328" bodyend="358"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a762af9ee9cdbb3597f464acf41582e9e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t ControlPoint</definition>
+        <argsstring>(int64_t s) const</argsstring>
+        <name>ControlPoint</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::ControlPoint</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+<para>control point index of support s </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="361" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="361" bodyend="369"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a8491b54bcb0ea15744b30a5577121ef9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename OrderOf</type>
+          </param>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double Product</definition>
+        <argsstring>(int64_t s, OrderOf &amp;&amp;order_of, int64_t &amp;cp) const</argsstring>
+        <name>Product</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::Product</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>OrderOf &amp;&amp;</type>
+          <declname>order_of</declname>
+        </param>
+        <param>
+          <type>int64_t &amp;</type>
+          <declname>cp</declname>
+        </param>
+        <briefdescription>
+<para>tensor product of the order_of(d)-th 1D derivatives at support s. cp is set to the control point index of s. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="374" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="374" bodyend="388"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a7f8019adb656d1a0db9afbe18006eeb4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename OrderOf</type>
+          </param>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double Product</definition>
+        <argsstring>(int64_t s, OrderOf &amp;&amp;order_of) const</argsstring>
+        <name>Product</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::Product</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>OrderOf &amp;&amp;</type>
+          <declname>order_of</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="391" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="391" bodyend="402"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1af76a6f17b31b142c5867cc4c1e7a3649" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QueryBases</definition>
+        <argsstring>(const QueryBases &amp;)=delete</argsstring>
+        <name>QueryBases</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::QueryBases</qualifiedname>
+        <param>
+          <type>const QueryBases &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="404" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a5cf208367c0075ac70c80d2262fd6f65" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a7deb7838b757df19d976097614eec774" kindref="member">QueryBases</ref> &amp;</type>
+        <definition>QueryBases &amp; operator=</definition>
+        <argsstring>(const QueryBases &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a7deb7838b757df19d976097614eec774" kindref="member">QueryBases</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="405" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a158fa8987175554045f629830bf1dcf2" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>N</declname>
+            <defname>N</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; T &gt;</type>
+        <definition>static Span&lt; T &gt; Storage</definition>
+        <argsstring>(MemoryArena &amp;arena, T(&amp;buffer)[N], int32_t n)</argsstring>
+        <name>Storage</name>
+        <qualifiedname>splinepy::core::detail::QueryBases::Storage</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+          <declname>arena</declname>
+        </param>
+        <param>
+          <type>T(&amp;)</type>
+          <declname>buffer</declname>
+          <array>[N]</array>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para>the inline buffer if it is large enough, else arena memory </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="410" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="410" bodyend="413"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The 1D bases (and their derivatives) of one query along every axis, and the decoding of a flat support index. <ref refid="structsplinepy_1_1core_1_1Scratch" kindref="compound">Scratch</ref> comes from the arena, so open a scope per query. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>QueryBases</label>
+        <link refid="classsplinepy_1_1core_1_1detail_1_1QueryBases"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-spline_</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>-cp_strides_</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>-starts_</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>-rows_</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AxisArray&lt; splinepy::core::Span&lt; const double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-values_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Span&lt; const double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="10">
+        <label>Span&lt; const double * &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; const double * &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Span&lt; const double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; const double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Span&lt; const int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; const int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>Span&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>SplineView</label>
+        <link refid="structsplinepy_1_1core_1_1SplineView"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+degrees</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+knot_vectors</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="322" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="322" bodyend="422"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a762af9ee9cdbb3597f464acf41582e9e" prot="public" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>ControlPoint</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1aeb5529f1536782b417916fc316117656" prot="private" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>cp_strides_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a5cf208367c0075ac70c80d2262fd6f65" prot="public" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>operator=</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a8491b54bcb0ea15744b30a5577121ef9" prot="public" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>Product</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a7f8019adb656d1a0db9afbe18006eeb4" prot="public" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>Product</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a7deb7838b757df19d976097614eec774" prot="public" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>QueryBases</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1af76a6f17b31b142c5867cc4c1e7a3649" prot="public" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>QueryBases</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a84019f3e3e83b3872386819d20cfb2ea" prot="private" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>rows_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a82345728244925b1ddadcd023b622623" prot="private" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>rows_buffer_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1af1c2477d57278160ed930f783ed39c79" prot="private" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>spline_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a8e8996aca75626aa96a82629fbb821e9" prot="private" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>starts_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1ad76e807bbc4c011520f0ec847fb5f71f" prot="private" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>starts_buffer_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a158fa8987175554045f629830bf1dcf2" prot="private" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>Storage</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1QueryBases_1a8d83f58a1b7e267019d15b8ad4b0739e" prot="private" virt="non-virtual"><scope>splinepy::core::detail::QueryBases</scope><name>table_buffer_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

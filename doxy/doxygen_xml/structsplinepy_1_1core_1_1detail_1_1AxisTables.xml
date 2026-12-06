@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1detail_1_1AxisTables" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::detail::AxisTables</compoundname>
+    <includes refid="kernels_8hpp" local="no">kernels.hpp</includes>
+    <innerclass refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1_1PadRows" prot="public">splinepy::core::detail::AxisTables::PadRows</innerclass>
+    <templateparamlist>
+      <param>
+        <type>int</type>
+        <declname>PD</declname>
+        <defname>PD</defname>
+      </param>
+      <param>
+        <type>bool</type>
+        <declname>HasKnots</declname>
+        <defname>HasKnots</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a8f53c4d3c80a7b7178530d315860865b" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double rows[PD][kKernelMaxRows *kKernelMaxWidth]</definition>
+        <argsstring>[PD][kKernelMaxRows *kKernelMaxWidth]</argsstring>
+        <name>rows</name>
+        <qualifiedname>splinepy::core::detail::AxisTables::rows</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="173" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="173" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1AxisTables_1ab4b81741439ff036eb465c9366e94f29" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t start[PD]</definition>
+        <argsstring>[PD]</argsstring>
+        <name>start</name>
+        <qualifiedname>splinepy::core::detail::AxisTables::start</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="174" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="174" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a6f8ff1ca0d688b13f7cf1d82058673bb" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t stride[PD]</definition>
+        <argsstring>[PD]</argsstring>
+        <name>stride</name>
+        <qualifiedname>splinepy::core::detail::AxisTables::stride</qualifiedname>
+        <briefdescription>
+<para>control point index stride per axis, axis 0 fastest </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="176" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="176" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a843a4bc8e482090cb434052dd67f9b43" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> void</type>
+        <definition>SPLINEPY_HD void SetStrides</definition>
+        <argsstring>(const SplineView &amp;f)</argsstring>
+        <name>SetStrides</name>
+        <qualifiedname>splinepy::core::detail::AxisTables::SetStrides</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="178" column="20" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="178" bodyend="186"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1detail_1_1AxisTables_1ae8cd533ee023786da04fffd002a7afc5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref></type>
+        <definition>SPLINEPY_HD AxisTables</definition>
+        <argsstring>(const SplineView &amp;f, const double *u, const int32_t *max_order)</argsstring>
+        <name>AxisTables</name>
+        <qualifiedname>splinepy::core::detail::AxisTables::AxisTables</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>max_order</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="189" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="189" bodyend="194"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1detail_1_1AxisTables_1ae8e0655151b7c241e98b0db4b1417acc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref></type>
+        <definition>SPLINEPY_HD AxisTables</definition>
+        <argsstring>(PadRows, const SplineView &amp;f, const double *u, const int32_t *hi)</argsstring>
+        <name>AxisTables</name>
+        <qualifiedname>splinepy::core::detail::AxisTables::AxisTables</qualifiedname>
+        <param>
+          <type><ref refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1_1PadRows" kindref="compound">PadRows</ref></type>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>const int32_t *</type>
+          <declname>hi</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="200" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="200" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a8f9ab394abfbc9c578463f5b37acd676" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="common_8hpp_1ac6888f75753dbd18a5fef6c68261115d" kindref="member">SPLINEPY_HD</ref> const double *</type>
+        <definition>SPLINEPY_HD const double * Row</definition>
+        <argsstring>(int d, int32_t k, int32_t width) const</argsstring>
+        <name>Row</name>
+        <qualifiedname>splinepy::core::detail::AxisTables::Row</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>d</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>k</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>width</declname>
+        </param>
+        <briefdescription>
+<para>row k of axis d </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="213" column="28" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="213" bodyend="215"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Per query 1D bases of all axes. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>AxisTables&lt; PD, HasKnots &gt;</label>
+        <link refid="structsplinepy_1_1core_1_1detail_1_1AxisTables"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" line="172" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/kernels.hpp" bodystart="172" bodyend="216"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1ae8cd533ee023786da04fffd002a7afc5" prot="public" virt="non-virtual"><scope>splinepy::core::detail::AxisTables</scope><name>AxisTables</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1ae8e0655151b7c241e98b0db4b1417acc" prot="public" virt="non-virtual"><scope>splinepy::core::detail::AxisTables</scope><name>AxisTables</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a8f9ab394abfbc9c578463f5b37acd676" prot="public" virt="non-virtual"><scope>splinepy::core::detail::AxisTables</scope><name>Row</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a8f53c4d3c80a7b7178530d315860865b" prot="public" virt="non-virtual"><scope>splinepy::core::detail::AxisTables</scope><name>rows</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a843a4bc8e482090cb434052dd67f9b43" prot="public" virt="non-virtual"><scope>splinepy::core::detail::AxisTables</scope><name>SetStrides</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1ab4b81741439ff036eb465c9366e94f29" prot="public" virt="non-virtual"><scope>splinepy::core::detail::AxisTables</scope><name>start</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1AxisTables_1a6f8ff1ca0d688b13f7cf1d82058673bb" prot="public" virt="non-virtual"><scope>splinepy::core::detail::AxisTables</scope><name>stride</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

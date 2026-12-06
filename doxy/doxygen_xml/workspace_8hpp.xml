@@ -1,0 +1,621 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="workspace_8hpp" kind="file" language="C++">
+    <compoundname>workspace.hpp</compoundname>
+    <includes local="no">algorithm</includes>
+    <includes local="no">atomic</includes>
+    <includes local="no">cstddef</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">mutex</includes>
+    <includes local="no">thread</includes>
+    <includes refid="common_8hpp" local="yes">splinepy/core/common.hpp</includes>
+    <includes refid="parallel__for_8hpp" local="yes">splinepy/core/concurrency/parallel_for.hpp</includes>
+    <includes refid="memory__arena_8hpp" local="yes">splinepy/core/memory/memory_arena.hpp</includes>
+    <includes refid="options_8hpp" local="yes">splinepy/core/options.hpp</includes>
+    <includedby refid="add_8cpp" local="yes">add.cpp</includedby>
+    <includedby refid="basis_8cpp" local="yes">basis.cpp</includedby>
+    <includedby refid="coarsen_8cpp" local="yes">coarsen.cpp</includedby>
+    <includedby refid="compose_8cpp" local="yes">compose.cpp</includedby>
+    <includedby refid="derivative_8cpp" local="yes">derivative.cpp</includedby>
+    <includedby refid="export_8cpp" local="yes">export.cpp</includedby>
+    <includedby refid="hierarchy_8cpp" local="yes">hierarchy.cpp</includedby>
+    <includedby refid="interfaces_8cpp" local="yes">interfaces.cpp</includedby>
+    <includedby refid="manipulation__helpers_8hpp" local="yes">manipulation_helpers.hpp</includedby>
+    <includedby refid="multiply_8cpp" local="yes">multiply.cpp</includedby>
+    <includedby refid="orientations_8cpp" local="yes">orientations.cpp</includedby>
+    <includedby refid="core_2hierarchy_2proximity_8cpp" local="yes">proximity.cpp</includedby>
+    <includedby refid="queries_8cpp" local="yes">queries.cpp</includedby>
+    <includedby refid="query__helpers_8hpp" local="yes">query_helpers.hpp</includedby>
+    <includedby refid="refine_8cpp" local="yes">refine.cpp</includedby>
+    <includedby refid="search_8cpp" local="yes">search.cpp</includedby>
+    <incdepgraph>
+      <node id="8">
+        <label>splinepy/core/common.hpp</label>
+        <link refid="common_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>splinepy/core/concurrency/parallel_for.hpp</label>
+        <link refid="parallel__for_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>splinepy/core/concurrency/thread_pool.hpp</label>
+        <link refid="thread__pool_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>splinepy/core/memory/buffer.hpp</label>
+        <link refid="buffer_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>splinepy/core/memory/dynamic_buffer.hpp</label>
+        <link refid="dynamic__buffer_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>splinepy/core/memory/memory_arena.hpp</label>
+        <link refid="memory__arena_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>splinepy/core/memory/span.hpp</label>
+        <link refid="span_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>workspace.hpp</label>
+        <link refid="workspace_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>splinepy/core/options.hpp</label>
+        <link refid="options_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>algorithm</label>
+      </node>
+      <node id="3">
+        <label>atomic</label>
+      </node>
+      <node id="17">
+        <label>cassert</label>
+      </node>
+      <node id="4">
+        <label>cstddef</label>
+      </node>
+      <node id="9">
+        <label>cstdint</label>
+      </node>
+      <node id="22">
+        <label>cstdlib</label>
+      </node>
+      <node id="18">
+        <label>cstring</label>
+      </node>
+      <node id="23">
+        <label>initializer_list</label>
+      </node>
+      <node id="24">
+        <label>iterator</label>
+      </node>
+      <node id="19">
+        <label>limits</label>
+      </node>
+      <node id="5">
+        <label>memory</label>
+      </node>
+      <node id="6">
+        <label>mutex</label>
+      </node>
+      <node id="20">
+        <label>new</label>
+      </node>
+      <node id="10">
+        <label>stdexcept</label>
+      </node>
+      <node id="11">
+        <label>string</label>
+      </node>
+      <node id="7">
+        <label>thread</label>
+      </node>
+      <node id="15">
+        <label>type_traits</label>
+      </node>
+      <node id="12">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>add.cpp</label>
+        <link refid="add_8cpp"/>
+      </node>
+      <node id="5">
+        <label>compose.cpp</label>
+        <link refid="compose_8cpp"/>
+      </node>
+      <node id="12">
+        <label>derivative_spline.cpp</label>
+        <link refid="derivative__spline_8cpp"/>
+      </node>
+      <node id="18">
+        <label>multiply.cpp</label>
+        <link refid="multiply_8cpp"/>
+      </node>
+      <node id="17">
+        <label>split.cpp</label>
+        <link refid="split_8cpp"/>
+      </node>
+      <node id="4">
+        <label>coarsen.cpp</label>
+        <link refid="coarsen_8cpp"/>
+      </node>
+      <node id="7">
+        <label>export.cpp</label>
+        <link refid="export_8cpp"/>
+      </node>
+      <node id="8">
+        <label>hierarchy.cpp</label>
+        <link refid="hierarchy_8cpp"/>
+      </node>
+      <node id="20">
+        <label>proximity.cpp</label>
+        <link refid="core_2hierarchy_2proximity_8cpp"/>
+      </node>
+      <node id="21">
+        <label>queries.cpp</label>
+        <link refid="queries_8cpp"/>
+      </node>
+      <node id="25">
+        <label>refine.cpp</label>
+        <link refid="refine_8cpp"/>
+      </node>
+      <node id="11">
+        <label>axis_map.cpp</label>
+        <link refid="axis__map_8cpp"/>
+      </node>
+      <node id="10">
+        <label>manipulation_helpers.hpp</label>
+        <link refid="manipulation__helpers_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>elevate_degree.cpp</label>
+        <link refid="elevate__degree_8cpp"/>
+      </node>
+      <node id="14">
+        <label>extract.cpp</label>
+        <link refid="extract_8cpp"/>
+      </node>
+      <node id="15">
+        <label>insert_knots.cpp</label>
+        <link refid="insert__knots_8cpp"/>
+      </node>
+      <node id="16">
+        <label>remove_knots.cpp</label>
+        <link refid="remove__knots_8cpp"/>
+      </node>
+      <node id="1">
+        <label>workspace.hpp</label>
+        <link refid="workspace_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>interfaces.cpp</label>
+        <link refid="interfaces_8cpp"/>
+      </node>
+      <node id="19">
+        <label>orientations.cpp</label>
+        <link refid="orientations_8cpp"/>
+      </node>
+      <node id="3">
+        <label>basis.cpp</label>
+        <link refid="basis_8cpp"/>
+      </node>
+      <node id="6">
+        <label>derivative.cpp</label>
+        <link refid="derivative_8cpp"/>
+      </node>
+      <node id="22">
+        <label>query_helpers.hpp</label>
+        <link refid="query__helpers_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>evaluate.cpp</label>
+        <link refid="evaluate_8cpp"/>
+      </node>
+      <node id="24">
+        <label>jacobian.cpp</label>
+        <link refid="jacobian_8cpp"/>
+      </node>
+      <node id="26">
+        <label>search.cpp</label>
+        <link refid="search_8cpp"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classsplinepy_1_1core_1_1Workspace" prot="public">splinepy::core::Workspace</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1Workspace_1_1Slot" prot="private">splinepy::core::Workspace::Slot</innerclass>
+    <innerclass refid="classsplinepy_1_1core_1_1WorkspaceRef" prot="public">splinepy::core::WorkspaceRef</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1Scratch" prot="public">splinepy::core::Scratch</innerclass>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1core">splinepy::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;algorithm&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;atomic&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;mutex&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;thread&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="common_8hpp" kindref="compound">splinepy/core/common.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="parallel__for_8hpp" kindref="compound">splinepy/core/concurrency/parallel_for.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="memory__arena_8hpp" kindref="compound">splinepy/core/memory/memory_arena.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="options_8hpp" kindref="compound">splinepy/core/options.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1core" kindref="compound">splinepy::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="classsplinepy_1_1core_1_1Workspace" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref><sp/>{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="28" refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref>(std::size_t<sp/>per_thread_bytes<sp/>=<sp/>64<sp/>*<sp/>1024,</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t<sp/>num_threads<sp/>=<sp/>0)</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a83ab64179bc4a95ad9dcdff5c0519c87" kindref="member">per_thread_bytes_</ref>(std::<ref refid="slsqp_8c_1affe776513b24d84b39af8ab0930fef7f" kindref="member">max</ref>(per_thread_bytes,<sp/>std::size_t{1024}))<sp/>{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::size_t<sp/>hw_threads<sp/>=<sp/>std::max&lt;std::size_t&gt;(</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>1,</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(std::thread::hardware_concurrency()));</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a7ba0ee47fe831dc0b653ca66e99205bb" kindref="member">Reserve</ref>((num_threads<sp/>&gt;<sp/>0)<sp/>?<sp/>num_threads<sp/>:<sp/>hw_threads);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="classsplinepy_1_1core_1_1Workspace_1a5a1da57fc183f6e42d628e71f489ff87" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a5a1da57fc183f6e42d628e71f489ff87" kindref="member">~Workspace</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="classsplinepy_1_1core_1_1Workspace_1a5940aa6b926ab1d37a1d3de1e452883c" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a5940aa6b926ab1d37a1d3de1e452883c" kindref="member">Workspace</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="40" refid="classsplinepy_1_1core_1_1Workspace_1a321745a7bd834238fa26da2591907acc" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref>&amp;<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a321745a7bd834238fa26da2591907acc" kindref="member">operator=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="classsplinepy_1_1core_1_1Workspace_1a3ddeb65ddbe32e1cd7297bdd62851fcf" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a3ddeb65ddbe32e1cd7297bdd62851fcf" kindref="member">Workspace</ref>(<ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref>&amp;&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="43" refid="classsplinepy_1_1core_1_1Workspace_1a9037ddb9d9668c92e345edc5c4108fea" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref>&amp;<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a9037ddb9d9668c92e345edc5c4108fea" kindref="member">operator=</ref>(<ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref>&amp;&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="classsplinepy_1_1core_1_1Workspace_1abe49f4879dae85d5cafa43ec5560774f" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref>&amp;<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1abe49f4879dae85d5cafa43ec5560774f" kindref="member">GetThreadArena</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>thread_id<sp/>=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*<ref refid="classsplinepy_1_1core_1_1Workspace_1a355aac47dfb2d471a0188283ade3c531" kindref="member">SlotAt</ref>(<ref refid="classsplinepy_1_1core_1_1Workspace_1a59039346d30f5a33bee5608b80b948ae" kindref="member">ToIndex</ref>(thread_id)).<ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a3778972001f6903ae95113f790230ef7" kindref="member">arena</ref>;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="classsplinepy_1_1core_1_1Workspace_1a584cafcf5082a7067f747a3f9a9644f0" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref>&amp;<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a584cafcf5082a7067f747a3f9a9644f0" kindref="member">GetWorkerWorkspace</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>thread_id)<sp/>{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot" kindref="compound">Slot</ref>&amp;<sp/>slot<sp/>=<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a355aac47dfb2d471a0188283ade3c531" kindref="member">SlotAt</ref>(<ref refid="classsplinepy_1_1core_1_1Workspace_1a59039346d30f5a33bee5608b80b948ae" kindref="member">ToIndex</ref>(thread_id));</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!slot.<ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" kindref="member">worker</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>slot.<ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" kindref="member">worker</ref><sp/>=<sp/>std::make_unique&lt;Workspace&gt;(<ref refid="classsplinepy_1_1core_1_1Workspace_1a83ab64179bc4a95ad9dcdff5c0519c87" kindref="member">per_thread_bytes_</ref>,<sp/>1);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*slot.<ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" kindref="member">worker</ref>;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64" refid="classsplinepy_1_1core_1_1Workspace_1a7ba0ee47fe831dc0b653ca66e99205bb" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a7ba0ee47fe831dc0b653ca66e99205bb" kindref="member">Reserve</ref>(std::size_t<sp/>count)<sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(count<sp/>&lt;=<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1acdc5b877c254444c06b5065b65cd8bc2" kindref="member">count_</ref>.load(std::memory_order_acquire))<sp/>{</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>std::lock_guard&lt;std::mutex&gt;<sp/>lock(<ref refid="classsplinepy_1_1core_1_1Workspace_1a281b5ec791338d4378e22ef44a51b4a1" kindref="member">mutex_</ref>);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>n<sp/>=<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1acdc5b877c254444c06b5065b65cd8bc2" kindref="member">count_</ref>.load(std::memory_order_relaxed);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(;<sp/>n<sp/>&lt;<sp/>count;<sp/>++n)<sp/>{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t<sp/>segment,<sp/>offset;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1af5e90f665b19ce9c3b32dcfefd31d79b" kindref="member">Locate</ref>(n,<sp/>segment,<sp/>offset);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classsplinepy_1_1core_1_1Workspace_1aa8878e98d6ac7e1da891da9c10f16e91" kindref="member">segments_</ref>[segment])<sp/>{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1aa8878e98d6ac7e1da891da9c10f16e91" kindref="member">segments_</ref>[segment]<sp/>=</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::make_unique&lt;Slot[]&gt;(std::size_t{1}<sp/>&lt;&lt;<sp/>segment);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1aa8878e98d6ac7e1da891da9c10f16e91" kindref="member">segments_</ref>[segment][offset].arena<sp/>=</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::make_unique&lt;MemoryArena&gt;(<ref refid="classsplinepy_1_1core_1_1Workspace_1a83ab64179bc4a95ad9dcdff5c0519c87" kindref="member">per_thread_bytes_</ref>);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1acdc5b877c254444c06b5065b65cd8bc2" kindref="member">count_</ref>.store(n<sp/>+<sp/>1,<sp/>std::memory_order_release);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84" refid="classsplinepy_1_1core_1_1Workspace_1aa71d36872f416feaa853788a7a7a7ef8" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1aa71d36872f416feaa853788a7a7a7ef8" kindref="member">Clear</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>std::lock_guard&lt;std::mutex&gt;<sp/>lock(<ref refid="classsplinepy_1_1core_1_1Workspace_1a281b5ec791338d4378e22ef44a51b4a1" kindref="member">mutex_</ref>);</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1ae1df3c386067ee93abd687aa4d1cf6c1" kindref="member">ForEachSlot</ref>([](<ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot" kindref="compound">Slot</ref>&amp;<sp/>slot)<sp/>{</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>slot.<ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a3778972001f6903ae95113f790230ef7" kindref="member">arena</ref>-&gt;Clear();</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(slot.<ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" kindref="member">worker</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>slot.<ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" kindref="member">worker</ref>-&gt;Clear();</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95" refid="classsplinepy_1_1core_1_1Workspace_1a23cb00cfeb961b471e9b866b2929af50" refkind="member"><highlight class="normal"><sp/><sp/>[[nodiscard]]<sp/>std::size_t<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a23cb00cfeb961b471e9b866b2929af50" kindref="member">NumThreadArenas</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1acdc5b877c254444c06b5065b65cd8bc2" kindref="member">count_</ref>.load(std::memory_order_acquire);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="100" refid="structsplinepy_1_1core_1_1Workspace_1_1Slot" refkind="compound"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot" kindref="compound">Slot</ref><sp/>{</highlight></codeline>
+<codeline lineno="101" refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a3778972001f6903ae95113f790230ef7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;MemoryArena&gt;<sp/><ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a3778972001f6903ae95113f790230ef7" kindref="member">arena</ref>;</highlight></codeline>
+<codeline lineno="102" refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::unique_ptr&lt;Workspace&gt;<sp/><ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" kindref="member">worker</ref>;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/>};</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Segment<sp/>k<sp/>holds<sp/>2^k<sp/>slots,<sp/>enough<sp/>for<sp/>any<sp/>std::size_t<sp/>index.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106" refid="classsplinepy_1_1core_1_1Workspace_1a0fd137749c0156d18062916baaa6df08" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>std::size_t<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a0fd137749c0156d18062916baaa6df08" kindref="member">kNumSegments</ref><sp/>=<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(std::size_t)<sp/>*<sp/>8;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108" refid="classsplinepy_1_1core_1_1Workspace_1a59039346d30f5a33bee5608b80b948ae" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::size_t<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a59039346d30f5a33bee5608b80b948ae" kindref="member">ToIndex</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>thread_id)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(thread_id<sp/>&gt;=<sp/>0<sp/>?<sp/>thread_id<sp/>:<sp/>0);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight></codeline>
+<codeline lineno="112" refid="classsplinepy_1_1core_1_1Workspace_1af5e90f665b19ce9c3b32dcfefd31d79b" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1af5e90f665b19ce9c3b32dcfefd31d79b" kindref="member">Locate</ref>(std::size_t<sp/>index,</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t&amp;<sp/>segment,</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t&amp;<sp/>offset)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::size_t<sp/>v<sp/>=<sp/>index<sp/>+<sp/>1;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>segment<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>((v<sp/>&gt;&gt;<sp/>(segment<sp/>+<sp/>1))<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>++segment;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/>offset<sp/>=<sp/>v<sp/>-<sp/>(std::size_t{1}<sp/>&lt;&lt;<sp/>segment);</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123" refid="classsplinepy_1_1core_1_1Workspace_1a355aac47dfb2d471a0188283ade3c531" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1core_1_1Workspace_1_1Slot" kindref="compound">Slot</ref>&amp;<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a355aac47dfb2d471a0188283ade3c531" kindref="member">SlotAt</ref>(std::size_t<sp/>index)<sp/>{</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(index<sp/>&gt;=<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1acdc5b877c254444c06b5065b65cd8bc2" kindref="member">count_</ref>.load(std::memory_order_acquire))<sp/>{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a7ba0ee47fe831dc0b653ca66e99205bb" kindref="member">Reserve</ref>(index<sp/>+<sp/>1);</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/>std::size_t<sp/>segment,<sp/>offset;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1af5e90f665b19ce9c3b32dcfefd31d79b" kindref="member">Locate</ref>(index,<sp/>segment,<sp/>offset);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1aa8878e98d6ac7e1da891da9c10f16e91" kindref="member">segments_</ref>[segment][offset];</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Fn&gt;</highlight></codeline>
+<codeline lineno="133" refid="classsplinepy_1_1core_1_1Workspace_1ae1df3c386067ee93abd687aa4d1cf6c1" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1ae1df3c386067ee93abd687aa4d1cf6c1" kindref="member">ForEachSlot</ref>(Fn&amp;&amp;<sp/>fn)<sp/>{</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::size_t<sp/>n<sp/>=<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1acdc5b877c254444c06b5065b65cd8bc2" kindref="member">count_</ref>.load(std::memory_order_acquire);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(std::size_t<sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>n;<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t<sp/>segment,<sp/>offset;</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1af5e90f665b19ce9c3b32dcfefd31d79b" kindref="member">Locate</ref>(i,<sp/>segment,<sp/>offset);</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>fn(<ref refid="classsplinepy_1_1core_1_1Workspace_1aa8878e98d6ac7e1da891da9c10f16e91" kindref="member">segments_</ref>[segment][offset]);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="142" refid="classsplinepy_1_1core_1_1Workspace_1a83ab64179bc4a95ad9dcdff5c0519c87" refkind="member"><highlight class="normal"><sp/><sp/>std::size_t<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a83ab64179bc4a95ad9dcdff5c0519c87" kindref="member">per_thread_bytes_</ref>{64<sp/>*<sp/>1024};</highlight></codeline>
+<codeline lineno="143" refid="classsplinepy_1_1core_1_1Workspace_1aa8878e98d6ac7e1da891da9c10f16e91" refkind="member"><highlight class="normal"><sp/><sp/>std::unique_ptr&lt;Slot[]&gt;<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1aa8878e98d6ac7e1da891da9c10f16e91" kindref="member">segments_</ref>[<ref refid="classsplinepy_1_1core_1_1Workspace_1a0fd137749c0156d18062916baaa6df08" kindref="member">kNumSegments</ref>];</highlight></codeline>
+<codeline lineno="144" refid="classsplinepy_1_1core_1_1Workspace_1acdc5b877c254444c06b5065b65cd8bc2" refkind="member"><highlight class="normal"><sp/><sp/>std::atomic&lt;std::size_t&gt;<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1acdc5b877c254444c06b5065b65cd8bc2" kindref="member">count_</ref>{0};</highlight></codeline>
+<codeline lineno="145" refid="classsplinepy_1_1core_1_1Workspace_1a281b5ec791338d4378e22ef44a51b4a1" refkind="member"><highlight class="normal"><sp/><sp/>std::mutex<sp/><ref refid="classsplinepy_1_1core_1_1Workspace_1a281b5ec791338d4378e22ef44a51b4a1" kindref="member">mutex_</ref>;</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152" refid="namespacesplinepy_1_1core_1ac5673a1ea3743cf547f6477c482e8f80" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref>&amp;<sp/><ref refid="namespacesplinepy_1_1core_1ac5673a1ea3743cf547f6477c482e8f80" kindref="member">DefaultWorkspace</ref>(std::size_t<sp/>per_thread_bytes<sp/>=<sp/>64<sp/>*<sp/>1024)<sp/>{</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">thread_local</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref><sp/>workspace(per_thread_bytes,<sp/>1);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>workspace;</highlight></codeline>
+<codeline lineno="155"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160" refid="namespacesplinepy_1_1core_1a2ebfefffbb98944ca1615bbc79308143" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1a2ebfefffbb98944ca1615bbc79308143" kindref="member">ReleaseDefaultWorkspaceMemory</ref>()<sp/>{<sp/><ref refid="namespacesplinepy_1_1core_1ac5673a1ea3743cf547f6477c482e8f80" kindref="member">DefaultWorkspace</ref>().<ref refid="classsplinepy_1_1core_1_1Workspace_1aa71d36872f416feaa853788a7a7a7ef8" kindref="member">Clear</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight></codeline>
+<codeline lineno="167" refid="classsplinepy_1_1core_1_1WorkspaceRef" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" kindref="member">WorkspaceRef</ref><sp/>{</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="171" refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" kindref="member">WorkspaceRef</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref>&amp;<sp/>options,</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::size_t<sp/>per_thread_bytes,</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nthreads)<sp/>{</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(options.<ref refid="structsplinepy_1_1core_1_1Options_1adfe2eed13a785f0f46cd747d68353308" kindref="member">workspace</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" kindref="member">ws_</ref><sp/>=<sp/>options.<ref refid="structsplinepy_1_1core_1_1Options_1adfe2eed13a785f0f46cd747d68353308" kindref="member">workspace</ref>;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" kindref="member">ws_</ref><sp/>=<sp/>&amp;<ref refid="namespacesplinepy_1_1core_1ac5673a1ea3743cf547f6477c482e8f80" kindref="member">DefaultWorkspace</ref>(per_thread_bytes);</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" kindref="member">ws_</ref>-&gt;Reserve(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="namespacesplinepy_1_1core_1a5dd5b32becbb53291e0aba1cedac2474" kindref="member">ResolveThreadCount</ref>(nthreads)));</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"></highlight></codeline>
+<codeline lineno="182" refid="classsplinepy_1_1core_1_1WorkspaceRef_1ae44fc3828444da901619f62e9ded2c3f" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1ae44fc3828444da901619f62e9ded2c3f" kindref="member">WorkspaceRef</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" kindref="member">WorkspaceRef</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="183" refid="classsplinepy_1_1core_1_1WorkspaceRef_1ae3951a32352a3b0973df4e050020afb2" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" kindref="member">WorkspaceRef</ref>&amp;<sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1ae3951a32352a3b0973df4e050020afb2" kindref="member">operator=</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a228d7909de5119a59866ca81708a02ba" kindref="member">WorkspaceRef</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185" refid="classsplinepy_1_1core_1_1WorkspaceRef_1abff112b09bdde47652f75ec609dc2753" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref>*<sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1abff112b09bdde47652f75ec609dc2753" kindref="member">get</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" kindref="member">ws_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="186" refid="classsplinepy_1_1core_1_1WorkspaceRef_1a9930bbb80570713f59ca6903b085da0e" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref>*<sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a9930bbb80570713f59ca6903b085da0e" kindref="member">operator-&gt;</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" kindref="member">ws_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="187" refid="classsplinepy_1_1core_1_1WorkspaceRef_1a2492ba9c4140372759b94e481cc7b747" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref>&amp;<sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a2492ba9c4140372759b94e481cc7b747" kindref="member">operator*</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*<ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" kindref="member">ws_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="190" refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref>*<sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef_1a840810de50b86a4dd717e6863a11a1e3" kindref="member">ws_</ref>{</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="191"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/>Options</highlight></codeline>
+<codeline lineno="197" refid="namespacesplinepy_1_1core_1a678dd20c025ed6b799b052573e6f4f73" refkind="member"><highlight class="normal"><ref refid="namespacesplinepy_1_1core_1a678dd20c025ed6b799b052573e6f4f73" kindref="member">WorkerOptions</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref>&amp;<sp/>options,<sp/><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref>&amp;<sp/>ws,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>thread_id)<sp/>{</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref><sp/>worker<sp/>=<sp/>options;</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/>worker.<ref refid="structsplinepy_1_1core_1_1Options_1a2b6a46c4274b223ea03fb4a7b80f4a5a" kindref="member">nthreads</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/>worker.<ref refid="structsplinepy_1_1core_1_1Options_1adfe2eed13a785f0f46cd747d68353308" kindref="member">workspace</ref><sp/>=<sp/>&amp;ws.<ref refid="classsplinepy_1_1core_1_1Workspace_1a584cafcf5082a7067f747a3f9a9644f0" kindref="member">GetWorkerWorkspace</ref>(thread_id);</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>worker;</highlight></codeline>
+<codeline lineno="202"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205" refid="structsplinepy_1_1core_1_1Scratch" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1Scratch" kindref="compound">Scratch</ref><sp/>{</highlight></codeline>
+<codeline lineno="208" refid="structsplinepy_1_1core_1_1Scratch_1ad43d54b2cee7dd71c67cd3218118b59e" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref>&amp;<sp/><ref refid="structsplinepy_1_1core_1_1Scratch_1ad43d54b2cee7dd71c67cd3218118b59e" kindref="member">arena</ref>;</highlight></codeline>
+<codeline lineno="209" refid="structsplinepy_1_1core_1_1Scratch_1ac1dfa034940953aececbaada11f2b076" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref>&amp;<sp/><ref refid="structsplinepy_1_1core_1_1Scratch_1ac1dfa034940953aececbaada11f2b076" kindref="member">workspace</ref>;</highlight></codeline>
+<codeline lineno="210" refid="structsplinepy_1_1core_1_1Scratch_1a9b61df5d32336fad4da524d04a01b329" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1Scratch_1a9b61df5d32336fad4da524d04a01b329" kindref="member">thread</ref>;</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"></highlight></codeline>
+<codeline lineno="215" refid="structsplinepy_1_1core_1_1Scratch_1a16d599294bea10c366f6889c39be3a0e" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref><sp/><ref refid="structsplinepy_1_1core_1_1Scratch_1a16d599294bea10c366f6889c39be3a0e" kindref="member">Nested</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref>&amp;<sp/>options)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref><sp/>nested<sp/>=<sp/><ref refid="namespacesplinepy_1_1core_1a678dd20c025ed6b799b052573e6f4f73" kindref="member">WorkerOptions</ref>(options,<sp/><ref refid="structsplinepy_1_1core_1_1Scratch_1ac1dfa034940953aececbaada11f2b076" kindref="member">workspace</ref>,<sp/><ref refid="structsplinepy_1_1core_1_1Scratch_1a9b61df5d32336fad4da524d04a01b329" kindref="member">thread</ref>);</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/>nested.<ref refid="structsplinepy_1_1core_1_1Options_1a4f77e49d6d6b815f9996e52d7afd9631" kindref="member">validate</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>nested;</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="220"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Index,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Function&gt;</highlight></codeline>
+<codeline lineno="227" refid="namespacesplinepy_1_1core_1a079a761a9ec3ddc4038bd51e549c814b" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1a079a761a9ec3ddc4038bd51e549c814b" kindref="member">ParallelForScratch</ref>(Index<sp/>count,</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nthreads,</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref>&amp;<sp/>options,</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Function&amp;&amp;<sp/>fn)<sp/>{</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!(count<sp/>&gt;<sp/>0))<sp/>{</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>threads<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>std::min(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(count),</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">std::size_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="namespacesplinepy_1_1core_1a5dd5b32becbb53291e0aba1cedac2474" kindref="member">ResolveThreadCount</ref>(nthreads))));</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1WorkspaceRef" kindref="compound">WorkspaceRef</ref><sp/>workspace(options,<sp/><ref refid="classsplinepy_1_1core_1_1MemoryArena_1a814733146feaf94b4768d22ec8c290c9" kindref="member">MemoryArena::kDefaultBlockSize</ref>,<sp/>threads);</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><ref refid="namespacesplinepy_1_1core_1a93c5eba5ce44433c8403d341398728cd" kindref="member">ParallelForWithThreadId</ref>(Index{0},<sp/>count,<sp/>threads,<sp/>[&amp;](Index<sp/>i,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>thread)<sp/>{</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref>&amp;<sp/>arena<sp/>=<sp/>workspace-&gt;<ref refid="classsplinepy_1_1core_1_1Workspace_1abe49f4879dae85d5cafa43ec5560774f" kindref="member">GetThreadArena</ref>(thread);</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>scope<sp/>=<sp/>arena.<ref refid="classsplinepy_1_1core_1_1MemoryArena_1a70673c90af4f82bbe5e3cd39fbfacd09" kindref="member">CreateScope</ref>();</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/>fn(i,<sp/><ref refid="structsplinepy_1_1core_1_1Scratch" kindref="compound">Scratch</ref>{arena,<sp/>*workspace,<sp/>thread});</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/>});</highlight></codeline>
+<codeline lineno="243"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight></codeline>
+<codeline lineno="245"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::core</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,137 @@
+splinepy.multipatch.Multipatch
+==============================
+
+.. currentmodule:: splinepy.multipatch
+
+.. autoclass:: Multipatch
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       Multipatch.add_fields
+     
+     
+       Multipatch.boundaries_from_continuity
+     
+     
+       Multipatch.boundary_from_function
+     
+     
+       Multipatch.boundary_multipatch
+     
+     
+       Multipatch.boundary_patch_ids
+     
+     
+       Multipatch.clear
+     
+     
+       Multipatch.combine_boundaries
+     
+     
+       Multipatch.control_point_offsets
+     
+     
+       Multipatch.derivative
+     
+     
+       Multipatch.determine_interfaces
+     
+     
+       Multipatch.edit_patches_control_points
+     
+     
+       Multipatch.elevate_degrees
+     
+     
+       Multipatch.evaluate
+     
+     
+       Multipatch.interface_orientations
+     
+     
+       Multipatch.jacobian
+     
+     
+       Multipatch.sample
+     
+     
+       Multipatch.set_boundary
+     
+     
+       Multipatch.set_interface_orientations
+     
+     
+       Multipatch.show
+     
+     
+       Multipatch.uniform_refine
+     
+     
+       Multipatch.update_patch_control_points
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+         Multipatch.n_default_threads
+      
+      
+         Multipatch.same_parametric_bounds
+      
+      
+         Multipatch.boundaries
+      
+      
+         Multipatch.control_points
+      
+      
+         Multipatch.dim
+      
+      
+         Multipatch.extract
+      
+      
+         Multipatch.fields
+      
+      
+         Multipatch.interfaces
+      
+      
+         Multipatch.name
+      
+      
+         Multipatch.para_dim
+      
+      
+         Multipatch.patches
+      
+      
+         Multipatch.show_options
+      
+      
+         Multipatch.spline_data
+      
+      
+         Multipatch.sub_multipatch
+      
+      
+         Multipatch.sub_patch_centers
+      
+   
+   

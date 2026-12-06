@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_f83648978979c8bfe4b13cf8581a0e71" kind="dir">
+    <compoundname>manipulation</compoundname>
+    <innerdir refid="dir_398ee56ed4a9c6b2119c67b36694e2ae">detail</innerdir>
+    <innerfile refid="axis__map_8cpp">axis_map.cpp</innerfile>
+    <innerfile refid="axis__map_8hpp">axis_map.hpp</innerfile>
+    <innerfile refid="elevate__degree_8cpp">elevate_degree.cpp</innerfile>
+    <innerfile refid="elevate__degree_8hpp">elevate_degree.hpp</innerfile>
+    <innerfile refid="extract_8cpp">extract.cpp</innerfile>
+    <innerfile refid="extract_8hpp">extract.hpp</innerfile>
+    <innerfile refid="greville_8cpp">greville.cpp</innerfile>
+    <innerfile refid="greville_8hpp">greville.hpp</innerfile>
+    <innerfile refid="insert__knots_8cpp">insert_knots.cpp</innerfile>
+    <innerfile refid="insert__knots_8hpp">insert_knots.hpp</innerfile>
+    <innerfile refid="manipulation_8hpp">manipulation.hpp</innerfile>
+    <innerfile refid="remove__knots_8cpp">remove_knots.cpp</innerfile>
+    <innerfile refid="remove__knots_8hpp">remove_knots.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/"/>
+  </compounddef>
+</doxygen>

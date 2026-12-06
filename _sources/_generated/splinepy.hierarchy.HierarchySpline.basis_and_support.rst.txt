@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.basis\_and\_support
+======================================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HierarchySpline.basis_and_support

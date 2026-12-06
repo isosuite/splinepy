@@ -1,0 +1,16 @@
+<map id="knots.hpp" name="knots.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="352,5,438,33"/>
+<area shape="rect" id="Node000002" href="$hierarchy_2detail_2grid_8hpp.html" title=" " alt="" coords="320,81,395,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="384,45,366,83,362,79,379,49"/>
+<area shape="rect" id="Node000005" href="$hierarchy_8cpp.html" title=" " alt="" coords="485,157,593,184"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="419,42,529,156,524,156,417,46"/>
+<area shape="rect" id="Node000003" href="$coarsen_8cpp.html" title=" " alt="" coords="5,157,105,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="306,111,106,160,105,154,305,106"/>
+<area shape="rect" id="Node000004" href="$export_8cpp.html" title=" " alt="" coords="128,157,219,184"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="313,115,207,159,205,154,308,115"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="405,112,510,156,504,156,404,117"/>
+<area shape="rect" id="Node000006" href="$core_2hierarchy_2proximity_8cpp.html" title=" " alt="" coords="243,157,352,184"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="340,120,310,158,307,154,335,122"/>
+<area shape="rect" id="Node000007" href="$refine_8cpp.html" title=" " alt="" coords="376,157,462,184"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="379,118,411,157,406,155,377,123"/>
+</map>

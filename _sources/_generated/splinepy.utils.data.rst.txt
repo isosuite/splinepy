@@ -1,0 +1,45 @@
+.. _splinepy.utils.data:
+
+splinepy.utils.data
+===================
+
+.. automodule:: splinepy.utils.data
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      cartesian_product
+      enforce_contiguous
+      make_matrix
+      uniform_query
+   
+   
+
+   
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+      :toctree:
+      :template:
+   
+      MultipatchData
+      SplineData
+      SplineDataAdaptor
+   
+   
+
+   
+   
+   
+
+
+

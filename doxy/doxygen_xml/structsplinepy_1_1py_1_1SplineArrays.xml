@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1py_1_1SplineArrays" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::py::SplineArrays</compoundname>
+    <includes refid="nb__common_8hpp" local="no">nb_common.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1SplineArrays_1a836181a6feccd41d687a366d43a4e952" prot="public" static="no" mutable="no">
+        <type>nb::object</type>
+        <definition>nb::object degrees</definition>
+        <argsstring></argsstring>
+        <name>degrees</name>
+        <qualifiedname>splinepy::py::SplineArrays::degrees</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="309" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="309" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1SplineArrays_1a6a2e74e48c23ff555eb88fc434ac0eb4" prot="public" static="no" mutable="no">
+        <type>nb::object</type>
+        <definition>nb::object knot_vectors</definition>
+        <argsstring></argsstring>
+        <name>knot_vectors</name>
+        <qualifiedname>splinepy::py::SplineArrays::knot_vectors</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="310" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="310" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1SplineArrays_1a73eafe0553dcb6727c65758fb8f3f65b" prot="public" static="no" mutable="no">
+        <type>nb::object</type>
+        <definition>nb::object control_points</definition>
+        <argsstring></argsstring>
+        <name>control_points</name>
+        <qualifiedname>splinepy::py::SplineArrays::control_points</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="311" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="311" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1SplineArrays_1a35b9e88b9612a72d74d51aeea0247f1e" prot="public" static="no" mutable="no">
+        <type>nb::object</type>
+        <definition>nb::object weights</definition>
+        <argsstring></argsstring>
+        <name>weights</name>
+        <qualifiedname>splinepy::py::SplineArrays::weights</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="312" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="312" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1SplineArrays_1acda4822b99af4a29d213a643abf3a574" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; const <ref refid="structsplinepy_1_1core_1_1SplineData" kindref="compound">splinepy::core::SplineData</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const splinepy::core::SplineData&gt; owned</definition>
+        <argsstring></argsstring>
+        <name>owned</name>
+        <qualifiedname>splinepy::py::SplineArrays::owned</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="313" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="313" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1py_1_1SplineArrays_1aa22733a808e935ca7b2411f03ffc9c42" prot="public" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref></type>
+        <definition>splinepy::core::SplineView view</definition>
+        <argsstring></argsstring>
+        <name>view</name>
+        <qualifiedname>splinepy::py::SplineArrays::view</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="314" column="30" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="314" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The arrays of a spline and the view into them. Copying one is how a call pins a spline: a few references, no allocation, and the view stays valid while the GIL is released, even if the spline replaces its arrays. Absent arrays are null objects. A result made in C++ keeps its data in owned and gets NumPy arrays (views of that data) only once Python asks. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>SplineArrays</label>
+        <link refid="structsplinepy_1_1py_1_1SplineArrays"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+view</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AxisArray&lt; splinepy::core::Span&lt; const double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-values_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Span&lt; const double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="6">
+        <label>Span&lt; const double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; const double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>SplineView</label>
+        <link refid="structsplinepy_1_1core_1_1SplineView"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+degrees</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+knot_vectors</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="308" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="308" bodyend="315"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1py_1_1SplineArrays_1a73eafe0553dcb6727c65758fb8f3f65b" prot="public" virt="non-virtual"><scope>splinepy::py::SplineArrays</scope><name>control_points</name></member>
+      <member refid="structsplinepy_1_1py_1_1SplineArrays_1a836181a6feccd41d687a366d43a4e952" prot="public" virt="non-virtual"><scope>splinepy::py::SplineArrays</scope><name>degrees</name></member>
+      <member refid="structsplinepy_1_1py_1_1SplineArrays_1a6a2e74e48c23ff555eb88fc434ac0eb4" prot="public" virt="non-virtual"><scope>splinepy::py::SplineArrays</scope><name>knot_vectors</name></member>
+      <member refid="structsplinepy_1_1py_1_1SplineArrays_1acda4822b99af4a29d213a643abf3a574" prot="public" virt="non-virtual"><scope>splinepy::py::SplineArrays</scope><name>owned</name></member>
+      <member refid="structsplinepy_1_1py_1_1SplineArrays_1aa22733a808e935ca7b2411f03ffc9c42" prot="public" virt="non-virtual"><scope>splinepy::py::SplineArrays</scope><name>view</name></member>
+      <member refid="structsplinepy_1_1py_1_1SplineArrays_1a35b9e88b9612a72d74d51aeea0247f1e" prot="public" virt="non-virtual"><scope>splinepy::py::SplineArrays</scope><name>weights</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

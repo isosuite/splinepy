@@ -1,0 +1,401 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="extraction_8hpp" kind="file" language="C++">
+    <compoundname>extraction.hpp</compoundname>
+    <includes refid="hierarchy_8hpp" local="yes">splinepy/core/hierarchy/hierarchy.hpp</includes>
+    <includes refid="spline__view_8hpp" local="yes">splinepy/core/model/spline_view.hpp</includes>
+    <includedby refid="export_8hpp" local="yes">export.hpp</includedby>
+    <includedby refid="hierarchy_8cpp" local="yes">hierarchy.cpp</includedby>
+    <includedby refid="core_2hierarchy_2proximity_8hpp" local="yes">proximity.hpp</includedby>
+    <includedby refid="queries_8cpp" local="yes">queries.cpp</includedby>
+    <includedby refid="refine_8hpp" local="yes">refine.hpp</includedby>
+    <incdepgraph>
+      <node id="5">
+        <label>splinepy/core/common.hpp</label>
+        <link refid="common_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>extraction.hpp</label>
+        <link refid="extraction_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>splinepy/core/hierarchy/hierarchy.hpp</label>
+        <link refid="hierarchy_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>splinepy/core/hierarchy/key.hpp</label>
+        <link refid="key_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>splinepy/core/manipulation/axis_map.hpp</label>
+        <link refid="axis__map_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>splinepy/core/memory/buffer.hpp</label>
+        <link refid="buffer_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>splinepy/core/memory/span.hpp</label>
+        <link refid="span_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>splinepy/core/model/axis_array.hpp</label>
+        <link refid="axis__array_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>splinepy/core/model/spline_data.hpp</label>
+        <link refid="spline__data_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>splinepy/core/model/spline_view.hpp</label>
+        <link refid="spline__view_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>splinepy/core/options.hpp</label>
+        <link refid="options_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>algorithm</label>
+      </node>
+      <node id="11">
+        <label>cassert</label>
+      </node>
+      <node id="6">
+        <label>cstddef</label>
+      </node>
+      <node id="4">
+        <label>cstdint</label>
+      </node>
+      <node id="17">
+        <label>cstdlib</label>
+      </node>
+      <node id="18">
+        <label>initializer_list</label>
+      </node>
+      <node id="12">
+        <label>iterator</label>
+      </node>
+      <node id="19">
+        <label>limits</label>
+      </node>
+      <node id="20">
+        <label>new</label>
+      </node>
+      <node id="7">
+        <label>stdexcept</label>
+      </node>
+      <node id="8">
+        <label>string</label>
+      </node>
+      <node id="13">
+        <label>type_traits</label>
+      </node>
+      <node id="9">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="5">
+        <label>nb_hierarchy.cpp</label>
+        <link refid="nb__hierarchy_8cpp"/>
+      </node>
+      <node id="3">
+        <label>coarsen.cpp</label>
+        <link refid="coarsen_8cpp"/>
+      </node>
+      <node id="11">
+        <label>coarsen.hpp</label>
+        <link refid="coarsen_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>export.cpp</label>
+        <link refid="export_8cpp"/>
+      </node>
+      <node id="2">
+        <label>export.hpp</label>
+        <link refid="export_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>extraction.hpp</label>
+        <link refid="extraction_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>hierarchy.cpp</label>
+        <link refid="hierarchy_8cpp"/>
+      </node>
+      <node id="6">
+        <label>proximity.cpp</label>
+        <link refid="core_2hierarchy_2proximity_8cpp"/>
+      </node>
+      <node id="8">
+        <label>proximity.hpp</label>
+        <link refid="core_2hierarchy_2proximity_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>queries.cpp</label>
+        <link refid="queries_8cpp"/>
+      </node>
+      <node id="12">
+        <label>refine.cpp</label>
+        <link refid="refine_8cpp"/>
+      </node>
+      <node id="10">
+        <label>refine.hpp</label>
+        <link refid="refine_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structsplinepy_1_1core_1_1ThbCacheData" prot="public">splinepy::core::ThbCacheData</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1ThbGeometryData" prot="public">splinepy::core::ThbGeometryData</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1ThbBasisData" prot="public">splinepy::core::ThbBasisData</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1ThbBasisLayout" prot="public">splinepy::core::ThbBasisLayout</innerclass>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1core">splinepy::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="hierarchy_8hpp" kindref="compound">splinepy/core/hierarchy/hierarchy.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="spline__view_8hpp" kindref="compound">splinepy/core/model/spline_view.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1core" kindref="compound">splinepy::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="structsplinepy_1_1core_1_1ThbCacheData" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1ThbCacheData" kindref="compound">ThbCacheData</ref><sp/>{</highlight></codeline>
+<codeline lineno="11" refid="structsplinepy_1_1core_1_1ThbCacheData_1ac7bbb1bcf7e374fe7570f00ae20d33cb" refkind="member"><highlight class="normal"><sp/><sp/>std::size_t<sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1ac7bbb1bcf7e374fe7570f00ae20d33cb" kindref="member">local_size</ref>{0};</highlight></codeline>
+<codeline lineno="12" refid="structsplinepy_1_1core_1_1ThbCacheData_1a5160822c57dcd82c7594a87144cc78fc" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;std::size_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1a5160822c57dcd82c7594a87144cc78fc" kindref="member">offsets</ref>;</highlight></codeline>
+<codeline lineno="13" refid="structsplinepy_1_1core_1_1ThbCacheData_1af222d5b50f9a05f0a58a40f1cf0dea31" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;int64_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1af222d5b50f9a05f0a58a40f1cf0dea31" kindref="member">active_indices</ref>;</highlight></codeline>
+<codeline lineno="14" refid="structsplinepy_1_1core_1_1ThbCacheData_1a53e1cd93c1360ab22ea620455b363b32" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;int32_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1a53e1cd93c1360ab22ea620455b363b32" kindref="member">active_levels</ref>;</highlight></codeline>
+<codeline lineno="15" refid="structsplinepy_1_1core_1_1ThbCacheData_1a776190c940c2289601d997f08dbd07c7" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;double&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1a776190c940c2289601d997f08dbd07c7" kindref="member">values</ref>;</highlight></codeline>
+<codeline lineno="16" refid="structsplinepy_1_1core_1_1ThbCacheData_1afa63fdad8805db2164600207c6868b73" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;int32_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1afa63fdad8805db2164600207c6868b73" kindref="member">leaf_levels</ref>;</highlight></codeline>
+<codeline lineno="17" refid="structsplinepy_1_1core_1_1ThbCacheData_1af5070416e6397017a557080e74116854" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;int32_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1af5070416e6397017a557080e74116854" kindref="member">first_knots</ref>;<sp/></highlight><highlight class="comment">//<sp/>Leaf-major,<sp/>one<sp/>knot<sp/>slice<sp/>start<sp/>per<sp/>axis.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="structsplinepy_1_1core_1_1ThbCacheData_1afc0363f4ed00abec1159500845005a13" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;double&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1afc0363f4ed00abec1159500845005a13" kindref="member">bounds</ref>;<sp/></highlight><highlight class="comment">//<sp/>Leaf-major,<sp/>lower<sp/>bounds<sp/>followed<sp/>by<sp/>upper<sp/>bounds.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="structsplinepy_1_1core_1_1ThbCacheData_1a9263f199cc2de1315628ccbe2f34ed05" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;int32_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1a9263f199cc2de1315628ccbe2f34ed05" kindref="member">axis_bits</ref>;</highlight></codeline>
+<codeline lineno="20" refid="structsplinepy_1_1core_1_1ThbCacheData_1a2f0c01481f73f565653232c89510efd1" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;Buffer&lt;double&gt;</ref>&gt;<sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1a2f0c01481f73f565653232c89510efd1" kindref="member">finest_breaks</ref>;</highlight></codeline>
+<codeline lineno="21" refid="structsplinepy_1_1core_1_1ThbCacheData_1acbc6bc7daff989191cf9a557eaf55dff" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1acbc6bc7daff989191cf9a557eaf55dff" kindref="member">level_bits</ref>{0};</highlight></codeline>
+<codeline lineno="22" refid="structsplinepy_1_1core_1_1ThbCacheData_1ad7f48525787d861e7078bbaa4ec2acff" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1ad7f48525787d861e7078bbaa4ec2acff" kindref="member">key_bits</ref>{0};</highlight></codeline>
+<codeline lineno="23" refid="structsplinepy_1_1core_1_1ThbCacheData_1a4f1d40b2201d53ae6f03776292e87b13" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData_1a4f1d40b2201d53ae6f03776292e87b13" kindref="member">max_axis_bits</ref>{0};</highlight></codeline>
+<codeline lineno="24"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal">Buffer&lt;ThbCacheData&gt;<sp/><ref refid="namespacesplinepy_1_1core_1a045cedbb00ece9e8c84eabdf5807c400" kindref="member">BuildThbCaches</ref>(<ref refid="namespacesplinepy_1_1core_1a2e7afd05dbf8b3029fa224526eb7f1ce" kindref="member">HierarchicalBatchView</ref><sp/>splines,</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Options&amp;<sp/>options<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34" refid="structsplinepy_1_1core_1_1ThbGeometryData" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1ThbGeometryData" kindref="compound">ThbGeometryData</ref><sp/>{</highlight></codeline>
+<codeline lineno="35" refid="structsplinepy_1_1core_1_1ThbGeometryData_1a4f56addd068f7cee63261f810733c9b4" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;double&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbGeometryData_1a4f56addd068f7cee63261f810733c9b4" kindref="member">points</ref>;</highlight></codeline>
+<codeline lineno="36" refid="structsplinepy_1_1core_1_1ThbGeometryData_1a29500abd331092e3f45216fb0c5944c1" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;double&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbGeometryData_1a29500abd331092e3f45216fb0c5944c1" kindref="member">weights</ref>;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1ThbGeometryData" kindref="compound">ThbGeometryData</ref><sp/><ref refid="namespacesplinepy_1_1core_1a0192b1058d1261f08e141f1bd4e33feb" kindref="member">BuildThbGeometry</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1HierarchicalSplineView" kindref="compound">HierarchicalSplineView</ref>&amp;<sp/>spline,</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1ThbCacheData" kindref="compound">ThbCacheData</ref>&amp;<sp/>cache);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="structsplinepy_1_1core_1_1ThbBasisData" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1ThbBasisData" kindref="compound">ThbBasisData</ref><sp/>{</highlight></codeline>
+<codeline lineno="43" refid="structsplinepy_1_1core_1_1ThbBasisData_1a5160822c57dcd82c7594a87144cc78fc" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;std::size_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbBasisData_1a5160822c57dcd82c7594a87144cc78fc" kindref="member">offsets</ref>;</highlight></codeline>
+<codeline lineno="44" refid="structsplinepy_1_1core_1_1ThbBasisData_1a50a2d9dde667ac2e91d047a416e44cfb" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;int64_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbBasisData_1a50a2d9dde667ac2e91d047a416e44cfb" kindref="member">support</ref>;</highlight></codeline>
+<codeline lineno="45" refid="structsplinepy_1_1core_1_1ThbBasisData_1a776190c940c2289601d997f08dbd07c7" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;double&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbBasisData_1a776190c940c2289601d997f08dbd07c7" kindref="member">values</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1a78d2814c5a2e8dc63fbbe18b82975c03" kindref="member">EvaluateThb</ref>(<ref refid="namespacesplinepy_1_1core_1a2e7afd05dbf8b3029fa224526eb7f1ce" kindref="member">HierarchicalBatchView</ref><sp/>splines,</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const ThbCacheData&gt;</ref><sp/>caches,</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const ThbGeometryData&gt;</ref><sp/>geometry,</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt;</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const double&gt;</ref>&gt;<sp/>queries,</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const int32_t&gt;</ref><sp/>orders,</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt;<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;double&gt;</ref>&gt;<sp/>output,</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref>&amp;<sp/>options<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal">Buffer&lt;Buffer&lt;double&gt;&gt;<sp/><ref refid="namespacesplinepy_1_1core_1a78d2814c5a2e8dc63fbbe18b82975c03" kindref="member">EvaluateThb</ref>(<ref refid="namespacesplinepy_1_1core_1a2e7afd05dbf8b3029fa224526eb7f1ce" kindref="member">HierarchicalBatchView</ref><sp/>splines,</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;const ThbCacheData&gt;</ref><sp/>caches,</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;const ThbGeometryData&gt;</ref><sp/>geometry,</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span</ref>&lt;</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Span&lt;const<sp/>double&gt;&gt;<sp/>queries,</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Span&lt;const<sp/>int32_t&gt;<sp/>orders,</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Options&amp;<sp/>options<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1aa2c407c24f479834a0381edeac32d267" kindref="member">JacobianThb</ref>(<ref refid="namespacesplinepy_1_1core_1a2e7afd05dbf8b3029fa224526eb7f1ce" kindref="member">HierarchicalBatchView</ref><sp/>splines,</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;const ThbCacheData&gt;</ref><sp/>caches,</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;const ThbGeometryData&gt;</ref><sp/>geometry,</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span</ref>&lt;</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Span&lt;const<sp/>double&gt;&gt;<sp/>queries,</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span</ref>&lt;Span&lt;double&gt;&gt;<sp/>output,</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Options&amp;<sp/>options<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75" refid="structsplinepy_1_1core_1_1ThbBasisLayout" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1ThbBasisLayout" kindref="compound">ThbBasisLayout</ref><sp/>{</highlight></codeline>
+<codeline lineno="76" refid="structsplinepy_1_1core_1_1ThbBasisLayout_1a9712e6936c409909b9902cea5fe31517" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;std::size_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1ThbBasisLayout_1a9712e6936c409909b9902cea5fe31517" kindref="member">leaves</ref>;</highlight></codeline>
+<codeline lineno="77" refid="structsplinepy_1_1core_1_1ThbBasisLayout_1a65fd6ad47b8bdf4100918200e672961a" refkind="member"><highlight class="normal"><sp/><sp/>std::size_t<sp/><ref refid="structsplinepy_1_1core_1_1ThbBasisLayout_1a65fd6ad47b8bdf4100918200e672961a" kindref="member">width</ref>{0};</highlight></codeline>
+<codeline lineno="78"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal">ThbBasisLayout<sp/><ref refid="namespacesplinepy_1_1core_1a4a3061b31d500cd9eb438b8d35a602eb" kindref="member">BuildThbBasisLayout</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>HierarchicalSplineView&amp;<sp/>spline,</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ThbCacheData&amp;<sp/>cache,</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Span&lt;const<sp/>double&gt;<sp/>queries,</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Options&amp;<sp/>options<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1acfcee319b43c5933a488269eacf50479" kindref="member">BasisThb</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>HierarchicalSplineView&amp;<sp/>spline,</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ThbCacheData&amp;<sp/>cache,</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ThbGeometryData&amp;<sp/>geometry,</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Span&lt;const<sp/>double&gt;<sp/>queries,</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Span&lt;const<sp/>int32_t&gt;<sp/>orders,</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ThbBasisLayout&amp;<sp/>layout,</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Span&lt;double&gt;<sp/>values,</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;int64_t&gt;</ref><sp/>support,</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Options&amp;<sp/>options<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer&lt;ThbBasisData&gt;</ref><sp/><ref refid="namespacesplinepy_1_1core_1acfcee319b43c5933a488269eacf50479" kindref="member">BasisThb</ref>(<ref refid="namespacesplinepy_1_1core_1a2e7afd05dbf8b3029fa224526eb7f1ce" kindref="member">HierarchicalBatchView</ref><sp/>splines,</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const ThbCacheData&gt;</ref><sp/>caches,</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const ThbGeometryData&gt;</ref><sp/>geometry,</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt;</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const double&gt;</ref>&gt;<sp/>queries,</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const int32_t&gt;</ref><sp/>orders,</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref>&amp;<sp/>options<sp/>=<sp/>{});</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::core</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/extraction.hpp"/>
+  </compounddef>
+</doxygen>

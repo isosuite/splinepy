@@ -1,0 +1,10 @@
+<map id="SeamGroups" name="SeamGroups">
+<area shape="rect" id="Node000001" title="Groups of coincident control points: group g is points[offsets[g], offsets[g + 1]),..." alt="" coords="119,966,212,1038"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="5,486,155,893"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,891,145,941,148,951,143,949,140,943,127,895"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="105,5,226,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,430,108,437,100,486,95,486,103,436,108,425"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="179,486,325,893"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="212,425,216,436,225,486,219,486,211,437,212,430"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="220,891,204,943,199,953,195,949,199,941,216,895"/>
+</map>

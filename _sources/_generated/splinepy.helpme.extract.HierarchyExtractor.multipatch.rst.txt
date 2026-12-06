@@ -1,0 +1,6 @@
+splinepy.helpme.extract.HierarchyExtractor.multipatch
+=====================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: HierarchyExtractor.multipatch

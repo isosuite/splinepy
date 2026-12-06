@@ -1,0 +1,141 @@
+splinepy.nurbs.NURBS
+====================
+
+.. currentmodule:: splinepy.nurbs
+
+.. autoclass:: NURBS
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       NURBS.basis
+     
+     
+       NURBS.basis_and_support
+     
+     
+       NURBS.basis_derivative
+     
+     
+       NURBS.basis_derivative_and_support
+     
+     
+       NURBS.clear
+     
+     
+       NURBS.copy
+     
+     
+       NURBS.derivative
+     
+     
+       NURBS.edit_knot_vectors
+     
+     
+       NURBS.elevate_degrees
+     
+     
+       NURBS.evaluate
+     
+     
+       NURBS.extract_bezier_patches
+     
+     
+       NURBS.greville_abscissae
+     
+     
+       NURBS.insert_knots
+     
+     
+       NURBS.jacobian
+     
+     
+       NURBS.knot_insertion_matrix
+     
+     
+       NURBS.mapper
+     
+     
+       NURBS.normalize_knot_vectors
+     
+     
+       NURBS.prepare_proximity
+     
+     
+       NURBS.proximities
+     
+     
+       NURBS.reduce_degrees
+     
+     
+       NURBS.remove_knots
+     
+     
+       NURBS.sample
+     
+     
+       NURBS.show
+     
+     
+       NURBS.support
+     
+     
+       NURBS.todict
+     
+     
+       NURBS.uniform_refine
+     
+     
+       NURBS.validate
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+         NURBS.nurbs
+      
+      
+      
+      
+         NURBS.rationalthb
+      
+      
+      
+      
+      
+      
+   
+   

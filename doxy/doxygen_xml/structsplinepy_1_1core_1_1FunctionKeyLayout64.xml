@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1FunctionKeyLayout64" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::FunctionKeyLayout64</compoundname>
+    <includes refid="key_8hpp" local="no">key.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1FunctionKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t level_bits</definition>
+        <argsstring></argsstring>
+        <name>level_bits</name>
+        <qualifiedname>splinepy::core::FunctionKeyLayout64::level_bits</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="64" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="64" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1FunctionKeyLayout64_1a7d47c7d51a057837801f7126cd73a88d" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t index_bits</definition>
+        <argsstring></argsstring>
+        <name>index_bits</name>
+        <qualifiedname>splinepy::core::FunctionKeyLayout64::index_bits</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="65" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="65" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1FunctionKeyLayout64_1ad058980805d20b3bf152abbbd079af46" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t total_bits</definition>
+        <argsstring></argsstring>
+        <name>total_bits</name>
+        <qualifiedname>splinepy::core::FunctionKeyLayout64::total_bits</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="66" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="66" bodyend="66"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Bit layout of a 64-bit function key. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>key = (level &lt;&lt; index_bits) | linear_index</para>
+<para>linear_index is the tensor index of the function within its level (axis 0 fastest, the same ordering as tensor control points). Sorting function keys therefore orders active functions by level, then by tensor index. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>FunctionKeyLayout64</label>
+        <link refid="structsplinepy_1_1core_1_1FunctionKeyLayout64"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="63" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="63" bodyend="67"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1a7d47c7d51a057837801f7126cd73a88d" prot="public" virt="non-virtual"><scope>splinepy::core::FunctionKeyLayout64</scope><name>index_bits</name></member>
+      <member refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" prot="public" virt="non-virtual"><scope>splinepy::core::FunctionKeyLayout64</scope><name>level_bits</name></member>
+      <member refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1ad058980805d20b3bf152abbbd079af46" prot="public" virt="non-virtual"><scope>splinepy::core::FunctionKeyLayout64</scope><name>total_bits</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

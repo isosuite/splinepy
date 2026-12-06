@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.Status.DIMENSION\_MISMATCH
+==================================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoattribute:: Status.DIMENSION_MISMATCH

@@ -1,0 +1,12 @@
+<map id="Grid&lt; Traits &gt;" name="Grid&lt; Traits &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="28,1631,130,1770"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="5,1156,153,1558"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,1555,82,1615,77,1614,78,1560"/>
+<area shape="rect" id="Node000003" href="$structsplinepy_1_1core_1_1detail_1_1Axis.html" title=" " alt="" coords="126,1011,213,1083"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,1085,145,1141,140,1139,160,1080"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="119,486,237,893"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="204,890,204,941,198,987,196,995,191,994,193,986,199,940,203,895"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="6,5,108,413"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="38,430,30,695,29,842,34,986,52,1156,46,1157,29,987,24,842,24,695,39,425"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="111,423,129,485,124,486,111,428"/>
+</map>

@@ -1,0 +1,6 @@
+splinepy.multipatch.Multipatch.name
+===================================
+
+.. currentmodule:: splinepy.multipatch
+
+.. autoproperty:: Multipatch.name

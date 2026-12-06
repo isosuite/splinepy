@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_7b9e2178e84eb0e54db68b06489bb853" kind="dir">
+    <compoundname>math</compoundname>
+    <innerfile refid="basis__kernels_8hpp">basis_kernels.hpp</innerfile>
+    <innerfile refid="bernstein_8cpp">bernstein.cpp</innerfile>
+    <innerfile refid="bernstein_8hpp">bernstein.hpp</innerfile>
+    <innerfile refid="binomial_8cpp">binomial.cpp</innerfile>
+    <innerfile refid="binomial_8hpp">binomial.hpp</innerfile>
+    <innerfile refid="bspline__basis_8cpp">bspline_basis.cpp</innerfile>
+    <innerfile refid="bspline__basis_8hpp">bspline_basis.hpp</innerfile>
+    <innerfile refid="uniform__grid_8hpp">uniform_grid.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/"/>
+  </compounddef>
+</doxygen>

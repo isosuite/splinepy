@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1detail_1_1CompositionBasis" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::detail::CompositionBasis</compoundname>
+    <includes refid="composition__basis_8hpp" local="no">composition_basis.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a4ed7f683407bec9329bbe06fc5196582" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisArray" kindref="compound">AxisArray</ref>&lt; int32_t &gt;</type>
+        <definition>AxisArray&lt;int32_t&gt; degrees</definition>
+        <argsstring></argsstring>
+        <name>degrees</name>
+        <qualifiedname>splinepy::core::detail::CompositionBasis::degrees</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="17" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a54d2158f6808e2cc402feddc76d6240b" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <qualifiedname>splinepy::core::detail::CompositionBasis::size</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="18" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" bodystart="18" bodyend="18"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a6711d84878d68a347b5602f842683adc" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; rows</definition>
+        <argsstring></argsstring>
+        <name>rows</name>
+        <qualifiedname>splinepy::core::detail::CompositionBasis::rows</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="19" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a9f60d4e1801291bf3280ba6842261330" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; denominator</definition>
+        <argsstring></argsstring>
+        <name>denominator</name>
+        <qualifiedname>splinepy::core::detail::CompositionBasis::denominator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="20" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1ada4b38032fcf9f1cb409feced5421cb4" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool rational</definition>
+        <argsstring></argsstring>
+        <name>rational</name>
+        <qualifiedname>splinepy::core::detail::CompositionBasis::rational</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="21" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" bodystart="21" bodyend="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a09f1da4200735a503adaa405aa3b3263" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const double *</type>
+        <definition>const double * Row</definition>
+        <argsstring>(int64_t i) const</argsstring>
+        <name>Row</name>
+        <qualifiedname>splinepy::core::detail::CompositionBasis::Row</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="23" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" bodystart="23" bodyend="23"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The Bernstein basis of an outer layout composed with an inner spline: row i holds the control points of B_i(inner), outer control point i&apos;s basis function, as a scalar Bezier with the given degrees. It depends only on the outer degrees and rationality, never on outer control points, so one basis serves every outer of that layout. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>CompositionBasis</label>
+        <link refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+degrees</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+denominator</edgelabel>
+          <edgelabel>+rows</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="2">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="5" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" line="16" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/bezier/detail/composition_basis.hpp" bodystart="16" bodyend="24"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a4ed7f683407bec9329bbe06fc5196582" prot="public" virt="non-virtual"><scope>splinepy::core::detail::CompositionBasis</scope><name>degrees</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a9f60d4e1801291bf3280ba6842261330" prot="public" virt="non-virtual"><scope>splinepy::core::detail::CompositionBasis</scope><name>denominator</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1ada4b38032fcf9f1cb409feced5421cb4" prot="public" virt="non-virtual"><scope>splinepy::core::detail::CompositionBasis</scope><name>rational</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a09f1da4200735a503adaa405aa3b3263" prot="public" virt="non-virtual"><scope>splinepy::core::detail::CompositionBasis</scope><name>Row</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a6711d84878d68a347b5602f842683adc" prot="public" virt="non-virtual"><scope>splinepy::core::detail::CompositionBasis</scope><name>rows</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1CompositionBasis_1a54d2158f6808e2cc402feddc76d6240b" prot="public" virt="non-virtual"><scope>splinepy::core::detail::CompositionBasis</scope><name>size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

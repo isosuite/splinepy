@@ -1,0 +1,6 @@
+splinepy.multipatch.Multipatch.jacobian
+=======================================
+
+.. currentmodule:: splinepy.multipatch
+
+.. automethod:: Multipatch.jacobian

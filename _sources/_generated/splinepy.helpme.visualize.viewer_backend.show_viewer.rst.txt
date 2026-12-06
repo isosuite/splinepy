@@ -1,0 +1,6 @@
+splinepy.helpme.visualize.viewer\_backend.show\_viewer
+======================================================
+
+.. currentmodule:: splinepy.helpme.visualize.viewer_backend
+
+.. autofunction:: show_viewer

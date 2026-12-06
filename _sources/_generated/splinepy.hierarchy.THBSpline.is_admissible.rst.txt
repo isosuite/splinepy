@@ -1,0 +1,6 @@
+splinepy.hierarchy.THBSpline.is\_admissible
+===========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: THBSpline.is_admissible

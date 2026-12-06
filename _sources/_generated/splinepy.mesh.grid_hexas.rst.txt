@@ -1,0 +1,6 @@
+splinepy.mesh.grid\_hexas
+=========================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: grid_hexas

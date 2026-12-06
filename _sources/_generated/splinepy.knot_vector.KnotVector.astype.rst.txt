@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.astype
+=======================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.astype

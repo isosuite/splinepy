@@ -1,0 +1,40 @@
+.. _splinepy.viewer.html:
+
+splinepy.viewer.html
+====================
+
+.. automodule:: splinepy.viewer.html
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      to_html
+   
+   
+
+   
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+      :toctree:
+      :template:
+   
+      Viewer
+   
+   
+
+   
+   
+   
+
+
+

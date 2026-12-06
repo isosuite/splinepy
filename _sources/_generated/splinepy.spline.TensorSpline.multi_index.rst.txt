@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.multi\_index
+=========================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.multi_index

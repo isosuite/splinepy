@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.partition
+==========================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.partition

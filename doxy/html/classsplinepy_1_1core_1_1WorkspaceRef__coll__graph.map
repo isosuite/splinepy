@@ -1,0 +1,5 @@
+<map id="WorkspaceRef" name="WorkspaceRef">
+<area shape="rect" id="Node000001" title="Borrows options.workspace when one is given. Otherwise the calling thread&#39;s default workspace is used..." alt="" coords="28,553,158,737"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Workspace.html" title="Multi&#45;threaded workspace holding independent MemoryArena instances per worker thread...." alt="" coords="5,5,181,480"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,477,96,536,91,535,93,482"/>
+</map>

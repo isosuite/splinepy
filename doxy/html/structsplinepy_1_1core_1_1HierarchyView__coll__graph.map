@@ -1,0 +1,13 @@
+<map id="HierarchyView" name="HierarchyView">
+<area shape="rect" id="Node000001" title="Geometry and optional weights use the corresponding SplineView fields." alt="" coords="342,1835,448,1930"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="241,1343,414,1762"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="339,1760,353,1810,356,1821,352,1819,348,1812,336,1764"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="245,508,423,888"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="324,885,325,912,322,1124,324,1326,319,1326,317,1124,320,912,323,890"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="240,5,342,413"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="228,263,181,309,128,368,79,435,59,471,43,509,25,564,14,611,9,654,9,695,21,780,43,887,60,957,81,1027,132,1164,188,1290,244,1400,239,1401,183,1293,127,1166,76,1028,55,958,38,888,15,781,3,695,4,654,9,610,20,562,38,507,54,469,75,432,124,364,177,306,230,258"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="289,425,295,484,298,509,293,508,290,484,288,430"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="384,912,548,1319"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="351,279,401,353,423,393,439,436,456,495,468,556,484,680,489,801,487,912,482,911,484,801,478,681,463,557,450,496,434,438,418,396,397,355,352,284"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="491,1316,497,1433,493,1558,478,1687,465,1751,447,1812,443,1822,439,1818,442,1810,460,1749,473,1686,488,1558,492,1433,489,1321"/>
+</map>

@@ -1,0 +1,43 @@
+.. _splinepy.splinepy_core:
+
+splinepy.splinepy\_core
+=======================
+
+.. automodule:: splinepy.splinepy_core
+
+   
+   
+   
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+      :toctree:
+      :template:
+   
+      HierarchyCore
+      ProximityHandle
+      SplineCore
+      Status
+   
+   
+
+   
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+      :toctree:
+   
+      SplinepyError
+   
+   
+
+
+

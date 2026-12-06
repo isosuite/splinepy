@@ -1,0 +1,149 @@
+splinepy.spline.TensorSpline
+============================
+
+.. currentmodule:: splinepy.spline
+
+.. autoclass:: TensorSpline
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       TensorSpline.basis
+     
+     
+       TensorSpline.basis_and_support
+     
+     
+       TensorSpline.basis_derivative
+     
+     
+       TensorSpline.basis_derivative_and_support
+     
+     
+       TensorSpline.clear
+     
+     
+       TensorSpline.copy
+     
+     
+       TensorSpline.derivative
+     
+     
+       TensorSpline.edit_knot_vectors
+     
+     
+       TensorSpline.elevate_degrees
+     
+     
+       TensorSpline.evaluate
+     
+     
+       TensorSpline.greville_abscissae
+     
+     
+       TensorSpline.jacobian
+     
+     
+       TensorSpline.mapper
+     
+     
+       TensorSpline.prepare_proximity
+     
+     
+       TensorSpline.proximities
+     
+     
+       TensorSpline.reduce_degrees
+     
+     
+       TensorSpline.sample
+     
+     
+       TensorSpline.show
+     
+     
+       TensorSpline.support
+     
+     
+       TensorSpline.todict
+     
+     
+       TensorSpline.validate
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+         TensorSpline.control_mesh_resolutions
+      
+      
+      
+         TensorSpline.control_points
+      
+      
+         TensorSpline.cps
+      
+      
+      
+         TensorSpline.degrees
+      
+      
+      
+         TensorSpline.ds
+      
+      
+         TensorSpline.extract
+      
+      
+      
+         TensorSpline.integrate
+      
+      
+      
+         TensorSpline.knot_multiplicities
+      
+      
+         TensorSpline.knot_vectors
+      
+      
+         TensorSpline.kvs
+      
+      
+         TensorSpline.multi_index
+      
+      
+         TensorSpline.name
+      
+      
+      
+         TensorSpline.parametric_bounds
+      
+      
+      
+      
+         TensorSpline.unique_knots
+      
+      
+         TensorSpline.weights
+      
+      
+         TensorSpline.ws
+      
+   
+   

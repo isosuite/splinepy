@@ -1,0 +1,32 @@
+.. _splinepy.helpme.visualize.viewer_backend:
+
+splinepy.helpme.visualize.viewer\_backend
+=========================================
+
+.. automodule:: splinepy.helpme.visualize.viewer_backend
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      show_viewer
+   
+   
+
+   
+   
+   
+
+   
+   
+   
+
+
+

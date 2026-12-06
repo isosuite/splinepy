@@ -1,0 +1,6 @@
+splinepy.helpme.create.converted
+================================
+
+.. currentmodule:: splinepy.helpme.create
+
+.. autofunction:: converted

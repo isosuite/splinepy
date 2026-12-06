@@ -1,0 +1,1175 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="axis__array_8hpp" kind="file" language="C++">
+    <compoundname>axis_array.hpp</compoundname>
+    <includes local="no">cassert</includes>
+    <includes local="no">cstddef</includes>
+    <includes local="no">cstdint</includes>
+    <includes local="no">initializer_list</includes>
+    <includes local="no">string</includes>
+    <includes local="no">type_traits</includes>
+    <includes local="no">utility</includes>
+    <includes refid="common_8hpp" local="yes">splinepy/core/common.hpp</includes>
+    <includes refid="span_8hpp" local="yes">splinepy/core/memory/span.hpp</includes>
+    <includedby refid="composition__basis_8hpp" local="yes">composition_basis.hpp</includedby>
+    <includedby refid="model_2grid_8hpp" local="yes">grid.hpp</includedby>
+    <includedby refid="interfaces_8hpp" local="yes">interfaces.hpp</includedby>
+    <includedby refid="spline__view_8hpp" local="yes">spline_view.hpp</includedby>
+    <incdepgraph>
+      <node id="9">
+        <label>splinepy/core/common.hpp</label>
+        <link refid="common_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>splinepy/core/memory/span.hpp</label>
+        <link refid="span_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>axis_array.hpp</label>
+        <link refid="axis__array_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cassert</label>
+      </node>
+      <node id="3">
+        <label>cstddef</label>
+      </node>
+      <node id="4">
+        <label>cstdint</label>
+      </node>
+      <node id="5">
+        <label>initializer_list</label>
+      </node>
+      <node id="12">
+        <label>iterator</label>
+      </node>
+      <node id="10">
+        <label>stdexcept</label>
+      </node>
+      <node id="6">
+        <label>string</label>
+      </node>
+      <node id="7">
+        <label>type_traits</label>
+      </node>
+      <node id="8">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="60">
+        <label>benchmark_compose.cpp</label>
+        <link refid="benchmark__compose_8cpp"/>
+      </node>
+      <node id="57">
+        <label>benchmark_queries.cpp</label>
+        <link refid="benchmark__queries_8cpp"/>
+      </node>
+      <node id="83">
+        <label>nb_common.hpp</label>
+        <link refid="nb__common_8hpp"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>nb_hierarchy.cpp</label>
+        <link refid="nb__hierarchy_8cpp"/>
+      </node>
+      <node id="14">
+        <label>nb_multipatch.cpp</label>
+        <link refid="nb__multipatch_8cpp"/>
+      </node>
+      <node id="22">
+        <label>nb_spline.cpp</label>
+        <link refid="nb__spline_8cpp"/>
+      </node>
+      <node id="68">
+        <label>nb_spline.hpp</label>
+        <link refid="nb__spline_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>nb_spline_extensions.cpp</label>
+        <link refid="nb__spline__extensions_8cpp"/>
+      </node>
+      <node id="69">
+        <label>splinepy_core.cpp</label>
+        <link refid="splinepy__core_8cpp"/>
+      </node>
+      <node id="6">
+        <label>add.cpp</label>
+        <link refid="add_8cpp"/>
+      </node>
+      <node id="37">
+        <label>add.hpp</label>
+        <link refid="add_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="38">
+        <label>bezier.hpp</label>
+        <link refid="bezier_8hpp"/>
+      </node>
+      <node id="3">
+        <label>compose.cpp</label>
+        <link refid="compose_8cpp"/>
+      </node>
+      <node id="59">
+        <label>compose.hpp</label>
+        <link refid="compose_8hpp"/>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>derivative_spline.cpp</label>
+        <link refid="derivative__spline_8cpp"/>
+      </node>
+      <node id="64">
+        <label>derivative_spline.hpp</label>
+        <link refid="derivative__spline_8hpp"/>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>composition_basis.hpp</label>
+        <link refid="composition__basis_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>multiply.cpp</label>
+        <link refid="multiply_8cpp"/>
+      </node>
+      <node id="82">
+        <label>multiply.hpp</label>
+        <link refid="multiply_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>split.cpp</label>
+        <link refid="split_8cpp"/>
+      </node>
+      <node id="88">
+        <label>split.hpp</label>
+        <link refid="split_8hpp"/>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>coarsen.cpp</label>
+        <link refid="coarsen_8cpp"/>
+      </node>
+      <node id="51">
+        <label>coarsen.hpp</label>
+        <link refid="coarsen_8hpp"/>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="54">
+        <label>grid.hpp</label>
+        <link refid="hierarchy_2detail_2grid_8hpp"/>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="53">
+        <label>knots.hpp</label>
+        <link refid="knots_8hpp"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+      </node>
+      <node id="44">
+        <label>export.cpp</label>
+        <link refid="export_8cpp"/>
+      </node>
+      <node id="42">
+        <label>export.hpp</label>
+        <link refid="export_8hpp"/>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>extraction.hpp</label>
+        <link refid="extraction_8hpp"/>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>hierarchy.cpp</label>
+        <link refid="hierarchy_8cpp"/>
+      </node>
+      <node id="40">
+        <label>hierarchy.hpp</label>
+        <link refid="hierarchy_8hpp"/>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>proximity.cpp</label>
+        <link refid="core_2hierarchy_2proximity_8cpp"/>
+      </node>
+      <node id="48">
+        <label>proximity.hpp</label>
+        <link refid="core_2hierarchy_2proximity_8hpp"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="49">
+        <label>queries.cpp</label>
+        <link refid="queries_8cpp"/>
+      </node>
+      <node id="52">
+        <label>refine.cpp</label>
+        <link refid="refine_8cpp"/>
+      </node>
+      <node id="50">
+        <label>refine.hpp</label>
+        <link refid="refine_8hpp"/>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>axis_map.cpp</label>
+        <link refid="axis__map_8cpp"/>
+      </node>
+      <node id="39">
+        <label>axis_map.hpp</label>
+        <link refid="axis__map_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>manipulation_helpers.hpp</label>
+        <link refid="manipulation__helpers_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>elevate_degree.cpp</label>
+        <link refid="elevate__degree_8cpp"/>
+      </node>
+      <node id="75">
+        <label>elevate_degree.hpp</label>
+        <link refid="elevate__degree_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>extract.cpp</label>
+        <link refid="extract_8cpp"/>
+      </node>
+      <node id="10">
+        <label>extract.hpp</label>
+        <link refid="extract_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>greville.cpp</label>
+        <link refid="greville_8cpp"/>
+      </node>
+      <node id="77">
+        <label>greville.hpp</label>
+        <link refid="greville_8hpp"/>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>insert_knots.cpp</label>
+        <link refid="insert__knots_8cpp"/>
+      </node>
+      <node id="79">
+        <label>insert_knots.hpp</label>
+        <link refid="insert__knots_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>manipulation.hpp</label>
+        <link refid="manipulation_8hpp"/>
+      </node>
+      <node id="19">
+        <label>remove_knots.cpp</label>
+        <link refid="remove__knots_8cpp"/>
+      </node>
+      <node id="86">
+        <label>remove_knots.hpp</label>
+        <link refid="remove__knots_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>plan.cpp</label>
+        <link refid="plan_8cpp"/>
+      </node>
+      <node id="85">
+        <label>plan.hpp</label>
+        <link refid="plan_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>axis_array.hpp</label>
+        <link refid="axis__array_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>grid.hpp</label>
+        <link refid="model_2grid_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="87">
+        <label>spline_data.hpp</label>
+        <link refid="spline__data_8hpp"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>spline_view.hpp</label>
+        <link refid="spline__view_8hpp"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>boundary.cpp</label>
+        <link refid="boundary_8cpp"/>
+      </node>
+      <node id="58">
+        <label>boundary.hpp</label>
+        <link refid="boundary_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>continuity.cpp</label>
+        <link refid="continuity_8cpp"/>
+      </node>
+      <node id="61">
+        <label>continuity.hpp</label>
+        <link refid="continuity_8hpp"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>interfaces.cpp</label>
+        <link refid="interfaces_8cpp"/>
+      </node>
+      <node id="30">
+        <label>interfaces.hpp</label>
+        <link refid="interfaces_8hpp"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>multipatch.hpp</label>
+        <link refid="multipatch_8hpp"/>
+      </node>
+      <node id="23">
+        <label>orientations.cpp</label>
+        <link refid="orientations_8cpp"/>
+      </node>
+      <node id="84">
+        <label>orientations.hpp</label>
+        <link refid="orientations_8hpp"/>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>basis.cpp</label>
+        <link refid="basis_8cpp"/>
+      </node>
+      <node id="55">
+        <label>basis.hpp</label>
+        <link refid="basis_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>derivative.cpp</label>
+        <link refid="derivative_8cpp"/>
+      </node>
+      <node id="62">
+        <label>derivative.hpp</label>
+        <link refid="derivative_8hpp"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+      </node>
+      <node id="81">
+        <label>kernels.hpp</label>
+        <link refid="kernels_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>query_helpers.hpp</label>
+        <link refid="query__helpers_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>evaluate.cpp</label>
+        <link refid="evaluate_8cpp"/>
+      </node>
+      <node id="76">
+        <label>evaluate.hpp</label>
+        <link refid="evaluate_8hpp"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>jacobian.cpp</label>
+        <link refid="jacobian_8cpp"/>
+      </node>
+      <node id="80">
+        <label>jacobian.hpp</label>
+        <link refid="jacobian_8hpp"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+      </node>
+      <node id="56">
+        <label>queries.hpp</label>
+        <link refid="queries_8hpp"/>
+        <childnode refid="57" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>element_bvh.cpp</label>
+        <link refid="element__bvh_8cpp"/>
+      </node>
+      <node id="65">
+        <label>element_bvh.hpp</label>
+        <link refid="element__bvh_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>validator.cpp</label>
+        <link refid="validator_8cpp"/>
+      </node>
+      <node id="89">
+        <label>validator.hpp</label>
+        <link refid="validator_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="70">
+        <label>search.hpp</label>
+        <link refid="search_8hpp"/>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>dogleg.cpp</label>
+        <link refid="dogleg_8cpp"/>
+      </node>
+      <node id="32">
+        <label>grid_guess.cpp</label>
+        <link refid="grid__guess_8cpp"/>
+      </node>
+      <node id="67">
+        <label>grid_guess.hpp</label>
+        <link refid="grid__guess_8hpp"/>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="72">
+        <label>newton_lm.cpp</label>
+        <link refid="newton__lm_8cpp"/>
+      </node>
+      <node id="35">
+        <label>proximity.cpp</label>
+        <link refid="proximity_2proximity_8cpp"/>
+      </node>
+      <node id="66">
+        <label>proximity.hpp</label>
+        <link refid="proximity_2proximity_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+      </node>
+      <node id="63">
+        <label>search.cpp</label>
+        <link refid="search_8cpp"/>
+      </node>
+      <node id="73">
+        <label>slsqp_solver.cpp</label>
+        <link refid="slsqp__solver_8cpp"/>
+      </node>
+      <node id="74">
+        <label>starts.cpp</label>
+        <link refid="starts_8cpp"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classsplinepy_1_1core_1_1AxisArray" prot="public">splinepy::core::AxisArray</innerclass>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1core">splinepy::core</innernamespace>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="axis__array_8hpp_1ae5e070373dc968af42e87f21da4c08fe" prot="public" static="no">
+        <name>SPLINEPY_MAX_PARA_DIM</name>
+        <initializer>8</initializer>
+        <briefdescription>
+<para>Most parametric axes a spline can have. Per-axis data of views lives inline, so views never allocate. Set it at build time, e.g. -DSPLINEPY_MAX_PARA_DIM=6. A value &lt;= 0 is reserved for a dynamic build without a cap. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" line="19" column="9" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cassert&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;initializer_list&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;type_traits&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;utility&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="common_8hpp" kindref="compound">splinepy/core/common.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="span_8hpp" kindref="compound">splinepy/core/memory/span.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>SPLINEPY_MAX_PARA_DIM</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="axis__array_8hpp_1ae5e070373dc968af42e87f21da4c08fe" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPLINEPY_MAX_PARA_DIM<sp/>8</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>SPLINEPY_MAX_PARA_DIM<sp/>&lt;=<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#error<sp/>&quot;SPLINEPY_MAX_PARA_DIM<sp/>&lt;=<sp/>0<sp/>(dynamic<sp/>para_dim)<sp/>is<sp/>not<sp/>implemented<sp/>yet.&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1core" kindref="compound">splinepy::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="namespacesplinepy_1_1core_1a9dc7db884d699aabe0ddec1572280ea4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="namespacesplinepy_1_1core_1a9dc7db884d699aabe0ddec1572280ea4" kindref="member">kMaxParaDim</ref><sp/>=<sp/><ref refid="axis__array_8hpp_1ae5e070373dc968af42e87f21da4c08fe" kindref="member">SPLINEPY_MAX_PARA_DIM</ref>;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="34" refid="classsplinepy_1_1core_1_1AxisArray" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1a8e9f8fe7c0c44bb2ea50f47617c46e43" kindref="member">AxisArray</ref><sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static_assert</highlight><highlight class="normal">(std::is_trivially_copyable_v&lt;T&gt;,</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;AxisArray<sp/>holds<sp/>trivially<sp/>copyable<sp/>values&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="39" refid="classsplinepy_1_1core_1_1AxisArray_1afb9ded5f49336ae503bb9f2035ea902b" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1afb9ded5f49336ae503bb9f2035ea902b" kindref="member">value_type</ref><sp/>=<sp/>T;</highlight></codeline>
+<codeline lineno="40" refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>=<sp/>std::size_t;</highlight></codeline>
+<codeline lineno="41" refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref><sp/>=<sp/>T*;</highlight></codeline>
+<codeline lineno="42" refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref><sp/>=<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*;</highlight></codeline>
+<codeline lineno="43" refid="classsplinepy_1_1core_1_1AxisArray_1a0c5a1541ecf7ad17925583cf6abd2c65" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1a0c5a1541ecf7ad17925583cf6abd2c65" kindref="member">reference</ref><sp/>=<sp/>T&amp;;</highlight></codeline>
+<codeline lineno="44" refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" kindref="member">const_reference</ref><sp/>=<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T&amp;;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46" refid="classsplinepy_1_1core_1_1AxisArray_1a8e9f8fe7c0c44bb2ea50f47617c46e43" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a8e9f8fe7c0c44bb2ea50f47617c46e43" kindref="member">AxisArray</ref>()<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="classsplinepy_1_1core_1_1AxisArray_1aefa3b8734f6b3aaca07273eb419ab608" refkind="member"><highlight class="normal"><sp/><sp/>constexpr<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a8e9f8fe7c0c44bb2ea50f47617c46e43" kindref="member">AxisArray</ref>(<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt;const<sp/>T&gt;<sp/>values)<sp/>{<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a5402db45a4bcf099c482d599011850e3" kindref="member">assign</ref>(values);<sp/>}</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52" refid="classsplinepy_1_1core_1_1AxisArray_1a053e4fc1f22c6849ba02f8f4b3c55ee8" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a053e4fc1f22c6849ba02f8f4b3c55ee8" kindref="member">AxisArray</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aead72bdc28ba080457675a6026e9bb94" kindref="member">data</ref>,<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>n)<sp/>{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a5402db45a4bcf099c482d599011850e3" kindref="member">assign</ref>(<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const T&gt;</ref>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1aead72bdc28ba080457675a6026e9bb94" kindref="member">data</ref>,<sp/>n));</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56" refid="classsplinepy_1_1core_1_1AxisArray_1afd4c928d332ae12d35a02d9cddf38a76" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1afd4c928d332ae12d35a02d9cddf38a76" kindref="member">AxisArray</ref>(std::initializer_list&lt;T&gt;<sp/>values)<sp/>{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a5402db45a4bcf099c482d599011850e3" kindref="member">assign</ref>(<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const T&gt;</ref>(values.begin(),<sp/>values.size()));</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Container,</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>=<sp/>std::enable_if_t&lt;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>!std::is_same_v&lt;std::decay_t&lt;Container&gt;,<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray" kindref="compound">AxisArray</ref>&gt;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;&amp;<sp/>!std::is_same_v&lt;std::decay_t&lt;Container&gt;,<sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const T&gt;</ref>&gt;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;&amp;<sp/>std::is_convertible_v&lt;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(std::declval&lt;const<sp/>Container&amp;&gt;().data()),</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*&gt;&gt;&gt;</highlight></codeline>
+<codeline lineno="68" refid="classsplinepy_1_1core_1_1AxisArray_1a216fbb69fc72f5f7e8ce7e99b373bab5" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a216fbb69fc72f5f7e8ce7e99b373bab5" kindref="member">AxisArray</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Container&amp;<sp/>values)<sp/>{</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a5402db45a4bcf099c482d599011850e3" kindref="member">assign</ref>(<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const T&gt;</ref>(values.data(),<sp/>values.size()));</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73" refid="classsplinepy_1_1core_1_1AxisArray_1a5402db45a4bcf099c482d599011850e3" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a5402db45a4bcf099c482d599011850e3" kindref="member">assign</ref>(<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const T&gt;</ref><sp/>values)<sp/>{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1add6f07ffb2fed3379e6f536584d574e8" kindref="member">resize</ref>(values.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>());</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>values.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>();<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>[i]<sp/>=<sp/>values[i];</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Iterator,</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>=<sp/>std::enable_if_t&lt;!std::is_integral_v&lt;Iterator&gt;&gt;&gt;</highlight></codeline>
+<codeline lineno="83" refid="classsplinepy_1_1core_1_1AxisArray_1a57f0e1a7344633f4e778c8de89953177" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a57f0e1a7344633f4e778c8de89953177" kindref="member">assign</ref>(Iterator<sp/>first,<sp/>Iterator<sp/>last)<sp/>{</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1add6f07ffb2fed3379e6f536584d574e8" kindref="member">resize</ref>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(last<sp/>-<sp/>first));</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>i<sp/>=<sp/>0;<sp/>first<sp/>!=<sp/>last;<sp/>++first,<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>[i]<sp/>=<sp/>*first;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92" refid="classsplinepy_1_1core_1_1AxisArray_1add6f07ffb2fed3379e6f536584d574e8" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1add6f07ffb2fed3379e6f536584d574e8" kindref="member">resize</ref>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>n)<sp/>{</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(n<sp/>&gt;<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="namespacesplinepy_1_1core_1a9dc7db884d699aabe0ddec1572280ea4" kindref="member">kMaxParaDim</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a65b7c993f90f085a71d8a9b3b4ac253a" kindref="member">ThrowTooManyAxes</ref>(n);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" kindref="member">size_</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int32_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(n);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99" refid="classsplinepy_1_1core_1_1AxisArray_1a96d391a5b8907ff5b9adf72774583f90" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a96d391a5b8907ff5b9adf72774583f90" kindref="member">clear</ref>()<sp/>noexcept<sp/>{<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" kindref="member">size_</ref><sp/>=<sp/>0;<sp/>}</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101" refid="classsplinepy_1_1core_1_1AxisArray_1aead72bdc28ba080457675a6026e9bb94" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aead72bdc28ba080457675a6026e9bb94" kindref="member">data</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="102" refid="classsplinepy_1_1core_1_1AxisArray_1a9a494eb1b606e6889614b02de281e7d9" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a9a494eb1b606e6889614b02de281e7d9" kindref="member">data</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="103" refid="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" kindref="member">size_</ref>);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="106" refid="classsplinepy_1_1core_1_1AxisArray_1af34f0f34e77bda4a88ebd9b127634992" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1af34f0f34e77bda4a88ebd9b127634992" kindref="member">empty</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" kindref="member">size_</ref><sp/>==<sp/>0;<sp/>}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108" refid="classsplinepy_1_1core_1_1AxisArray_1ae0e9a2bf76321136c6dd42e9dde7e12c" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" kindref="member">const_reference</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1ae0e9a2bf76321136c6dd42e9dde7e12c" kindref="member">operator[]</ref>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>i)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>assert(i<sp/>&lt;<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()<sp/>&amp;&amp;<sp/></highlight><highlight class="stringliteral">&quot;AxisArray<sp/>index<sp/>out<sp/>of<sp/>range&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>[i];</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="112" refid="classsplinepy_1_1core_1_1AxisArray_1a253b442a96cfd8add265a762e2e8279a" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a0c5a1541ecf7ad17925583cf6abd2c65" kindref="member">reference</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a253b442a96cfd8add265a762e2e8279a" kindref="member">operator[]</ref>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>i)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>assert(i<sp/>&lt;<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()<sp/>&amp;&amp;<sp/></highlight><highlight class="stringliteral">&quot;AxisArray<sp/>index<sp/>out<sp/>of<sp/>range&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>[i];</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight></codeline>
+<codeline lineno="117" refid="classsplinepy_1_1core_1_1AxisArray_1a0de7a6ca58edde0f247b74e778f91475" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" kindref="member">const_reference</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a0de7a6ca58edde0f247b74e778f91475" kindref="member">front</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(*</highlight><highlight class="keyword">this</highlight><highlight class="normal">)[0];<sp/>}</highlight></codeline>
+<codeline lineno="118" refid="classsplinepy_1_1core_1_1AxisArray_1aa405ef89e55d40458ea87b35e5733eaf" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1ac98a2432df95afe641c3847268f579e8" kindref="member">const_reference</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aa405ef89e55d40458ea87b35e5733eaf" kindref="member">back</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(*</highlight><highlight class="keyword">this</highlight><highlight class="normal">)[<ref refid="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()<sp/>-<sp/>1];</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122" refid="classsplinepy_1_1core_1_1AxisArray_1a0fbe740bca687d8c10bfe58fc005f808" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a0fbe740bca687d8c10bfe58fc005f808" kindref="member">begin</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="123" refid="classsplinepy_1_1core_1_1AxisArray_1a8ced26482fa922d948fc78467566a7c1" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a8ced26482fa922d948fc78467566a7c1" kindref="member">end</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref><sp/>+<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" kindref="member">size_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="124" refid="classsplinepy_1_1core_1_1AxisArray_1ae3060f2691a712b4c3be21ecd555836e" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1ae3060f2691a712b4c3be21ecd555836e" kindref="member">begin</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="125" refid="classsplinepy_1_1core_1_1AxisArray_1a46eed44e157e22cf595f5bbb0a8bd565" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a46eed44e157e22cf595f5bbb0a8bd565" kindref="member">end</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref><sp/>+<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" kindref="member">size_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="127" refid="classsplinepy_1_1core_1_1AxisArray_1a0339e73820c07c77b4e4bf7ebc985913" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;T&gt;</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a0339e73820c07c77b4e4bf7ebc985913" kindref="member">span</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;T&gt;</ref>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>,<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>());<sp/>}</highlight></codeline>
+<codeline lineno="128" refid="classsplinepy_1_1core_1_1AxisArray_1aff40930c3edad68561c299b107ba0b67" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const T&gt;</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aff40930c3edad68561c299b107ba0b67" kindref="member">cspan</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;const T&gt;</ref>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>,<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>());</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="131" refid="classsplinepy_1_1core_1_1AxisArray_1ad1a9fce2428d0fcbe40cbe3ebca71829" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1ade0eea24a2310d6aa8e81f8ab8f1773d" kindref="member">Span&lt;const T&gt;</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aff40930c3edad68561c299b107ba0b67" kindref="member">cspan</ref>();<sp/>}</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133" refid="classsplinepy_1_1core_1_1AxisArray_1ae076d9ae4d2c505a967270b2e696d19b" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const T&gt;</ref><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1ae076d9ae4d2c505a967270b2e696d19b" kindref="member">subspan</ref>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>offset,</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>count<sp/>=<sp/><ref refid="namespacesplinepy_1_1core_1a20b5958ea9d94fd81116196444fea043" kindref="member">dynamic_extent</ref>)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aff40930c3edad68561c299b107ba0b67" kindref="member">cspan</ref>().subspan(offset,<sp/>count);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="139" refid="classsplinepy_1_1core_1_1AxisArray_1a65b7c993f90f085a71d8a9b3b4ac253a" refkind="member"><highlight class="normal"><sp/><sp/>[[noreturn]]<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a65b7c993f90f085a71d8a9b3b4ac253a" kindref="member">ThrowTooManyAxes</ref>(<ref refid="classsplinepy_1_1core_1_1AxisArray_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref><sp/>n)<sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1SplinepyException" kindref="compound">SplinepyException</ref>(</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;Spline<sp/>has<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/>std::to_string(n)</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+<sp/></highlight><highlight class="stringliteral">&quot;<sp/>parametric<sp/>axes,<sp/>more<sp/>than<sp/>SPLINEPY_MAX_PARA_DIM<sp/>(&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+<sp/>std::to_string(<ref refid="namespacesplinepy_1_1core_1a9dc7db884d699aabe0ddec1572280ea4" kindref="member">kMaxParaDim</ref>)<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;).&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51a80fdc050363ea6925fa2e7eb7f0a94a0" kindref="member">Status::kInvalidArgument</ref>);</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>tiny<sp/>and<sp/>fixed:<sp/>value-initialized,<sp/>so<sp/>copies<sp/>never<sp/>read<sp/>indeterminate</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>values</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149" refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" refkind="member"><highlight class="normal"><sp/><sp/>T<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1a60a167f3c8073af7be3a69836a4de2bf" kindref="member">values_</ref>[<ref refid="axis__array_8hpp_1ae5e070373dc968af42e87f21da4c08fe" kindref="member">SPLINEPY_MAX_PARA_DIM</ref>]{};</highlight></codeline>
+<codeline lineno="150" refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="classsplinepy_1_1core_1_1AxisArray_1aed4ae92d45d95584ab90ecb28bbd511d" kindref="member">size_</ref>{0};</highlight></codeline>
+<codeline lineno="151"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::core</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/axis_array.hpp"/>
+  </compounddef>
+</doxygen>

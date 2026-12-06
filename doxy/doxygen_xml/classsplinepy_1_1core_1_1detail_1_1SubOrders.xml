@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1detail_1_1SubOrders" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::detail::SubOrders</compoundname>
+    <includes refid="query__helpers_8hpp" local="no">query_helpers.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a96f1ff0889df1af0b645e7a4c31270a6" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+        <definition>Span&lt;const int32_t&gt; orders_</definition>
+        <argsstring></argsstring>
+        <name>orders_</name>
+        <qualifiedname>splinepy::core::detail::SubOrders::orders_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="474" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="474" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a527d251b525e273f86bcdedfacb4ec5f" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1ScratchArray" kindref="compound">ScratchArray</ref>&lt; int64_t, <ref refid="namespacesplinepy_1_1core_1_1detail_1a5c59f2e16c4c6110f85c16b0fa164b9d" kindref="member">kStackParaDim</ref> &gt;</type>
+        <definition>ScratchArray&lt;int64_t, kStackParaDim&gt; strides_buffer_</definition>
+        <argsstring></argsstring>
+        <name>strides_buffer_</name>
+        <qualifiedname>splinepy::core::detail::SubOrders::strides_buffer_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="475" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="475" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1SubOrders_1acacade6633fbf37e520dd3df7e8c70ef" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int64_t &gt;</type>
+        <definition>Span&lt;const int64_t&gt; strides_</definition>
+        <argsstring></argsstring>
+        <name>strides_</name>
+        <qualifiedname>splinepy::core::detail::SubOrders::strides_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="476" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="476" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a2c0afb3df592eb6844c6b359156c0563" prot="private" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t count_</definition>
+        <argsstring></argsstring>
+        <name>count_</name>
+        <qualifiedname>splinepy::core::detail::SubOrders::count_</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="477" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="477" bodyend="477"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1SubOrders_1ac6b3732a219ab66687e2ecae7e49696e" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>SubOrders</definition>
+        <argsstring>(Span&lt; const int32_t &gt; orders)</argsstring>
+        <name>SubOrders</name>
+        <qualifiedname>splinepy::core::detail::SubOrders::SubOrders</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>orders</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="428" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="428" bodyend="436"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1SubOrders_1ab375e6d238626437a2c5398b2dd0aeca" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t count</definition>
+        <argsstring>() const</argsstring>
+        <name>count</name>
+        <qualifiedname>splinepy::core::detail::SubOrders::count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="438" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="438" bodyend="438"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1SubOrders_1aed52ef9814577d23348cd72817e56e7c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Decode</definition>
+        <argsstring>(int64_t m, Span&lt; int32_t &gt; beta) const</argsstring>
+        <name>Decode</name>
+        <qualifiedname>splinepy::core::detail::SubOrders::Decode</qualifiedname>
+        <param>
+          <type>int64_t</type>
+          <declname>m</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; int32_t &gt;</type>
+          <declname>beta</declname>
+        </param>
+        <briefdescription>
+<para>beta of index m </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="441" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="441" bodyend="446"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a70973214d1e7032e8c19d3fe222fbfb2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Fn</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void ForEachLower</definition>
+        <argsstring>(const int64_t m, Span&lt; const int32_t &gt; beta, Fn &amp;&amp;fn) const</argsstring>
+        <name>ForEachLower</name>
+        <qualifiedname>splinepy::core::detail::SubOrders::ForEachLower</qualifiedname>
+        <param>
+          <type>const int64_t</type>
+          <declname>m</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+          <declname>beta</declname>
+        </param>
+        <param>
+          <type>Fn &amp;&amp;</type>
+          <declname>fn</declname>
+        </param>
+        <briefdescription>
+<para>Calls fn(g, binomial(beta, gamma), index of beta - gamma) for every 0 &lt; gamma &lt;= beta, where g in (0, m] is the index of gamma. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="451" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="451" bodyend="471"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Multi-indices beta &lt;= orders of the rational quotient rule (first axis fastest), computed once per kernel call. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>SubOrders</label>
+        <link refid="classsplinepy_1_1core_1_1detail_1_1SubOrders"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-orders_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>-strides_buffer_</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>-strides_</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="6" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>ScratchArray&lt; T, N &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1ScratchArray"/>
+      </node>
+      <node id="4">
+        <label>ScratchArray&lt; int64_t, kStackParaDim &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1ScratchArray"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>-heap_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; int64_t, kStackParaDim &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="2">
+        <label>Span&lt; const int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; const int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Span&lt; const int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; const int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" line="426" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/queries/detail/query_helpers.hpp" bodystart="426" bodyend="478"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1ab375e6d238626437a2c5398b2dd0aeca" prot="public" virt="non-virtual"><scope>splinepy::core::detail::SubOrders</scope><name>count</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a2c0afb3df592eb6844c6b359156c0563" prot="private" virt="non-virtual"><scope>splinepy::core::detail::SubOrders</scope><name>count_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1aed52ef9814577d23348cd72817e56e7c" prot="public" virt="non-virtual"><scope>splinepy::core::detail::SubOrders</scope><name>Decode</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a70973214d1e7032e8c19d3fe222fbfb2" prot="public" virt="non-virtual"><scope>splinepy::core::detail::SubOrders</scope><name>ForEachLower</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a96f1ff0889df1af0b645e7a4c31270a6" prot="private" virt="non-virtual"><scope>splinepy::core::detail::SubOrders</scope><name>orders_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1acacade6633fbf37e520dd3df7e8c70ef" prot="private" virt="non-virtual"><scope>splinepy::core::detail::SubOrders</scope><name>strides_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1a527d251b525e273f86bcdedfacb4ec5f" prot="private" virt="non-virtual"><scope>splinepy::core::detail::SubOrders</scope><name>strides_buffer_</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1SubOrders_1ac6b3732a219ab66687e2ecae7e49696e" prot="public" virt="non-virtual"><scope>splinepy::core::detail::SubOrders</scope><name>SubOrders</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.show
+=================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.show

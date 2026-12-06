@@ -1,0 +1,378 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacesplinepy_1_1proximity_1_1detail" kind="namespace" language="C++">
+    <compoundname>splinepy::proximity::detail</compoundname>
+    <innerclass refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData" prot="public">splinepy::proximity::detail::SearchData</innerclass>
+    <innerclass refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates" prot="public">splinepy::proximity::detail::ArenaCandidates</innerclass>
+    <innerclass refid="classsplinepy_1_1proximity_1_1detail_1_1MemoryArena" prot="public">splinepy::proximity::detail::MemoryArena</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1ab1ae62aba7b4902f70d2d0d4c6899357" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+        <definition>MemoryArena &amp; QueryArena</definition>
+        <argsstring>()</argsstring>
+        <name>QueryArena</name>
+        <qualifiedname>splinepy::proximity::detail::QueryArena</qualifiedname>
+        <briefdescription>
+<para>Scratch memory of the calling thread. Queries run concurrently on one const <ref refid="classsplinepy_1_1proximity_1_1Proximity" kindref="compound">Proximity</ref>, so it can&apos;t live in there. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" line="42" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" bodystart="42" bodyend="44" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" declline="44" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1a0da761ce5841bb74f21246774f0dc39b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">splinepy::core::Options</ref> &amp;</type>
+        <definition>const splinepy::core::Options &amp; QueryOptions</definition>
+        <argsstring>()</argsstring>
+        <name>QueryOptions</name>
+        <qualifiedname>splinepy::proximity::detail::QueryOptions</qualifiedname>
+        <briefdescription>
+<para>Splines are validated once, when planting. Not in the hot loops. Hands the thread&apos;s workspace to the kernels, so that they don&apos;t set up their own for every single evaluation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" line="46" column="31" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" bodystart="46" bodyend="55" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" declline="49" declcolumn="31"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1a3ebdc31aadaf0a9761e8691fafb8dc52" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T ConvergenceGoal</definition>
+        <argsstring>(const T &amp;first_norm, const T &amp;rel_tol, const T &amp;abs_tol)</argsstring>
+        <name>ConvergenceGoal</name>
+        <qualifiedname>splinepy::proximity::detail::ConvergenceGoal</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>first_norm</declname>
+        </param>
+        <param>
+          <type>const T &amp;</type>
+          <declname>rel_tol</declname>
+        </param>
+        <param>
+          <type>const T &amp;</type>
+          <declname>abs_tol</declname>
+        </param>
+        <briefdescription>
+<para>convergence goal based on first norm and tolerances. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="53" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="53" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1a379acc73ffef3a83617a0ff0a5e83da3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double Dot</definition>
+        <argsstring>(Span&lt; const double &gt; a, Span&lt; const double &gt; b)</argsstring>
+        <name>Dot</name>
+        <qualifiedname>splinepy::proximity::detail::Dot</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="216" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="216" bodyend="222"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1ab2252054160383e47e1d0d9d7ad12067" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void MatVec</definition>
+        <argsstring>(Span&lt; const double &gt; m, const int n, Span&lt; const double &gt; x, Span&lt; double &gt; y)</argsstring>
+        <name>MatVec</name>
+        <qualifiedname>splinepy::proximity::detail::MatVec</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>m</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+          <declname>y</declname>
+        </param>
+        <briefdescription>
+<para>y = M x </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="225" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="225" bodyend="235"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1aa85d6df54b94b0f4f3998033e2bcafa2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double MaxDiagonal</definition>
+        <argsstring>(Span&lt; const double &gt; m, const int n)</argsstring>
+        <name>MaxDiagonal</name>
+        <qualifiedname>splinepy::proximity::detail::MaxDiagonal</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>m</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="237" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="237" bodyend="243"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1a7fdd58bb61bb0224abd253f1e7296763" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Cholesky</definition>
+        <argsstring>(Span&lt; double &gt; a, const int n, const double min_pivot)</argsstring>
+        <name>Cholesky</name>
+        <qualifiedname>splinepy::proximity::detail::Cholesky</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>min_pivot</declname>
+        </param>
+        <briefdescription>
+<para>in-place Cholesky factorization (lower) of a small symmetric matrix. Returns false if it is not positive definite. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" line="104" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" bodystart="104" bodyend="124" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" declline="247" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1ac24902a71baa862857b041eb051452db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void CholeskySolve</definition>
+        <argsstring>(Span&lt; const double &gt; l, const int n, Span&lt; const double &gt; b, Span&lt; double &gt; x)</argsstring>
+        <name>CholeskySolve</name>
+        <qualifiedname>splinepy::proximity::detail::CholeskySolve</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>l</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>solves L L^T x = b with factor from <ref refid="namespacesplinepy_1_1proximity_1_1detail_1a7fdd58bb61bb0224abd253f1e7296763" kindref="member">Cholesky()</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" line="126" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" bodystart="126" bodyend="143" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" declline="250" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1adafa0bf2d88884be10297d84fbd15536" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool SolvePivoted</definition>
+        <argsstring>(Span&lt; double &gt; matrix, Span&lt; double &gt; rhs, Span&lt; double &gt; solution, Span&lt; int &gt; rows)</argsstring>
+        <name>SolvePivoted</name>
+        <qualifiedname>splinepy::proximity::detail::SolvePivoted</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+          <declname>matrix</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+          <declname>rhs</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+          <declname>solution</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; int &gt;</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+<para>gauss elimination with partial pivoting. Alters matrix and rhs in place. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" line="145" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" bodystart="145" bodyend="187" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" declline="256" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1af2aaa3cebdfbd46e44981ec2c195f39b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool PushesOutOfBounds</definition>
+        <argsstring>(const double u, const double g, const double lo, const double hi)</argsstring>
+        <name>PushesOutOfBounds</name>
+        <qualifiedname>splinepy::proximity::detail::PushesOutOfBounds</qualifiedname>
+        <param>
+          <type>const double</type>
+          <declname>u</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>g</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>lo</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>hi</declname>
+        </param>
+        <briefdescription>
+<para>true if u sits on a bound and the gradient g points out of it </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="262" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="262" bodyend="268"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1acec58b74441a36c7e20157b2d4e9cfc7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ClipGuess</definition>
+        <argsstring>(SearchData &amp;data)</argsstring>
+        <name>ClipGuess</name>
+        <qualifiedname>splinepy::proximity::detail::ClipGuess</qualifiedname>
+        <param>
+          <type><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData" kindref="compound">SearchData</ref> &amp;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>clips current_guess to the search bounds and marks clipped axes </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" line="189" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" bodystart="189" bodyend="199" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" declline="271" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1a89a1a0e84c88e45965d85d31975602ed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void ComputeGramMatrix</definition>
+        <argsstring>(SearchData &amp;data)</argsstring>
+        <name>ComputeGramMatrix</name>
+        <qualifiedname>splinepy::proximity::detail::ComputeGramMatrix</qualifiedname>
+        <param>
+          <type><ref refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData" kindref="compound">SearchData</ref> &amp;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>spline_gradient_AAt = spline_gradient spline_gradient^T </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" line="201" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" bodystart="201" bodyend="212" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" declline="274" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1acd2bcfd91183052b5daf91df41e4f5ed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void SplineDerivatives</definition>
+        <argsstring>(const splinepy::core::SplineView &amp;spline, Span&lt; const double &gt; at, int depth, double *value, double *first, double *second)</argsstring>
+        <name>SplineDerivatives</name>
+        <qualifiedname>splinepy::proximity::detail::SplineDerivatives</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>at</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>depth</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>double *</type>
+          <declname>second</declname>
+        </param>
+        <briefdescription>
+<para>Value (dim) and, if depth &gt; 0, first derivatives (para_dim x dim) and, if depth &gt; 1, second derivatives (para_dim x para_dim x dim) of the spline at <computeroutput>at</computeroutput>, with a single kernel call. first and second may be null otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" line="254" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" bodystart="254" bodyend="294" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" declline="279" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespacesplinepy_1_1proximity_1_1detail_1a765d4224c06bb6600b37b17f1cfae601" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void FillHessian</definition>
+        <argsstring>(const splinepy::core::SplineView &amp;spline, Span&lt; const double &gt; at, Span&lt; double &gt; hess)</argsstring>
+        <name>FillHessian</name>
+        <qualifiedname>splinepy::proximity::detail::FillHessian</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>at</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+          <declname>hess</declname>
+        </param>
+        <briefdescription>
+<para>second derivatives of the spline (para_dim x para_dim x dim) at <computeroutput>at</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" line="296" column="6" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/search.cpp" bodystart="296" bodyend="303" declfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" declline="287" declcolumn="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Internals shared by the proximity driver and its solvers. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="38" column="1"/>
+  </compounddef>
+</doxygen>

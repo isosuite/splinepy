@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.knot\_vectors
+==========================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.knot_vectors

@@ -1,0 +1,6 @@
+splinepy.viewer.texture.to\_data\_url
+=====================================
+
+.. currentmodule:: splinepy.viewer.texture
+
+.. autofunction:: to_data_url

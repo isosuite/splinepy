@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.proximities
+==============================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HierarchySpline.proximities

@@ -1,0 +1,6 @@
+splinepy.nurbs.NURBS.rationalthb
+================================
+
+.. currentmodule:: splinepy.nurbs
+
+.. autoproperty:: NURBS.rationalthb

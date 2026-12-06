@@ -1,0 +1,1314 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>splinepy.microstructure.microstructure &#8212; splinepy 0.3.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/style.css?v=883df730" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../../_static/documentation_options.js?v=4621528c"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/splinepy/microstructure/microstructure';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link href="../../../_static/style.css" rel="stylesheet" type="text/css">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/splinepy_name.png" class="logo__image only-light" alt="splinepy 0.3.1 documentation - Home"/>
+    <img src="../../../_static/splinepy_name.png" class="logo__image only-dark pst-js-only" alt="splinepy 0.3.1 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../spline_intro.html">
+    Introduction to Splines
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/isosuite/splinepy">
+    Github
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../CONTRIBUTING.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api_reference.html">
+    API Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/isosuite/splinepy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/splinepy/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../spline_intro.html">
+    Introduction to Splines
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/isosuite/splinepy">
+    Github
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../CONTRIBUTING.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api_reference.html">
+    API Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/isosuite/splinepy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/splinepy/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">splinepy.microstructure.microstructure</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for splinepy.microstructure.microstructure</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span> <span class="k">as</span> <span class="n">_settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy</span><span class="w"> </span><span class="kn">import</span> <span class="n">splinepy_core</span> <span class="k">as</span> <span class="n">_core</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy._base</span><span class="w"> </span><span class="kn">import</span> <span class="n">SplinepyBase</span> <span class="k">as</span> <span class="n">_SplinepyBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy.microstructure.tiles.tile_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">_affine_map</span><span class="p">,</span> <span class="n">_bounds</span><span class="p">,</span> <span class="n">_stack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy.multipatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">Multipatch</span> <span class="k">as</span> <span class="n">_Multipatch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">splinepy.spline</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorSpline</span> <span class="k">as</span> <span class="n">_Spline</span>
+
+
+<div class="viewcode-block" id="Microstructure">
+<a class="viewcode-back" href="../../../_generated/splinepy.microstructure.microstructure.Microstructure.html#splinepy.microstructure.microstructure.Microstructure">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Microstructure</span><span class="p">(</span><span class="n">_SplinepyBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Helper class to facilitate the construction of microstructures."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">deformation_function</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">tiling</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">microtile</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">parametrization_function</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Helper class to facilitate the construction of microstructures.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        deformation_function : spline</span>
+<span class="sd">          Outer function that describes the contour of the microstructured</span>
+<span class="sd">          geometry</span>
+<span class="sd">        tiling : list of integers</span>
+<span class="sd">          microtiles per parametric dimension</span>
+<span class="sd">        microtile : spline or list of splines</span>
+<span class="sd">          Representation of the building block defined in the unit cube</span>
+<span class="sd">        parametrization_function : Callable (optional)</span>
+<span class="sd">          Function to describe spline parameters</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">deformation_function</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">deformation_function</span> <span class="o">=</span> <span class="n">deformation_function</span>
+
+        <span class="k">if</span> <span class="n">tiling</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tiling</span> <span class="o">=</span> <span class="n">tiling</span>
+
+        <span class="k">if</span> <span class="n">microtile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">microtile</span> <span class="o">=</span> <span class="n">microtile</span>
+
+        <span class="k">if</span> <span class="n">parametrization_function</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parametrization_function</span> <span class="o">=</span> <span class="n">parametrization_function</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deformation_function</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Deformation function defining the outer geometry (contour) of the</span>
+<span class="sd">        microstructure.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        None</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        deformation_function : spline</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_deformation_function"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deformation_function</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="nd">@deformation_function</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deformation_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">deformation_function</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Deformation function setter defining the outer geometry of the</span>
+<span class="sd">        microstructure. Must be spline type and as such inherit from</span>
+<span class="sd">        splinepy.Spline.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        deformation_function : spline</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        None</span>
+<span class="sd">        """</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">deformation_function</span><span class="p">,</span> <span class="n">_Spline</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Deformation function must be splinepy-Spline. e.g. splinepy.NURBS"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">deformation_function</span><span class="o">.</span><span class="n">parametric_bounds</span> <span class="o">!=</span> <span class="p">[[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]])</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="c1"># the spline of the caller keeps its parametrization</span>
+            <span class="n">deformation_function</span> <span class="o">=</span> <span class="n">deformation_function</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">deformation_function</span><span class="o">.</span><span class="n">normalize_knot_vectors</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_deformation_function</span> <span class="o">=</span> <span class="n">deformation_function</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sanity_check</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tiling</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Number of microtiles per parametric dimension.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        None</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tiling : list&lt;int&gt;</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_tiling"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tiling</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="nd">@tiling</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tiling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tiling</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Setter for the tiling attribute, defining the number of microtiles</span>
+<span class="sd">        per parametric dimension.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        tiling : int / list&lt;int&gt;</span>
+<span class="sd">          Number of tiles for each dimension respectively</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        None</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">tiling</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">tiling</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Tiling mus be either list of integers of integer value"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_tiling</span> <span class="o">=</span> <span class="n">tiling</span>
+        <span class="c1"># Is defaulted to False using function arguments</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sanity_check</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Successfully set tiling to : </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tiling</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">microtile</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Microtile that is either a spline, a list of splines, or a class</span>
+<span class="sd">        that provides a `create_tile` function.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        None</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tile : object or None</span>
+<span class="sd">            Tile object, or None if no tile has been assigned.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_microtile"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_logi</span><span class="p">(</span>
+                <span class="s2">"microtile is empty. "</span>
+                <span class="s2">"Please checkout splinepy.microstructure.tiles.show() for "</span>
+                <span class="s2">"predefined tile collections."</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="nd">@microtile</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">microtile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">microtile</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Setter for microtile.</span>
+
+<span class="sd">        Microtile must be either a spline, a list of splines, or a class that</span>
+<span class="sd">        provides (at least) a `create_tile` function and a `dim` member.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        microtile : spline / list&lt;splines&gt; / user-object</span>
+<span class="sd">          arbitrary long list of splines that define the microtile</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        None</span>
+<span class="sd">        """</span>
+        <span class="c1"># place single tiles into a list to provide common interface</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">microtile</span><span class="p">,</span> <span class="p">(</span><span class="n">_Spline</span><span class="p">,</span> <span class="nb">list</span><span class="p">)):</span>
+            <span class="n">microtile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_microtilable</span><span class="p">(</span><span class="n">microtile</span><span class="p">)</span>
+        <span class="c1"># Assign Microtile object to member variable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span> <span class="o">=</span> <span class="n">microtile</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sanity_check</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parametrization_function</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Function, that - if required - parametrizes the microtiles.</span>
+
+<span class="sd">        In order to use said function, the Microtile needs to provide a couple</span>
+<span class="sd">        of attributes:</span>
+
+<span class="sd">         - evaluation_points - a list of points defined in the unit cube</span>
+<span class="sd">           that will be evaluated in the parametrization function to provide</span>
+<span class="sd">           the required set of data points</span>
+<span class="sd">         - para_dim - dimensionality of the parametrization</span>
+<span class="sd">           function and number of design variables for said microtile</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        None</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        parametrization_function : Callable</span>
+<span class="sd">          Function that describes the local tile parameters</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_parametrization_function"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parametrization_function</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="nd">@parametrization_function</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parametrization_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parametrization_function</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set the tile parametrization callback.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        parametrization_function : callable</span>
+<span class="sd">            Function supplying local tile parameters.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        None</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">parametrization_function</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"parametrization_function must be callable"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_parametrization_function</span> <span class="o">=</span> <span class="n">parametrization_function</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sanity_check</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameter_sensitivity_function</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Function, that - if required - determines the parameter sensitivity</span>
+<span class="sd">        of a set of microtiles</span>
+
+<span class="sd">        In order to use said function, the Microtile needs to provide a couple</span>
+<span class="sd">        of attributes:</span>
+
+<span class="sd">         - evaluation_points - a list of points defined in the unit cube</span>
+<span class="sd">           that will be evaluated in the parametrization function to provide</span>
+<span class="sd">           the required set of data points</span>
+<span class="sd">         - para_dim - dimensionality of the parametrization</span>
+<span class="sd">           function and number of design variables for said microtile</span>
+<span class="sd">         - parametrization_function - a function that calculates the microtile</span>
+<span class="sd">           parameters based on the position of the tile within the deformation</span>
+<span class="sd">           functions parametric space</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        None</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        parameter_sensitivity_function : Callable</span>
+<span class="sd">          Function that describes the local tile parameters</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_parameter_sensitivity_function"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter_sensitivity_function</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="nd">@parameter_sensitivity_function</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameter_sensitivity_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameter_sensitivity_function</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set the tile sensitivity callback.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        parameter_sensitivity_function : callable or None</span>
+<span class="sd">            Function supplying tile sensitivities, or None to clear it.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        None</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">parameter_sensitivity_function</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_parameter_sensitivity_function</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_sanity_check</span><span class="p">()</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">parameter_sensitivity_function</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"parametrization_function must be callable"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_parameter_sensitivity_function</span> <span class="o">=</span> <span class="n">parameter_sensitivity_function</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sanity_check</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_additional_knots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">knot_span_wise</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Determine all required additional knots to be inserted into the</span>
+<span class="sd">        original spline representation of the deformation function</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        knot_span_wise: bool</span>
+<span class="sd">          Decicive, whether tiling is applied to all knot-spans respectively,</span>
+<span class="sd">          or globally</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        additional_knots : list&lt;list&gt;</span>
+<span class="sd">          returns a list of all required additional knots as a list of list to</span>
+<span class="sd">          the respective parametric dimension. If no additional knot is to be</span>
+<span class="sd">          inserted, the list is empty</span>
+<span class="sd">        """</span>
+        <span class="n">additional_knots</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># Create Spline that will be used to iterate over parametric space</span>
+        <span class="n">ukvs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">deformation_function</span><span class="o">.</span><span class="n">unique_knots</span>
+        <span class="k">if</span> <span class="n">knot_span_wise</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">tt</span><span class="p">,</span> <span class="n">ukv</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tiling</span><span class="p">,</span> <span class="n">ukvs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="n">inv_t</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">tt</span>
+                <span class="n">new_knots</span> <span class="o">=</span> <span class="p">[</span>
+                    <span class="n">ukv</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">j</span> <span class="o">*</span> <span class="n">inv_t</span> <span class="o">*</span> <span class="p">(</span><span class="n">ukv</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">ukv</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+                    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ukv</span><span class="p">))</span>
+                    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">tt</span><span class="p">)</span>
+                <span class="p">]</span>
+                <span class="n">additional_knots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_knots</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_logd</span><span class="p">(</span>
+                <span class="s2">"New knots will be inserted one by one with the objective"</span>
+                <span class="s2">" to evenly distribute tiles within the parametric domain"</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">i_pd</span><span class="p">,</span> <span class="p">(</span><span class="n">tt</span><span class="p">,</span> <span class="n">ukv</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tiling</span><span class="p">,</span> <span class="n">ukvs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)):</span>
+                <span class="n">n_current_spans</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ukv</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="n">new_knots</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">if</span> <span class="n">tt</span> <span class="o">&lt;</span> <span class="n">n_current_spans</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_logw</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"The requested tiling can not be provided, as "</span>
+                        <span class="sa">f</span><span class="s2">"there are too many knotspans in the deformation"</span>
+                        <span class="sa">f</span><span class="s2">" function. The tiling in parametric dimension "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i_pd</span><span class="si">}</span><span class="s2"> will be set to </span><span class="si">{</span><span class="n">n_current_spans</span><span class="si">}</span><span class="s2">"</span>
+                    <span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">tiling</span><span class="p">[</span><span class="n">i_pd</span><span class="p">]</span> <span class="o">=</span> <span class="n">n_current_spans</span>
+                <span class="k">elif</span> <span class="n">tt</span> <span class="o">&gt;</span> <span class="n">n_current_spans</span><span class="p">:</span>
+                    <span class="c1"># Determine new knots</span>
+                    <span class="n">n_k_span</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_current_spans</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+                    <span class="n">span_measure</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">ukv</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tt</span> <span class="o">-</span> <span class="n">n_current_spans</span><span class="p">):</span>
+                        <span class="n">add_knot</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">span_measure</span><span class="p">)</span>
+                        <span class="n">n_k_span</span><span class="p">[</span><span class="n">add_knot</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+                        <span class="n">span_measure</span><span class="p">[</span><span class="n">add_knot</span><span class="p">]</span> <span class="o">*=</span> <span class="n">n_k_span</span><span class="p">[</span><span class="n">add_knot</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span>
+                            <span class="n">n_k_span</span><span class="p">[</span><span class="n">add_knot</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+                        <span class="p">)</span>
+
+                    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">nks</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">n_k_span</span><span class="p">):</span>
+                        <span class="n">new_knots</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+                            <span class="n">_np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">ukv</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">ukv</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">nks</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                        <span class="p">)</span>
+                <span class="n">additional_knots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_knots</span><span class="p">)</span>
+
+        <span class="c1"># Return all knots</span>
+        <span class="k">return</span> <span class="n">additional_knots</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">knot_span_wise</span><span class="p">,</span> <span class="n">nthreads</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The native Bézier cells of the deformation function, cached by</span>
+<span class="sd">        layout, and the cell boundaries per parametric axis."""</span>
+        <span class="n">outer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deformation_function</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">outer</span><span class="o">.</span><span class="n">has_knot_vectors</span><span class="p">:</span>
+            <span class="n">outer</span> <span class="o">=</span> <span class="n">outer</span><span class="o">.</span><span class="n">nurbs</span> <span class="k">if</span> <span class="n">outer</span><span class="o">.</span><span class="n">is_rational</span> <span class="k">else</span> <span class="n">outer</span><span class="o">.</span><span class="n">bspline</span>
+        <span class="n">added</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">knots</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">knots</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_additional_knots</span><span class="p">(</span><span class="n">knot_span_wise</span><span class="p">)</span>
+        <span class="p">]</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">outer</span><span class="o">.</span><span class="n">is_rational</span><span class="p">,</span>
+            <span class="n">outer</span><span class="o">.</span><span class="n">control_points</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span>
+            <span class="n">outer</span><span class="o">.</span><span class="n">degrees</span><span class="o">.</span><span class="n">tobytes</span><span class="p">(),</span>
+            <span class="nb">tuple</span><span class="p">(</span><span class="n">knots</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span> <span class="k">for</span> <span class="n">knots</span> <span class="ow">in</span> <span class="n">outer</span><span class="o">.</span><span class="n">knot_vectors</span><span class="p">),</span>
+            <span class="nb">tuple</span><span class="p">(</span><span class="n">knots</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span> <span class="k">for</span> <span class="n">knots</span> <span class="ow">in</span> <span class="n">added</span><span class="p">),</span>
+            <span class="n">_settings</span><span class="o">.</span><span class="n">TOLERANCE</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">cached</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_plan_cache"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cached</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">cached</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">key</span><span class="p">:</span>
+            <span class="n">plan</span> <span class="o">=</span> <span class="n">_core</span><span class="o">.</span><span class="n">_prepare_microstructure</span><span class="p">(</span>
+                <span class="n">outer</span><span class="p">,</span> <span class="n">added</span><span class="p">,</span> <span class="n">_settings</span><span class="o">.</span><span class="n">TOLERANCE</span><span class="p">,</span> <span class="n">nthreads</span>
+            <span class="p">)</span>
+            <span class="n">bounds</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">_np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">_np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">unique</span><span class="p">,</span> <span class="n">more</span><span class="p">]))</span>
+                <span class="k">for</span> <span class="n">unique</span><span class="p">,</span> <span class="n">more</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">outer</span><span class="o">.</span><span class="n">unique_knots</span><span class="p">,</span> <span class="n">added</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="p">]</span>
+            <span class="n">cached</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plan_cache</span> <span class="o">=</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">plan</span><span class="p">,</span> <span class="n">bounds</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cached</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cached</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+
+<div class="viewcode-block" id="Microstructure.create">
+<a class="viewcode-back" href="../../../_generated/splinepy.microstructure.microstructure.Microstructure.create.html#splinepy.microstructure.microstructure.Microstructure.create">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">closing_face</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">knot_span_wise</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">macro_sensitivities</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">nthreads</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Create a Microstructure.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        closing_face : string</span>
+<span class="sd">          If not None, Microtile must provide a function `closing_tile`</span>
+<span class="sd">          Represents coordinate to be a closed surface {"x", "y", "z"}</span>
+<span class="sd">        knot_span_wise : bool</span>
+<span class="sd">          Insertion per knotspan vs. total number per paradim</span>
+<span class="sd">        macro_sensitivities: bool</span>
+<span class="sd">          Calculate the derivatives of the structure with respect to the outer</span>
+<span class="sd">          control point variables</span>
+<span class="sd">        nthreads : int or None</span>
+<span class="sd">          Native composition threads. Defaults to splinepy.settings.NTHREADS.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">          will be passed to `create_tile` function</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Microstructure : Multipatch</span>
+<span class="sd">          finished microstructure based on object requirements</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sanity_check</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Not enough information provided, abort"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">knot_span_wise</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"knot_span_wise must be a bool"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">macro_sensitivities</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"macro_senstivities must be a bool"</span><span class="p">)</span>
+
+        <span class="n">closing_axis</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">closing_face</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">microtile</span><span class="p">,</span> <span class="s2">"_closing_tile"</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Microtile does not provide closing tile definition"</span><span class="p">)</span>
+            <span class="n">closing_axis</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">closing_face</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">closing_axis</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"Invalid format for closing_face argument, (handed: "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">closing_face</span><span class="si">}</span><span class="s2">), must be one of </span><span class="se">{{</span><span class="s2">'x', 'y', 'z'</span><span class="se">}}</span><span class="s2">"</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">closing_axis</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deformation_function</span><span class="o">.</span><span class="n">para_dim</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"closing face must be smaller than the deformation "</span>
+                    <span class="s2">"function's parametric dimension"</span>
+                <span class="p">)</span>
+
+        <span class="n">is_parametrized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parametrization_function</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="n">parameter_sensitivities</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameter_sensitivity_function</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">parameter_sensitivities</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_parametrized</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Parameter sensitivities can not be interpreted without"</span>
+                <span class="s2">"parametrization function"</span>
+            <span class="p">)</span>
+
+        <span class="n">nthreads</span> <span class="o">=</span> <span class="n">_settings</span><span class="o">.</span><span class="n">NTHREADS</span> <span class="k">if</span> <span class="n">nthreads</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">nthreads</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">nthreads</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"nthreads must be positive"</span><span class="p">)</span>
+
+        <span class="n">outer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_deformation_function</span>
+        <span class="n">plan</span><span class="p">,</span> <span class="n">bounds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plan</span><span class="p">(</span><span class="n">knot_span_wise</span><span class="p">,</span> <span class="n">nthreads</span><span class="p">)</span>
+        <span class="n">composition</span> <span class="o">=</span> <span class="n">_core</span><span class="o">.</span><span class="n">_CellComposition</span><span class="p">(</span>
+            <span class="n">plan</span><span class="p">,</span>
+            <span class="n">outer</span><span class="o">.</span><span class="n">control_points</span><span class="p">,</span>
+            <span class="n">outer</span><span class="o">.</span><span class="n">weights</span> <span class="k">if</span> <span class="n">outer</span><span class="o">.</span><span class="n">is_rational</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">nthreads</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># cell indices per axis, axis 0 fastest</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="n">bounds</span><span class="p">]</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">indices</span><span class="p">(</span><span class="n">shape</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="n">parameters</span> <span class="o">=</span> <span class="n">sensitivities</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">n_design</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">is_parametrized</span><span class="p">:</span>
+            <span class="n">lower</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+            <span class="p">)</span>
+            <span class="n">width</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">_np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">axis</span><span class="p">)[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+            <span class="p">)</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span><span class="o">.</span><span class="n">evaluation_points</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">positions</span> <span class="o">=</span> <span class="n">lower</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">points</span> <span class="o">*</span> <span class="n">width</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+            <span class="n">parameters</span> <span class="o">=</span> <span class="n">_at_points</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parametrization_function</span><span class="p">,</span> <span class="n">positions</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">parameter_sensitivities</span><span class="p">:</span>
+                <span class="n">sensitivities</span> <span class="o">=</span> <span class="n">_at_points</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">parameter_sensitivity_function</span><span class="p">,</span> <span class="n">positions</span>
+                <span class="p">)</span>
+                <span class="n">n_design</span> <span class="o">=</span> <span class="n">sensitivities</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="n">cells</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="p">[(</span><span class="kc">None</span><span class="p">,</span> <span class="n">cells</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">closing_axis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">position</span> <span class="o">=</span> <span class="n">index</span><span class="p">[</span><span class="n">closing_axis</span><span class="p">]</span>
+            <span class="n">last</span> <span class="o">=</span> <span class="n">position</span> <span class="o">==</span> <span class="n">shape</span><span class="p">[</span><span class="n">closing_axis</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">shape</span><span class="p">[</span><span class="n">closing_axis</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="c1"># a tile takes one closure; the single cell gets the min one</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_logw</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"One cell along </span><span class="si">{</span><span class="n">closing_face</span><span class="si">}</span><span class="s2">: only the "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">closing_face</span><span class="si">}</span><span class="s2">_min face is closed."</span>
+                <span class="p">)</span>
+            <span class="n">groups</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">(</span><span class="n">closing_face</span> <span class="o">+</span> <span class="s2">"_min"</span><span class="p">,</span> <span class="n">cells</span><span class="p">[</span><span class="n">position</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]),</span>
+                <span class="p">(</span><span class="n">closing_face</span> <span class="o">+</span> <span class="s2">"_max"</span><span class="p">,</span> <span class="n">cells</span><span class="p">[</span><span class="n">last</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">position</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)]),</span>
+                <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">cells</span><span class="p">[(</span><span class="n">position</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">last</span><span class="p">]),</span>
+            <span class="p">]</span>
+        <span class="k">for</span> <span class="n">closure</span><span class="p">,</span> <span class="n">members</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">template</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">derivatives</span> <span class="o">=</span> <span class="n">_tile_points</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span><span class="p">,</span>
+                <span class="n">closure</span><span class="p">,</span>
+                <span class="n">kwargs</span><span class="p">,</span>
+                <span class="kc">None</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span><span class="p">[</span><span class="n">members</span><span class="p">],</span>
+                <span class="kc">None</span> <span class="k">if</span> <span class="n">sensitivities</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">sensitivities</span><span class="p">[</span><span class="n">members</span><span class="p">],</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">derivatives</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">local</span><span class="p">,</span> <span class="n">design</span><span class="p">,</span> <span class="n">values</span> <span class="o">=</span> <span class="n">derivatives</span>
+                <span class="n">derivatives</span> <span class="o">=</span> <span class="p">(</span><span class="n">members</span><span class="p">[</span><span class="n">local</span><span class="p">],</span> <span class="n">design</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+            <span class="n">composition</span><span class="o">.</span><span class="n">set_cells</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="n">template</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">derivatives</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">parameter_sensitivities</span> <span class="ow">or</span> <span class="n">macro_sensitivities</span><span class="p">:</span>
+            <span class="n">patches</span><span class="p">,</span> <span class="n">fields</span> <span class="o">=</span> <span class="n">composition</span><span class="o">.</span><span class="n">finish_with_sensitivities</span><span class="p">(</span>
+                <span class="n">nthreads</span><span class="p">,</span> <span class="n">n_design</span><span class="p">,</span> <span class="n">macro_sensitivities</span>
+            <span class="p">)</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">_Multipatch</span><span class="p">(</span><span class="n">splines</span><span class="o">=</span><span class="n">patches</span><span class="p">)</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">_add_sensitivity_fields</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">_Multipatch</span><span class="p">(</span><span class="n">splines</span><span class="o">=</span><span class="n">composition</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="n">nthreads</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_microstructure</span> <span class="o">=</span> <span class="n">result</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="Microstructure.show">
+<a class="viewcode-back" href="../../../_generated/splinepy.microstructure.microstructure.Microstructure.show.html#splinepy.microstructure.microstructure.Microstructure.show">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">use_saved</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Shows microstructure. Consists of deformation_function, microtile, and</span>
+<span class="sd">        microstructure.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        use_saved: bool</span>
+<span class="sd">        **kwargs: kwargs</span>
+<span class="sd">          Will be passed to show function</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        viewer: Viewer</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">use_saved</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_microstructure"</span><span class="p">):</span>
+                <span class="n">microstructure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_microstructure</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No previous microstructure saved"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Create on the fly</span>
+            <span class="n">microstructure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="c1"># Precompute splines</span>
+        <span class="n">microtile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">microtile</span><span class="o">.</span><span class="n">create_tile</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">deformation_function</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">deformation_function</span>
+
+        <span class="c1"># turn off control points for clarity</span>
+        <span class="n">microstructure</span><span class="o">.</span><span class="n">show_options</span><span class="p">[</span><span class="s2">"control_points"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="n">creation_keys</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"contact_length"</span><span class="p">,</span>
+            <span class="s2">"center_expansion"</span><span class="p">,</span>
+            <span class="s2">"closing_face"</span><span class="p">,</span>
+            <span class="s2">"tiling"</span><span class="p">,</span>
+            <span class="s2">"macro_sensitivities"</span><span class="p">,</span>
+            <span class="s2">"tile_sensitivities"</span><span class="p">,</span>
+            <span class="s2">"boundary_spline"</span><span class="p">,</span>
+            <span class="s2">"knot_span_wise"</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">show_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">creation_keys</span><span class="p">}</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">splinepy.helpme</span><span class="w"> </span><span class="kn">import</span> <span class="n">visualize</span> <span class="k">as</span> <span class="n">_visualize</span>
+
+        <span class="k">return</span> <span class="n">_visualize</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
+            <span class="p">[</span><span class="s2">"Deformation Function"</span><span class="p">,</span> <span class="n">deformation_function</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"Microtile"</span><span class="p">,</span> <span class="n">microtile</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span>
+            <span class="p">[</span><span class="s2">"Composed Microstructure"</span><span class="p">,</span> <span class="n">microstructure</span><span class="p">],</span>
+            <span class="o">**</span><span class="n">show_kwargs</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_sanity_check</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check all members and consistency of user data.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        updated_properties : bool</span>
+<span class="sd">          Sets the updated_properties variable to value, which indicates,</span>
+<span class="sd">          wheither the microstructure needs to be rebuilt</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        passes: bool</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">deformation_function</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_microtile"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tiling</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_logd</span><span class="p">(</span>
+                <span class="s2">"Current information not sufficient, awaiting further assignments"</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="c1"># Check if microtile object fulfils requirements</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span><span class="p">,</span> <span class="s2">"create_tile"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Microtile class does not provide the necessary "</span>
+                <span class="s2">"attribute `create_tile`, that is required for "</span>
+                <span class="s2">"microstructure construction"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span><span class="p">,</span> <span class="s2">"dim"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Microtile class does not provide the necessary "</span>
+                <span class="s2">"attribute `dim`, defining the dimensionality of "</span>
+                <span class="s2">"the created tile"</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Check if parametric dimensions are consistent</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">deformation_function</span><span class="o">.</span><span class="n">para_dim</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span><span class="o">.</span><span class="n">dim</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Microtile dimension must match parametric dimension of "</span>
+                <span class="s2">"deformation function to enable composition"</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Check if tiling is consistent</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tiling</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tiling</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">tiling</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">deformation_function</span><span class="o">.</span><span class="n">para_dim</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tiling</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">deformation_function</span><span class="o">.</span><span class="n">para_dim</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Tiling list must have one entry per parametric dimension"</span>
+                <span class="s2">" of the deformation function"</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parametrization_function</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># All checks have passed</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logd</span><span class="p">(</span><span class="s2">"Checking compatibility of parametrization function"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span><span class="p">,</span> <span class="s2">"evaluation_points"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Microtile class does not provide the necessary "</span>
+                <span class="s2">"attribute `evaluation_points`, that is required for"</span>
+                <span class="s2">" a parametrized microstructure construction"</span>
+            <span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parametrization_function</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span><span class="o">.</span><span class="n">evaluation_points</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Function outline of parametrization function must be "</span>
+                <span class="s2">"`f(np.ndarray)-&gt;np.ndarray`"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameter_sensitivity_function</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># All checks have passed</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
+        <span class="c1"># Check sensitivity function</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameter_sensitivity_function</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_microtile</span><span class="o">.</span><span class="n">evaluation_points</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">))</span> <span class="ow">or</span> <span class="p">(</span><span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Function outline of parameter sensitivity function must "</span>
+                <span class="s2">"be `f(np.ndarray)-&gt;np.ndarray`, with dimension 3 and shape:"</span>
+                <span class="s2">"n_evaluation_points x n_info_per_evaluation_point x "</span>
+                <span class="s2">"n_sensitivities"</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_microtilable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">microtile</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Creates a Microtile object on the fly if user only provides (a list</span>
+<span class="sd">        of) splines. Internal use only.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        microtile : spline / list&lt;splines&gt;</span>
+<span class="sd">          Microtile definition of a spline</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">_UserTile</span><span class="p">(</span><span class="n">microtile</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_at_points</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">positions</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A function of points at the evaluation points of all cells: one call,</span>
+<span class="sd">    or one per cell if it does not return one row per point."""</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">positions</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">function</span><span class="p">(</span><span class="n">positions</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">_np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">values</span><span class="p">)[:</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">m</span><span class="p">,):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">values</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+    <span class="k">return</span> <span class="n">_np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">function</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_layout</span><span class="p">(</span><span class="n">patches</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="p">(</span>
+            <span class="n">patch</span><span class="o">.</span><span class="n">degrees</span><span class="o">.</span><span class="n">tobytes</span><span class="p">(),</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">patch</span><span class="o">.</span><span class="n">control_points</span><span class="p">),</span>
+            <span class="n">patch</span><span class="o">.</span><span class="n">weights</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span> <span class="k">if</span> <span class="n">patch</span><span class="o">.</span><span class="n">is_rational</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">patch</span> <span class="ow">in</span> <span class="n">patches</span>
+    <span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cell</span><span class="p">(</span><span class="n">create</span><span class="p">,</span> <span class="n">tile</span><span class="p">,</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">jacobian</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Patches, layout and control points of one cell; with `jacobian` also</span>
+<span class="sd">    its control point Jacobian (n_cps * dim, n_params), from the tile's</span>
+<span class="sd">    derivatives if it has them, else central differences."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">size</span>
+    <span class="n">seeds</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">jacobian</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="s2">"_sensitivities_implemented"</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="n">seeds</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">*</span><span class="n">parameters</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">patches</span><span class="p">,</span> <span class="n">derivatives</span> <span class="o">=</span> <span class="n">create</span><span class="p">(</span><span class="n">parameters</span><span class="p">,</span> <span class="n">seeds</span><span class="p">)</span>
+    <span class="n">layout</span><span class="p">,</span> <span class="n">points</span> <span class="o">=</span> <span class="n">_layout</span><span class="p">(</span><span class="n">patches</span><span class="p">),</span> <span class="n">_stack</span><span class="p">(</span><span class="n">patches</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">jacobian</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">patches</span><span class="p">,</span> <span class="n">layout</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">derivatives</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">_stack</span><span class="p">(</span><span class="n">derivative</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">for</span> <span class="n">derivative</span> <span class="ow">in</span> <span class="n">derivatives</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">patches</span><span class="p">,</span> <span class="n">layout</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span>
+
+    <span class="n">p</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">bounds</span> <span class="o">=</span> <span class="n">_bounds</span><span class="p">(</span><span class="n">tile</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">steps</span> <span class="o">=</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="n">_np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">room</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span>
+        <span class="n">steps</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="mf">1e-6</span> <span class="o">*</span> <span class="p">(</span><span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">room</span><span class="p">)</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+        <span class="n">moved</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">moved</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">step</span>
+        <span class="n">moved</span> <span class="o">=</span> <span class="n">moved</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">parameters</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">forward</span> <span class="o">=</span> <span class="n">_stack</span><span class="p">(</span><span class="n">create</span><span class="p">(</span><span class="n">parameters</span> <span class="o">+</span> <span class="n">moved</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">backward</span> <span class="o">=</span> <span class="n">_stack</span><span class="p">(</span><span class="n">create</span><span class="p">(</span><span class="n">parameters</span> <span class="o">-</span> <span class="n">moved</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">columns</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">forward</span> <span class="o">-</span> <span class="n">backward</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">step</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">patches</span><span class="p">,</span> <span class="n">layout</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tile_points</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="n">closure</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">sensitivities</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Template, cell control points and their derivatives of one tile.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    parameters : (n, n_eval, n_info) np.ndarray or None</span>
+<span class="sd">    sensitivities : (n, n_eval, n_info, n_design) np.ndarray or None</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    template : list&lt;Bezier&gt;</span>
+<span class="sd">      The patches of one cell; only their layout is used.</span>
+<span class="sd">    points : (n or 1, n_cps, dim) np.ndarray</span>
+<span class="sd">    derivatives : None or (cells, design variables, (m, n_cps, dim) array)</span>
+<span class="sd">      Derivatives of the cells' control points that are not zero.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="n">parameters</span><span class="p">,</span> <span class="n">seeds</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">tile</span><span class="o">.</span><span class="n">create_tile</span><span class="p">(</span>
+            <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
+            <span class="n">parameter_sensitivities</span><span class="o">=</span><span class="n">seeds</span><span class="p">,</span>
+            <span class="n">closure</span><span class="o">=</span><span class="n">closure</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">template</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">create</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">template</span><span class="p">,</span> <span class="n">_stack</span><span class="p">(</span><span class="n">template</span><span class="p">)[</span><span class="kc">None</span><span class="p">],</span> <span class="kc">None</span>
+
+    <span class="n">flat</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">parameters</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">affine</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="s2">"_affine"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">affine</span><span class="p">:</span>
+        <span class="c1"># the first call also sets bounds that depend on kwargs</span>
+        <span class="n">template</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">create</span><span class="p">(</span><span class="n">parameters</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">bounds</span> <span class="o">=</span> <span class="n">_bounds</span><span class="p">(</span><span class="n">tile</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Tile parameters must be finite."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">((</span><span class="n">flat</span> <span class="o">&gt;</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">flat</span> <span class="o">&lt;</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Tile parameters are out of bounds."</span><span class="p">)</span>
+        <span class="n">base</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">jacobian</span> <span class="o">=</span> <span class="n">_affine_map</span><span class="p">(</span><span class="n">create</span><span class="p">,</span> <span class="n">tile</span><span class="p">,</span> <span class="n">parameters</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">jacobians</span> <span class="o">=</span> <span class="n">jacobian</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">+</span> <span class="p">(</span><span class="n">flat</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span> <span class="o">@</span> <span class="n">jacobian</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">rows</span><span class="p">,</span> <span class="n">jacobians</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parameters</span><span class="p">:</span>
+            <span class="n">patches</span><span class="p">,</span> <span class="n">layout</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">jacobian</span> <span class="o">=</span> <span class="n">_cell</span><span class="p">(</span>
+                <span class="n">create</span><span class="p">,</span> <span class="n">tile</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">sensitivities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
+                <span class="n">template</span><span class="p">,</span> <span class="n">template_layout</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">patches</span><span class="p">,</span> <span class="n">layout</span><span class="p">,</span> <span class="n">cell</span><span class="o">.</span><span class="n">shape</span>
+            <span class="k">elif</span> <span class="n">layout</span> <span class="o">!=</span> <span class="n">template_layout</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"The patch layout of a tile must not depend on its parameters"</span>
+                <span class="p">)</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cell</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+            <span class="n">jacobians</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">jacobian</span><span class="p">)</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sensitivities</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">template</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="kc">None</span>
+
+    <span class="n">seeds</span> <span class="o">=</span> <span class="n">sensitivities</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">parameters</span><span class="p">),</span> <span class="n">flat</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">cells</span><span class="p">,</span> <span class="n">design</span> <span class="o">=</span> <span class="n">seeds</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()</span>
+    <span class="n">seeds</span> <span class="o">=</span> <span class="n">seeds</span><span class="p">[</span><span class="n">cells</span><span class="p">,</span> <span class="p">:,</span> <span class="n">design</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">affine</span><span class="p">:</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">seeds</span> <span class="o">@</span> <span class="n">jacobians</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"mij,mj-&gt;mi"</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">jacobians</span><span class="p">)[</span><span class="n">cells</span><span class="p">],</span> <span class="n">seeds</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">template</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">design</span><span class="p">,</span> <span class="n">values</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">shape</span><span class="p">))</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_UserTile</span><span class="p">(</span><span class="n">_SplinepyBase</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">microtile</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        On the fly created class of a user tile</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        microtile : spline , list&lt;splines&gt;</span>
+<span class="sd">        """</span>
+        <span class="c1"># Assign microtiles</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_user_tile</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">microtile</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">microtile</span> <span class="o">=</span> <span class="p">[</span><span class="n">microtile</span><span class="p">]</span>
+
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">microtile</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">_Spline</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"Microtiles must be (list of) splinepy-Splines. e.g. splinepy.NURBS"</span>
+                <span class="p">)</span>
+            <span class="c1"># Extract beziers for every non Bezier patch else this just</span>
+            <span class="c1"># returns itself</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_user_tile</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">extract</span><span class="o">.</span><span class="n">beziers</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dim</span> <span class="o">=</span> <span class="n">microtile</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">dim</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">microtile</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">dim</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dim</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Dimensions of spline lists inconsistent"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dim</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dim</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_tile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>  <span class="c1"># noqa ARG002</span>
+<span class="w">        </span><span class="sd">"""Create a tile on the fly.</span>
+<span class="sd">        Derivative of a constant tile can not be requested, so derivative must</span>
+<span class="sd">        be None</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        None</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Microtile: list&lt;Bezier&gt;</span>
+<span class="sd">        Derivative : None</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_logd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Additional argument </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2"> will be ignored"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_user_tile</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="kc">None</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2022, Jaewook Lee.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

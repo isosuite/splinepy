@@ -1,0 +1,6 @@
+splinepy.helpme.extract.MultipatchExtractor.arrow\_data
+=======================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: MultipatchExtractor.arrow_data

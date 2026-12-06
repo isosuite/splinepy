@@ -1,0 +1,6 @@
+splinepy.mesh.grid\_edges
+=========================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: grid_edges

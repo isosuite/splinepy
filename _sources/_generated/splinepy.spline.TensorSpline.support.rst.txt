@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.support
+====================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.support

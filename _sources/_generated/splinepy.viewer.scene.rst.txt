@@ -1,0 +1,35 @@
+.. _splinepy.viewer.scene:
+
+splinepy.viewer.scene
+=====================
+
+.. automodule:: splinepy.viewer.scene
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      grid_scene
+      scene_from_mesh
+      scene_from_splines
+      to_json
+   
+   
+
+   
+   
+   
+
+   
+   
+   
+
+
+

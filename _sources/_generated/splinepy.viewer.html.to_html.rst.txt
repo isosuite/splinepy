@@ -1,0 +1,6 @@
+splinepy.viewer.html.to\_html
+=============================
+
+.. currentmodule:: splinepy.viewer.html
+
+.. autofunction:: to_html

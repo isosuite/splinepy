@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.focus
+=========================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.focus

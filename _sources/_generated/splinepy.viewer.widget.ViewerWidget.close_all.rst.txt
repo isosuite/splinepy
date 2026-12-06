@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.close\_all
+==============================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.close_all

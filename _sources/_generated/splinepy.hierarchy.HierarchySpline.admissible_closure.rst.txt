@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.admissible\_closure
+======================================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HierarchySpline.admissible_closure

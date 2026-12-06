@@ -1,0 +1,6 @@
+splinepy.viewer.compat.to\_css
+==============================
+
+.. currentmodule:: splinepy.viewer.compat
+
+.. autofunction:: to_css

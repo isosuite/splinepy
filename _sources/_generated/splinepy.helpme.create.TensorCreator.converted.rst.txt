@@ -1,0 +1,6 @@
+splinepy.helpme.create.TensorCreator.converted
+==============================================
+
+.. currentmodule:: splinepy.helpme.create
+
+.. automethod:: TensorCreator.converted

@@ -1,0 +1,31 @@
+splinepy.splinepy\_core.ProximityHandle
+=======================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoclass:: ProximityHandle
+   :show-inheritance:
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+         ProximityHandle.dim
+      
+      
+         ProximityHandle.para_dim
+      
+      
+         ProximityHandle.query
+      
+   
+   

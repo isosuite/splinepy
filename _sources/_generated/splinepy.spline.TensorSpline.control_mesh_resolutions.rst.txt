@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.control\_mesh\_resolutions
+=======================================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.control_mesh_resolutions

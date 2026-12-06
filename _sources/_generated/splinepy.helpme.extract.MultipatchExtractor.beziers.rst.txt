@@ -1,0 +1,6 @@
+splinepy.helpme.extract.MultipatchExtractor.beziers
+===================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: MultipatchExtractor.beziers

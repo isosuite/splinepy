@@ -1,0 +1,27 @@
+<map id="HierarchicalSplineView" name="HierarchicalSplineView">
+<area shape="rect" id="Node000001" title="A hierarchical (HB or THB) spline: the tensor part holds the level&#45;zero degrees and knots plus the ge..." alt="" coords="337,2343,498,2415"/>
+<area shape="rect" id="Node000002" href="$structsplinepy_1_1core_1_1SplineView.html" title="Non&#45;owning lightweight view of a spline geometry. Does not own or manage memory." alt="" coords="214,1863,429,2270"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="386,2268,404,2328,399,2326,383,2272"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="5,1410,171,1750"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="170,1748,219,1847,214,1848,170,1753"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1AxisArray.html" title="Up to kMaxParaDim values, one per parametric axis, stored inline. All per&#45;axis data of a view goes th..." alt="" coords="24,542,190,882"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="74,899,72,940,66,1062,65,1186,76,1410,70,1410,60,1186,60,1062,67,939,74,894"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="239,1404,405,1756"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="146,894,155,939,160,1029,162,1144,167,1259,172,1308,181,1346,207,1409,242,1469,236,1470,202,1412,175,1347,167,1308,161,1259,157,1144,155,1029,150,940,146,899"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="322,1754,324,1846,319,1845,321,1759"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="249,508,405,915"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="336,912,339,939,343,1143,339,1347,337,1388,332,1387,334,1347,337,1143,334,939,335,917"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="484,5,586,413"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="471,257,433,292,390,334,352,383,323,438,313,472,307,509,301,508,307,471,318,436,348,380,386,331,429,288,473,252"/>
+<area shape="rect" id="Node000009" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="485,1371,657,1790"/>
+<area shape="poly" id="edge12_Node000009_Node000007" title=" " alt="" coords="484,425,475,508,467,622,465,739,468,856,476,971,501,1187,530,1371,525,1371,495,1188,471,971,463,856,460,739,461,622,470,508,483,430"/>
+<area shape="rect" id="Node000010" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="676,522,855,902"/>
+<area shape="poly" id="edge11_Node000010_Node000007" title=" " alt="" coords="592,332,681,522,676,522,592,337"/>
+<area shape="rect" id="Node000011" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="747,939,912,1347"/>
+<area shape="poly" id="edge14_Node000011_Node000007" title=" " alt="" coords="598,240,670,283,748,342,785,378,819,417,848,460,869,507,886,560,896,615,903,671,905,728,899,838,884,940,879,939,894,837,899,728,897,672,891,616,880,562,865,509,843,463,815,421,781,382,745,346,667,287,600,245"/>
+<area shape="rect" id="Node000008" href="$structsplinepy_1_1core_1_1HierarchyView.html" title="Geometry and optional weights use the corresponding SplineView fields." alt="" coords="518,2019,624,2114"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="558,2112,521,2211,495,2267,467,2320,459,2332,456,2327,462,2318,491,2264,516,2209,554,2115"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="573,1787,574,2003,568,2001,569,1792"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="698,899,689,940,641,1152,605,1355,600,1353,635,1151,683,939,696,904"/>
+<area shape="poly" id="edge13_Node000008_Node000011" title=" " alt="" coords="795,1344,745,1585,712,1714,674,1840,640,1927,604,2006,600,2003,635,1925,668,1838,707,1712,740,1584,793,1349"/>
+</map>

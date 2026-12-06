@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.remove\_class
+=================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.remove_class

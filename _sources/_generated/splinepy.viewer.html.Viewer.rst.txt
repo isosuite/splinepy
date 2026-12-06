@@ -1,0 +1,41 @@
+splinepy.viewer.html.Viewer
+===========================
+
+.. currentmodule:: splinepy.viewer.html
+
+.. autoclass:: Viewer
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       Viewer.open
+     
+     
+       Viewer.render_frames
+     
+     
+       Viewer.save
+     
+     
+       Viewer.screenshot
+     
+     
+       Viewer.to_html
+     
+     
+       Viewer.video
+     
+   
+   
+
+   
+   
+   

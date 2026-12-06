@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.scene\_json
+===============================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. autoattribute:: ViewerWidget.scene_json

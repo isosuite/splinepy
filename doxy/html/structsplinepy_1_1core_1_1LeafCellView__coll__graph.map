@@ -1,0 +1,7 @@
+<map id="LeafCellView" name="LeafCellView">
+<area shape="rect" id="Node000001" title="Cells use zero&#45;based indices of nonempty spans at their level." alt="" coords="36,966,132,1038"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="5,486,162,893"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,891,86,949,81,948,82,895"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="33,5,135,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="84,425,86,486,81,486,83,430"/>
+</map>

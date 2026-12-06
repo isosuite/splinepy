@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::proximity::detail::ArenaCandidates</compoundname>
+    <includes refid="search_8hpp" local="no">search.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1ad83f866e8381ccafde479d6cca1dcb1c" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+        <definition>MemoryArena&amp; arena_</definition>
+        <argsstring></argsstring>
+        <name>arena_</name>
+        <qualifiedname>splinepy::proximity::detail::ArenaCandidates::arena_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="209" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="209" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a6536a3c59c76c32bfb951b2ba99cd5f9" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; T &gt;</type>
+        <definition>Span&lt;T&gt; storage_</definition>
+        <argsstring></argsstring>
+        <name>storage_</name>
+        <qualifiedname>splinepy::proximity::detail::ArenaCandidates::storage_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="210" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="210" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1add803b988a784ef4f9d3a88a7d6e37f2" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t size_</definition>
+        <argsstring></argsstring>
+        <name>size_</name>
+        <qualifiedname>splinepy::proximity::detail::ArenaCandidates::size_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="211" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="211" bodyend="211"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a42851ed1ca52dab7502b91c39763e36f" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ArenaCandidates</definition>
+        <argsstring>(MemoryArena &amp;arena)</argsstring>
+        <name>ArenaCandidates</name>
+        <qualifiedname>splinepy::proximity::detail::ArenaCandidates::ArenaCandidates</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+          <declname>arena</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="188" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="188" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a8962b2f73f8c44422aee26b6b53f11b7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Push</definition>
+        <argsstring>(const T &amp;value)</argsstring>
+        <name>Push</name>
+        <qualifiedname>splinepy::proximity::detail::ArenaCandidates::Push</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="190" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="190" bodyend="201"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a11f7ff7c7347e91439d7ae047d291dfa" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; T &gt;</type>
+        <definition>Span&lt; T &gt; Values</definition>
+        <argsstring>() const</argsstring>
+        <name>Values</name>
+        <qualifiedname>splinepy::proximity::detail::ArenaCandidates::Values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="203" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="203" bodyend="205"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Grow only as candidates are found. Previous blocks remain valid until the enclosing query scope rewinds the arena. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ArenaCandidates&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-arena_</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; uint8_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="6" relation="template-instance">
+          <edgelabel>&lt; uint8_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>DynamicBuffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+      </node>
+      <node id="3">
+        <label>DynamicBuffer&lt; splinepy::core::MemoryArena::Block &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::MemoryArena::Block &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>MemoryArena</label>
+        <link refid="classsplinepy_1_1core_1_1MemoryArena"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>-blocks_</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Block</label>
+        <link refid="structsplinepy_1_1core_1_1MemoryArena_1_1Block"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+buffer</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="186" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="186" bodyend="212"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1ad83f866e8381ccafde479d6cca1dcb1c" prot="private" virt="non-virtual"><scope>splinepy::proximity::detail::ArenaCandidates</scope><name>arena_</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a42851ed1ca52dab7502b91c39763e36f" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::ArenaCandidates</scope><name>ArenaCandidates</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a8962b2f73f8c44422aee26b6b53f11b7" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::ArenaCandidates</scope><name>Push</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1add803b988a784ef4f9d3a88a7d6e37f2" prot="private" virt="non-virtual"><scope>splinepy::proximity::detail::ArenaCandidates</scope><name>size_</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a6536a3c59c76c32bfb951b2ba99cd5f9" prot="private" virt="non-virtual"><scope>splinepy::proximity::detail::ArenaCandidates</scope><name>storage_</name></member>
+      <member refid="classsplinepy_1_1proximity_1_1detail_1_1ArenaCandidates_1a11f7ff7c7347e91439d7ae047d291dfa" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::ArenaCandidates</scope><name>Values</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,6 @@
+splinepy.mesh.make\_mesh
+========================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: make_mesh

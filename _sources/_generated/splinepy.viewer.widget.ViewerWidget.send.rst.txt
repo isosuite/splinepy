@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.send
+========================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.send

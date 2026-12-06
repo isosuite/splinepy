@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.degrees
+====================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.degrees

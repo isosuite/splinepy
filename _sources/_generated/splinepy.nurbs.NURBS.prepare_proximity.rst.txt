@@ -1,0 +1,6 @@
+splinepy.nurbs.NURBS.prepare\_proximity
+=======================================
+
+.. currentmodule:: splinepy.nurbs
+
+.. automethod:: NURBS.prepare_proximity

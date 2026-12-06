@@ -1,0 +1,6 @@
+splinepy.multipatch.Multipatch.uniform\_refine
+==============================================
+
+.. currentmodule:: splinepy.multipatch
+
+.. automethod:: Multipatch.uniform_refine

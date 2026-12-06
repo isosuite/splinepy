@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.tofile
+=======================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.tofile

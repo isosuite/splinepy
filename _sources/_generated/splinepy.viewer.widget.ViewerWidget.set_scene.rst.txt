@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.set\_scene
+==============================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.set_scene

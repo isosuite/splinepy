@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_10815a5f3c5ccebac4418d72f97ec663" kind="dir">
+    <compoundname>concurrency</compoundname>
+    <innerfile refid="parallel__for_8hpp">parallel_for.hpp</innerfile>
+    <innerfile refid="team_8hpp">team.hpp</innerfile>
+    <innerfile refid="thread__pool_8cpp">thread_pool.cpp</innerfile>
+    <innerfile refid="thread__pool_8hpp">thread_pool.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,6 @@
+splinepy.viewer.show
+====================
+
+.. currentmodule:: splinepy.viewer
+
+.. autofunction:: show

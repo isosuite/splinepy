@@ -1,0 +1,6 @@
+splinepy.viewer.camera.turntable
+================================
+
+.. currentmodule:: splinepy.viewer.camera
+
+.. autofunction:: turntable

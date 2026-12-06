@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1Workspace_1_1Slot" kind="struct" language="C++" prot="private">
+    <compoundname>splinepy::core::Workspace::Slot</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a3778972001f6903ae95113f790230ef7" prot="public" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;MemoryArena&gt; arena</definition>
+        <argsstring></argsstring>
+        <name>arena</name>
+        <qualifiedname>splinepy::core::Workspace::Slot::arena</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="101" column="21" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" prot="public" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="classsplinepy_1_1core_1_1Workspace_1a7f483b1a7bef983d09f225451c25550b" kindref="member">Workspace</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;Workspace&gt; worker</definition>
+        <argsstring></argsstring>
+        <name>worker</name>
+        <qualifiedname>splinepy::core::Workspace::Slot::worker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="102" column="21" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Workspace::Slot</label>
+        <link refid="structsplinepy_1_1core_1_1Workspace_1_1Slot"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" line="100" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/workspace.hpp" bodystart="100" bodyend="103"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a3778972001f6903ae95113f790230ef7" prot="public" virt="non-virtual"><scope>splinepy::core::Workspace::Slot</scope><name>arena</name></member>
+      <member refid="structsplinepy_1_1core_1_1Workspace_1_1Slot_1a2f1c90f814439437c4036116c3d187cb" prot="public" virt="non-virtual"><scope>splinepy::core::Workspace::Slot</scope><name>worker</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

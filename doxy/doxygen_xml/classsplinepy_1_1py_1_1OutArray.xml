@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1py_1_1OutArray" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::py::OutArray</compoundname>
+    <includes refid="nb__common_8hpp" local="no">nb_common.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1py_1_1OutArray_1a5f31775800bbb46b35b5791def1f3acc" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t size_</definition>
+        <argsstring></argsstring>
+        <name>size_</name>
+        <qualifiedname>splinepy::py::OutArray::size_</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="284" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="284" bodyend="284"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1py_1_1OutArray_1a7bbda28196d259c96c1ea7d5bf5b7a1d" prot="private" static="no" mutable="no">
+        <type>T *</type>
+        <definition>T* ptr_</definition>
+        <argsstring></argsstring>
+        <name>ptr_</name>
+        <qualifiedname>splinepy::py::OutArray::ptr_</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="285" column="5" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="285" bodyend="285"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1py_1_1OutArray_1a5e02e8d8641667bc57dee4365bff54ee" prot="private" static="no" mutable="no">
+        <type>nb::object</type>
+        <definition>nb::object result_</definition>
+        <argsstring></argsstring>
+        <name>result_</name>
+        <qualifiedname>splinepy::py::OutArray::result_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="286" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="286" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1py_1_1OutArray_1a6894c5437aecb928b1506d2be2518fcb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>OutArray</definition>
+        <argsstring>(const nb::object &amp;out, std::initializer_list&lt; size_t &gt; shape)</argsstring>
+        <name>OutArray</name>
+        <qualifiedname>splinepy::py::OutArray::OutArray</qualifiedname>
+        <param>
+          <type>const nb::object &amp;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>std::initializer_list&lt; size_t &gt;</type>
+          <declname>shape</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="245" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="245" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1py_1_1OutArray_1aed89dbd98affca1c5404ce996b9e90fe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>OutArray</definition>
+        <argsstring>(const nb::object &amp;out, splinepy::core::Span&lt; const size_t &gt; shape)</argsstring>
+        <name>OutArray</name>
+        <qualifiedname>splinepy::py::OutArray::OutArray</qualifiedname>
+        <param>
+          <type>const nb::object &amp;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span</ref>&lt; const size_t &gt;</type>
+          <declname>shape</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="248" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="248" bodyend="277"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1py_1_1OutArray_1a27e62faacca77c2f5b2ad304651edb2b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * data</definition>
+        <argsstring>() const</argsstring>
+        <name>data</name>
+        <qualifiedname>splinepy::py::OutArray::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="279" column="5" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="279" bodyend="279"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1py_1_1OutArray_1a259cb5a711406a8c3e5d937eb9350cca" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>splinepy::py::OutArray::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="280" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="280" bodyend="280"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1py_1_1OutArray_1aac5d526d4b5c8edeedd320c21b0ecb85" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>nb::object</type>
+        <definition>nb::object result</definition>
+        <argsstring>() const</argsstring>
+        <name>result</name>
+        <qualifiedname>splinepy::py::OutArray::result</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="281" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="281" bodyend="281"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>numpy ufunc style output. With <computeroutput>out</computeroutput> given, results are written into that array in place and it is returned (it has to be a writable C-contiguous array of element type T and exactly the expected shape; nothing is converted or copied behind the caller&apos;s back). Without <computeroutput>out</computeroutput>, a fresh array is allocated. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>OutArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1py_1_1OutArray"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" line="243" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp" bodystart="243" bodyend="287"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1py_1_1OutArray_1a27e62faacca77c2f5b2ad304651edb2b" prot="public" virt="non-virtual"><scope>splinepy::py::OutArray</scope><name>data</name></member>
+      <member refid="classsplinepy_1_1py_1_1OutArray_1a6894c5437aecb928b1506d2be2518fcb" prot="public" virt="non-virtual"><scope>splinepy::py::OutArray</scope><name>OutArray</name></member>
+      <member refid="classsplinepy_1_1py_1_1OutArray_1aed89dbd98affca1c5404ce996b9e90fe" prot="public" virt="non-virtual"><scope>splinepy::py::OutArray</scope><name>OutArray</name></member>
+      <member refid="classsplinepy_1_1py_1_1OutArray_1a7bbda28196d259c96c1ea7d5bf5b7a1d" prot="private" virt="non-virtual"><scope>splinepy::py::OutArray</scope><name>ptr_</name></member>
+      <member refid="classsplinepy_1_1py_1_1OutArray_1aac5d526d4b5c8edeedd320c21b0ecb85" prot="public" virt="non-virtual"><scope>splinepy::py::OutArray</scope><name>result</name></member>
+      <member refid="classsplinepy_1_1py_1_1OutArray_1a5e02e8d8641667bc57dee4365bff54ee" prot="private" virt="non-virtual"><scope>splinepy::py::OutArray</scope><name>result_</name></member>
+      <member refid="classsplinepy_1_1py_1_1OutArray_1a259cb5a711406a8c3e5d937eb9350cca" prot="public" virt="non-virtual"><scope>splinepy::py::OutArray</scope><name>size</name></member>
+      <member refid="classsplinepy_1_1py_1_1OutArray_1a5f31775800bbb46b35b5791def1f3acc" prot="private" virt="non-virtual"><scope>splinepy::py::OutArray</scope><name>size_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

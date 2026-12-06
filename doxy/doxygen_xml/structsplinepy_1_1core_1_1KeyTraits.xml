@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1KeyTraits" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::KeyTraits</compoundname>
+    <templateparamlist>
+      <param>
+        <type><ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eada" kindref="member">KeyFormat</ref></type>
+        <declname>F</declname>
+        <defname>F</defname>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>KeyTraits&lt; F &gt;</label>
+        <link refid="structsplinepy_1_1core_1_1KeyTraits"/>
+      </node>
+      <node id="2">
+        <label>KeyTraits&lt; KeyFormat::kKey64 &gt;</label>
+        <link refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4"/>
+        <childnode refid="1" relation="template-instance">
+          <edgelabel>&lt; KeyFormat::kKey64 &gt;</edgelabel>
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>KeyTraits&lt; F &gt;</label>
+        <link refid="structsplinepy_1_1core_1_1KeyTraits"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="83" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="83" bodyend="-1"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

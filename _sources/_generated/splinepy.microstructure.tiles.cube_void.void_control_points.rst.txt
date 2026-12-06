@@ -1,0 +1,6 @@
+splinepy.microstructure.tiles.cube\_void.void\_control\_points
+==============================================================
+
+.. currentmodule:: splinepy.microstructure.tiles.cube_void
+
+.. autofunction:: void_control_points

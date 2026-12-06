@@ -1,0 +1,24 @@
+<map id="BezierDecomposition" name="BezierDecomposition">
+<area shape="rect" id="Node000001" title="The split of a layout (degrees and knots) into Bezier elements: one decomposition map per axis and th..." alt="" coords="394,2298,570,2460"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="224,1823,379,2225"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="380,2217,409,2273,415,2285,410,2283,405,2276,378,2222"/>
+<area shape="rect" id="Node000003" href="$structsplinepy_1_1core_1_1AxisMap.html" title="A change of basis along one parametric axis that keeps the function: knot insertion,..." alt="" coords="263,1488,340,1628"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="303,1625,304,1806,299,1806,301,1630"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="157,508,281,915"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="236,912,240,939,247,1059,250,1152,254,1245,266,1363,285,1472,280,1472,261,1364,249,1245,244,1152,242,1059,235,940,236,917"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="240,5,361,413"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="232,327,189,414,148,509,65,741,37,838,18,930,9,1022,10,1121,21,1233,43,1363,78,1502,124,1638,176,1765,227,1875,222,1876,171,1767,119,1640,72,1503,38,1364,16,1234,5,1122,4,1022,13,929,32,836,60,739,143,507,185,412,234,322"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="246,430,248,437,238,508,232,508,242,436,247,425"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="305,508,429,915"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="329,425,343,508,338,508,329,430"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="411,939,566,1364"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="368,318,401,376,427,436,448,498,465,562,488,693,500,822,502,940,497,939,494,822,483,694,460,563,443,499,422,438,396,379,369,323"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="357,912,334,1364,319,1472,314,1471,328,1363,356,918"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="490,1363,485,2282,480,2281,485,1364"/>
+<area shape="rect" id="Node000008" href="$structsplinepy_1_1core_1_1Grid.html" title="Points per axis and strides of a tensor grid, axis 0 fastest: the layout of control points,..." alt="" coords="529,1910,624,2139"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="548,2137,510,2283,505,2280,544,2140"/>
+<area shape="rect" id="Node000009" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="519,1388,685,1728"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="594,1726,586,1894,581,1892,591,1730"/>
+<area shape="rect" id="Node000010" href="$classsplinepy_1_1core_1_1AxisArray.html" title="Up to kMaxParaDim values, one per parametric axis, stored inline. All per&#45;axis data of a view goes th..." alt="" coords="519,542,685,882"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="603,895,604,1388,599,1387,601,899"/>
+</map>

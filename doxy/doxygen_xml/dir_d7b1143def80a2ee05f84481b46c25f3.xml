@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_d7b1143def80a2ee05f84481b46c25f3" kind="dir">
+    <compoundname>splinepy</compoundname>
+    <innerdir refid="dir_57fbfb6979a5d68efe60cd0ee04c7830">core</innerdir>
+    <innerdir refid="dir_ef9ef1a8797b871e3d8b6b8fcb103428">proximity</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/"/>
+  </compounddef>
+</doxygen>

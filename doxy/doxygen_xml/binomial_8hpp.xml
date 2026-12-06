@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="binomial_8hpp" kind="file" language="C++">
+    <compoundname>binomial.hpp</compoundname>
+    <includes local="no">cstdint</includes>
+    <includedby refid="bernstein_8hpp" local="yes">bernstein.hpp</includedby>
+    <includedby refid="binomial_8cpp" local="yes">binomial.cpp</includedby>
+    <includedby refid="compose_8cpp" local="yes">compose.cpp</includedby>
+    <includedby refid="derivative_8cpp" local="yes">derivative.cpp</includedby>
+    <includedby refid="multiply_8cpp" local="yes">multiply.cpp</includedby>
+    <includedby refid="query__helpers_8hpp" local="yes">query_helpers.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>binomial.hpp</label>
+        <link refid="binomial_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cstdint</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="12">
+        <label>compose.cpp</label>
+        <link refid="compose_8cpp"/>
+      </node>
+      <node id="13">
+        <label>multiply.cpp</label>
+        <link refid="multiply_8cpp"/>
+      </node>
+      <node id="10">
+        <label>split.cpp</label>
+        <link refid="split_8cpp"/>
+      </node>
+      <node id="4">
+        <label>coarsen.cpp</label>
+        <link refid="coarsen_8cpp"/>
+      </node>
+      <node id="3">
+        <label>bernstein.cpp</label>
+        <link refid="bernstein_8cpp"/>
+      </node>
+      <node id="2">
+        <label>bernstein.hpp</label>
+        <link refid="bernstein_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>binomial.cpp</label>
+        <link refid="binomial_8cpp"/>
+      </node>
+      <node id="1">
+        <label>binomial.hpp</label>
+        <link refid="binomial_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>basis.cpp</label>
+        <link refid="basis_8cpp"/>
+      </node>
+      <node id="7">
+        <label>derivative.cpp</label>
+        <link refid="derivative_8cpp"/>
+      </node>
+      <node id="5">
+        <label>query_helpers.hpp</label>
+        <link refid="query__helpers_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>evaluate.cpp</label>
+        <link refid="evaluate_8cpp"/>
+      </node>
+      <node id="9">
+        <label>jacobian.cpp</label>
+        <link refid="jacobian_8cpp"/>
+      </node>
+    </invincdepgraph>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1core">splinepy::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1core" kindref="compound">splinepy::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal">int64_t<sp/><ref refid="namespacesplinepy_1_1core_1a3bf433269d76cb0ccba1242da1170e5a" kindref="member">Binomial</ref>(int32_t<sp/>n,<sp/>int32_t<sp/>k);</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1a52e1da9de427ff03bb3882c8e681a56b" kindref="member">BinomialDouble</ref>(int32_t<sp/>n,<sp/>int32_t<sp/>k)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::core</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/math/binomial.hpp"/>
+  </compounddef>
+</doxygen>

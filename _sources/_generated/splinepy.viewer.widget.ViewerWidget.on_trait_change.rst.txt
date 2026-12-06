@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.on\_trait\_change
+=====================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.on_trait_change

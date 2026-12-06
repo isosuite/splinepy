@@ -1,0 +1,6 @@
+splinepy.hierarchy.HBSpline.basis\_derivative\_and\_support
+===========================================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HBSpline.basis_derivative_and_support

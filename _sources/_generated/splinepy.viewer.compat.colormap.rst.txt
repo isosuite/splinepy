@@ -1,0 +1,6 @@
+splinepy.viewer.compat.colormap
+===============================
+
+.. currentmodule:: splinepy.viewer.compat
+
+.. autofunction:: colormap

@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::proximity::detail::SearchData::LMData</compoundname>
+    <includes refid="search_8hpp" local="no">search.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a3db359547eed8cfd48ca821d95f577af" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double lambda</definition>
+        <argsstring></argsstring>
+        <name>lambda</name>
+        <qualifiedname>splinepy::proximity::detail::SearchData::LMData::lambda</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="156" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a0f38328e75899d2e10214346395a0af0" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double prev_J</definition>
+        <argsstring></argsstring>
+        <name>prev_J</name>
+        <qualifiedname>splinepy::proximity::detail::SearchData::LMData::prev_J</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="157" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a1e2f9a2352c1d9a6cada9544898fceec" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double lower_bound</definition>
+        <argsstring></argsstring>
+        <name>lower_bound</name>
+        <qualifiedname>splinepy::proximity::detail::SearchData::LMData::lower_bound</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="158" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a1ba5ca0f61f2fa13bd23bf0f89004f35" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double upper_bound</definition>
+        <argsstring></argsstring>
+        <name>upper_bound</name>
+        <qualifiedname>splinepy::proximity::detail::SearchData::LMData::upper_bound</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="159" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1af1165767f157dcb34fa8436f06eb1662" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+        <definition>Span&lt;double&gt; metric</definition>
+        <argsstring></argsstring>
+        <name>metric</name>
+        <qualifiedname>splinepy::proximity::detail::SearchData::LMData::metric</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="160" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1addb309d89e7448f40a54ddd8968a6f43" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; double &gt;</type>
+        <definition>Span&lt;double&gt; prev_guess</definition>
+        <argsstring></argsstring>
+        <name>prev_guess</name>
+        <qualifiedname>splinepy::proximity::detail::SearchData::LMData::prev_guess</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="161" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="161" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Levenberg-Marquart specific search data. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>SearchData::LMData</label>
+        <link refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+metric</edgelabel>
+          <edgelabel>+prev_guess</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="2">
+        <label>Span&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" line="155" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/detail/search.hpp" bodystart="155" bodyend="162"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a3db359547eed8cfd48ca821d95f577af" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::SearchData::LMData</scope><name>lambda</name></member>
+      <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a1e2f9a2352c1d9a6cada9544898fceec" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::SearchData::LMData</scope><name>lower_bound</name></member>
+      <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1af1165767f157dcb34fa8436f06eb1662" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::SearchData::LMData</scope><name>metric</name></member>
+      <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1addb309d89e7448f40a54ddd8968a6f43" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::SearchData::LMData</scope><name>prev_guess</name></member>
+      <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a0f38328e75899d2e10214346395a0af0" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::SearchData::LMData</scope><name>prev_J</name></member>
+      <member refid="structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData_1a1ba5ca0f61f2fa13bd23bf0f89004f35" prot="public" virt="non-virtual"><scope>splinepy::proximity::detail::SearchData::LMData</scope><name>upper_bound</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,34 @@
+splinepy.splinepy\_core.SplineCore
+==================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoclass:: SplineCore
+   :show-inheritance:
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+         SplineCore.dim
+      
+      
+         SplineCore.has_knot_vectors
+      
+      
+         SplineCore.is_rational
+      
+      
+         SplineCore.para_dim
+      
+   
+   

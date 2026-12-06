@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.ws
+===============================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.ws

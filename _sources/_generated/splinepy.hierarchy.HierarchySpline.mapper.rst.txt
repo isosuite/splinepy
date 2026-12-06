@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.mapper
+=========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HierarchySpline.mapper

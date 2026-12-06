@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.reduce\_degrees
+============================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.reduce_degrees

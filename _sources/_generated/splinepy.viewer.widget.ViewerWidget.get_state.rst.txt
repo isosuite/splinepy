@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.get\_state
+==============================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.get_state

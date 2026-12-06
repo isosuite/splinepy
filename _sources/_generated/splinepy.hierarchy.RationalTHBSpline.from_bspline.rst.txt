@@ -1,0 +1,6 @@
+splinepy.hierarchy.RationalTHBSpline.from\_bspline
+==================================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: RationalTHBSpline.from_bspline

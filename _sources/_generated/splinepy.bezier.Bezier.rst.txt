@@ -1,0 +1,156 @@
+splinepy.bezier.Bezier
+======================
+
+.. currentmodule:: splinepy.bezier
+
+.. autoclass:: Bezier
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       Bezier.basis
+     
+     
+       Bezier.basis_and_support
+     
+     
+       Bezier.basis_derivative
+     
+     
+       Bezier.basis_derivative_and_support
+     
+     
+       Bezier.clear
+     
+     
+       Bezier.compose
+     
+     
+       Bezier.compose_batch
+     
+     
+       Bezier.composition_derivative
+     
+     
+       Bezier.composition_derivative_batch
+     
+     
+       Bezier.copy
+     
+     
+       Bezier.derivative
+     
+     
+       Bezier.derivative_spline
+     
+     
+       Bezier.edit_knot_vectors
+     
+     
+       Bezier.elevate_degrees
+     
+     
+       Bezier.evaluate
+     
+     
+       Bezier.extract_dim
+     
+     
+       Bezier.greville_abscissae
+     
+     
+       Bezier.jacobian
+     
+     
+       Bezier.mapper
+     
+     
+       Bezier.prepare_proximity
+     
+     
+       Bezier.proximities
+     
+     
+       Bezier.reduce_degrees
+     
+     
+       Bezier.sample
+     
+     
+       Bezier.show
+     
+     
+       Bezier.split
+     
+     
+       Bezier.support
+     
+     
+       Bezier.todict
+     
+     
+       Bezier.validate
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+         Bezier.bezier
+      
+      
+         Bezier.bspline
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+         Bezier.nurbs
+      
+      
+      
+      
+         Bezier.rationalbezier
+      
+      
+         Bezier.rationalthb
+      
+      
+      
+      
+         Bezier.thb
+      
+      
+      
+      
+   
+   

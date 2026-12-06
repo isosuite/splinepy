@@ -1,0 +1,37 @@
+.. _splinepy.hierarchy:
+
+splinepy.hierarchy
+==================
+
+.. automodule:: splinepy.hierarchy
+
+   
+   
+   
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+      :toctree:
+      :template:
+   
+      HBSpline
+      HierarchySpline
+      RationalHBSpline
+      RationalTHBSpline
+      THBSpline
+   
+   
+
+   
+   
+   
+
+
+

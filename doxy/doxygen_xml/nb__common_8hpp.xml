@@ -1,0 +1,664 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="nb__common_8hpp" kind="file" language="C++">
+    <compoundname>nb_common.hpp</compoundname>
+    <includes local="no">nanobind/nanobind.h</includes>
+    <includes local="no">algorithm</includes>
+    <includes local="no">cstdint</includes>
+    <includes local="no">limits</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">optional</includes>
+    <includes local="no">stdexcept</includes>
+    <includes local="no">string</includes>
+    <includes local="no">type_traits</includes>
+    <includes local="no">utility</includes>
+    <includes local="no">nanobind/ndarray.h</includes>
+    <includes local="no">nanobind/stl/optional.h</includes>
+    <includes local="no">nanobind/stl/string.h</includes>
+    <includes local="no">nanobind/stl/vector.h</includes>
+    <includes refid="dynamic__buffer_8hpp" local="yes">splinepy/core/memory/dynamic_buffer.hpp</includes>
+    <includes refid="spline__data_8hpp" local="yes">splinepy/core/model/spline_data.hpp</includes>
+    <includes refid="spline__view_8hpp" local="yes">splinepy/core/model/spline_view.hpp</includes>
+    <includedby refid="nb__hierarchy_8cpp" local="yes">nb_hierarchy.cpp</includedby>
+    <includedby refid="nb__multipatch_8cpp" local="yes">nb_multipatch.cpp</includedby>
+    <includedby refid="nb__spline_8cpp" local="yes">nb_spline.cpp</includedby>
+    <includedby refid="nb__spline_8hpp" local="yes">nb_spline.hpp</includedby>
+    <includedby refid="nb__spline__extensions_8cpp" local="yes">nb_spline_extensions.cpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>nb_common.hpp</label>
+        <link refid="nb__common_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>splinepy/core/common.hpp</label>
+        <link refid="common_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>splinepy/core/memory/buffer.hpp</label>
+        <link refid="buffer_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>splinepy/core/memory/dynamic_buffer.hpp</label>
+        <link refid="dynamic__buffer_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>splinepy/core/memory/span.hpp</label>
+        <link refid="span_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>splinepy/core/model/axis_array.hpp</label>
+        <link refid="axis__array_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>splinepy/core/model/spline_data.hpp</label>
+        <link refid="spline__data_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>splinepy/core/model/spline_view.hpp</label>
+        <link refid="spline__view_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>algorithm</label>
+      </node>
+      <node id="17">
+        <label>cassert</label>
+      </node>
+      <node id="18">
+        <label>cstddef</label>
+      </node>
+      <node id="4">
+        <label>cstdint</label>
+      </node>
+      <node id="23">
+        <label>cstdlib</label>
+      </node>
+      <node id="19">
+        <label>cstring</label>
+      </node>
+      <node id="24">
+        <label>initializer_list</label>
+      </node>
+      <node id="25">
+        <label>iterator</label>
+      </node>
+      <node id="5">
+        <label>limits</label>
+      </node>
+      <node id="6">
+        <label>memory</label>
+      </node>
+      <node id="2">
+        <label>nanobind/nanobind.h</label>
+      </node>
+      <node id="12">
+        <label>nanobind/ndarray.h</label>
+      </node>
+      <node id="13">
+        <label>nanobind/stl/optional.h</label>
+      </node>
+      <node id="14">
+        <label>nanobind/stl/string.h</label>
+      </node>
+      <node id="15">
+        <label>nanobind/stl/vector.h</label>
+      </node>
+      <node id="20">
+        <label>new</label>
+      </node>
+      <node id="7">
+        <label>optional</label>
+      </node>
+      <node id="8">
+        <label>stdexcept</label>
+      </node>
+      <node id="9">
+        <label>string</label>
+      </node>
+      <node id="10">
+        <label>type_traits</label>
+      </node>
+      <node id="11">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>nb_common.hpp</label>
+        <link refid="nb__common_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>nb_hierarchy.cpp</label>
+        <link refid="nb__hierarchy_8cpp"/>
+      </node>
+      <node id="3">
+        <label>nb_multipatch.cpp</label>
+        <link refid="nb__multipatch_8cpp"/>
+      </node>
+      <node id="4">
+        <label>nb_spline.cpp</label>
+        <link refid="nb__spline_8cpp"/>
+      </node>
+      <node id="5">
+        <label>nb_spline.hpp</label>
+        <link refid="nb__spline_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>nb_spline_extensions.cpp</label>
+        <link refid="nb__spline__extensions_8cpp"/>
+      </node>
+      <node id="7">
+        <label>splinepy_core.cpp</label>
+        <link refid="splinepy__core_8cpp"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structsplinepy_1_1py_1_1ContiguousAdapter" prot="public">splinepy::py::ContiguousAdapter</innerclass>
+    <innerclass refid="classsplinepy_1_1py_1_1OutArray" prot="public">splinepy::py::OutArray</innerclass>
+    <innerclass refid="structsplinepy_1_1py_1_1SplineArrays" prot="public">splinepy::py::SplineArrays</innerclass>
+    <innerclass refid="structsplinepy_1_1py_1_1NativeSpline" prot="public">splinepy::py::NativeSpline</innerclass>
+    <innerclass refid="structsplinepy_1_1py_1_1ViewList" prot="public">splinepy::py::ViewList</innerclass>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1py">splinepy::py</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nanobind/nanobind.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;algorithm&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;limits&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;memory&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;optional&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdexcept&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;type_traits&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;utility&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nanobind/ndarray.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nanobind/stl/optional.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nanobind/stl/string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;nanobind/stl/vector.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="dynamic__buffer_8hpp" kindref="compound">splinepy/core/memory/dynamic_buffer.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="spline__data_8hpp" kindref="compound">splinepy/core/model/spline_data.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="spline__view_8hpp" kindref="compound">splinepy/core/model/spline_view.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="namespacesplinepy" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1py" kindref="compound">splinepy::py</ref><sp/>{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">nb<sp/>=<sp/>nanobind;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29" refid="namespacesplinepy_1_1py_1a44c56c46054fc3b52ab534ce8f76e025" refkind="member"><highlight class="normal"><ref refid="namespacesplinepy_1_1py_1a44c56c46054fc3b52ab534ce8f76e025" kindref="member">ByteRangesOverlap</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>a,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>a_size,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>b,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>b_size)<sp/>{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!a_size<sp/>||<sp/>!b_size)<sp/>{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>first<sp/>=<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="normal">uintptr_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(a);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>second<sp/>=<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="normal">uintptr_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(b);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>first<sp/>&lt;=<sp/>second<sp/>?<sp/>second<sp/>-<sp/>first<sp/>&lt;<sp/>a_size<sp/>:<sp/>first<sp/>-<sp/>second<sp/>&lt;<sp/>b_size;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Test&gt;</highlight></codeline>
+<codeline lineno="43" refid="namespacesplinepy_1_1py_1a290773ff6ec85e08e92f2e6e153f3131" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a290773ff6ec85e08e92f2e6e153f3131" kindref="member">AnyOutput</ref>(nb::handle<sp/>out,<sp/>Test&amp;&amp;<sp/>test)<sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>array<sp/>=<sp/>[&amp;](nb::handle<sp/>item)<sp/>{</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>nb::ndarray&lt;nb::ro,<sp/>nb::c_contig,<sp/>nb::device::cpu&gt;<sp/>target;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>nb::try_cast(item,<sp/>target,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;&amp;<sp/>test(target.data(),<sp/>target.nbytes());</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/>};</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!out.is_valid()<sp/>||<sp/>out.is_none())<sp/>{</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!nb::isinstance&lt;nb::tuple&gt;(out)<sp/>&amp;&amp;<sp/>!nb::isinstance&lt;nb::list&gt;(out))<sp/>{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>array(out);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(nb::handle<sp/>item<sp/>:<sp/>nb::borrow&lt;nb::sequence&gt;(out))<sp/>{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(array(item))<sp/>{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63" refid="namespacesplinepy_1_1py_1a80f7effd14c65bec72299fc3009ac1f2" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a80f7effd14c65bec72299fc3009ac1f2" kindref="member">OverlapsOutput</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>data,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>bytes,<sp/>nb::handle<sp/>out)<sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a290773ff6ec85e08e92f2e6e153f3131" kindref="member">AnyOutput</ref>(out,<sp/>[&amp;](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>target,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>size)<sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a44c56c46054fc3b52ab534ce8f76e025" kindref="member">ByteRangesOverlap</ref>(data,<sp/>bytes,<sp/>target,<sp/>size);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/>});</highlight></codeline>
+<codeline lineno="67"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/>nb::ndarray&lt;nb::numpy,<sp/>double,<sp/>nb::c_contig,<sp/>nb::device::cpu&gt;</highlight></codeline>
+<codeline lineno="71" refid="namespacesplinepy_1_1py_1a61c66ee85ccfcdbb3c8c195a929a6636" refkind="member"><highlight class="normal"><ref refid="namespacesplinepy_1_1py_1a61c66ee85ccfcdbb3c8c195a929a6636" kindref="member">ProximityOutput</ref>(nb::handle<sp/>slot,</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::initializer_list&lt;size_t&gt;<sp/>shape,</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>optional<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/>nb::ndarray&lt;nb::numpy,<sp/>double,<sp/>nb::c_contig,<sp/>nb::device::cpu&gt;<sp/>array;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(optional<sp/>&amp;&amp;<sp/>slot.is_none())<sp/>{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>array;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!nb::try_cast(slot,<sp/>array,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">)<sp/>||<sp/>array.ndim()<sp/>!=<sp/>shape.size()</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>||<sp/>!std::equal(shape.begin(),<sp/>shape.end(),<sp/>array.shape_ptr()))<sp/>{</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>nb::value_error(</highlight><highlight class="stringliteral">&quot;Invalid<sp/>proximity<sp/>output<sp/>shape,<sp/>dtype<sp/>or<sp/>layout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>array;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86" refid="namespacesplinepy_1_1py_1a27f4e61c1a162ccbb3e48d493ef4e902" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a27f4e61c1a162ccbb3e48d493ef4e902" kindref="member">CheckOutputsDisjoint</ref>(nb::handle<sp/>out)<sp/>{</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1DynamicBuffer" kindref="compound">splinepy::core::DynamicBuffer&lt;std::pair&lt;const void*, size_t&gt;</ref>&gt;<sp/>seen;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="namespacesplinepy_1_1py_1a290773ff6ec85e08e92f2e6e153f3131" kindref="member">AnyOutput</ref>(out,<sp/>[&amp;](</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>data,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>size)<sp/>{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>[other,<sp/>other_size]<sp/>:<sp/>seen)<sp/>{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="namespacesplinepy_1_1py_1a44c56c46054fc3b52ab534ce8f76e025" kindref="member">ByteRangesOverlap</ref>(data,<sp/>size,<sp/>other,<sp/>other_size))<sp/>{</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seen.push_back({data,<sp/>size});</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}))<sp/>{</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>nb::value_error(</highlight><highlight class="stringliteral">&quot;Output<sp/>arrays<sp/>must<sp/>not<sp/>overlap<sp/>each<sp/>other.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="99"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101" refid="namespacesplinepy_1_1py_1a775729be8ca2c78b64d0f43db71951e1" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a80f7effd14c65bec72299fc3009ac1f2" kindref="member">OverlapsOutput</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>data,</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>bytes,</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span&lt;const double&gt;</ref><sp/>out)<sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a44c56c46054fc3b52ab534ce8f76e025" kindref="member">ByteRangesOverlap</ref>(data,</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>bytes,</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>out.<ref refid="classsplinepy_1_1core_1_1Span_1ab29063b58bb4ed5a2ebad9ca71d65498" kindref="member">data</ref>(),</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>out.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()<sp/>*<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">double</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="108"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Out&gt;</highlight></codeline>
+<codeline lineno="113" refid="namespacesplinepy_1_1py_1aa75aff662fbf912418a9c6c1d9afd34a" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1aa75aff662fbf912418a9c6c1d9afd34a" kindref="member">CheckOutputStorage</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref>&amp;<sp/>view,</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Out&amp;<sp/>out)<sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>row_bytes<sp/>=<sp/>view.<ref refid="structsplinepy_1_1core_1_1SplineView_1aeda1bc8f69f535e6f1c6be45b27027cc" kindref="member">num_control_points</ref><sp/>*<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(double);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="namespacesplinepy_1_1py_1a80f7effd14c65bec72299fc3009ac1f2" kindref="member">OverlapsOutput</ref>(view.<ref refid="structsplinepy_1_1core_1_1SplineView_1a06f999e9287a3cde9e16418c912fc0e5" kindref="member">control_points_data</ref>,<sp/>row_bytes<sp/>*<sp/>view.<ref refid="structsplinepy_1_1core_1_1SplineView_1a290547cd90252f6e41f0d4564928a64b" kindref="member">dim</ref>,<sp/>out)</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>||<sp/>(view.<ref refid="structsplinepy_1_1core_1_1SplineView_1a7923c7a42129ad56516f920dd2b5e11c" kindref="member">IsRational</ref>()</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;&amp;<sp/><ref refid="namespacesplinepy_1_1py_1a80f7effd14c65bec72299fc3009ac1f2" kindref="member">OverlapsOutput</ref>(view.<ref refid="structsplinepy_1_1core_1_1SplineView_1a562e98c637971e4d075cc5b59a6c9b9a" kindref="member">weights_data</ref>,<sp/>row_bytes,<sp/>out)))<sp/>{</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>nb::value_error(</highlight><highlight class="stringliteral">&quot;out<sp/>must<sp/>not<sp/>overlap<sp/>spline<sp/>property<sp/>arrays.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="121"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="129" refid="structsplinepy_1_1py_1_1ContiguousAdapter" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aee6cdbc04eb04f9a6f77b575630f4e17" kindref="member">ContiguousAdapter</ref><sp/>{</highlight></codeline>
+<codeline lineno="130" refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" refkind="member"><highlight class="normal"><sp/><sp/>nb::object<sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" kindref="member">keepalive</ref>;</highlight></codeline>
+<codeline lineno="131" refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" refkind="member"><highlight class="normal"><sp/><sp/>nb::ndarray&lt;const<sp/>T,<sp/>nb::c_contig&gt;<sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" kindref="member">array</ref>;</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133" refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aee6cdbc04eb04f9a6f77b575630f4e17" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aee6cdbc04eb04f9a6f77b575630f4e17" kindref="member">ContiguousAdapter</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135" refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aefcace64db5f4ba61315acc13b0be31f" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aefcace64db5f4ba61315acc13b0be31f" kindref="member">ContiguousAdapter</ref>(nb::handle<sp/>obj,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>dtype_name)<sp/>{</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(nb::try_cast(obj,<sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" kindref="member">array</ref>,<sp/></highlight><highlight class="comment">/*convert=*/</highlight><highlight class="keyword">false</highlight><highlight class="normal">))<sp/>{</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" kindref="member">keepalive</ref><sp/>=<sp/>nb::borrow(obj);</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>np<sp/>=<sp/>nb::module_::import_(</highlight><highlight class="stringliteral">&quot;numpy&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" kindref="member">keepalive</ref><sp/>=<sp/>np.attr(</highlight><highlight class="stringliteral">&quot;ascontiguousarray&quot;</highlight><highlight class="normal">)(obj,<sp/>np.attr(dtype_name));</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" kindref="member">array</ref><sp/>=<sp/>nb::cast&lt;nb::ndarray&lt;const<sp/>T,<sp/>nb::c_contig&gt;&gt;(<ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" kindref="member">keepalive</ref>);</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"></highlight></codeline>
+<codeline lineno="145" refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a4ae7e1f6885eb47c11062cc74e6a6e19" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*<sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a4ae7e1f6885eb47c11062cc74e6a6e19" kindref="member">data</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" kindref="member">array</ref>.data();<sp/>}</highlight></codeline>
+<codeline lineno="146" refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a259cb5a711406a8c3e5d937eb9350cca" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a259cb5a711406a8c3e5d937eb9350cca" kindref="member">size</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" kindref="member">array</ref>.size();<sp/>}</highlight></codeline>
+<codeline lineno="147" refid="structsplinepy_1_1py_1_1ContiguousAdapter_1ad479aa204bc92f1e62727eb1fb847163" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1ad479aa204bc92f1e62727eb1fb847163" kindref="member">ndim</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" kindref="member">array</ref>.ndim();<sp/>}</highlight></codeline>
+<codeline lineno="148" refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a1b02512c4120870b724503e651d27085" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a1b02512c4120870b724503e651d27085" kindref="member">shape</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" kindref="member">array</ref>.shape(i);<sp/>}</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151" refid="structsplinepy_1_1py_1_1ContiguousAdapter_1af0725aeced6f015de299c927bec942c3" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1af0725aeced6f015de299c927bec942c3" kindref="member">ProtectOutput</ref>(nb::handle<sp/>out)<sp/>{</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="namespacesplinepy_1_1py_1a80f7effd14c65bec72299fc3009ac1f2" kindref="member">OverlapsOutput</ref>(<ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a4ae7e1f6885eb47c11062cc74e6a6e19" kindref="member">data</ref>(),<sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a259cb5a711406a8c3e5d937eb9350cca" kindref="member">size</ref>()<sp/>*<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(T),<sp/>out))<sp/>{</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" kindref="member">keepalive</ref><sp/>=<sp/>nb::module_::import_(</highlight><highlight class="stringliteral">&quot;numpy&quot;</highlight><highlight class="normal">).attr(</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;array&quot;</highlight><highlight class="normal">)(<ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" kindref="member">keepalive</ref>,<sp/>nb::arg(</highlight><highlight class="stringliteral">&quot;copy&quot;</highlight><highlight class="normal">)<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1aa1d941063f051818feedd64c6f1463e6" kindref="member">array</ref><sp/>=<sp/>nb::cast&lt;nb::ndarray&lt;const<sp/>T,<sp/>nb::c_contig&gt;&gt;(<ref refid="structsplinepy_1_1py_1_1ContiguousAdapter_1a20175c0ba648c7210c727980ddc9ec86" kindref="member">keepalive</ref>);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="158"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Storage,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Deleter&gt;</highlight></codeline>
+<codeline lineno="161"><highlight class="normal">nb::ndarray&lt;nb::numpy,<sp/>T&gt;</highlight></codeline>
+<codeline lineno="162" refid="namespacesplinepy_1_1py_1a2a3c95e64541b64f2a8a61e64e6bc8b3" refkind="member"><highlight class="normal"><ref refid="namespacesplinepy_1_1py_1a2a3c95e64541b64f2a8a61e64e6bc8b3" kindref="member">WrapOwnedArray</ref>(Storage&amp;<sp/>storage,</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span&lt;const size_t&gt;</ref><sp/>shape,</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Deleter<sp/>deleter)<sp/>{</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>data<sp/>=<sp/>storage.release();</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/>nb::capsule<sp/>owner;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/>owner<sp/>=<sp/>nb::capsule(data,<sp/>deleter);</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(...)<sp/>{</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/>deleter(data);</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{data,<sp/>shape.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>(),<sp/>shape.<ref refid="classsplinepy_1_1core_1_1Span_1ab29063b58bb4ed5a2ebad9ca71d65498" kindref="member">data</ref>(),<sp/>owner};</highlight></codeline>
+<codeline lineno="174"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"></highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="177"><highlight class="normal">nb::ndarray&lt;nb::numpy,<sp/>T&gt;</highlight></codeline>
+<codeline lineno="178" refid="namespacesplinepy_1_1py_1a8b3fbc461604ad6a8f6dc27755536692" refkind="member"><highlight class="normal"><ref refid="namespacesplinepy_1_1py_1a8b3fbc461604ad6a8f6dc27755536692" kindref="member">WrapBuffer</ref>(<ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">splinepy::core::Buffer</ref>&lt;std::remove_const_t&lt;T&gt;&gt;&amp;<sp/>storage,</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span&lt;const size_t&gt;</ref><sp/>shape)<sp/>{</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a2a3c95e64541b64f2a8a61e64e6bc8b3" kindref="member">WrapOwnedArray&lt;T&gt;</ref>(storage,<sp/>shape,<sp/>[](</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>pointer)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1_1detail_1ac723f84c40a1037f1548e8fb9d7b6002" kindref="member">splinepy::core::detail::AlignedFree</ref>(pointer);</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/>});</highlight></codeline>
+<codeline lineno="183"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185" refid="namespacesplinepy_1_1py_1a316c03880748e7d52edd8d1e1319f009" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a316c03880748e7d52edd8d1e1319f009" kindref="member">ArraySize</ref>(<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span&lt;const size_t&gt;</ref><sp/>shape)<sp/>{</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>size<sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>extent<sp/>:<sp/>shape)<sp/>{</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(extent<sp/>!=<sp/>0<sp/>&amp;&amp;<sp/>size<sp/>&gt;<sp/>std::numeric_limits&lt;size_t&gt;::max()<sp/>/<sp/>extent)<sp/>{</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::overflow_error(</highlight><highlight class="stringliteral">&quot;NumPy<sp/>output<sp/>shape<sp/>is<sp/>too<sp/>large.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/>size<sp/>*=<sp/>extent;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>size;</highlight></codeline>
+<codeline lineno="194"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="197"><highlight class="normal">nb::ndarray&lt;nb::numpy,<sp/>T&gt;</highlight></codeline>
+<codeline lineno="198" refid="namespacesplinepy_1_1py_1a7e02e87bb3d386292bc07e9338cba859" refkind="member"><highlight class="normal"><ref refid="namespacesplinepy_1_1py_1a7e02e87bb3d386292bc07e9338cba859" kindref="member">AllocateNumPyArray</ref>(<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span&lt;const size_t&gt;</ref><sp/>shape)<sp/>{</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/>std::unique_ptr&lt;T[]&gt;<sp/>storage(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>T[<ref refid="namespacesplinepy_1_1py_1a316c03880748e7d52edd8d1e1319f009" kindref="member">ArraySize</ref>(shape)]);</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a2a3c95e64541b64f2a8a61e64e6bc8b3" kindref="member">WrapOwnedArray&lt;T&gt;</ref>(storage,<sp/>shape,<sp/>[](</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>pointer)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">[]<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">T*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(pointer);</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/>});</highlight></codeline>
+<codeline lineno="203"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="206" refid="namespacesplinepy_1_1py_1ae5042b11ba771bc203a55c17e796fd4a" refkind="member"><highlight class="normal">nb::object<sp/><ref refid="namespacesplinepy_1_1py_1ae5042b11ba771bc203a55c17e796fd4a" kindref="member">TakeNumPyBuffer</ref>(<ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">splinepy::core::Buffer&lt;T&gt;</ref>&amp;<sp/>buffer,</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::initializer_list&lt;size_t&gt;<sp/>shape)<sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span&lt;const size_t&gt;</ref><sp/>extents(shape.begin(),<sp/>shape.size());</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Empty<sp/>Buffers<sp/>have<sp/>a<sp/>null<sp/>pointer,<sp/>which<sp/>cannot<sp/>be<sp/>owned<sp/>by<sp/>a<sp/>capsule.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>buffer.<ref refid="classsplinepy_1_1core_1_1Buffer_1a0801762a3fe36fe32dca5f16e515478d" kindref="member">size</ref>()<sp/>==<sp/>0<sp/>?<sp/>nb::cast(<ref refid="namespacesplinepy_1_1py_1a7e02e87bb3d386292bc07e9338cba859" kindref="member">AllocateNumPyArray&lt;T&gt;</ref>(extents))</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>nb::cast(<ref refid="namespacesplinepy_1_1py_1a8b3fbc461604ad6a8f6dc27755536692" kindref="member">WrapBuffer&lt;T&gt;</ref>(buffer,<sp/>extents));</highlight></codeline>
+<codeline lineno="212"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Kernel&gt;</highlight></codeline>
+<codeline lineno="216" refid="namespacesplinepy_1_1py_1aa7241cf837797a8681e53e5ad389da4b" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1aa7241cf837797a8681e53e5ad389da4b" kindref="member">Released</ref>(Kernel&amp;&amp;<sp/>kernel)<sp/>{</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/>nb::gil_scoped_release<sp/>release;</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>kernel();</highlight></codeline>
+<codeline lineno="219"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="222" refid="namespacesplinepy_1_1py_1a3bc759a8b8854974c3f2358535000a0f" refkind="member"><highlight class="normal">nb::object<sp/><ref refid="namespacesplinepy_1_1py_1a3bc759a8b8854974c3f2358535000a0f" kindref="member">CopyNumPyArray</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T*<sp/>data,</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span&lt;const size_t&gt;</ref><sp/>shape)<sp/>{</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>result<sp/>=<sp/><ref refid="namespacesplinepy_1_1py_1a7e02e87bb3d386292bc07e9338cba859" kindref="member">AllocateNumPyArray&lt;T&gt;</ref>(shape);</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(result.size()<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/>std::copy_n(data,<sp/>result.size(),<sp/>result.data());</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>nb::cast(result);</highlight></codeline>
+<codeline lineno="229"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"></highlight></codeline>
+<codeline lineno="231"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="232" refid="namespacesplinepy_1_1py_1aedb850e1eb507b68c536389d9f083a7f" refkind="member"><highlight class="normal">nb::object<sp/><ref refid="namespacesplinepy_1_1py_1aedb850e1eb507b68c536389d9f083a7f" kindref="member">MakeNumPyArray1D</ref>(<ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span&lt;const T&gt;</ref><sp/>span)<sp/>{</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>shape[]<sp/>=<sp/>{span.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>()};</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a3bc759a8b8854974c3f2358535000a0f" kindref="member">CopyNumPyArray</ref>(span.<ref refid="classsplinepy_1_1core_1_1Span_1ab29063b58bb4ed5a2ebad9ca71d65498" kindref="member">data</ref>(),<sp/>{shape,<sp/>1});</highlight></codeline>
+<codeline lineno="235"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;</highlight></codeline>
+<codeline lineno="243" refid="classsplinepy_1_1py_1_1OutArray" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classsplinepy_1_1py_1_1OutArray_1a6894c5437aecb928b1506d2be2518fcb" kindref="member">OutArray</ref><sp/>{</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="245" refid="classsplinepy_1_1py_1_1OutArray_1a6894c5437aecb928b1506d2be2518fcb" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a6894c5437aecb928b1506d2be2518fcb" kindref="member">OutArray</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nb::object&amp;<sp/>out,<sp/>std::initializer_list&lt;size_t&gt;<sp/>shape)</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a6894c5437aecb928b1506d2be2518fcb" kindref="member">OutArray</ref>(out,<sp/>{shape.begin(),<sp/>shape.size()})<sp/>{}</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"></highlight></codeline>
+<codeline lineno="248" refid="classsplinepy_1_1py_1_1OutArray_1aed89dbd98affca1c5404ce996b9e90fe" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1aed89dbd98affca1c5404ce996b9e90fe" kindref="member">OutArray</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nb::object&amp;<sp/>out,<sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">splinepy::core::Span&lt;const size_t&gt;</ref><sp/>shape)</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a5f31775800bbb46b35b5791def1f3acc" kindref="member">size_</ref>(<ref refid="namespacesplinepy_1_1py_1a316c03880748e7d52edd8d1e1319f009" kindref="member">ArraySize</ref>(shape))<sp/>{</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"></highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!out.is_none())<sp/>{</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>nb::ndarray&lt;T,<sp/>nb::c_contig,<sp/>nb::device::cpu&gt;<sp/>array;</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>if<sp/>(!nb::try_cast(out,<sp/>array,<sp/></highlight><highlight class="comment">/*convert=*/</highlight><highlight class="normal">false))<sp/>{</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>throw<sp/>std::invalid_argument(</highlight><highlight class="stringliteral">&quot;out<sp/>must<sp/>be<sp/>a<sp/>writable,<sp/>C-contiguous<sp/>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;numpy<sp/>array<sp/>of<sp/>the<sp/>dtype<sp/>of<sp/>the<sp/>result.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>matches<sp/>=<sp/>array.ndim()<sp/>==<sp/>shape.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>();</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>for<sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>matches<sp/>&amp;&amp;<sp/>i<sp/>&lt;<sp/>shape.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>();<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>matches<sp/>=<sp/>array.shape(i)<sp/>==<sp/>shape[i];</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!matches)<sp/>{</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/>expected;</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>shape.<ref refid="classsplinepy_1_1core_1_1Span_1a47293c97b8f2735433efee82ae71171e" kindref="member">size</ref>();<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>expected<sp/>+=<sp/>(i<sp/>?<sp/></highlight><highlight class="stringliteral">&quot;,<sp/>&quot;</highlight><highlight class="normal"><sp/>:<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">)<sp/>+<sp/>std::to_string(shape[i]);</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::invalid_argument(</highlight><highlight class="stringliteral">&quot;out<sp/>has<sp/>the<sp/>wrong<sp/>shape,<sp/>expected<sp/>(&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>+<sp/>expected<sp/>+<sp/></highlight><highlight class="stringliteral">&quot;).&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a7bbda28196d259c96c1ea7d5bf5b7a1d" kindref="member">ptr_</ref><sp/>=<sp/>array.data();</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a5e02e8d8641667bc57dee4365bff54ee" kindref="member">result_</ref><sp/>=<sp/>out;</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"></highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1aac5d526d4b5c8edeedd320c21b0ecb85" kindref="member">result</ref><sp/>=<sp/><ref refid="namespacesplinepy_1_1py_1a7e02e87bb3d386292bc07e9338cba859" kindref="member">AllocateNumPyArray&lt;T&gt;</ref>(shape);</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a7bbda28196d259c96c1ea7d5bf5b7a1d" kindref="member">ptr_</ref><sp/>=<sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1aac5d526d4b5c8edeedd320c21b0ecb85" kindref="member">result</ref>.data();</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a5e02e8d8641667bc57dee4365bff54ee" kindref="member">result_</ref><sp/>=<sp/>nb::cast(<ref refid="classsplinepy_1_1py_1_1OutArray_1aac5d526d4b5c8edeedd320c21b0ecb85" kindref="member">result</ref>);</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"></highlight></codeline>
+<codeline lineno="279" refid="classsplinepy_1_1py_1_1OutArray_1a27e62faacca77c2f5b2ad304651edb2b" refkind="member"><highlight class="normal"><sp/><sp/>T*<sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a27e62faacca77c2f5b2ad304651edb2b" kindref="member">data</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a7bbda28196d259c96c1ea7d5bf5b7a1d" kindref="member">ptr_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="280" refid="classsplinepy_1_1py_1_1OutArray_1a259cb5a711406a8c3e5d937eb9350cca" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a259cb5a711406a8c3e5d937eb9350cca" kindref="member">size</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a5f31775800bbb46b35b5791def1f3acc" kindref="member">size_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="281" refid="classsplinepy_1_1py_1_1OutArray_1aac5d526d4b5c8edeedd320c21b0ecb85" refkind="member"><highlight class="normal"><sp/><sp/>nb::object<sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1aac5d526d4b5c8edeedd320c21b0ecb85" kindref="member">result</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a5e02e8d8641667bc57dee4365bff54ee" kindref="member">result_</ref>;<sp/>}</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"></highlight></codeline>
+<codeline lineno="283"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="284" refid="classsplinepy_1_1py_1_1OutArray_1a5f31775800bbb46b35b5791def1f3acc" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a5f31775800bbb46b35b5791def1f3acc" kindref="member">size_</ref>{1};</highlight></codeline>
+<codeline lineno="285" refid="classsplinepy_1_1py_1_1OutArray_1a7bbda28196d259c96c1ea7d5bf5b7a1d" refkind="member"><highlight class="normal"><sp/><sp/>T*<sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a7bbda28196d259c96c1ea7d5bf5b7a1d" kindref="member">ptr_</ref>{</highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="286" refid="classsplinepy_1_1py_1_1OutArray_1a5e02e8d8641667bc57dee4365bff54ee" refkind="member"><highlight class="normal"><sp/><sp/>nb::object<sp/><ref refid="classsplinepy_1_1py_1_1OutArray_1a5e02e8d8641667bc57dee4365bff54ee" kindref="member">result_</ref>;</highlight></codeline>
+<codeline lineno="287"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"></highlight></codeline>
+<codeline lineno="291" refid="namespacesplinepy_1_1py_1a82d0bd58ed0657bb2bafc5b8ae40a05d" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/>std::pair&lt;nb::object,<sp/>nb::object&gt;<sp/><ref refid="namespacesplinepy_1_1py_1a82d0bd58ed0657bb2bafc5b8ae40a05d" kindref="member">SplitOutPair</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>nb::object&amp;<sp/>out)<sp/>{</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(out.is_none())<sp/>{</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{nb::none(),<sp/>nb::none()};</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!(nb::isinstance&lt;nb::tuple&gt;(out)<sp/>||<sp/>nb::isinstance&lt;nb::list&gt;(out))</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>||<sp/>nb::len(out)<sp/>!=<sp/>2)<sp/>{</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::invalid_argument(</highlight><highlight class="stringliteral">&quot;out<sp/>must<sp/>be<sp/>None<sp/>or<sp/>a<sp/>tuple<sp/>of<sp/>two<sp/>arrays.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><ref refid="namespacesplinepy_1_1py_1a27f4e61c1a162ccbb3e48d493ef4e902" kindref="member">CheckOutputsDisjoint</ref>(out);</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{out[0],<sp/>out[1]};</highlight></codeline>
+<codeline lineno="301"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"></highlight></codeline>
+<codeline lineno="308" refid="structsplinepy_1_1py_1_1SplineArrays" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1py_1_1SplineArrays" kindref="compound">SplineArrays</ref><sp/>{</highlight></codeline>
+<codeline lineno="309" refid="structsplinepy_1_1py_1_1SplineArrays_1a836181a6feccd41d687a366d43a4e952" refkind="member"><highlight class="normal"><sp/><sp/>nb::object<sp/><ref refid="structsplinepy_1_1py_1_1SplineArrays_1a836181a6feccd41d687a366d43a4e952" kindref="member">degrees</ref>;</highlight></codeline>
+<codeline lineno="310" refid="structsplinepy_1_1py_1_1SplineArrays_1a6a2e74e48c23ff555eb88fc434ac0eb4" refkind="member"><highlight class="normal"><sp/><sp/>nb::object<sp/><ref refid="structsplinepy_1_1py_1_1SplineArrays_1a6a2e74e48c23ff555eb88fc434ac0eb4" kindref="member">knot_vectors</ref>;<sp/></highlight><highlight class="comment">//<sp/>tuple<sp/>of<sp/>float64<sp/>arrays</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="311" refid="structsplinepy_1_1py_1_1SplineArrays_1a73eafe0553dcb6727c65758fb8f3f65b" refkind="member"><highlight class="normal"><sp/><sp/>nb::object<sp/><ref refid="structsplinepy_1_1py_1_1SplineArrays_1a73eafe0553dcb6727c65758fb8f3f65b" kindref="member">control_points</ref>;</highlight></codeline>
+<codeline lineno="312" refid="structsplinepy_1_1py_1_1SplineArrays_1a35b9e88b9612a72d74d51aeea0247f1e" refkind="member"><highlight class="normal"><sp/><sp/>nb::object<sp/><ref refid="structsplinepy_1_1py_1_1SplineArrays_1a35b9e88b9612a72d74d51aeea0247f1e" kindref="member">weights</ref>;</highlight></codeline>
+<codeline lineno="313" refid="structsplinepy_1_1py_1_1SplineArrays_1acda4822b99af4a29d213a643abf3a574" refkind="member"><highlight class="normal"><sp/><sp/>std::shared_ptr&lt;const<sp/>splinepy::core::SplineData&gt;<sp/><ref refid="structsplinepy_1_1py_1_1SplineArrays_1acda4822b99af4a29d213a643abf3a574" kindref="member">owned</ref>;</highlight></codeline>
+<codeline lineno="314" refid="structsplinepy_1_1py_1_1SplineArrays_1aa22733a808e935ca7b2411f03ffc9c42" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref><sp/><ref refid="structsplinepy_1_1py_1_1SplineArrays_1aa22733a808e935ca7b2411f03ffc9c42" kindref="member">view</ref>;</highlight></codeline>
+<codeline lineno="315"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"></highlight></codeline>
+<codeline lineno="320" refid="structsplinepy_1_1py_1_1NativeSpline" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1py_1_1NativeSpline_1ae84208eecebaacbc53fa24630d8262d1" kindref="member">NativeSpline</ref><sp/>{</highlight></codeline>
+<codeline lineno="321" refid="structsplinepy_1_1py_1_1NativeSpline_1ad347db79c2f08c9c2410446af94cb306" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1py_1_1SplineArrays" kindref="compound">SplineArrays</ref><sp/><ref refid="structsplinepy_1_1py_1_1NativeSpline_1ad347db79c2f08c9c2410446af94cb306" kindref="member">arrays</ref>;</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Pack<sp/>the<sp/>validation<sp/>state<sp/>with<sp/>the<sp/>revision<sp/>so<sp/>spline<sp/>instances<sp/>keep</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="325"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>their<sp/>existing<sp/>allocation<sp/>size.<sp/>A<sp/>query<sp/>snapshots<sp/>the<sp/>bit<sp/>with<sp/>its<sp/>arrays.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="326" refid="structsplinepy_1_1py_1_1NativeSpline_1a5fb8d8660239f03323dae7e7c1699f29" refkind="member"><highlight class="normal"><sp/><sp/>uint64_t<sp/><ref refid="structsplinepy_1_1py_1_1NativeSpline_1a5fb8d8660239f03323dae7e7c1699f29" kindref="member">layout</ref><sp/>:<sp/>63;</highlight></codeline>
+<codeline lineno="327" refid="structsplinepy_1_1py_1_1NativeSpline_1a36ad8f1ea5414dda5d4c51beaf09145a" refkind="member"><highlight class="normal"><sp/><sp/>uint64_t<sp/><ref refid="structsplinepy_1_1py_1_1NativeSpline_1a36ad8f1ea5414dda5d4c51beaf09145a" kindref="member">layout_validated</ref><sp/>:<sp/>1;</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"></highlight></codeline>
+<codeline lineno="329" refid="structsplinepy_1_1py_1_1NativeSpline_1ae84208eecebaacbc53fa24630d8262d1" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1py_1_1NativeSpline_1ae84208eecebaacbc53fa24630d8262d1" kindref="member">NativeSpline</ref>()<sp/>:<sp/><ref refid="structsplinepy_1_1py_1_1NativeSpline_1a5fb8d8660239f03323dae7e7c1699f29" kindref="member">layout</ref>(0),<sp/><ref refid="structsplinepy_1_1py_1_1NativeSpline_1a36ad8f1ea5414dda5d4c51beaf09145a" kindref="member">layout_validated</ref>(0)<sp/>{}</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"></highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Assign(nb::handle<sp/>degrees,</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nb::handle<sp/>knot_vectors,</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nb::handle<sp/>control_points,</highlight></codeline>
+<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nb::handle<sp/>weights,</highlight></codeline>
+<codeline lineno="339"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>validate,</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>trusted<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="341"><highlight class="normal"></highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Adopt(<ref refid="structsplinepy_1_1core_1_1SplineData" kindref="compound">splinepy::core::SplineData</ref>&amp;&amp;<sp/>data);</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"></highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1SplineArrays" kindref="compound">SplineArrays</ref>&amp;<sp/>Arrays();</highlight></codeline>
+<codeline lineno="347"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"></highlight></codeline>
+<codeline lineno="350" refid="namespacesplinepy_1_1py_1a2a735ee2ab7487a6468da9140ff23698" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1NativeSpline" kindref="compound">NativeSpline</ref>&amp;<sp/><ref refid="namespacesplinepy_1_1py_1a2a735ee2ab7487a6468da9140ff23698" kindref="member">NativeOf</ref>(nb::handle<sp/>spline)<sp/>{</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1py_1_1NativeSpline" kindref="compound">NativeSpline</ref>*<sp/>native<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!nb::try_cast(spline,<sp/>native)<sp/>||<sp/>native<sp/>==<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>nb::type_error(</highlight><highlight class="stringliteral">&quot;Expected<sp/>a<sp/>splinepy<sp/>spline.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*native;</highlight></codeline>
+<codeline lineno="356"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="357"><highlight class="normal"></highlight></codeline>
+<codeline lineno="359" refid="namespacesplinepy_1_1py_1a7d6b5a05c2a5d11b6928f7ec4f6f45b5" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1SplineArrays" kindref="compound">SplineArrays</ref><sp/><ref refid="namespacesplinepy_1_1py_1a7d6b5a05c2a5d11b6928f7ec4f6f45b5" kindref="member">Pin</ref>(nb::handle<sp/>spline)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1py_1a2a735ee2ab7487a6468da9140ff23698" kindref="member">NativeOf</ref>(spline).arrays;<sp/>}</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"></highlight></codeline>
+<codeline lineno="362" refid="structsplinepy_1_1py_1_1ViewList" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1py_1_1ViewList_1a49a3014da9ff2144926f48d4530ec09c" kindref="member">ViewList</ref><sp/>{</highlight></codeline>
+<codeline lineno="363" refid="structsplinepy_1_1py_1_1ViewList_1aa16936dcb75be8e3a1b3378661c7c258" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">splinepy::core::Buffer&lt;SplineArrays&gt;</ref><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aa16936dcb75be8e3a1b3378661c7c258" kindref="member">pins</ref>;</highlight></codeline>
+<codeline lineno="364" refid="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">splinepy::core::Buffer&lt;splinepy::core::SplineView&gt;</ref><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" kindref="member">views</ref>;</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"></highlight></codeline>
+<codeline lineno="366" refid="structsplinepy_1_1py_1_1ViewList_1a49a3014da9ff2144926f48d4530ec09c" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1a49a3014da9ff2144926f48d4530ec09c" kindref="member">ViewList</ref>(nb::handle<sp/>splines)</highlight></codeline>
+<codeline lineno="367"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aa16936dcb75be8e3a1b3378661c7c258" kindref="member">pins</ref>(nb::len(splines)),</highlight></codeline>
+<codeline lineno="368"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" kindref="member">views</ref>(<ref refid="structsplinepy_1_1py_1_1ViewList_1aa16936dcb75be8e3a1b3378661c7c258" kindref="member">pins</ref>.<ref refid="structsplinepy_1_1py_1_1ViewList_1a259cb5a711406a8c3e5d937eb9350cca" kindref="member">size</ref>())<sp/>{</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(nb::handle<sp/>h<sp/>:<sp/>splines)<sp/>{</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aa16936dcb75be8e3a1b3378661c7c258" kindref="member">pins</ref>[i]<sp/>=<sp/><ref refid="namespacesplinepy_1_1py_1a7d6b5a05c2a5d11b6928f7ec4f6f45b5" kindref="member">Pin</ref>(h);</highlight></codeline>
+<codeline lineno="372"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" kindref="member">views</ref>[i]<sp/>=<sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aa16936dcb75be8e3a1b3378661c7c258" kindref="member">pins</ref>[i].view;</highlight></codeline>
+<codeline lineno="373"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>++i;</highlight></codeline>
+<codeline lineno="374"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="375"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="376"><highlight class="normal"></highlight></codeline>
+<codeline lineno="377" refid="structsplinepy_1_1py_1_1ViewList_1a8f3f6235ac6275ebc6fb6ed7bd50c9a8" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="namespacesplinepy_1_1core_1ad0f250a9da136445fccff605e63e4b27" kindref="member">splinepy::core::SplineBatchView</ref><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1a8f3f6235ac6275ebc6fb6ed7bd50c9a8" kindref="member">Batch</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" kindref="member">views</ref>.cspan();<sp/>}</highlight></codeline>
+<codeline lineno="378" refid="structsplinepy_1_1py_1_1ViewList_1a259cb5a711406a8c3e5d937eb9350cca" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1a259cb5a711406a8c3e5d937eb9350cca" kindref="member">size</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" kindref="member">views</ref>.size();<sp/>}</highlight></codeline>
+<codeline lineno="379" refid="structsplinepy_1_1py_1_1ViewList_1a62fd897e5bf746154505ffaba0426c98" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">splinepy::core::SplineView</ref>&amp;<sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1a62fd897e5bf746154505ffaba0426c98" kindref="member">operator[]</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="380"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1py_1_1ViewList_1aaaab6d64ce59ace0cf8847b05f19c0d7" kindref="member">views</ref>[i];</highlight></codeline>
+<codeline lineno="381"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="382"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="383"><highlight class="normal"></highlight></codeline>
+<codeline lineno="384"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::py</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/bindings/python/nb_common.hpp"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.todict
+===================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.todict

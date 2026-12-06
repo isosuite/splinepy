@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_398ee56ed4a9c6b2119c67b36694e2ae" kind="dir">
+    <compoundname>detail</compoundname>
+    <innerfile refid="manipulation__helpers_8hpp">manipulation_helpers.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/"/>
+  </compounddef>
+</doxygen>

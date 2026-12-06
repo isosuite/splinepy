@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_5452022d7d8188e72e0ff997a24c3ae9" kind="dir">
+    <compoundname>model</compoundname>
+    <innerfile refid="axis__array_8hpp">axis_array.hpp</innerfile>
+    <innerfile refid="model_2grid_8hpp">model/grid.hpp</innerfile>
+    <innerfile refid="spline__data_8hpp">spline_data.hpp</innerfile>
+    <innerfile refid="spline__view_8hpp">spline_view.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/model/"/>
+  </compounddef>
+</doxygen>

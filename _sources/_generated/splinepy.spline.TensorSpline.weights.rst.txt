@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.weights
+====================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.weights

@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.class\_own\_trait\_events
+=============================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.class_own_trait_events

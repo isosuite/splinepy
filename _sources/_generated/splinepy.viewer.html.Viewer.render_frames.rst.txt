@@ -1,0 +1,6 @@
+splinepy.viewer.html.Viewer.render\_frames
+==========================================
+
+.. currentmodule:: splinepy.viewer.html
+
+.. automethod:: Viewer.render_frames

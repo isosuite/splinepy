@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1HierarchyData" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::HierarchyData</compoundname>
+    <includes refid="hierarchy_8hpp" local="no">hierarchy.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyData_1a8d48a4726124f0e78a4230c182769260" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; <ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; <ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt; &gt; &gt;</type>
+        <definition>Buffer&lt;Buffer&lt;Buffer&lt;double&gt; &gt; &gt; level_knots</definition>
+        <argsstring></argsstring>
+        <name>level_knots</name>
+        <qualifiedname>splinepy::core::HierarchyData::level_knots</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="34" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyData_1a2a9e0fe84a01f9ce68eb2b3f4d30bbe4" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; uint64_t &gt;</type>
+        <definition>Buffer&lt;uint64_t&gt; leaves</definition>
+        <argsstring></argsstring>
+        <name>leaves</name>
+        <qualifiedname>splinepy::core::HierarchyData::leaves</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="35" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyData_1a3da0da504623a0de9910d37a5506a293" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; uint64_t &gt;</type>
+        <definition>Buffer&lt;uint64_t&gt; active</definition>
+        <argsstring></argsstring>
+        <name>active</name>
+        <qualifiedname>splinepy::core::HierarchyData::active</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="36" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyData_1aa29c98d40c2f54feef1514b8bfc1b130" prot="public" static="no" mutable="no">
+        <type><ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eada" kindref="member">KeyFormat</ref></type>
+        <definition>KeyFormat key_format</definition>
+        <argsstring></argsstring>
+        <name>key_format</name>
+        <qualifiedname>splinepy::core::HierarchyData::key_format</qualifiedname>
+        <initializer>{<ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eadaa69519955f9c85a2d6df99e62dbcdcea8" kindref="member">KeyFormat::kKey64</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="37" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1HierarchyData_1a1c577ae5458f02e60819f016514cdeed" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool truncate</definition>
+        <argsstring></argsstring>
+        <name>truncate</name>
+        <qualifiedname>splinepy::core::HierarchyData::truncate</qualifiedname>
+        <initializer>{true}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="38" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" bodystart="38" bodyend="38"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1HierarchyData_1a567e4c7ceaec8adf2a5088c71c9ef1d4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structsplinepy_1_1core_1_1HierarchyView" kindref="compound">HierarchyView</ref></type>
+        <definition>HierarchyView View</definition>
+        <argsstring>(Span&lt; LevelKnotsView &gt; levels, Span&lt; Span&lt; const double &gt; &gt; axes) const</argsstring>
+        <name>View</name>
+        <qualifiedname>splinepy::core::HierarchyData::View</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; <ref refid="namespacesplinepy_1_1core_1afa622e9f7cc00f54aa36b04a545557c2" kindref="member">LevelKnotsView</ref> &gt;</type>
+          <declname>levels</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; <ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt; &gt;</type>
+          <declname>axes</declname>
+        </param>
+        <briefdescription>
+<para>The caller owns the metadata arrays, which must outlive the view. Provide one level span per level and one axis span per knot vector. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="42" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.cpp" bodystart="207" bodyend="237"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>HierarchyData</label>
+        <link refid="structsplinepy_1_1core_1_1HierarchyData"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+level_knots</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+active</edgelabel>
+          <edgelabel>+leaves</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="2">
+        <label>Buffer&lt; splinepy::core::Buffer&lt; splinepy::core::Buffer&lt; double &gt; &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Buffer&lt; splinepy::core::Buffer&lt; double &gt; &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; uint64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; uint64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" line="33" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/hierarchy.hpp" bodystart="33" bodyend="44"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1HierarchyData_1a3da0da504623a0de9910d37a5506a293" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyData</scope><name>active</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyData_1aa29c98d40c2f54feef1514b8bfc1b130" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyData</scope><name>key_format</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyData_1a2a9e0fe84a01f9ce68eb2b3f4d30bbe4" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyData</scope><name>leaves</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyData_1a8d48a4726124f0e78a4230c182769260" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyData</scope><name>level_knots</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyData_1a1c577ae5458f02e60819f016514cdeed" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyData</scope><name>truncate</name></member>
+      <member refid="structsplinepy_1_1core_1_1HierarchyData_1a567e4c7ceaec8adf2a5088c71c9ef1d4" prot="public" virt="non-virtual"><scope>splinepy::core::HierarchyData</scope><name>View</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

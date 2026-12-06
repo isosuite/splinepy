@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.blur
+========================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.blur

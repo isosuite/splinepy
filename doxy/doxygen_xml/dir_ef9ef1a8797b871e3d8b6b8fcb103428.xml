@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_ef9ef1a8797b871e3d8b6b8fcb103428" kind="dir">
+    <compoundname>proximity</compoundname>
+    <innerdir refid="dir_dd9e6e0c32b379e221920251d9efaa90">detail</innerdir>
+    <innerdir refid="dir_331baca6ac82be76ea874f47aec3bad1">slsqp</innerdir>
+    <innerfile refid="dogleg_8cpp">dogleg.cpp</innerfile>
+    <innerfile refid="grid__guess_8cpp">grid_guess.cpp</innerfile>
+    <innerfile refid="grid__guess_8hpp">grid_guess.hpp</innerfile>
+    <innerfile refid="newton__lm_8cpp">newton_lm.cpp</innerfile>
+    <innerfile refid="proximity_2proximity_8cpp">proximity/proximity.cpp</innerfile>
+    <innerfile refid="proximity_2proximity_8hpp">proximity/proximity.hpp</innerfile>
+    <innerfile refid="search_8cpp">search.cpp</innerfile>
+    <innerfile refid="slsqp_8c">slsqp.c</innerfile>
+    <innerfile refid="slsqp__solver_8cpp">slsqp_solver.cpp</innerfile>
+    <innerfile refid="starts_8cpp">starts.cpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/proximity/"/>
+  </compounddef>
+</doxygen>

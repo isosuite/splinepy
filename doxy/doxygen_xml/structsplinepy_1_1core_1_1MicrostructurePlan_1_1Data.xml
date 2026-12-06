@@ -1,0 +1,271 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::MicrostructurePlan::Data</compoundname>
+    <innerclass refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1TileBasis" prot="public">splinepy::core::MicrostructurePlan::Data::TileBasis</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained" prot="public">splinepy::core::MicrostructurePlan::Data::Retained</innerclass>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a9b84b778daa249643a96625b3ab9b76f" prot="public" static="no" mutable="yes">
+        <type>std::shared_ptr&lt; const <ref refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained" kindref="compound">Retained</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const Retained&gt; retained</definition>
+        <argsstring></argsstring>
+        <name>retained</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::retained</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="180" column="27" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="180" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1ae0589d1dd4ca15c42d7362bc7fb4d776" prot="public" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1SplineData" kindref="compound">SplineData</ref></type>
+        <definition>SplineData layout</definition>
+        <argsstring></argsstring>
+        <name>layout</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::layout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="181" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="181" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a147311045159986d294d1208d1f08619" prot="public" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1Grid" kindref="compound">Grid</ref></type>
+        <definition>Grid coarse</definition>
+        <argsstring></argsstring>
+        <name>coarse</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::coarse</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="182" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="182" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a46642a1e8f834088fe0bec87493a5854" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1BezierDecomposition" kindref="compound">BezierDecomposition</ref></type>
+        <definition>BezierDecomposition split</definition>
+        <argsstring></argsstring>
+        <name>split</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::split</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="183" column="23" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="183" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a360eadc958ba45b2d75f6e2df50a4ac1" prot="public" static="no" mutable="no">
+        <type>int64_t</type>
+        <definition>int64_t control_count</definition>
+        <argsstring></argsstring>
+        <name>control_count</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::control_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="184" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="184" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a290547cd90252f6e41f0d4564928a64b" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t dim</definition>
+        <argsstring></argsstring>
+        <name>dim</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::dim</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="185" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="185" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1ada4b38032fcf9f1cb409feced5421cb4" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool rational</definition>
+        <argsstring></argsstring>
+        <name>rational</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::rational</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="186" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="186" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a5956a54490439e1cdc29919229ab6f5b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Data</definition>
+        <argsstring>(const SplineView &amp;outer, Span&lt; const Span&lt; const double &gt; &gt; additional_knots)</argsstring>
+        <name>Data</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::Data</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>outer</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const <ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt; &gt;</type>
+          <declname>additional_knots</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="188" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="188" bodyend="202"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>MicrostructurePlan::Data</label>
+        <link refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+layout</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>+coarse</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>+split</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>AxisArray&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>AxisMap</label>
+        <link refid="structsplinepy_1_1core_1_1AxisMap"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>+knots</edgelabel>
+          <edgelabel>+values</edgelabel>
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>+first</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>BezierDecomposition</label>
+        <link refid="classsplinepy_1_1core_1_1BezierDecomposition"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>-maps_</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>-starts_</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>-elements_</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="13">
+        <label>Buffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>Buffer&lt; splinepy::core::AxisMap &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="12" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::AxisMap &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; splinepy::core::Buffer&lt; double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Buffer&lt; double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="14">
+        <label>Buffer&lt; splinepy::core::Buffer&lt; int64_t &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Buffer&lt; int64_t &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Grid</label>
+        <link refid="structsplinepy_1_1core_1_1Grid"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>+n</edgelabel>
+          <edgelabel>+stride</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>SplineData</label>
+        <link refid="structsplinepy_1_1core_1_1SplineData"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+degrees</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+knot_vectors</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>+control_points</edgelabel>
+          <edgelabel>+weights</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="168" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="168" bodyend="203"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a147311045159986d294d1208d1f08619" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data</scope><name>coarse</name></member>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a360eadc958ba45b2d75f6e2df50a4ac1" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data</scope><name>control_count</name></member>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a5956a54490439e1cdc29919229ab6f5b" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data</scope><name>Data</name></member>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a290547cd90252f6e41f0d4564928a64b" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data</scope><name>dim</name></member>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1ae0589d1dd4ca15c42d7362bc7fb4d776" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data</scope><name>layout</name></member>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1ada4b38032fcf9f1cb409feced5421cb4" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data</scope><name>rational</name></member>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a9b84b778daa249643a96625b3ab9b76f" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data</scope><name>retained</name></member>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1a46642a1e8f834088fe0bec87493a5854" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data</scope><name>split</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

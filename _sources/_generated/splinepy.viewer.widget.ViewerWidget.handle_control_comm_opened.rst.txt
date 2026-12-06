@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.handle\_control\_comm\_opened
+=================================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.handle_control_comm_opened

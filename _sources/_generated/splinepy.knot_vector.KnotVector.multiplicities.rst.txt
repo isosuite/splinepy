@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.multiplicities
+===============================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.multiplicities

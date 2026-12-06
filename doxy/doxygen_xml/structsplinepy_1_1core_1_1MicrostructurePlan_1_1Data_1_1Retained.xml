@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::MicrostructurePlan::Data::Retained</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained_1ae600c74d934e28e627d3e7b6901739d8" prot="public" static="no" mutable="no">
+        <type>std::unordered_multimap&lt; uint64_t, std::shared_ptr&lt; const <ref refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1TileBasis" kindref="compound">TileBasis</ref> &gt; &gt;</type>
+        <definition>std::unordered_multimap&lt;uint64_t, std::shared_ptr&lt;const TileBasis&gt; &gt; bases</definition>
+        <argsstring></argsstring>
+        <name>bases</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::Retained::bases</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="176" column="29" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="176" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained_1a73fb23af7b6dca2850246c58545092c2" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t reused</definition>
+        <argsstring></argsstring>
+        <name>reused</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Data::Retained::reused</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="177" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="177" bodyend="177"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>bases kept from the last Compose, by tile hash </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>MicrostructurePlan::Data::Retained</label>
+        <link refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" line="175" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="175" bodyend="178"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained_1ae600c74d934e28e627d3e7b6901739d8" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data::Retained</scope><name>bases</name></member>
+      <member refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data_1_1Retained_1a73fb23af7b6dca2850246c58545092c2" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan::Data::Retained</scope><name>reused</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

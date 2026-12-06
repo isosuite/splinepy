@@ -1,0 +1,19 @@
+<map id="bernstein.hpp" name="bernstein.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="205,5,315,33"/>
+<area shape="rect" id="Node000002" href="$bernstein_8cpp.html" title=" " alt="" coords="5,81,115,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,41,97,83,95,78,211,36"/>
+<area shape="rect" id="Node000003" href="$coarsen_8cpp.html" title=" " alt="" coords="138,81,238,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,43,202,83,199,79,234,46"/>
+<area shape="rect" id="Node000004" href="$query__helpers_8hpp.html" title=" " alt="" coords="261,81,403,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="284,42,322,81,317,80,283,47"/>
+<area shape="rect" id="Node000009" href="$split_8cpp.html" title=" " alt="" coords="427,81,504,109"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="311,36,431,80,426,81,311,41"/>
+<area shape="rect" id="Node000005" href="$basis_8cpp.html" title=" " alt="" coords="102,157,184,184"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="287,114,177,159,175,154,281,115"/>
+<area shape="rect" id="Node000006" href="$derivative_8cpp.html" title=" " alt="" coords="208,157,322,184"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="312,119,279,158,276,154,307,121"/>
+<area shape="rect" id="Node000007" href="$evaluate_8cpp.html" title=" " alt="" coords="346,157,451,184"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="355,118,389,157,384,156,353,123"/>
+<area shape="rect" id="Node000008" href="$jacobian_8cpp.html" title=" " alt="" coords="475,157,578,184"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="381,112,495,156,489,156,380,117"/>
+</map>

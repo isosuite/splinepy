@@ -1,0 +1,41 @@
+splinepy.helpme.create.TensorCreator
+====================================
+
+.. currentmodule:: splinepy.helpme.create
+
+.. autoclass:: TensorCreator
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       TensorCreator.converted
+     
+     
+       TensorCreator.determinant_spline
+     
+     
+       TensorCreator.embedded
+     
+     
+       TensorCreator.extruded
+     
+     
+       TensorCreator.parametric_view
+     
+     
+       TensorCreator.revolved
+     
+   
+   
+
+   
+   
+   

@@ -1,0 +1,6 @@
+splinepy.bezier.BezierBase.validate
+===================================
+
+.. currentmodule:: splinepy.bezier
+
+.. automethod:: BezierBase.validate

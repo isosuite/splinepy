@@ -1,0 +1,52 @@
+splinepy.splinepy\_core.HierarchyCore
+=====================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoclass:: HierarchyCore
+   :show-inheritance:
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+         HierarchyCore.active_functions
+      
+      
+         HierarchyCore.control_points
+      
+      
+         HierarchyCore.degrees
+      
+      
+         HierarchyCore.dim
+      
+      
+         HierarchyCore.extraction
+      
+      
+         HierarchyCore.is_rational
+      
+      
+         HierarchyCore.leaves
+      
+      
+         HierarchyCore.levels
+      
+      
+         HierarchyCore.para_dim
+      
+      
+         HierarchyCore.weights
+      
+   
+   

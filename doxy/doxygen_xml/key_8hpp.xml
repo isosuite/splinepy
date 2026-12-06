@@ -1,0 +1,343 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="key_8hpp" kind="file" language="C++">
+    <compoundname>key.hpp</compoundname>
+    <includes local="no">cstdint</includes>
+    <includes refid="common_8hpp" local="yes">splinepy/core/common.hpp</includes>
+    <includes refid="span_8hpp" local="yes">splinepy/core/memory/span.hpp</includes>
+    <includedby refid="hierarchy_8hpp" local="yes">hierarchy.hpp</includedby>
+    <includedby refid="key_8cpp" local="yes">key.cpp</includedby>
+    <incdepgraph>
+      <node id="3">
+        <label>splinepy/core/common.hpp</label>
+        <link refid="common_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>key.hpp</label>
+        <link refid="key_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>splinepy/core/memory/span.hpp</label>
+        <link refid="span_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>cassert</label>
+      </node>
+      <node id="4">
+        <label>cstddef</label>
+      </node>
+      <node id="2">
+        <label>cstdint</label>
+      </node>
+      <node id="10">
+        <label>iterator</label>
+      </node>
+      <node id="5">
+        <label>stdexcept</label>
+      </node>
+      <node id="6">
+        <label>string</label>
+      </node>
+      <node id="11">
+        <label>type_traits</label>
+      </node>
+      <node id="7">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="7">
+        <label>nb_hierarchy.cpp</label>
+        <link refid="nb__hierarchy_8cpp"/>
+      </node>
+      <node id="5">
+        <label>coarsen.cpp</label>
+        <link refid="coarsen_8cpp"/>
+      </node>
+      <node id="13">
+        <label>coarsen.hpp</label>
+        <link refid="coarsen_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>grid.hpp</label>
+        <link refid="hierarchy_2detail_2grid_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>knots.hpp</label>
+        <link refid="knots_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>export.cpp</label>
+        <link refid="export_8cpp"/>
+      </node>
+      <node id="4">
+        <label>export.hpp</label>
+        <link refid="export_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>extraction.hpp</label>
+        <link refid="extraction_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>hierarchy.cpp</label>
+        <link refid="hierarchy_8cpp"/>
+      </node>
+      <node id="2">
+        <label>hierarchy.hpp</label>
+        <link refid="hierarchy_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>key.cpp</label>
+        <link refid="key_8cpp"/>
+      </node>
+      <node id="1">
+        <label>key.hpp</label>
+        <link refid="key_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>proximity.cpp</label>
+        <link refid="core_2hierarchy_2proximity_8cpp"/>
+      </node>
+      <node id="10">
+        <label>proximity.hpp</label>
+        <link refid="core_2hierarchy_2proximity_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>queries.cpp</label>
+        <link refid="queries_8cpp"/>
+      </node>
+      <node id="14">
+        <label>refine.cpp</label>
+        <link refid="refine_8cpp"/>
+      </node>
+      <node id="12">
+        <label>refine.hpp</label>
+        <link refid="refine_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structsplinepy_1_1core_1_1CellKeyLayout64" prot="public">splinepy::core::CellKeyLayout64</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1FunctionKeyLayout64" prot="public">splinepy::core::FunctionKeyLayout64</innerclass>
+    <innerclass refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4" prot="public">splinepy::core::KeyTraits&lt; KeyFormat::kKey64 &gt;</innerclass>
+    <innernamespace refid="namespacesplinepy">splinepy</innernamespace>
+    <innernamespace refid="namespacesplinepy_1_1core">splinepy::core</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="common_8hpp" kindref="compound">splinepy/core/common.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="span_8hpp" kindref="compound">splinepy/core/memory/span.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespacesplinepy_1_1core" kindref="compound">splinepy::core</ref><sp/>{</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eada" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eada" kindref="member">KeyFormat</ref><sp/>:<sp/>int32_t<sp/>{</highlight></codeline>
+<codeline lineno="16" refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eadaa69519955f9c85a2d6df99e62dbcdcea8" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eadaa69519955f9c85a2d6df99e62dbcdcea8" kindref="member">kKey64</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="namespacesplinepy_1_1core_1aac597a46402ff51dffc7cb28bfc642ce" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="namespacesplinepy_1_1core_1aac597a46402ff51dffc7cb28bfc642ce" kindref="member">KeyWords</ref>(<ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eada" kindref="member">KeyFormat</ref><sp/>format)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(format)<sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eadaa69519955f9c85a2d6df99e62dbcdcea8" kindref="member">KeyFormat::kKey64</ref>:</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>1;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>1;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29" refid="namespacesplinepy_1_1core_1a0b04acc041c83f1f8a6a79f3b9e257f2" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="namespacesplinepy_1_1core_1a0b04acc041c83f1f8a6a79f3b9e257f2" kindref="member">BitWidth</ref>(uint64_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/>int32_t<sp/>bits<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(v<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/>++bits;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/>v<sp/>&gt;&gt;=<sp/>1;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>bits;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="structsplinepy_1_1core_1_1CellKeyLayout64" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1CellKeyLayout64" kindref="compound">CellKeyLayout64</ref><sp/>{</highlight></codeline>
+<codeline lineno="48" refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a3ee896d661edd9c7f1d95de30af37a66" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a3ee896d661edd9c7f1d95de30af37a66" kindref="member">para_dim</ref>{0};</highlight></codeline>
+<codeline lineno="49" refid="structsplinepy_1_1core_1_1CellKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1CellKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" kindref="member">level_bits</ref>{0};</highlight></codeline>
+<codeline lineno="50" refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a4f1d40b2201d53ae6f03776292e87b13" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a4f1d40b2201d53ae6f03776292e87b13" kindref="member">max_axis_bits</ref>{0};</highlight></codeline>
+<codeline lineno="51" refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ad058980805d20b3bf152abbbd079af46" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ad058980805d20b3bf152abbbd079af46" kindref="member">total_bits</ref>{0};</highlight></codeline>
+<codeline lineno="53" refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ab5c0938d86a35a9f29307e85acb34d90" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span&lt;const int32_t&gt;</ref><sp/><ref refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ab5c0938d86a35a9f29307e85acb34d90" kindref="member">axis_bits</ref>{};</highlight></codeline>
+<codeline lineno="54"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63" refid="structsplinepy_1_1core_1_1FunctionKeyLayout64" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1FunctionKeyLayout64" kindref="compound">FunctionKeyLayout64</ref><sp/>{</highlight></codeline>
+<codeline lineno="64" refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" kindref="member">level_bits</ref>{0};</highlight></codeline>
+<codeline lineno="65" refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1a7d47c7d51a057837801f7126cd73a88d" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1a7d47c7d51a057837801f7126cd73a88d" kindref="member">index_bits</ref>{0};</highlight></codeline>
+<codeline lineno="66" refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1ad058980805d20b3bf152abbbd079af46" refkind="member"><highlight class="normal"><sp/><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1FunctionKeyLayout64_1ad058980805d20b3bf152abbbd079af46" kindref="member">total_bits</ref>{0};</highlight></codeline>
+<codeline lineno="67"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal">CellKeyLayout64<sp/><ref refid="namespacesplinepy_1_1core_1aa933b3ccc527026672e699df5de449be" kindref="member">MakeCellKeyLayout64</ref>(Span&lt;const<sp/>int32_t&gt;<sp/>num_finest_elements,</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/>num_levels,</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Span&lt;int32_t&gt;<sp/>axis_bits_out);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal">FunctionKeyLayout64<sp/><ref refid="namespacesplinepy_1_1core_1a448bd34007b6cd91cc72df97dcaeb97a" kindref="member">MakeFunctionKeyLayout64</ref>(int64_t<sp/>num_finest_functions,</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/>num_levels);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;KeyFormat<sp/>F&gt;</highlight></codeline>
+<codeline lineno="83" refid="structsplinepy_1_1core_1_1KeyTraits" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1KeyTraits" kindref="compound">KeyTraits</ref>;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;&gt;</highlight></codeline>
+<codeline lineno="86" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1KeyTraits" kindref="compound">KeyTraits</ref>&lt;<ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eada" kindref="member">KeyFormat</ref>::<ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eadaa69519955f9c85a2d6df99e62dbcdcea8" kindref="member">kKey64</ref>&gt;<sp/>{</highlight></codeline>
+<codeline lineno="87" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1abef83cc2951848fad28dee0a3e5e4ff9" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1abef83cc2951848fad28dee0a3e5e4ff9" kindref="member">Key</ref><sp/>=<sp/>uint64_t;</highlight></codeline>
+<codeline lineno="88" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a0ded04503edae42880fda2b4aebbedd2" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a0ded04503edae42880fda2b4aebbedd2" kindref="member">CellLayout</ref><sp/>=<sp/><ref refid="structsplinepy_1_1core_1_1CellKeyLayout64" kindref="compound">CellKeyLayout64</ref>;</highlight></codeline>
+<codeline lineno="89" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a4943869c39b8b764339ba384f0fb5188" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a4943869c39b8b764339ba384f0fb5188" kindref="member">FunctionLayout</ref><sp/>=<sp/><ref refid="structsplinepy_1_1core_1_1FunctionKeyLayout64" kindref="compound">FunctionKeyLayout64</ref>;</highlight></codeline>
+<codeline lineno="90" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1aaaa9f957714d04e82f72af4b9481061f" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eada" kindref="member">KeyFormat</ref><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1aaaa9f957714d04e82f72af4b9481061f" kindref="member">kFormat</ref><sp/>=<sp/><ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eadaa69519955f9c85a2d6df99e62dbcdcea8" kindref="member">KeyFormat::kKey64</ref>;</highlight></codeline>
+<codeline lineno="91" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1ad22b36cef31fb9b5bc8a0b4a56c35d2a" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1ad22b36cef31fb9b5bc8a0b4a56c35d2a" kindref="member">kWords</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="93" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1aa5e31e30007b759f6c440ebe772202d2" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1abef83cc2951848fad28dee0a3e5e4ff9" kindref="member">Key</ref><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1aa5e31e30007b759f6c440ebe772202d2" kindref="member">EncodeCell</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a0ded04503edae42880fda2b4aebbedd2" kindref="member">CellLayout</ref>&amp;<sp/>layout,</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/>level,</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int32_t*<sp/>padded)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/>morton<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>pos<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(int32_t<sp/>bit<sp/>=<sp/>0;<sp/>bit<sp/>&lt;<sp/>layout.max_axis_bits;<sp/>++bit)<sp/>{</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(int32_t<sp/>a<sp/>=<sp/>0;<sp/>a<sp/>&lt;<sp/>layout.para_dim;<sp/>++a)<sp/>{</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(bit<sp/>&lt;<sp/>layout.axis_bits[a])<sp/>{</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>morton<sp/>|=<sp/>((</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">uint64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(padded[a])<sp/>&gt;&gt;<sp/>bit)<sp/>&amp;<sp/>1u)<sp/>&lt;&lt;<sp/>pos;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++pos;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>layout.level_bits<sp/>==<sp/>0</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>?<sp/>morton</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>(morton<sp/>&lt;&lt;<sp/>layout.level_bits)<sp/>|<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">uint64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(level);</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t</highlight></codeline>
+<codeline lineno="113" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a1faa188fa0d146ffba53adf871f19ca3" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a1faa188fa0d146ffba53adf871f19ca3" kindref="member">DecodeCell</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a0ded04503edae42880fda2b4aebbedd2" kindref="member">CellLayout</ref>&amp;<sp/>layout,<sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1abef83cc2951848fad28dee0a3e5e4ff9" kindref="member">Key</ref><sp/>key,<sp/>int32_t*<sp/>padded)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint64_t<sp/>level_mask<sp/>=</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>layout.level_bits<sp/>==<sp/>0<sp/>?<sp/>0u<sp/>:<sp/>((uint64_t{1}<sp/>&lt;&lt;<sp/>layout.level_bits)<sp/>-<sp/>1u);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int32_t<sp/>level<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int32_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(key<sp/>&amp;<sp/>level_mask);</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint64_t<sp/>morton<sp/>=</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>layout.level_bits<sp/>==<sp/>0<sp/>?<sp/>key<sp/>:<sp/>key<sp/>&gt;&gt;<sp/>layout.level_bits;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(int32_t<sp/>a<sp/>=<sp/>0;<sp/>a<sp/>&lt;<sp/>layout.para_dim;<sp/>++a)<sp/>{</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>padded[a]<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>pos<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(int32_t<sp/>bit<sp/>=<sp/>0;<sp/>bit<sp/>&lt;<sp/>layout.max_axis_bits;<sp/>++bit)<sp/>{</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(int32_t<sp/>a<sp/>=<sp/>0;<sp/>a<sp/>&lt;<sp/>layout.para_dim;<sp/>++a)<sp/>{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(bit<sp/>&lt;<sp/>layout.axis_bits[a])<sp/>{</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>padded[a]<sp/>|=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int32_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(((morton<sp/>&gt;&gt;<sp/>pos)<sp/>&amp;<sp/>1u)<sp/>&lt;&lt;<sp/>bit);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>++pos;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>level;</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a7b72e74cb33895471264896b2c769445" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1abef83cc2951848fad28dee0a3e5e4ff9" kindref="member">Key</ref><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a7b72e74cb33895471264896b2c769445" kindref="member">EncodeFunction</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a4943869c39b8b764339ba384f0fb5188" kindref="member">FunctionLayout</ref>&amp;<sp/>layout,</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/>level,</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int64_t<sp/>linear)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">uint64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(level)<sp/>&lt;&lt;<sp/>layout.index_bits)</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>|<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">uint64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(linear);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141" refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a4240c6da973cb209659cf5f0aef84d00" refkind="member"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a4240c6da973cb209659cf5f0aef84d00" kindref="member">DecodeFunction</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1a4943869c39b8b764339ba384f0fb5188" kindref="member">FunctionLayout</ref>&amp;<sp/>layout,</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structsplinepy_1_1core_1_1KeyTraits_3_01KeyFormat_1_1kKey64_01_4_1abef83cc2951848fad28dee0a3e5e4ff9" kindref="member">Key</ref><sp/>key,</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int64_t*<sp/>linear)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint64_t<sp/>mask<sp/>=</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>layout.index_bits<sp/>==<sp/>0<sp/>?<sp/>0u<sp/>:<sp/>((uint64_t{1}<sp/>&lt;&lt;<sp/>layout.index_bits)<sp/>-<sp/>1u);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/>*linear<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(key<sp/>&amp;<sp/>mask);</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int32_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(key<sp/>&gt;&gt;<sp/>layout.index_bits);</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="149"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Fn&gt;</highlight></codeline>
+<codeline lineno="153" refid="namespacesplinepy_1_1core_1a411c6c191f5ffe109cff129be1349512" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">decltype</highlight><highlight class="normal">(</highlight><highlight class="keyword">auto</highlight><highlight class="normal">)<sp/><ref refid="namespacesplinepy_1_1core_1a411c6c191f5ffe109cff129be1349512" kindref="member">DispatchKeyFormat</ref>(<ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eada" kindref="member">KeyFormat</ref><sp/>format,<sp/>Fn&amp;&amp;<sp/>fn)<sp/>{</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(format)<sp/>{</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="namespacesplinepy_1_1core_1aef700bb05920ea9970eb0db69676eadaa69519955f9c85a2d6df99e62dbcdcea8" kindref="member">KeyFormat::kKey64</ref>:</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>fn(<ref refid="structsplinepy_1_1core_1_1KeyTraits" kindref="compound">KeyTraits&lt;KeyFormat::kKey64&gt;</ref>{});</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/><ref refid="classsplinepy_1_1core_1_1SplinepyException" kindref="compound">SplinepyException</ref>(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>hierarchy<sp/>key<sp/>format&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespacesplinepy_1_1core_1afff0ed6f8146c248e2208e1d69f25c51a80fdc050363ea6925fa2e7eb7f0a94a0" kindref="member">Status::kInvalidArgument</ref>);</highlight></codeline>
+<codeline lineno="160"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>splinepy::core</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp"/>
+  </compounddef>
+</doxygen>

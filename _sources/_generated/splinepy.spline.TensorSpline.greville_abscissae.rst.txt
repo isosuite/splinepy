@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.greville\_abscissae
+================================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.greville_abscissae

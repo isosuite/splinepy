@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1KnotRemovalResult" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::KnotRemovalResult</compoundname>
+    <includes refid="remove__knots_8hpp" local="no">remove_knots.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1KnotRemovalResult_1a8afbba8a84e4b62b93a9c79c89229d7e" prot="public" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1SplineData" kindref="compound">SplineData</ref></type>
+        <definition>SplineData spline</definition>
+        <argsstring></argsstring>
+        <name>spline</name>
+        <qualifiedname>splinepy::core::KnotRemovalResult::spline</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/remove_knots.hpp" line="13" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/remove_knots.hpp" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1KnotRemovalResult_1a18a73de0638206d9007519ec6d8da384" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; uint8_t &gt;</type>
+        <definition>Buffer&lt;uint8_t&gt; removed</definition>
+        <argsstring></argsstring>
+        <name>removed</name>
+        <qualifiedname>splinepy::core::KnotRemovalResult::removed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/remove_knots.hpp" line="14" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/remove_knots.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>KnotRemovalResult</label>
+        <link refid="structsplinepy_1_1core_1_1KnotRemovalResult"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+spline</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>+removed</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AxisArray&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+      </node>
+      <node id="3">
+        <label>AxisArray&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1AxisArray"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; splinepy::core::Buffer&lt; double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Buffer&lt; double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Buffer&lt; uint8_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="7" relation="template-instance">
+          <edgelabel>&lt; uint8_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>SplineData</label>
+        <link refid="structsplinepy_1_1core_1_1SplineData"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+degrees</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+knot_vectors</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>+control_points</edgelabel>
+          <edgelabel>+weights</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/remove_knots.hpp" line="12" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/remove_knots.hpp" bodystart="12" bodyend="15"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1KnotRemovalResult_1a18a73de0638206d9007519ec6d8da384" prot="public" virt="non-virtual"><scope>splinepy::core::KnotRemovalResult</scope><name>removed</name></member>
+      <member refid="structsplinepy_1_1core_1_1KnotRemovalResult_1a8afbba8a84e4b62b93a9c79c89229d7e" prot="public" virt="non-virtual"><scope>splinepy::core::KnotRemovalResult</scope><name>spline</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,11 @@
+<map id="CompositionBasis" name="CompositionBasis">
+<area shape="rect" id="Node000001" title="The Bernstein basis of an outer layout composed with an inner spline: row i holds the control points ..." alt="" coords="108,988,236,1083"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1AxisArray.html" title=" " alt="" coords="5,519,171,860"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,857,143,964,145,973,140,972,137,965,112,862"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1AxisArray.html" title="Up to kMaxParaDim values, one per parametric axis, stored inline. All per&#45;axis data of a view goes th..." alt="" coords="5,39,171,379"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,391,91,519,86,519,88,397"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="196,486,320,893"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="233,891,214,965,210,975,206,971,208,963,229,895"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="197,5,318,413"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="258,425,260,486,255,486,257,430"/>
+</map>

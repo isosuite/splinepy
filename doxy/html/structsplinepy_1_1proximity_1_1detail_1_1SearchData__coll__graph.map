@@ -1,0 +1,34 @@
+<map id="SearchData" name="SearchData">
+<area shape="rect" id="Node000001" title="struct to hold temporary data during the search. This should allow easier transition to fallback meth..." alt="" coords="508,2834,665,3152"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1MemoryArena.html" title="High&#45;performance linear bump allocator (memory arena). Allocates 64&#45;byte aligned contiguous blocks wi..." alt="" coords="121,2331,286,2761"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,2758,262,2808,285,2836,311,2861,371,2903,433,2936,494,2963,489,2964,431,2941,368,2908,308,2865,281,2840,257,2812,232,2763"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1DynamicBuffer.html" title=" " alt="" coords="78,1482,284,1862"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="186,1860,200,2315,195,2314,185,1865"/>
+<area shape="rect" id="Node000004" href="$structsplinepy_1_1core_1_1MemoryArena_1_1Block.html" title=" " alt="" coords="252,1134,316,1206"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="282,1203,277,1313,257,1445,252,1467,247,1466,252,1444,271,1313,282,1208"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="221,486,346,893"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="284,890,286,1117,281,1116,283,896"/>
+<area shape="rect" id="Node000006" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="223,5,344,413"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="284,425,286,486,281,486,283,430"/>
+<area shape="rect" id="Node000007" href="$classsplinepy_1_1core_1_1DynamicBuffer.html" title="Growable aligned storage for building a result whose size is known only after the work...." alt="" coords="5,977,151,1362"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="64,1375,76,1444,87,1483,82,1483,71,1445,65,1380"/>
+<area shape="rect" id="Node000008" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="850,1900,1005,2307"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="960,2305,966,2416,960,2533,951,2593,937,2651,919,2708,894,2762,874,2794,851,2823,797,2875,738,2918,681,2951,679,2946,735,2913,794,2871,847,2820,870,2791,889,2760,914,2706,932,2650,946,2592,954,2533,961,2416,958,2310"/>
+<area shape="rect" id="Node000009" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="655,966,757,1373"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="763,1302,797,1397,830,1526,859,1657,902,1901,897,1900,854,1659,825,1527,792,1398,762,1307"/>
+<area shape="rect" id="Node000010" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="648,1469,764,1876"/>
+<area shape="poly" id="edge10_Node000010_Node000009" title=" " alt="" coords="707,1386,709,1469,704,1469,706,1391"/>
+<area shape="rect" id="Node000011" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="307,1469,409,1876"/>
+<area shape="poly" id="edge12_Node000011_Node000009" title=" " alt="" coords="642,1223,592,1270,532,1329,474,1397,423,1470,411,1492,406,1490,419,1467,469,1394,528,1326,588,1266,645,1218"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="711,1873,711,2143,704,2249,698,2286,690,2309,678,2319,664,2322,652,2324,642,2333,608,2395,590,2452,586,2505,590,2557,608,2670,614,2736,611,2810,610,2819,606,2816,606,2810,608,2736,603,2671,585,2558,581,2505,585,2451,603,2393,637,2330,650,2320,663,2317,675,2314,685,2306,693,2285,698,2249,706,2142,709,1878"/>
+<area shape="rect" id="Node000012" href="$structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1SLSQPData.html" title="SLSQP specific search data. members are organized in the same order as the function call." alt="" coords="432,2387,570,2705"/>
+<area shape="poly" id="edge15_Node000012_Node000010" title=" " alt="" coords="649,1792,631,1847,615,1901,603,1961,598,2013,598,2103,599,2194,595,2246,585,2308,568,2372,564,2370,580,2307,590,2246,594,2193,593,2103,593,2013,598,1961,610,1899,626,1846,647,1797"/>
+<area shape="rect" id="Node000014" href="$structsplinepy_1_1proximity_1_1detail_1_1SearchData_1_1LMData.html" title="Levenberg&#45;Marquart specific search data." alt="" coords="768,2476,879,2616"/>
+<area shape="poly" id="edge18_Node000014_Node000010" title=" " alt="" coords="720,1873,723,1900,727,2015,727,2105,731,2194,748,2307,768,2386,793,2462,787,2460,763,2388,743,2308,726,2194,722,2105,722,2015,718,1900,719,1878"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="339,1873,325,2106,316,2362,317,2484,323,2595,336,2689,356,2760,383,2809,417,2854,456,2893,497,2930,492,2929,453,2897,413,2857,378,2812,351,2762,331,2690,318,2596,312,2484,311,2362,320,2106,338,1878"/>
+<area shape="poly" id="edge16_Node000012_Node000011" title=" " alt="" coords="355,1873,361,1976,368,2085,382,2197,403,2307,428,2387,423,2387,398,2308,377,2198,363,2086,355,1977,354,1879"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="530,2703,551,2809,553,2819,548,2816,546,2811,528,2708"/>
+<area shape="rect" id="Node000013" href="$structSlsqpLineSearchState.html" title=" " alt="" coords="434,1524,584,1820"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="495,1817,492,1900,487,2104,492,2307,494,2371,489,2370,487,2307,482,2104,487,1900,494,1822"/>
+<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="807,2613,784,2688,751,2762,716,2823,676,2882,673,2878,711,2820,746,2760,779,2686,803,2617"/>
+</map>

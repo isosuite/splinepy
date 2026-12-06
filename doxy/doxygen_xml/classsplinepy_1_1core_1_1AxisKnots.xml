@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1AxisKnots" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::AxisKnots</compoundname>
+    <includes refid="axis__map_8hpp" local="no">axis_map.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1AxisKnots_1a1119a4971565c72f7d0bc1f8fcfa1599" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; open_</definition>
+        <argsstring></argsstring>
+        <name>open_</name>
+        <qualifiedname>splinepy::core::AxisKnots::open_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="68" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1AxisKnots_1a8d96d7f0b277672ee3192d0f8c67c390" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+        <definition>Span&lt;const double&gt; knots_</definition>
+        <argsstring></argsstring>
+        <name>knots_</name>
+        <qualifiedname>splinepy::core::AxisKnots::knots_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="69" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisKnots_1a8278efb7ca9925ab75d1d2af7b7ca424" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AxisKnots</definition>
+        <argsstring>(const SplineView &amp;spline, int32_t axis)</argsstring>
+        <name>AxisKnots</name>
+        <qualifiedname>splinepy::core::AxisKnots::AxisKnots</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>spline</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="54" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="54" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisKnots_1ab89fb3211abbc58d6a38858b6d9e2f91" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AxisKnots</definition>
+        <argsstring>(const AxisKnots &amp;)=delete</argsstring>
+        <name>AxisKnots</name>
+        <qualifiedname>splinepy::core::AxisKnots::AxisKnots</qualifiedname>
+        <param>
+          <type>const AxisKnots &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="62" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisKnots_1aa5fc2847b75294c2a311dca4bda9f45f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1AxisKnots_1a8278efb7ca9925ab75d1d2af7b7ca424" kindref="member">AxisKnots</ref> &amp;</type>
+        <definition>AxisKnots &amp; operator=</definition>
+        <argsstring>(const AxisKnots &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>splinepy::core::AxisKnots::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classsplinepy_1_1core_1_1AxisKnots_1a8278efb7ca9925ab75d1d2af7b7ca424" kindref="member">AxisKnots</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="63" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1AxisKnots_1a0ff3801ba4ea093e610ad4c86d0f60a5" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>operator Span&lt; const double &gt;</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator Span&lt; const double &gt;</name>
+        <qualifiedname>splinepy::core::AxisKnots::operator Span&lt; const double &gt;</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="65" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="65" bodyend="65"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The knots of one axis of a spline: its knot vector, or open knots for a Bezier spline. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>AxisKnots</label>
+        <link refid="classsplinepy_1_1core_1_1AxisKnots"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-open_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>-knots_</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="2">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="4">
+        <label>Span&lt; const double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="5" relation="template-instance">
+          <edgelabel>&lt; const double &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" line="52" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/axis_map.hpp" bodystart="52" bodyend="70"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1AxisKnots_1a8278efb7ca9925ab75d1d2af7b7ca424" prot="public" virt="non-virtual"><scope>splinepy::core::AxisKnots</scope><name>AxisKnots</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisKnots_1ab89fb3211abbc58d6a38858b6d9e2f91" prot="public" virt="non-virtual"><scope>splinepy::core::AxisKnots</scope><name>AxisKnots</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisKnots_1a8d96d7f0b277672ee3192d0f8c67c390" prot="private" virt="non-virtual"><scope>splinepy::core::AxisKnots</scope><name>knots_</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisKnots_1a1119a4971565c72f7d0bc1f8fcfa1599" prot="private" virt="non-virtual"><scope>splinepy::core::AxisKnots</scope><name>open_</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisKnots_1a0ff3801ba4ea093e610ad4c86d0f60a5" prot="public" virt="non-virtual"><scope>splinepy::core::AxisKnots</scope><name>operator Span&lt; const double &gt;</name></member>
+      <member refid="classsplinepy_1_1core_1_1AxisKnots_1aa5fc2847b75294c2a311dca4bda9f45f" prot="public" virt="non-virtual"><scope>splinepy::core::AxisKnots</scope><name>operator=</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

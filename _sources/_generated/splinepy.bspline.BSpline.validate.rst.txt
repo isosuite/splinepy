@@ -1,0 +1,6 @@
+splinepy.bspline.BSpline.validate
+=================================
+
+.. currentmodule:: splinepy.bspline
+
+.. automethod:: BSpline.validate

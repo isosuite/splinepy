@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.knot\_multiplicities
+=================================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.knot_multiplicities

@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.reshape
+========================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.reshape

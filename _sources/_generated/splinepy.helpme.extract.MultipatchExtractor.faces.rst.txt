@@ -1,0 +1,6 @@
+splinepy.helpme.extract.MultipatchExtractor.faces
+=================================================
+
+.. currentmodule:: splinepy.helpme.extract
+
+.. automethod:: MultipatchExtractor.faces

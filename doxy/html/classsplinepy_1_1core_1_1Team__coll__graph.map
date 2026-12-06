@@ -1,0 +1,5 @@
+<map id="Team" name="Team">
+<area shape="rect" id="Node000001" title="One member&#39;s handle of a fixed group of threads that runs a body together, see RunTeam...." alt="" coords="38,419,110,580"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1TeamState.html" title="A fixed group of threads that runs one body together in stages (SPMD), for work whose stages depend o..." alt="" coords="5,5,143,346"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,343,77,402,72,401,74,348"/>
+</map>

@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1detail_1_1Axis" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::detail::Axis</compoundname>
+    <includes refid="hierarchy_2detail_2grid_8hpp" local="no">grid.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1Axis_1a69fa46b7c495f6097c1638cc5efca998" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; int32_t &gt;</type>
+        <definition>Span&lt;int32_t&gt; boundaries</definition>
+        <argsstring></argsstring>
+        <name>boundaries</name>
+        <qualifiedname>splinepy::core::detail::Axis::boundaries</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="12" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1Axis_1a38b539d65c5a087163264f473c92cb1d" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; int32_t &gt;</type>
+        <definition>Span&lt;int32_t&gt; knot_cells</definition>
+        <argsstring></argsstring>
+        <name>knot_cells</name>
+        <qualifiedname>splinepy::core::detail::Axis::knot_cells</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="13" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1Axis_1a5a484a12781270900278c95e64cb38cd" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; int32_t &gt;</type>
+        <definition>Span&lt;int32_t&gt; first_knot</definition>
+        <argsstring></argsstring>
+        <name>first_knot</name>
+        <qualifiedname>splinepy::core::detail::Axis::first_knot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="14" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1detail_1_1Axis_1ae5ad69b0113a8b1a34c4ea2ec04a0efa" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t functions</definition>
+        <argsstring></argsstring>
+        <name>functions</name>
+        <qualifiedname>splinepy::core::detail::Axis::functions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="15" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Axis</label>
+        <link refid="structsplinepy_1_1core_1_1detail_1_1Axis"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+boundaries</edgelabel>
+          <edgelabel>+first_knot</edgelabel>
+          <edgelabel>+knot_cells</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="2">
+        <label>Span&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" line="11" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/detail/grid.hpp" bodystart="11" bodyend="16"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Axis_1a69fa46b7c495f6097c1638cc5efca998" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Axis</scope><name>boundaries</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Axis_1a5a484a12781270900278c95e64cb38cd" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Axis</scope><name>first_knot</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Axis_1ae5ad69b0113a8b1a34c4ea2ec04a0efa" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Axis</scope><name>functions</name></member>
+      <member refid="structsplinepy_1_1core_1_1detail_1_1Axis_1a38b539d65c5a087163264f473c92cb1d" prot="public" virt="non-virtual"><scope>splinepy::core::detail::Axis</scope><name>knot_cells</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

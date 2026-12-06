@@ -1,0 +1,6 @@
+splinepy.hierarchy.THBSpline.jacobian
+=====================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: THBSpline.jacobian

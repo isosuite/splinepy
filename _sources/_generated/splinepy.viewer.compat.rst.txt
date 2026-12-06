@@ -1,0 +1,35 @@
+.. _splinepy.viewer.compat:
+
+splinepy.viewer.compat
+======================
+
+.. automodule:: splinepy.viewer.compat
+
+   
+   
+   
+
+   
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+      :toctree:
+   
+      colormap
+      follow_control_points
+      to_css
+      translate
+   
+   
+
+   
+   
+   
+
+   
+   
+   
+
+
+

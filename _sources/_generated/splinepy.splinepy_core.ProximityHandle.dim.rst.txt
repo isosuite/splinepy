@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.ProximityHandle.dim
+===========================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoproperty:: ProximityHandle.dim

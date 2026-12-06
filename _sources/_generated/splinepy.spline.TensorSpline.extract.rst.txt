@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.extract
+====================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.extract

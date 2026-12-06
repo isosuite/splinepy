@@ -1,0 +1,6 @@
+splinepy.splinepy\_core.Status.DEGENERATE
+=========================================
+
+.. currentmodule:: splinepy.splinepy_core
+
+.. autoattribute:: Status.DEGENERATE

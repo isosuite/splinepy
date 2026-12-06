@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.edit\_knot\_vectors
+================================================
+
+.. currentmodule:: splinepy.spline
+
+.. automethod:: TensorSpline.edit_knot_vectors

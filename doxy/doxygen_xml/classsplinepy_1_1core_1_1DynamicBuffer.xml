@@ -1,0 +1,760 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1DynamicBuffer" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::DynamicBuffer</compoundname>
+    <includes refid="dynamic__buffer_8hpp" local="no">dynamic_buffer.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1DynamicBuffer_1afb9ded5f49336ae503bb9f2035ea902b" prot="public" static="no">
+        <type>T</type>
+        <definition>using value_type =  T</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::value_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="24" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::size_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="25" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1DynamicBuffer_1ab088798d28525c0befe3c707b95c5bc2" prot="public" static="no">
+        <type>T *</type>
+        <definition>using pointer =  T*</definition>
+        <argsstring></argsstring>
+        <name>pointer</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::pointer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="26" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1DynamicBuffer_1aeb8303778a4db95b65080fb533378d32" prot="public" static="no">
+        <type>const T *</type>
+        <definition>using const_pointer =  const T*</definition>
+        <argsstring></argsstring>
+        <name>const_pointer</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::const_pointer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="27" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1DynamicBuffer_1a0c5a1541ecf7ad17925583cf6abd2c65" prot="public" static="no">
+        <type>T &amp;</type>
+        <definition>using reference =  T&amp;</definition>
+        <argsstring></argsstring>
+        <name>reference</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::reference</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="28" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classsplinepy_1_1core_1_1DynamicBuffer_1ac98a2432df95afe641c3847268f579e8" prot="public" static="no">
+        <type>const T &amp;</type>
+        <definition>using const_reference =  const T&amp;</definition>
+        <argsstring></argsstring>
+        <name>const_reference</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::const_reference</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="29" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DynamicBuffer_1a8afe80ae1f9c1af30f2d0392b721d4a3" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+        <definition>size_type kInitialCapacity</definition>
+        <argsstring></argsstring>
+        <name>kInitialCapacity</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::kInitialCapacity</qualifiedname>
+        <initializer>= 8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="164" column="30" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="164" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DynamicBuffer_1a11803c9b3eb51b0a6ee20822c2b1582f" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref></type>
+        <definition>pointer data_</definition>
+        <argsstring></argsstring>
+        <name>data_</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::data_</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="187" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="187" bodyend="187"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DynamicBuffer_1a4f3592f75c4916a9a92255c165bd65d2" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+        <definition>size_type size_</definition>
+        <argsstring></argsstring>
+        <name>size_</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::size_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="188" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="188" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1DynamicBuffer_1a6f4cfc1c9a0bcced192bfbd0b9932dca" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+        <definition>size_type capacity_</definition>
+        <argsstring></argsstring>
+        <name>capacity_</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::capacity_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="189" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="189" bodyend="189"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a4c278cfa7b411c43efdb64a064c4303a" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>DynamicBuffer</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>DynamicBuffer</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::DynamicBuffer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="31" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a919c3c49689f75ff11e4896bb188e64c" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>DynamicBuffer</definition>
+        <argsstring>(size_type capacity)</argsstring>
+        <name>DynamicBuffer</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::DynamicBuffer</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="33" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="33" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a8e21df785a834c324bd3ec180af8138c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>~DynamicBuffer</definition>
+        <argsstring>()</argsstring>
+        <name>~DynamicBuffer</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::~DynamicBuffer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="35" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a415bf3e20f97f6536deb8288f8d36276" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>DynamicBuffer</definition>
+        <argsstring>(DynamicBuffer &amp;&amp;other) noexcept</argsstring>
+        <name>DynamicBuffer</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::DynamicBuffer</qualifiedname>
+        <param>
+          <type>DynamicBuffer &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="37" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="37" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1ac9f473775d6974f50c618099560bba94" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4c278cfa7b411c43efdb64a064c4303a" kindref="member">DynamicBuffer</ref> &amp;</type>
+        <definition>DynamicBuffer &amp; operator=</definition>
+        <argsstring>(DynamicBuffer &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4c278cfa7b411c43efdb64a064c4303a" kindref="member">DynamicBuffer</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="42" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="42" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1abf2a5873860031ccc423ecffcbd4f20a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DynamicBuffer</definition>
+        <argsstring>(const DynamicBuffer &amp;)=delete</argsstring>
+        <name>DynamicBuffer</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::DynamicBuffer</qualifiedname>
+        <param>
+          <type>const DynamicBuffer &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="53" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a83549fbe041e0bc5276c7a3d9dcd8e94" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4c278cfa7b411c43efdb64a064c4303a" kindref="member">DynamicBuffer</ref> &amp;</type>
+        <definition>DynamicBuffer &amp; operator=</definition>
+        <argsstring>(const DynamicBuffer &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4c278cfa7b411c43efdb64a064c4303a" kindref="member">DynamicBuffer</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="54" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a03bfacfaaba9195e4498375659f43531" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void clear</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::clear</qualifiedname>
+        <briefdescription>
+<para>Destroys the elements and frees the memory. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="57" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="57" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1aac59a460e25efa5958b9a14e475d4052" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void reserve</definition>
+        <argsstring>(size_type capacity)</argsstring>
+        <name>reserve</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::reserve</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+<para>Makes room for at least capacity elements without constructing any. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="68" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="68" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a65b86990d1bdb7c98f226727f4da3b07" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void push_back</definition>
+        <argsstring>(const T &amp;value)</argsstring>
+        <name>push_back</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::push_back</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="74" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1aacd6ab493bb7ee51293656dc10ac015a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void push_back</definition>
+        <argsstring>(T &amp;&amp;value)</argsstring>
+        <name>push_back</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::push_back</qualifiedname>
+        <param>
+          <type>T &amp;&amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="75" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="75" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a4e4627c3c581025a21ea2e400ad582d1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1a0c5a1541ecf7ad17925583cf6abd2c65" kindref="member">reference</ref></type>
+        <definition>reference emplace_back</definition>
+        <argsstring>(Args &amp;&amp;... args)</argsstring>
+        <name>emplace_back</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::emplace_back</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="78" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="78" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a06bb0cc926f374d50c9577bd030b8508" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref></type>
+        <definition>pointer append_uninitialized</definition>
+        <argsstring>(size_type n)</argsstring>
+        <name>append_uninitialized</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::append_uninitialized</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para>Appends n uninitialized trivial elements and returns a pointer to the first, for bulk writes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="92" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="92" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a90957d02dbdc1afa0c6dc61861842f4e" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void pop_back</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>pop_back</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::pop_back</qualifiedname>
+        <briefdescription>
+<para>Destroys the last element. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="104" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="104" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a6dc1d1c5c22792b6593e58b333ac2e6d" prot="public" static="no" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; T &gt;</type>
+        <definition>Buffer&lt; T &gt; Finish</definition>
+        <argsstring>() &amp;&amp;</argsstring>
+        <name>Finish</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::Finish</qualifiedname>
+        <briefdescription>
+<para>Hands the elements over to a fixed <ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref> and leaves this empty. Slack of more than a quarter of the capacity is given back with one reallocation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="114" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="114" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a555caee68842c84fbda83904ac973fe9" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref></type>
+        <definition>pointer data</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="128" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="128" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1ab44c188bbdaa6e12e1db40700f41d215" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref></type>
+        <definition>const_pointer data</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::data</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="129" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="129" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a0801762a3fe36fe32dca5f16e515478d" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+        <definition>size_type size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="130" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="130" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1ae3adf2a15f25070d980012ce40c5de5f" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+        <definition>size_type capacity</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>capacity</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::capacity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="131" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="131" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a3f6fc5de06a318920d84f3c3742db07f" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::empty</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="132" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="132" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a620951239378992d312af7d323998074" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1a0c5a1541ecf7ad17925583cf6abd2c65" kindref="member">reference</ref></type>
+        <definition>reference operator[]</definition>
+        <argsstring>(size_type idx) noexcept</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::operator[]</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="134" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="134" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a211d41b18e8f377d75509817debd24fa" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1ac98a2432df95afe641c3847268f579e8" kindref="member">const_reference</ref></type>
+        <definition>const_reference operator[]</definition>
+        <argsstring>(size_type idx) const noexcept</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::operator[]</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="139" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="139" bodyend="142"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a9870425783540b4ca3fe8052772fcaa8" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1a0c5a1541ecf7ad17925583cf6abd2c65" kindref="member">reference</ref></type>
+        <definition>reference back</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>back</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::back</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="144" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="144" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1afc77f0e3f44c6712f6bf4aa5f452a99f" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1ac98a2432df95afe641c3847268f579e8" kindref="member">const_reference</ref></type>
+        <definition>const_reference back</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>back</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::back</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="149" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="149" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a7e32aa0676f4e9de3bbd83065decdd6d" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; T &gt;</type>
+        <definition>Span&lt; T &gt; span</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>span</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::span</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="154" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="154" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1aa1553a9d8aa1a44096d64261f4348416" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const T &gt;</type>
+        <definition>Span&lt; const T &gt; span</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>span</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::span</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="155" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="155" bodyend="155"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1aa60d36e8158eb37d0bed0b19fe26d02f" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const T &gt;</type>
+        <definition>Span&lt; const T &gt; cspan</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cspan</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::cspan</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="156" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="156" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1aa123bbf9f3712d2bed49689302fa6984" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref></type>
+        <definition>pointer begin</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::begin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="158" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="158" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1ae37809252425c1560a19ff98ac8e54ad" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1ab088798d28525c0befe3c707b95c5bc2" kindref="member">pointer</ref></type>
+        <definition>pointer end</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::end</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="159" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="159" bodyend="159"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a19e4b184819935443a8adb55fabc69b0" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref></type>
+        <definition>const_pointer begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::begin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="160" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="160" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a3e920248f6765e3da458ae12f98f33c3" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1aeb8303778a4db95b65080fb533378d32" kindref="member">const_pointer</ref></type>
+        <definition>const_pointer end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::end</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="161" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="161" bodyend="161"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1DynamicBuffer_1a2dc850fc975376c1bc6bcfd9b59e2308" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Reallocate</definition>
+        <argsstring>(size_type capacity)</argsstring>
+        <name>Reallocate</name>
+        <qualifiedname>splinepy::core::DynamicBuffer::Reallocate</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" kindref="member">size_type</ref></type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+<para>Moves the elements into a new allocation of capacity elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="167" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="167" bodyend="185"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Growable aligned storage for building a result whose size is known only after the work. Capacity beyond <ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1a0801762a3fe36fe32dca5f16e515478d" kindref="member">size()</ref> is never constructed, so growth does not zero memory. Growth reallocates: never keep a pointer or span into a <ref refid="classsplinepy_1_1core_1_1DynamicBuffer" kindref="compound">DynamicBuffer</ref> while it may still grow. When done, <ref refid="classsplinepy_1_1core_1_1DynamicBuffer_1a6dc1d1c5c22792b6593e58b333ac2e6d" kindref="member">Finish()</ref> hands the elements over to a fixed <ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>, which is what gets stored or shared. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>DynamicBuffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+      </node>
+      <node id="3">
+        <label>DynamicBuffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+        <childnode refid="1" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>DynamicBuffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+        <childnode refid="1" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>DynamicBuffer&lt; splinepy::core::MemoryArena::Block &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+        <childnode refid="1" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::MemoryArena::Block &gt;</edgelabel>
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>DynamicBuffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1DynamicBuffer"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" line="22" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/memory/dynamic_buffer.hpp" bodystart="22" bodyend="190"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a06bb0cc926f374d50c9577bd030b8508" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>append_uninitialized</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a9870425783540b4ca3fe8052772fcaa8" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>back</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1afc77f0e3f44c6712f6bf4aa5f452a99f" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>back</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aa123bbf9f3712d2bed49689302fa6984" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>begin</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a19e4b184819935443a8adb55fabc69b0" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>begin</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ae3adf2a15f25070d980012ce40c5de5f" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>capacity</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a6f4cfc1c9a0bcced192bfbd0b9932dca" prot="private" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>capacity_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a03bfacfaaba9195e4498375659f43531" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>clear</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aeb8303778a4db95b65080fb533378d32" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>const_pointer</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ac98a2432df95afe641c3847268f579e8" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>const_reference</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aa60d36e8158eb37d0bed0b19fe26d02f" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>cspan</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a555caee68842c84fbda83904ac973fe9" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>data</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ab44c188bbdaa6e12e1db40700f41d215" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>data</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a11803c9b3eb51b0a6ee20822c2b1582f" prot="private" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>data_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4c278cfa7b411c43efdb64a064c4303a" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>DynamicBuffer</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a919c3c49689f75ff11e4896bb188e64c" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>DynamicBuffer</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a415bf3e20f97f6536deb8288f8d36276" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>DynamicBuffer</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1abf2a5873860031ccc423ecffcbd4f20a" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>DynamicBuffer</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4e4627c3c581025a21ea2e400ad582d1" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>emplace_back</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a3f6fc5de06a318920d84f3c3742db07f" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>empty</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ae37809252425c1560a19ff98ac8e54ad" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>end</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a3e920248f6765e3da458ae12f98f33c3" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>end</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a6dc1d1c5c22792b6593e58b333ac2e6d" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>Finish</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a8afe80ae1f9c1af30f2d0392b721d4a3" prot="private" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>kInitialCapacity</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ac9f473775d6974f50c618099560bba94" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>operator=</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a83549fbe041e0bc5276c7a3d9dcd8e94" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>operator=</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a620951239378992d312af7d323998074" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>operator[]</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a211d41b18e8f377d75509817debd24fa" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>operator[]</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1ab088798d28525c0befe3c707b95c5bc2" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>pointer</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a90957d02dbdc1afa0c6dc61861842f4e" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>pop_back</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a65b86990d1bdb7c98f226727f4da3b07" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>push_back</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aacd6ab493bb7ee51293656dc10ac015a" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>push_back</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a2dc850fc975376c1bc6bcfd9b59e2308" prot="private" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>Reallocate</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a0c5a1541ecf7ad17925583cf6abd2c65" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>reference</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aac59a460e25efa5958b9a14e475d4052" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>reserve</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a0801762a3fe36fe32dca5f16e515478d" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>size</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a4f3592f75c4916a9a92255c165bd65d2" prot="private" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>size_</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1af38ce1af42d538f410180c265518d4f0" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>size_type</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a7e32aa0676f4e9de3bbd83065decdd6d" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>span</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1aa1553a9d8aa1a44096d64261f4348416" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>span</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1afb9ded5f49336ae503bb9f2035ea902b" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>value_type</name></member>
+      <member refid="classsplinepy_1_1core_1_1DynamicBuffer_1a8e21df785a834c324bd3ec180af8138c" prot="public" virt="non-virtual"><scope>splinepy::core::DynamicBuffer</scope><name>~DynamicBuffer</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

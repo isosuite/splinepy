@@ -1,0 +1,29 @@
+splinepy.helpme.check.TensorChecker
+===================================
+
+.. currentmodule:: splinepy.helpme.check
+
+.. autoclass:: TensorChecker
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       TensorChecker.clamped_knot_vectors
+     
+     
+       TensorChecker.valid_queries
+     
+   
+   
+
+   
+   
+   

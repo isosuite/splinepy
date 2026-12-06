@@ -1,0 +1,11 @@
+<map id="AxisKnots" name="AxisKnots">
+<area shape="rect" id="Node000001" title="The knots of one axis of a spline: its knot vector, or open knots for a Bezier spline." alt="" coords="64,966,232,1122"/>
+<area shape="rect" id="Node000002" href="$classsplinepy_1_1core_1_1Buffer.html" title=" " alt="" coords="5,486,129,893"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,890,130,950,124,949,113,896"/>
+<area shape="rect" id="Node000003" href="$classsplinepy_1_1core_1_1Buffer.html" title="Owned contiguous memory of a fixed size. It never reallocates, so its address is stable: spans,..." alt="" coords="7,5,128,413"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="67,425,70,486,65,486,67,430"/>
+<area shape="rect" id="Node000004" href="$classsplinepy_1_1core_1_1Span.html" title=" " alt="" coords="153,486,309,893"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="194,891,183,943,181,951,176,948,178,941,191,895"/>
+<area shape="rect" id="Node000005" href="$classsplinepy_1_1core_1_1Span.html" title="Non&#45;owning contiguous view over a sequence of elements." alt="" coords="180,5,282,413"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="232,425,234,486,229,486,231,430"/>
+</map>

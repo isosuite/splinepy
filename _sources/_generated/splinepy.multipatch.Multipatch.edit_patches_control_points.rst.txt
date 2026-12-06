@@ -1,0 +1,6 @@
+splinepy.multipatch.Multipatch.edit\_patches\_control\_points
+=============================================================
+
+.. currentmodule:: splinepy.multipatch
+
+.. automethod:: Multipatch.edit_patches_control_points

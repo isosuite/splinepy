@@ -1,0 +1,16 @@
+<map id="bspline_basis.hpp" name="bspline_basis.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="60,5,197,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,174,71,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,34,55,161,50,159,119,33"/>
+<area shape="rect" id="Node000003" href="$span_8hpp.html" title=" " alt="" coords="122,81,290,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="142,31,178,69,172,70,141,36"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="163,129,80,169,78,164,160,124"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="94,174,163,201"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="188,125,153,164,150,160,183,127"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="187,174,257,201"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="212,124,219,159,214,157,209,128"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="281,174,350,201"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="236,124,288,164,283,164,234,129"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="374,174,465,201"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="263,124,374,167,369,168,262,129"/>
+</map>

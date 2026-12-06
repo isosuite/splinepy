@@ -1,0 +1,6 @@
+splinepy.hierarchy.THBSpline.active\_keys
+=========================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: THBSpline.active_keys

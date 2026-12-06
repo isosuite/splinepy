@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1CellKeyLayout64" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::CellKeyLayout64</compoundname>
+    <includes refid="key_8hpp" local="no">key.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1CellKeyLayout64_1a3ee896d661edd9c7f1d95de30af37a66" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t para_dim</definition>
+        <argsstring></argsstring>
+        <name>para_dim</name>
+        <qualifiedname>splinepy::core::CellKeyLayout64::para_dim</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="48" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="48" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1CellKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t level_bits</definition>
+        <argsstring></argsstring>
+        <name>level_bits</name>
+        <qualifiedname>splinepy::core::CellKeyLayout64::level_bits</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="49" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1CellKeyLayout64_1a4f1d40b2201d53ae6f03776292e87b13" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t max_axis_bits</definition>
+        <argsstring></argsstring>
+        <name>max_axis_bits</name>
+        <qualifiedname>splinepy::core::CellKeyLayout64::max_axis_bits</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="50" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="50" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1CellKeyLayout64_1ad058980805d20b3bf152abbbd079af46" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t total_bits</definition>
+        <argsstring></argsstring>
+        <name>total_bits</name>
+        <qualifiedname>splinepy::core::CellKeyLayout64::total_bits</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="51" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="51" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1CellKeyLayout64_1ab5c0938d86a35a9f29307e85acb34d90" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const int32_t &gt;</type>
+        <definition>Span&lt;const int32_t&gt; axis_bits</definition>
+        <argsstring></argsstring>
+        <name>axis_bits</name>
+        <qualifiedname>splinepy::core::CellKeyLayout64::axis_bits</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>Bits per axis, length para_dim. Points into caller-owned memory. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="53" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="53" bodyend="53"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Bit layout of a 64-bit cell key. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>key = (morton &lt;&lt; level_bits) | level</para>
+<para>morton interleaves, from the least significant bit up, the per-axis &quot;padded&quot; index of the cell: the index of the first finest-level element the cell contains. Axes with fewer bits drop out of the interleaving once their bits are used up. For dyadic hierarchies this is the classic Z-order: a cell&apos;s descendants form a contiguous key range. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>CellKeyLayout64</label>
+        <link refid="structsplinepy_1_1core_1_1CellKeyLayout64"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+axis_bits</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Span&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+      </node>
+      <node id="2">
+        <label>Span&lt; const int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Span"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; const int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" line="47" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/key.hpp" bodystart="47" bodyend="54"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ab5c0938d86a35a9f29307e85acb34d90" prot="public" virt="non-virtual"><scope>splinepy::core::CellKeyLayout64</scope><name>axis_bits</name></member>
+      <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1acbc6bc7daff989191cf9a557eaf55dff" prot="public" virt="non-virtual"><scope>splinepy::core::CellKeyLayout64</scope><name>level_bits</name></member>
+      <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a4f1d40b2201d53ae6f03776292e87b13" prot="public" virt="non-virtual"><scope>splinepy::core::CellKeyLayout64</scope><name>max_axis_bits</name></member>
+      <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1a3ee896d661edd9c7f1d95de30af37a66" prot="public" virt="non-virtual"><scope>splinepy::core::CellKeyLayout64</scope><name>para_dim</name></member>
+      <member refid="structsplinepy_1_1core_1_1CellKeyLayout64_1ad058980805d20b3bf152abbbd079af46" prot="public" virt="non-virtual"><scope>splinepy::core::CellKeyLayout64</scope><name>total_bits</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

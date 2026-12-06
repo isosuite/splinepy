@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1ThbRefinementData" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::ThbRefinementData</compoundname>
+    <includes refid="refine_8hpp" local="no">refine.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbRefinementData_1a5d27a727bb29a0d8344622aef1390392" prot="public" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1HierarchyData" kindref="compound">HierarchyData</ref></type>
+        <definition>HierarchyData hierarchy</definition>
+        <argsstring></argsstring>
+        <name>hierarchy</name>
+        <qualifiedname>splinepy::core::ThbRefinementData::hierarchy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" line="8" column="17" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbRefinementData_1a55c35eedeafd1b96bcaa98d4242e7fe8" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; control_points</definition>
+        <argsstring></argsstring>
+        <name>control_points</name>
+        <qualifiedname>splinepy::core::ThbRefinementData::control_points</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" line="9" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbRefinementData_1a29500abd331092e3f45216fb0c5944c1" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; double &gt;</type>
+        <definition>Buffer&lt;double&gt; weights</definition>
+        <argsstring></argsstring>
+        <name>weights</name>
+        <qualifiedname>splinepy::core::ThbRefinementData::weights</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" line="10" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1ThbRefinementData_1a55bfee86ef1551655676da20a91454f1" prot="public" static="no" mutable="no">
+        <type><ref refid="structsplinepy_1_1core_1_1ThbCacheData" kindref="compound">ThbCacheData</ref></type>
+        <definition>ThbCacheData extraction</definition>
+        <argsstring></argsstring>
+        <name>extraction</name>
+        <qualifiedname>splinepy::core::ThbRefinementData::extraction</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" line="11" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" bodystart="11" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThbRefinementData</label>
+        <link refid="structsplinepy_1_1core_1_1ThbRefinementData"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+hierarchy</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>+control_points</edgelabel>
+          <edgelabel>+weights</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>+extraction</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="6">
+        <label>Buffer&lt; double &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; double &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>Buffer&lt; int32_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int32_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>Buffer&lt; int64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; int64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>Buffer&lt; splinepy::core::Buffer&lt; double &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>-data_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Buffer&lt; double &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; splinepy::core::Buffer&lt; splinepy::core::Buffer&lt; double &gt; &gt; &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; splinepy::core::Buffer&lt; splinepy::core::Buffer&lt; double &gt; &gt; &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Buffer&lt; std::size_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; std::size_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Buffer&lt; uint64_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="4" relation="template-instance">
+          <edgelabel>&lt; uint64_t &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HierarchyData</label>
+        <link refid="structsplinepy_1_1core_1_1HierarchyData"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>+level_knots</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>+active</edgelabel>
+          <edgelabel>+leaves</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>ThbCacheData</label>
+        <link refid="structsplinepy_1_1core_1_1ThbCacheData"/>
+        <childnode refid="8" relation="usage">
+          <edgelabel>+offsets</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>+active_indices</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>+active_levels</edgelabel>
+          <edgelabel>+axis_bits</edgelabel>
+          <edgelabel>+first_knots</edgelabel>
+          <edgelabel>+leaf_levels</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>+bounds</edgelabel>
+          <edgelabel>+values</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>+finest_breaks</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" line="7" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/hierarchy/refine.hpp" bodystart="7" bodyend="12"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1ThbRefinementData_1a55c35eedeafd1b96bcaa98d4242e7fe8" prot="public" virt="non-virtual"><scope>splinepy::core::ThbRefinementData</scope><name>control_points</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbRefinementData_1a55bfee86ef1551655676da20a91454f1" prot="public" virt="non-virtual"><scope>splinepy::core::ThbRefinementData</scope><name>extraction</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbRefinementData_1a5d27a727bb29a0d8344622aef1390392" prot="public" virt="non-virtual"><scope>splinepy::core::ThbRefinementData</scope><name>hierarchy</name></member>
+      <member refid="structsplinepy_1_1core_1_1ThbRefinementData_1a29500abd331092e3f45216fb0c5944c1" prot="public" virt="non-virtual"><scope>splinepy::core::ThbRefinementData</scope><name>weights</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

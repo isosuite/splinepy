@@ -1,0 +1,6 @@
+splinepy.viewer.widget.ViewerWidget.trait\_metadata
+===================================================
+
+.. currentmodule:: splinepy.viewer.widget
+
+.. automethod:: ViewerWidget.trait_metadata

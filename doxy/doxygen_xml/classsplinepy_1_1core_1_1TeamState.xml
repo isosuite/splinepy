@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1TeamState" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::TeamState</compoundname>
+    <includes refid="team_8hpp" local="no">team.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1TeamState_1a281b5ec791338d4378e22ef44a51b4a1" prot="private" static="no" mutable="no">
+        <type>std::mutex</type>
+        <definition>std::mutex mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>splinepy::core::TeamState::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="67" column="14" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1TeamState_1a5eb1f373ea25b73577b6e0205ad7b399" prot="private" static="no" mutable="no">
+        <type>std::condition_variable</type>
+        <definition>std::condition_variable cv_</definition>
+        <argsstring></argsstring>
+        <name>cv_</name>
+        <qualifiedname>splinepy::core::TeamState::cv_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="68" column="27" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1TeamState_1a50218915641ec8f39877c2565e95a604" prot="private" static="no" mutable="no">
+        <type>const int</type>
+        <definition>const int size_</definition>
+        <argsstring></argsstring>
+        <name>size_</name>
+        <qualifiedname>splinepy::core::TeamState::size_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="69" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1TeamState_1a30d873c46ad927270317641827b05049" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int arrived_</definition>
+        <argsstring></argsstring>
+        <name>arrived_</name>
+        <qualifiedname>splinepy::core::TeamState::arrived_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="70" column="7" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="70" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1TeamState_1aa7fe309dc3c5943d860bccbd44eba5cd" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t generation_</definition>
+        <argsstring></argsstring>
+        <name>generation_</name>
+        <qualifiedname>splinepy::core::TeamState::generation_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="71" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="71" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1TeamState_1ab6fe37aaf06c41be6dfaec01d28810b3" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool left_</definition>
+        <argsstring></argsstring>
+        <name>left_</name>
+        <qualifiedname>splinepy::core::TeamState::left_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="72" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="72" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1TeamState_1a224b80688098a5968c231c185b47884f" prot="private" static="no" mutable="no">
+        <type>std::atomic&lt; bool &gt;</type>
+        <definition>std::atomic&lt;bool&gt; failed_</definition>
+        <argsstring></argsstring>
+        <name>failed_</name>
+        <qualifiedname>splinepy::core::TeamState::failed_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="73" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="73" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1TeamState_1a0e6e9146d7b769ab324c6665d38eaec9" prot="private" static="no" mutable="no">
+        <type>std::exception_ptr</type>
+        <definition>std::exception_ptr error_</definition>
+        <argsstring></argsstring>
+        <name>error_</name>
+        <qualifiedname>splinepy::core::TeamState::error_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="74" column="22" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1TeamState_1a724a56a9853253772e1613306ab3df0c" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>TeamState</definition>
+        <argsstring>(int size)</argsstring>
+        <name>TeamState</name>
+        <qualifiedname>splinepy::core::TeamState::TeamState</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="26" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="26" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1TeamState_1a4d39b52cadecdd58f9b8c3cced0fe65c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ArriveAndWait</definition>
+        <argsstring>()</argsstring>
+        <name>ArriveAndWait</name>
+        <qualifiedname>splinepy::core::TeamState::ArriveAndWait</qualifiedname>
+        <briefdescription>
+<para>Blocks until all size members arrived. Reusable: each round waits for its own generation. Nobody waits once a member left. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="30" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="30" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1TeamState_1a92db7ac83505ad0d3cdb863c5030bc1f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Leave</definition>
+        <argsstring>(std::exception_ptr error)</argsstring>
+        <name>Leave</name>
+        <qualifiedname>splinepy::core::TeamState::Leave</qualifiedname>
+        <param>
+          <type>std::exception_ptr</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>A member threw outside of a stage and will not arrive anymore. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="43" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="43" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1TeamState_1ad09aea4d56fa15d3c0f1389237084b52" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Fail</definition>
+        <argsstring>(std::exception_ptr error)</argsstring>
+        <name>Fail</name>
+        <qualifiedname>splinepy::core::TeamState::Fail</qualifiedname>
+        <param>
+          <type>std::exception_ptr</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="50" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="50" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1TeamState_1a365c0e4f912940e9cf7d844d06986445" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Failed</definition>
+        <argsstring>() const</argsstring>
+        <name>Failed</name>
+        <qualifiedname>splinepy::core::TeamState::Failed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="58" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="58" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1TeamState_1a9a9ba3dab2e7201b430d92d60bbabec3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void RethrowIfFailed</definition>
+        <argsstring>() const</argsstring>
+        <name>RethrowIfFailed</name>
+        <qualifiedname>splinepy::core::TeamState::RethrowIfFailed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="60" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="60" bodyend="64"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A fixed group of threads that runs one body together in stages (SPMD), for work whose stages depend on each other. Unlike calling ParallelFor once per stage, the threads are woken once per RunTeam call and meet at a barrier between stages. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>RunTeam(nthreads, [&amp;](<ref refid="classsplinepy_1_1core_1_1Team" kindref="compound">Team</ref>&amp; team) { team.For(n_a, [&amp;](std::size_t k) { a[k] = ...; }); team.For(n_b, [&amp;](std::size_t k) { b[k] = f(a); }); // sees all of a }); State a <ref refid="classsplinepy_1_1core_1_1Team" kindref="compound">Team</ref> shares: a reusable barrier and the first error. </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>TeamState</label>
+        <link refid="classsplinepy_1_1core_1_1TeamState"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" line="24" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/concurrency/team.hpp" bodystart="24" bodyend="75"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a4d39b52cadecdd58f9b8c3cced0fe65c" prot="public" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>ArriveAndWait</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a30d873c46ad927270317641827b05049" prot="private" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>arrived_</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a5eb1f373ea25b73577b6e0205ad7b399" prot="private" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>cv_</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a0e6e9146d7b769ab324c6665d38eaec9" prot="private" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>error_</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1ad09aea4d56fa15d3c0f1389237084b52" prot="public" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>Fail</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a365c0e4f912940e9cf7d844d06986445" prot="public" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>Failed</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a224b80688098a5968c231c185b47884f" prot="private" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>failed_</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1aa7fe309dc3c5943d860bccbd44eba5cd" prot="private" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>generation_</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a92db7ac83505ad0d3cdb863c5030bc1f" prot="public" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>Leave</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1ab6fe37aaf06c41be6dfaec01d28810b3" prot="private" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>left_</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a281b5ec791338d4378e22ef44a51b4a1" prot="private" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>mutex_</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a9a9ba3dab2e7201b430d92d60bbabec3" prot="public" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>RethrowIfFailed</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a50218915641ec8f39877c2565e95a604" prot="private" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>size_</name></member>
+      <member refid="classsplinepy_1_1core_1_1TeamState_1a724a56a9853253772e1613306ab3df0c" prot="public" virt="non-virtual"><scope>splinepy::core::TeamState</scope><name>TeamState</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

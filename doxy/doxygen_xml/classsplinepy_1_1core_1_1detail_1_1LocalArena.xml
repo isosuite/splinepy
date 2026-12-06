@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1detail_1_1LocalArena" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::detail::LocalArena</compoundname>
+    <includes refid="manipulation__helpers_8hpp" local="no">manipulation_helpers.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1detail_1_1LocalArena_1a06e3525308843e00892f6c32236c6a97" prot="private" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1WorkspaceRef" kindref="compound">WorkspaceRef</ref></type>
+        <definition>WorkspaceRef ws_</definition>
+        <argsstring></argsstring>
+        <name>ws_</name>
+        <qualifiedname>splinepy::core::detail::LocalArena::ws_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="40" column="16" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1LocalArena_1afad736963d5f9dbe7d165abea09b488c" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>LocalArena</definition>
+        <argsstring>(const Options &amp;options)</argsstring>
+        <name>LocalArena</name>
+        <qualifiedname>splinepy::core::detail::LocalArena::LocalArena</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="31" column="12" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="31" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1LocalArena_1a80fa68ec86b288fef5ee736d836daa2f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>LocalArena</definition>
+        <argsstring>(const LocalArena &amp;)=delete</argsstring>
+        <name>LocalArena</name>
+        <qualifiedname>splinepy::core::detail::LocalArena::LocalArena</qualifiedname>
+        <param>
+          <type>const LocalArena &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="33" column="3"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1LocalArena_1a3320e3b2920a70932187a6a57867b230" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1afad736963d5f9dbe7d165abea09b488c" kindref="member">LocalArena</ref> &amp;</type>
+        <definition>LocalArena &amp; operator=</definition>
+        <argsstring>(const LocalArena &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>splinepy::core::detail::LocalArena::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1afad736963d5f9dbe7d165abea09b488c" kindref="member">LocalArena</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="34" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1LocalArena_1ad204fc57d8a8e4ace824ecccb398f9ce" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1Workspace" kindref="compound">Workspace</ref> &amp;</type>
+        <definition>Workspace &amp; workspace</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>workspace</name>
+        <qualifiedname>splinepy::core::detail::LocalArena::workspace</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="36" column="13" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="36" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1detail_1_1LocalArena_1aae0ff09fda28d4378426e270e204dc45" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classsplinepy_1_1core_1_1MemoryArena" kindref="compound">MemoryArena</ref> &amp;</type>
+        <definition>MemoryArena &amp; arena</definition>
+        <argsstring>()</argsstring>
+        <name>arena</name>
+        <qualifiedname>splinepy::core::detail::LocalArena::arena</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="37" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="37" bodyend="37"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="structsplinepy_1_1core_1_1Scratch" kindref="compound">Scratch</ref> arena for a single-threaded kernel call: thread 0 of the caller&apos;s workspace if options provide one, otherwise of the calling thread&apos;s default workspace (see <ref refid="classsplinepy_1_1core_1_1WorkspaceRef" kindref="compound">WorkspaceRef</ref>). Concurrent callers must hand each worker its own workspace (see ForEachSpline / WorkerOptions) instead of sharing one <ref refid="structsplinepy_1_1core_1_1Options_1adfe2eed13a785f0f46cd747d68353308" kindref="member">Options::workspace</ref>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>LocalArena</label>
+        <link refid="classsplinepy_1_1core_1_1detail_1_1LocalArena"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>-ws_</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Workspace</label>
+        <link refid="classsplinepy_1_1core_1_1Workspace"/>
+      </node>
+      <node id="2">
+        <label>WorkspaceRef</label>
+        <link refid="classsplinepy_1_1core_1_1WorkspaceRef"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>-ws_</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" line="29" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/manipulation/detail/manipulation_helpers.hpp" bodystart="29" bodyend="41"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1aae0ff09fda28d4378426e270e204dc45" prot="public" virt="non-virtual"><scope>splinepy::core::detail::LocalArena</scope><name>arena</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1afad736963d5f9dbe7d165abea09b488c" prot="public" virt="non-virtual"><scope>splinepy::core::detail::LocalArena</scope><name>LocalArena</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1a80fa68ec86b288fef5ee736d836daa2f" prot="public" virt="non-virtual"><scope>splinepy::core::detail::LocalArena</scope><name>LocalArena</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1a3320e3b2920a70932187a6a57867b230" prot="public" virt="non-virtual"><scope>splinepy::core::detail::LocalArena</scope><name>operator=</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1ad204fc57d8a8e4ace824ecccb398f9ce" prot="public" virt="non-virtual"><scope>splinepy::core::detail::LocalArena</scope><name>workspace</name></member>
+      <member refid="classsplinepy_1_1core_1_1detail_1_1LocalArena_1a06e3525308843e00892f6c32236c6a97" prot="private" virt="non-virtual"><scope>splinepy::core::detail::LocalArena</scope><name>ws_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

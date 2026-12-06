@@ -1,0 +1,114 @@
+splinepy.hierarchy.HierarchySpline
+==================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. autoclass:: HierarchySpline
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       HierarchySpline.active_keys
+     
+     
+       HierarchySpline.admissible_closure
+     
+     
+       HierarchySpline.basis
+     
+     
+       HierarchySpline.basis_and_support
+     
+     
+       HierarchySpline.basis_derivative
+     
+     
+       HierarchySpline.basis_derivative_and_support
+     
+     
+       HierarchySpline.copy
+     
+     
+       HierarchySpline.derivative
+     
+     
+       HierarchySpline.edit_control_points
+     
+     
+       HierarchySpline.evaluate
+     
+     
+       HierarchySpline.from_bspline
+     
+     
+       HierarchySpline.from_hierarchy
+     
+     
+       HierarchySpline.is_admissible
+     
+     
+       HierarchySpline.jacobian
+     
+     
+       HierarchySpline.mapper
+     
+     
+       HierarchySpline.proximities
+     
+     
+       HierarchySpline.refine
+     
+     
+       HierarchySpline.sample
+     
+     
+       HierarchySpline.show
+     
+     
+       HierarchySpline.support
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      
+      
+      
+      
+      
+      
+         HierarchySpline.extract
+      
+      
+      
+      
+         HierarchySpline.leaf_cells
+      
+      
+      
+      
+      
+      
+         HierarchySpline.parametric_bounds
+      
+      
+      
+      
+   
+   

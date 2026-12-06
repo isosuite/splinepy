@@ -1,0 +1,108 @@
+splinepy.hierarchy.HBSpline
+===========================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. autoclass:: HBSpline
+   :show-inheritance:
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+     
+     
+       HBSpline.active_keys
+     
+     
+       HBSpline.admissible_closure
+     
+     
+       HBSpline.basis
+     
+     
+       HBSpline.basis_and_support
+     
+     
+       HBSpline.basis_derivative
+     
+     
+       HBSpline.basis_derivative_and_support
+     
+     
+       HBSpline.copy
+     
+     
+       HBSpline.derivative
+     
+     
+       HBSpline.edit_control_points
+     
+     
+       HBSpline.evaluate
+     
+     
+       HBSpline.from_bspline
+     
+     
+       HBSpline.from_hierarchy
+     
+     
+       HBSpline.is_admissible
+     
+     
+       HBSpline.jacobian
+     
+     
+       HBSpline.mapper
+     
+     
+       HBSpline.proximities
+     
+     
+       HBSpline.refine
+     
+     
+       HBSpline.sample
+     
+     
+       HBSpline.show
+     
+     
+       HBSpline.support
+     
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+   
+   

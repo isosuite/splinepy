@@ -1,0 +1,6 @@
+splinepy.multipatch.Multipatch.same\_parametric\_bounds
+=======================================================
+
+.. currentmodule:: splinepy.multipatch
+
+.. autoattribute:: Multipatch.same_parametric_bounds

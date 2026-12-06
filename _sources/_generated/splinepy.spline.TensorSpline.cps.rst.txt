@@ -1,0 +1,6 @@
+splinepy.spline.TensorSpline.cps
+================================
+
+.. currentmodule:: splinepy.spline
+
+.. autoproperty:: TensorSpline.cps

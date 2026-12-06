@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classsplinepy_1_1core_1_1MicrostructurePlan" kind="class" language="C++" prot="public">
+    <compoundname>splinepy::core::MicrostructurePlan</compoundname>
+    <includes refid="plan_8hpp" local="no">plan.hpp</includes>
+    <innerclass refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data" prot="public">splinepy::core::MicrostructurePlan::Data</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classsplinepy_1_1core_1_1MicrostructurePlan_1a9c9815e46d9fb423fefda52d19859e22" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; const <ref refid="structsplinepy_1_1core_1_1MicrostructurePlan_1_1Data" kindref="compound">Data</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;const Data&gt; data_</definition>
+        <argsstring></argsstring>
+        <name>data_</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::data_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="70" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1MicrostructurePlan_1a28bd1ef9e83bd584c56e428b49979aa0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>MicrostructurePlan</definition>
+        <argsstring>(const SplineView &amp;outer, Span&lt; const Span&lt; const double &gt; &gt; additional_knots, const Options &amp;options={})</argsstring>
+        <name>MicrostructurePlan</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::MicrostructurePlan</qualifiedname>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1SplineView" kindref="compound">SplineView</ref> &amp;</type>
+          <declname>outer</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const <ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt; &gt;</type>
+          <declname>additional_knots</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="40" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="205" bodyend="221"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1MicrostructurePlan_1ae106c7122bf906f6bcc6fe8b98c6c415" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacesplinepy_1_1core_1a281cfbbd5f3cb79acc4ac4c0fcd2ecc0" kindref="member">SplineBatchData</ref></type>
+        <definition>SplineBatchData Apply</definition>
+        <argsstring>(Span&lt; const double &gt; control_points, Span&lt; const double &gt; weights, const Options &amp;options={}) const</argsstring>
+        <name>Apply</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Apply</qualifiedname>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>control_points</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>weights</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>The cells for new row-major control points; weights if rational. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="45" column="19" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="231" bodyend="260"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1MicrostructurePlan_1a7abafdc3ebc4ccb5f70bc23223964cf1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespacesplinepy_1_1core_1a281cfbbd5f3cb79acc4ac4c0fcd2ecc0" kindref="member">SplineBatchData</ref></type>
+        <definition>SplineBatchData Compose</definition>
+        <argsstring>(SplineBatchView cells, Span&lt; const SplineData &gt; tiles, Span&lt; const std::size_t &gt; offsets, Span&lt; const double &gt; weights, const Options &amp;options={}, Buffer&lt; SplineBatchData &gt; *macro_fields=nullptr) const</argsstring>
+        <name>Compose</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Compose</qualifiedname>
+        <param>
+          <type><ref refid="namespacesplinepy_1_1core_1ad0f250a9da136445fccff605e63e4b27" kindref="member">SplineBatchView</ref></type>
+          <declname>cells</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const <ref refid="structsplinepy_1_1core_1_1SplineData" kindref="compound">SplineData</ref> &gt;</type>
+          <declname>tiles</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const std::size_t &gt;</type>
+          <declname>offsets</declname>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Span" kindref="compound">Span</ref>&lt; const double &gt;</type>
+          <declname>weights</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structsplinepy_1_1core_1_1Options" kindref="compound">Options</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; <ref refid="namespacesplinepy_1_1core_1a281cfbbd5f3cb79acc4ac4c0fcd2ecc0" kindref="member">SplineBatchData</ref> &gt; *</type>
+          <declname>macro_fields</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Compose cell i with the tiles in [offsets[i], offsets[i + 1]). Identical tiles share one composed basis, also with the previous call. Macro fields, with respect to the outer control points (weights of a rational outer), use default spline data entries for zeros. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="54" column="3" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="263" bodyend="458"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1MicrostructurePlan_1afbfcda42a3a6b3e548c5ad35d54dd8ed" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t NumReusedBases</definition>
+        <argsstring>() const</argsstring>
+        <name>NumReusedBases</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::NumReusedBases</qualifiedname>
+        <briefdescription>
+<para>Bases the last Compose took from the call before it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="62" column="15" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="460" bodyend="463"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1MicrostructurePlan_1af61b0ffc0537ded68ea65c765ebeacf5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int64_t</type>
+        <definition>int64_t NumControlPoints</definition>
+        <argsstring>() const</argsstring>
+        <name>NumControlPoints</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::NumControlPoints</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="64" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="223" bodyend="225"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1MicrostructurePlan_1ad31ec7717b97d6b8d2fa013b464b8c4d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t Dim</definition>
+        <argsstring>() const</argsstring>
+        <name>Dim</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::Dim</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="65" column="11" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="227" bodyend="227"/>
+      </memberdef>
+      <memberdef kind="function" id="classsplinepy_1_1core_1_1MicrostructurePlan_1ab12b7cdceeccd010d3bbe04eb8b5c85b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool IsRational</definition>
+        <argsstring>() const</argsstring>
+        <name>IsRational</name>
+        <qualifiedname>splinepy::core::MicrostructurePlan::IsRational</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="66" column="8" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.cpp" bodystart="229" bodyend="229"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The Bézier cells of a clamped B-spline or NURBS outer after knot insertion, as sparse rows of its control points, axis 0 fastest. Reused for new control points and weights of the same layout. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>MicrostructurePlan</label>
+        <link refid="classsplinepy_1_1core_1_1MicrostructurePlan"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" line="38" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/microstructure/plan.hpp" bodystart="38" bodyend="71"/>
+    <listofallmembers>
+      <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1ae106c7122bf906f6bcc6fe8b98c6c415" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan</scope><name>Apply</name></member>
+      <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1a7abafdc3ebc4ccb5f70bc23223964cf1" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan</scope><name>Compose</name></member>
+      <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1a9c9815e46d9fb423fefda52d19859e22" prot="private" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan</scope><name>data_</name></member>
+      <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1ad31ec7717b97d6b8d2fa013b464b8c4d" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan</scope><name>Dim</name></member>
+      <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1ab12b7cdceeccd010d3bbe04eb8b5c85b" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan</scope><name>IsRational</name></member>
+      <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1a28bd1ef9e83bd584c56e428b49979aa0" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan</scope><name>MicrostructurePlan</name></member>
+      <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1af61b0ffc0537ded68ea65c765ebeacf5" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan</scope><name>NumControlPoints</name></member>
+      <member refid="classsplinepy_1_1core_1_1MicrostructurePlan_1afbfcda42a3a6b3e548c5ad35d54dd8ed" prot="public" virt="non-virtual"><scope>splinepy::core::MicrostructurePlan</scope><name>NumReusedBases</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

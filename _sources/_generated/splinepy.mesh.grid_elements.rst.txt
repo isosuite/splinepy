@@ -1,0 +1,6 @@
+splinepy.mesh.grid\_elements
+============================
+
+.. currentmodule:: splinepy.mesh
+
+.. autofunction:: grid_elements

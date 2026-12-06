@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structsplinepy_1_1core_1_1SeamGroups" kind="struct" language="C++" prot="public">
+    <compoundname>splinepy::core::SeamGroups</compoundname>
+    <includes refid="orientations_8hpp" local="no">orientations.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SeamGroups_1ade63e1384219084f5c4084e71a6eee5e" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; <ref refid="namespacesplinepy_1_1core_1a42f5b6e95f9c7772f049ab959bc696bb" kindref="member">SeamPoint</ref> &gt;</type>
+        <definition>Buffer&lt;SeamPoint&gt; points</definition>
+        <argsstring></argsstring>
+        <name>points</name>
+        <qualifiedname>splinepy::core::SeamGroups::points</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/orientations.hpp" line="40" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/orientations.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structsplinepy_1_1core_1_1SeamGroups_1a5160822c57dcd82c7594a87144cc78fc" prot="public" static="no" mutable="no">
+        <type><ref refid="classsplinepy_1_1core_1_1Buffer" kindref="compound">Buffer</ref>&lt; std::size_t &gt;</type>
+        <definition>Buffer&lt;std::size_t&gt; offsets</definition>
+        <argsstring></argsstring>
+        <name>offsets</name>
+        <qualifiedname>splinepy::core::SeamGroups::offsets</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/orientations.hpp" line="41" column="10" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/orientations.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Groups of coincident control points: group g is points[offsets[g], offsets[g + 1]), in order of their first point, each group sorted. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>SeamGroups</label>
+        <link refid="structsplinepy_1_1core_1_1SeamGroups"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>+points</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>+offsets</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Buffer&lt; T &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+      </node>
+      <node id="2">
+        <label>Buffer&lt; SeamPoint &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; SeamPoint &gt;</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Buffer&lt; std::size_t &gt;</label>
+        <link refid="classsplinepy_1_1core_1_1Buffer"/>
+        <childnode refid="3" relation="template-instance">
+          <edgelabel>&lt; std::size_t &gt;</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/orientations.hpp" line="39" column="1" bodyfile="/home/runner/work/splinepy/splinepy/src/splinepy/core/multipatch/orientations.hpp" bodystart="39" bodyend="42"/>
+    <listofallmembers>
+      <member refid="structsplinepy_1_1core_1_1SeamGroups_1a5160822c57dcd82c7594a87144cc78fc" prot="public" virt="non-virtual"><scope>splinepy::core::SeamGroups</scope><name>offsets</name></member>
+      <member refid="structsplinepy_1_1core_1_1SeamGroups_1ade63e1384219084f5c4084e71a6eee5e" prot="public" virt="non-virtual"><scope>splinepy::core::SeamGroups</scope><name>points</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

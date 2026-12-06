@@ -1,0 +1,6 @@
+splinepy.hierarchy.HierarchySpline.copy
+=======================================
+
+.. currentmodule:: splinepy.hierarchy
+
+.. automethod:: HierarchySpline.copy

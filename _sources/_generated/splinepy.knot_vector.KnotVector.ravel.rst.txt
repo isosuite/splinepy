@@ -1,0 +1,6 @@
+splinepy.knot\_vector.KnotVector.ravel
+======================================
+
+.. currentmodule:: splinepy.knot_vector
+
+.. automethod:: KnotVector.ravel
