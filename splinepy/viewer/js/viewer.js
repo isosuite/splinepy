@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { TrackballControls } from "three/examples/jsm/controls/TrackballControls.js";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
@@ -296,7 +296,7 @@ async function renderGrid(el, scene) {
   const layout = new ResizeObserver(arrange);
   layout.observe(el);
   arrange();
-  const handles = [], cells = [], linked = [];
+  const handles = [], cells = [], linked = [], names = [];
   let syncing = false;
   const cameraOf = (h) => ({ position: h.camera.position.toArray(), target: h.controls.target.toArray(), up: h.camera.up.toArray() });
   const enlarge = (i) => {
@@ -312,12 +312,17 @@ async function renderGrid(el, scene) {
     cells.push(cell);
     linked.push(!!link);
   }
+  const dispose = () => {
+    layout.disconnect(); handles.forEach((h) => h.dispose()); cells.forEach((c) => c.remove());
+    el.style.display = el.style.gridAutoRows = el.style.gridTemplateColumns = el.style.background = "";
+  };
   for (const [i, panel] of scene.panels.entries()) {
     const cell = cells[i];
-    const h = await renderScene(cell, panel);
+    // a panel that fails to build takes the finished ones down with it
+    const h = await build(cell, panel).catch((e) => { dispose(); throw e; });
     const bar = document.createElement("div");
     bar.style.cssText = "position:absolute;left:0;right:0;top:0;height:22px;line-height:22px;text-align:center;font:600 12px/22px sans-serif;color:#333;background:#f3f3f3cc;border-bottom:1px solid #ddd;z-index:1;user-select:none";
-    bar.textContent = (titles && titles[i]) || "";
+    names.push(bar.appendChild(document.createTextNode(titles?.[i] || "")));
     bar.ondblclick = () => enlarge(i);
     const tool = (text, tip, onclick) => {
       const b = document.createElement("span");
@@ -341,7 +346,7 @@ async function renderGrid(el, scene) {
     paint();
     cell.appendChild(bar);
     handles.push(h);
-    h.controls.addEventListener("change", () => {
+    h.controls.addEventListener("move", () => {
       if (syncing || !linked[i]) return;
       syncing = true;
       const c = cameraOf(h);
@@ -352,16 +357,21 @@ async function renderGrid(el, scene) {
   return {
     handles,
     setCamera: (c) => handles.forEach((h) => h.setCamera(c)),
-    setScene: (s) => s.panels.forEach((p, i) => handles[i].setScene(p)),
+    // renderScene rebuilds the grid when the layout changes; this guard keeps
+    // a direct call from updating some panels and leaving others stale
+    setScene: (s) => {
+      if (layoutKey(s) !== layoutKey(scene)) throw new Error("setScene: the panel layout changed");
+      s.panels.forEach((p, i) => { names[i].nodeValue = s.options.titles?.[i] || ""; handles[i].setScene(p); });
+    },
     setUI: (on) => handles.forEach((h) => h.setUI(on)),
     draw: () => handles.forEach((h) => h.draw()),
     ready: () => Promise.all(handles.map((h) => h.ready())),
-    dispose: () => { layout.disconnect(); handles.forEach((h) => h.dispose()); },
+    dispose,
   };
 }
 
-export async function renderScene(el, scene) {
-  if (scene.panels) return renderGrid(el, scene);
+/// one scene of layers in el
+async function renderPanel(el, scene) {
   el.style.position = "relative";
   const W = () => el.clientWidth || 640, H = () => el.clientHeight || 480;
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -374,7 +384,10 @@ export async function renderScene(el, scene) {
   const headlight = new THREE.DirectionalLight(0xffffff, 2.2);
   three.add(ambient, headlight);
   const camera = new THREE.PerspectiveCamera(40, W() / H(), 0.01, 1000);
-  const controls = new OrbitControls(camera, renderer.domElement);
+  // free tumbling as in vedo (VTK trackball camera): no fixed up axis, no
+  // inertia, about 200 degrees per drag across the canvas, pan follows the cursor
+  const controls = new TrackballControls(camera, renderer.domElement);
+  Object.assign(controls, { staticMoving: true, rotateSpeed: 1.75, zoomSpeed: 2, panSpeed: 0.7, keys: [] });
 
   const tooltip = document.createElement("div");
   tooltip.style.cssText = "position:absolute;display:none;pointer-events:none;font:11px monospace;background:#222d;color:#fff;padding:3px 6px;border-radius:3px;white-space:pre";
@@ -408,8 +421,7 @@ export async function renderScene(el, scene) {
     if (c.target) controls.target.set(...c.target);
     if (c.up) camera.up.set(...c.up);
     if (c.fov) { camera.fov = c.fov; camera.updateProjectionMatrix(); }
-    controls.update();
-    draw();
+    moved();
   }
 
   let flat = false;
@@ -421,7 +433,7 @@ export async function renderScene(el, scene) {
     if (fit) controls.target.copy(center);
     camera.up.set(...up);
     camera.position.copy(controls.target).addScaledVector(d, -dist);
-    controls.update(); draw();
+    moved();
   }
   const AXES = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   function snapToAxis() {
@@ -444,7 +456,7 @@ export async function renderScene(el, scene) {
     const d = camera.position.clone().sub(controls.target).normalize();
     controls.target.copy(center);
     camera.position.copy(center).addScaledVector(d, fitDistance());
-    controls.update(); draw();
+    moved();
   }
   // hotkeys: 1/3/7 front/right/top (Ctrl: back/left/bottom), 0 iso, f fit, a snap
   function onKey(e) {
@@ -551,6 +563,7 @@ export async function renderScene(el, scene) {
 
   const v = new THREE.Vector3();
   function draw() {
+    if (!el.contains(renderer.domElement)) return;  // disposed; a texture may still finish loading
     headlight.position.copy(camera.position);
     for (const m of materials) m.resolution.set(W(), H());
     renderer.render(three, camera);
@@ -589,7 +602,16 @@ export async function renderScene(el, scene) {
   });
   renderer.domElement.addEventListener("pointerleave", () => { tooltip.style.display = "none"; });
 
-  controls.addEventListener("change", draw);
+  // The controls only record the mouse; update() moves the camera. Their own
+  // "change" event skips moves below a fixed distance, too coarse for small
+  // models, so "move" is what panels of a grid listen to.
+  function moved() { controls.update(); draw(); controls.dispatchEvent({ type: "move" }); }
+  // on el: runs after the canvas listeners of the controls
+  const onDrag = (e) => { if (e.buttons || e.type === "wheel") moved(); };
+  const onDown = () => controls.handleResize();  // where the canvas is on the page now
+  el.addEventListener("pointermove", onDrag);
+  el.addEventListener("wheel", onDrag);
+  el.addEventListener("pointerdown", onDown, true);
   const observer = new ResizeObserver(() => {
     renderer.setSize(W(), H());
     camera.aspect = W() / H(); camera.updateProjectionMatrix(); draw();
@@ -601,13 +623,65 @@ export async function renderScene(el, scene) {
     renderer, camera, controls, draw, setScene, setCamera, setUI,
     ready: () => Promise.all(pending),
     dispose: () => {
-      observer.disconnect(); clear();
-      renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
+      observer.disconnect(); clear(); el.removeEventListener("keydown", onKey);
+      el.removeEventListener("pointermove", onDrag); el.removeEventListener("wheel", onDrag);
+      el.removeEventListener("pointerdown", onDown, true);
+      controls.dispose();  // it also listens for keys on the window
+      renderer.dispose(); renderer.forceContextLoss();
+      renderer.domElement.remove(); tooltip.remove(); pngButton.remove();
     },
     toPNG: () => (draw(), renderer.domElement.toDataURL("image/png")),
   };
-  setScene(scene);
+  // a scene that cannot be drawn must not leave a WebGL context behind
+  try { setScene(scene); } catch (e) { api.dispose(); throw e; }
   return api;
+}
+
+const build = (el, scene) => (scene.panels ? renderGrid(el, scene) : renderPanel(el, scene));
+
+/// what setScene of a grid cannot change: panel count, nesting and grid
+/// options. Titles change in place, so the panels keep their cameras.
+function layoutKey(scene) {
+  if (!scene.panels) return "panel";
+  return JSON.stringify([{ ...scene.options, titles: null }, scene.panels.map(layoutKey)]);
+}
+
+/// Draws scene in el. The returned handle stays valid across setScene: a scene
+/// with the same layout updates the panels in place, another layout replaces
+/// them. Updates run one after another; after dispose they do nothing.
+export async function renderScene(el, scene) {
+  const handle = {};
+  let inner = null, layout = null, ui = true, disposed = false, queue = Promise.resolve();
+  // the handle shows the renderer's methods only while there is a renderer
+  const expose = (built) => {
+    for (const k of Object.keys(handle)) delete handle[k];
+    Object.assign(handle, built, { setScene, setUI, dispose });
+  };
+  // forget the renderer: layout === null sends the next update to mount, so
+  // a failed build or update is never left as the target
+  const drop = () => { inner?.dispose(); inner = layout = null; el.replaceChildren(); expose(); };
+  const mount = async (s) => {
+    drop();
+    const built = await build(el, s);
+    if (disposed) return built.dispose();
+    if (!ui) built.setUI(false);
+    inner = built; layout = layoutKey(s); expose(inner);
+  };
+  const apply = (s) => {
+    if (disposed) return;
+    if (layoutKey(s) !== layout) return mount(s);
+    // an update that fails half way leaves nothing behind, as a failed build
+    try { inner.setScene(s); } catch (e) { drop(); throw e; }
+  };
+  function setScene(s) {
+    const run = queue.then(() => apply(s));
+    queue = run.catch(() => {}); // one failed update does not block the next
+    return run;
+  }
+  const setUI = (on) => { ui = on; inner?.setUI(on); };
+  const dispose = () => { disposed = true; drop(); };
+  await mount(scene);
+  return handle;
 }
 
 globalThis.splinepyViewer = { renderScene };
@@ -616,7 +690,10 @@ globalThis.splinepyViewer = { renderScene };
 export default {
   async render({ model, el }) {
     el.style.height = `${model.get("height")}px`;
-    let handle = await renderScene(el, JSON.parse(model.get("scene_json")));
-    model.on("change:scene_json", () => handle.setScene(JSON.parse(model.get("scene_json"))));
+    const handle = await renderScene(el, JSON.parse(model.get("scene_json")));
+    const update = () => handle.setScene(JSON.parse(model.get("scene_json")));
+    model.on("change:scene_json", update);
+    // called when the view goes away, e.g. the cell runs again
+    return () => { model.off("change:scene_json", update); handle.dispose(); };
   },
 };
