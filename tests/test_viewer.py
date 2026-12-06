@@ -392,6 +392,77 @@ def test_headless_frames_of_other_scenes_and_cameras(tmp_path):
     assert len(set(images)) == 3
 
 
+@pytest.mark.usefixtures("chromium")
+def test_set_scene_changes_the_panel_count():
+    """a replacement with another panel count rebuilds the layout instead of
+    updating some panels and leaving stale ones"""
+    from splinepy.viewer import scene as _scene
+
+    s = _surface()
+    two = viewer.show(s, s, titles=["a", "b"])
+    three = viewer.show(s, s, s, titles=["x", "y", "z"]).scene
+    one = viewer.show(s).scene
+    count = "document.querySelectorAll('#v canvas').length"
+    titles = (
+        "[...document.querySelectorAll('#v div')]"
+        ".filter(d => d.style.zIndex === '1').map(d => d.firstChild.nodeValue)"
+    )
+    with two._page(480, 240, 1) as page:
+        assert page.evaluate(count) == 2
+        for scene, panels in ((three, 3), (one, 1), (three, 3), (three, 3)):
+            page.evaluate("s => viewer.setScene(JSON.parse(s))", _scene.to_json(scene))
+            page.evaluate("viewer.ready()")
+            assert page.evaluate(count) == panels
+        assert sorted(page.evaluate(titles)) == ["x", "y", "z"]
+        assert page.evaluate("typeof viewer.toPNG") == "undefined"
+        assert len(page.evaluate("viewer.handles")) == 3
+
+
+@pytest.mark.usefixtures("chromium")
+def test_viewer_handle_survives_rebuilds_and_dispose():
+    """hidden UI stays hidden in rebuilt panels, a failed rebuild leaves
+    nothing behind and the next update recovers, updates after dispose do
+    nothing"""
+    from splinepy.viewer import scene as _scene
+
+    s = _surface()
+    one = viewer.show(s)
+    two = _scene.to_json(viewer.show(s, s, titles=["a", "b"]).scene)
+    count = "document.querySelectorAll('#v canvas').length"
+    shown = (
+        "[...document.querySelectorAll('#v .spv-ui')]"
+        ".filter(e => e.style.display !== 'none').length"
+    )
+    broken = (
+        "s => viewer.setScene({options: {}, panels: [JSON.parse(s).panels[0], {}]})"
+        ".then(() => 'built', () => 'failed')"
+    )
+    with one._page(480, 240, 1) as page:
+        assert page.evaluate(shown) > 0
+        page.evaluate("viewer.setUI(false)")
+        page.evaluate("s => viewer.setScene(JSON.parse(s))", two)
+        assert page.evaluate(count) == 2
+        assert page.evaluate(shown) == 0
+        assert page.evaluate(broken, two) == "failed"
+        assert page.evaluate("Object.keys(viewer).sort()") == [
+            "dispose",
+            "setScene",
+            "setUI",
+        ]
+        assert page.evaluate("document.getElementById('v').children.length") == 0
+        page.evaluate("s => viewer.setScene(JSON.parse(s))", two)
+        assert page.evaluate(count) == 2
+        assert page.evaluate(shown) == 0
+        page.evaluate(
+            "s => { viewer.dispose(); return viewer.setScene(JSON.parse(s)); }", two
+        )
+        assert page.evaluate(count) == 0
+        assert page.evaluate("document.getElementById('v').children.length") == 0
+        failed = "splinepyViewer.renderScene(v, {}).then(() => 'built', () => 'failed')"
+        assert page.evaluate(failed) == "failed"
+        assert page.evaluate("document.getElementById('v').children.length") == 0
+
+
 def test_spline_show_returns_a_viewer():
     assert isinstance(_surface().show(control_points=False), viewer.Viewer)
 

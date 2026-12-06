@@ -312,9 +312,14 @@ async function renderGrid(el, scene) {
     cells.push(cell);
     linked.push(!!link);
   }
+  const dispose = () => {
+    layout.disconnect(); handles.forEach((h) => h.dispose()); cells.forEach((c) => c.remove());
+    el.style.display = el.style.gridAutoRows = el.style.gridTemplateColumns = el.style.background = "";
+  };
   for (const [i, panel] of scene.panels.entries()) {
     const cell = cells[i];
-    const h = await renderScene(cell, panel);
+    // a panel that fails to build takes the finished ones down with it
+    const h = await build(cell, panel).catch((e) => { dispose(); throw e; });
     const bar = document.createElement("div");
     bar.style.cssText = "position:absolute;left:0;right:0;top:0;height:22px;line-height:22px;text-align:center;font:600 12px/22px sans-serif;color:#333;background:#f3f3f3cc;border-bottom:1px solid #ddd;z-index:1;user-select:none";
     bar.textContent = (titles && titles[i]) || "";
@@ -352,16 +357,21 @@ async function renderGrid(el, scene) {
   return {
     handles,
     setCamera: (c) => handles.forEach((h) => h.setCamera(c)),
-    setScene: (s) => s.panels.forEach((p, i) => handles[i].setScene(p)),
+    // renderScene rebuilds the grid when the layout changes; this guard keeps
+    // a direct call from updating some panels and leaving others stale
+    setScene: (s) => {
+      if (layoutKey(s) !== layoutKey(scene)) throw new Error("setScene: the panel layout changed");
+      s.panels.forEach((p, i) => handles[i].setScene(p));
+    },
     setUI: (on) => handles.forEach((h) => h.setUI(on)),
     draw: () => handles.forEach((h) => h.draw()),
     ready: () => Promise.all(handles.map((h) => h.ready())),
-    dispose: () => { layout.disconnect(); handles.forEach((h) => h.dispose()); },
+    dispose,
   };
 }
 
-export async function renderScene(el, scene) {
-  if (scene.panels) return renderGrid(el, scene);
+/// one scene of layers in el
+async function renderPanel(el, scene) {
   el.style.position = "relative";
   const W = () => el.clientWidth || 640, H = () => el.clientHeight || 480;
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -601,13 +611,55 @@ export async function renderScene(el, scene) {
     renderer, camera, controls, draw, setScene, setCamera, setUI,
     ready: () => Promise.all(pending),
     dispose: () => {
-      observer.disconnect(); clear();
-      renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
+      observer.disconnect(); clear(); el.removeEventListener("keydown", onKey);
+      controls.dispose();  // before the canvas goes: it listens on the canvas' root
+      renderer.dispose(); renderer.forceContextLoss();
+      renderer.domElement.remove(); tooltip.remove(); pngButton.remove();
     },
     toPNG: () => (draw(), renderer.domElement.toDataURL("image/png")),
   };
-  setScene(scene);
+  // a scene that cannot be drawn must not leave a WebGL context behind
+  try { setScene(scene); } catch (e) { api.dispose(); throw e; }
   return api;
+}
+
+const build = (el, scene) => (scene.panels ? renderGrid(el, scene) : renderPanel(el, scene));
+
+/// what setScene of a grid cannot change: panel count, nesting and grid options
+function layoutKey(scene) {
+  return scene.panels ? JSON.stringify([scene.options, scene.panels.map(layoutKey)]) : "panel";
+}
+
+/// Draws scene in el. The returned handle stays valid across setScene: a scene
+/// with the same layout updates the panels in place, another layout replaces
+/// them. Updates run one after another; after dispose they do nothing.
+export async function renderScene(el, scene) {
+  const handle = {};
+  let inner = null, layout = null, ui = true, disposed = false, queue = Promise.resolve();
+  // the handle shows the renderer's methods only while there is a renderer
+  const expose = (built) => {
+    for (const k of Object.keys(handle)) delete handle[k];
+    Object.assign(handle, built, { setScene, setUI, dispose });
+  };
+  const mount = async (s) => {
+    // forget the old renderer before building: layout === null sends the next
+    // update here again, so a failed build is never left as the target
+    inner?.dispose(); inner = layout = null; el.replaceChildren(); expose();
+    const built = await build(el, s);
+    if (disposed) return built.dispose();
+    if (!ui) built.setUI(false);
+    inner = built; layout = layoutKey(s); expose(inner);
+  };
+  const apply = (s) => (disposed ? undefined : layoutKey(s) === layout ? inner.setScene(s) : mount(s));
+  function setScene(s) {
+    const run = queue.then(() => apply(s));
+    queue = run.catch(() => {}); // one failed update does not block the next
+    return run;
+  }
+  const setUI = (on) => { ui = on; inner?.setUI(on); };
+  const dispose = () => { disposed = true; inner?.dispose(); inner = layout = null; expose(); };
+  await mount(scene);
+  return handle;
 }
 
 globalThis.splinepyViewer = { renderScene };
@@ -616,7 +668,10 @@ globalThis.splinepyViewer = { renderScene };
 export default {
   async render({ model, el }) {
     el.style.height = `${model.get("height")}px`;
-    let handle = await renderScene(el, JSON.parse(model.get("scene_json")));
-    model.on("change:scene_json", () => handle.setScene(JSON.parse(model.get("scene_json"))));
+    const handle = await renderScene(el, JSON.parse(model.get("scene_json")));
+    const update = () => handle.setScene(JSON.parse(model.get("scene_json")));
+    model.on("change:scene_json", update);
+    // called when the view goes away, e.g. the cell runs again
+    return () => { model.off("change:scene_json", update); handle.dispose(); };
   },
 };

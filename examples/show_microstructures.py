@@ -351,6 +351,7 @@ microstructure = generator.create(
 splinepy.show(
     ["Parametrized Inverse Microstructure", inverse_microstructure],
     ["Parametrized Microstructure", microstructure],
+    ["Parametrized + Inverse Microstructure", microstructure, inverse_microstructure],
     control_points=False,
     knots=True,
     resolutions=5,
