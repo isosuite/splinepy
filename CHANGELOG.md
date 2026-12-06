@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Evaluation, derivatives and Jacobians of non-rational splines are 2-4x faster in the Linux wheels (about 15% on macOS): GCC turned the control point load into a `memcpy` call per control point. A degree 12 Bezier derivative takes 3 ms instead of 14 ms for 10,000 points.
 - The C++ core links the thread library itself, so standalone builds link on glibc older than 2.34.
+- `ViewerWidget.set_scene` and `render_frames` accept a scene with a different number of panels: the viewer rebuilds its layout instead of updating some panels and leaving others stale.
 
 ## [0.3.0] - 2026-12-02
 

@@ -23,7 +23,8 @@ npm run build      # -> ../static/viewer.bundle.js, commit it
 
 Deps are pinned exactly in `package.json` (esbuild bundles, three.js draws).
 To bump: `npm install --save-dev --save-exact three@X`, build, run
-`pytest tests/test_viewer.py`, look at a screenshot, commit all three files.
+`pytest tests/test_viewer.py` from the repository root, look at a screenshot,
+commit all three files.
 `npm audit` lists security alerts; esbuild ones matter only for `esbuild --serve`, which we never use.
 
 ## Scene contract
