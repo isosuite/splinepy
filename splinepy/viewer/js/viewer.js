@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { TrackballControls } from "three/examples/jsm/controls/TrackballControls.js";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
@@ -346,7 +346,7 @@ async function renderGrid(el, scene) {
     paint();
     cell.appendChild(bar);
     handles.push(h);
-    h.controls.addEventListener("change", () => {
+    h.controls.addEventListener("move", () => {
       if (syncing || !linked[i]) return;
       syncing = true;
       const c = cameraOf(h);
@@ -384,7 +384,10 @@ async function renderPanel(el, scene) {
   const headlight = new THREE.DirectionalLight(0xffffff, 2.2);
   three.add(ambient, headlight);
   const camera = new THREE.PerspectiveCamera(40, W() / H(), 0.01, 1000);
-  const controls = new OrbitControls(camera, renderer.domElement);
+  // free tumbling as in vedo (VTK trackball camera): no fixed up axis, no
+  // inertia, about 200 degrees per drag across the canvas, pan follows the cursor
+  const controls = new TrackballControls(camera, renderer.domElement);
+  Object.assign(controls, { staticMoving: true, rotateSpeed: 1.75, zoomSpeed: 2, panSpeed: 0.7, keys: [] });
 
   const tooltip = document.createElement("div");
   tooltip.style.cssText = "position:absolute;display:none;pointer-events:none;font:11px monospace;background:#222d;color:#fff;padding:3px 6px;border-radius:3px;white-space:pre";
@@ -418,8 +421,7 @@ async function renderPanel(el, scene) {
     if (c.target) controls.target.set(...c.target);
     if (c.up) camera.up.set(...c.up);
     if (c.fov) { camera.fov = c.fov; camera.updateProjectionMatrix(); }
-    controls.update();
-    draw();
+    moved();
   }
 
   let flat = false;
@@ -431,7 +433,7 @@ async function renderPanel(el, scene) {
     if (fit) controls.target.copy(center);
     camera.up.set(...up);
     camera.position.copy(controls.target).addScaledVector(d, -dist);
-    controls.update(); draw();
+    moved();
   }
   const AXES = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   function snapToAxis() {
@@ -454,7 +456,7 @@ async function renderPanel(el, scene) {
     const d = camera.position.clone().sub(controls.target).normalize();
     controls.target.copy(center);
     camera.position.copy(center).addScaledVector(d, fitDistance());
-    controls.update(); draw();
+    moved();
   }
   // hotkeys: 1/3/7 front/right/top (Ctrl: back/left/bottom), 0 iso, f fit, a snap
   function onKey(e) {
@@ -599,7 +601,16 @@ async function renderPanel(el, scene) {
   });
   renderer.domElement.addEventListener("pointerleave", () => { tooltip.style.display = "none"; });
 
-  controls.addEventListener("change", draw);
+  // The controls only record the mouse; update() moves the camera. Their own
+  // "change" event skips moves below a fixed distance, too coarse for small
+  // models, so "move" is what panels of a grid listen to.
+  function moved() { controls.update(); draw(); controls.dispatchEvent({ type: "move" }); }
+  // on el: runs after the canvas listeners of the controls
+  const onDrag = (e) => { if (e.buttons || e.type === "wheel") moved(); };
+  const onDown = () => controls.handleResize();  // where the canvas is on the page now
+  el.addEventListener("pointermove", onDrag);
+  el.addEventListener("wheel", onDrag);
+  el.addEventListener("pointerdown", onDown, true);
   const observer = new ResizeObserver(() => {
     renderer.setSize(W(), H());
     camera.aspect = W() / H(); camera.updateProjectionMatrix(); draw();
@@ -612,7 +623,9 @@ async function renderPanel(el, scene) {
     ready: () => Promise.all(pending),
     dispose: () => {
       observer.disconnect(); clear(); el.removeEventListener("keydown", onKey);
-      controls.dispose();  // before the canvas goes: it listens on the canvas' root
+      el.removeEventListener("pointermove", onDrag); el.removeEventListener("wheel", onDrag);
+      el.removeEventListener("pointerdown", onDown, true);
+      controls.dispose();  // it also listens for keys on the window
       renderer.dispose(); renderer.forceContextLoss();
       renderer.domElement.remove(); tooltip.remove(); pngButton.remove();
     },

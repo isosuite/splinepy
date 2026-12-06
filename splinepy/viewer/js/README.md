@@ -59,4 +59,4 @@ Python users can pick up the rest of `viewer.js` from these:
 - `async`/`await` work like asyncio; `Promise.all` is `gather`.
 - `Float32Array` is a typed 1D numpy array.
 - three.js: a scene holds meshes, each a geometry plus a material, shown
-  through a camera by a renderer. `OrbitControls` handles the mouse.
+  through a camera by a renderer. `TrackballControls` handles the mouse.
