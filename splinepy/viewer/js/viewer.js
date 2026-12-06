@@ -644,23 +644,29 @@ export async function renderScene(el, scene) {
     for (const k of Object.keys(handle)) delete handle[k];
     Object.assign(handle, built, { setScene, setUI, dispose });
   };
+  // forget the renderer: layout === null sends the next update to mount, so
+  // a failed build or update is never left as the target
+  const drop = () => { inner?.dispose(); inner = layout = null; el.replaceChildren(); expose(); };
   const mount = async (s) => {
-    // forget the old renderer before building: layout === null sends the next
-    // update here again, so a failed build is never left as the target
-    inner?.dispose(); inner = layout = null; el.replaceChildren(); expose();
+    drop();
     const built = await build(el, s);
     if (disposed) return built.dispose();
     if (!ui) built.setUI(false);
     inner = built; layout = layoutKey(s); expose(inner);
   };
-  const apply = (s) => (disposed ? undefined : layoutKey(s) === layout ? inner.setScene(s) : mount(s));
+  const apply = (s) => {
+    if (disposed) return;
+    if (layoutKey(s) !== layout) return mount(s);
+    // an update that fails half way leaves nothing behind, as a failed build
+    try { inner.setScene(s); } catch (e) { drop(); throw e; }
+  };
   function setScene(s) {
     const run = queue.then(() => apply(s));
     queue = run.catch(() => {}); // one failed update does not block the next
     return run;
   }
   const setUI = (on) => { ui = on; inner?.setUI(on); };
-  const dispose = () => { disposed = true; inner?.dispose(); inner = layout = null; expose(); };
+  const dispose = () => { disposed = true; drop(); };
   await mount(scene);
   return handle;
 }

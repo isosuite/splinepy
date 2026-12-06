@@ -442,6 +442,10 @@ def test_viewer_handle_survives_rebuilds_and_dispose():
         "s => viewer.setScene({options: {}, panels: [JSON.parse(s).panels[0], {}]})"
         ".then(() => 'built', () => 'failed')"
     )
+    broken_update = (
+        "s => { const sc = JSON.parse(s); sc.panels[1] = {};"
+        " return viewer.setScene(sc).then(() => 'built', () => 'failed'); }"
+    )
     with one._page(480, 240, 1) as page:
         assert page.evaluate(shown) > 0
         page.evaluate("viewer.setUI(false)")
@@ -449,20 +453,24 @@ def test_viewer_handle_survives_rebuilds_and_dispose():
         assert page.evaluate(count) == 2
         assert page.evaluate(shown) == 0
         # other titles: updated in place, the panels keep their cameras
+        position = "viewer.handles[0].camera.position.toArray()"
         page.evaluate("viewer.handles[0].setCamera({position: [7, 8, 9]})")
+        before = page.evaluate(position)
         page.evaluate("s => viewer.setScene(JSON.parse(s))", renamed)
         assert page.evaluate(titles) == ["c", "d"]
-        assert page.evaluate("viewer.handles[0].camera.position.toArray()") == [7, 8, 9]
-        assert page.evaluate(broken, two) == "failed"
-        assert page.evaluate("Object.keys(viewer).sort()") == [
-            "dispose",
-            "setScene",
-            "setUI",
-        ]
-        assert page.evaluate("document.getElementById('v').children.length") == 0
-        page.evaluate("s => viewer.setScene(JSON.parse(s))", two)
-        assert page.evaluate(count) == 2
-        assert page.evaluate(shown) == 0
+        assert page.evaluate(position) == before
+        # a panel fails in an update in place, then in a rebuild
+        for failing in (broken_update, broken):
+            assert page.evaluate(failing, two) == "failed"
+            assert page.evaluate("Object.keys(viewer).sort()") == [
+                "dispose",
+                "setScene",
+                "setUI",
+            ]
+            assert page.evaluate("document.getElementById('v').children.length") == 0
+            page.evaluate("s => viewer.setScene(JSON.parse(s))", two)
+            assert page.evaluate(count) == 2
+            assert page.evaluate(shown) == 0
         page.evaluate(
             "s => { viewer.dispose(); return viewer.setScene(JSON.parse(s)); }", two
         )
