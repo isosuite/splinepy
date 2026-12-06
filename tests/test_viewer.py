@@ -428,6 +428,11 @@ def test_viewer_handle_survives_rebuilds_and_dispose():
     s = _surface()
     one = viewer.show(s)
     two = _scene.to_json(viewer.show(s, s, titles=["a", "b"]).scene)
+    renamed = _scene.to_json(viewer.show(s, s, titles=["c", "d"]).scene)
+    titles = (
+        "[...document.querySelectorAll('#v div')]"
+        ".filter(d => d.style.zIndex === '1').map(d => d.firstChild.nodeValue)"
+    )
     count = "document.querySelectorAll('#v canvas').length"
     shown = (
         "[...document.querySelectorAll('#v .spv-ui')]"
@@ -443,6 +448,11 @@ def test_viewer_handle_survives_rebuilds_and_dispose():
         page.evaluate("s => viewer.setScene(JSON.parse(s))", two)
         assert page.evaluate(count) == 2
         assert page.evaluate(shown) == 0
+        # other titles: updated in place, the panels keep their cameras
+        page.evaluate("viewer.handles[0].setCamera({position: [7, 8, 9]})")
+        page.evaluate("s => viewer.setScene(JSON.parse(s))", renamed)
+        assert page.evaluate(titles) == ["c", "d"]
+        assert page.evaluate("viewer.handles[0].camera.position.toArray()") == [7, 8, 9]
         assert page.evaluate(broken, two) == "failed"
         assert page.evaluate("Object.keys(viewer).sort()") == [
             "dispose",

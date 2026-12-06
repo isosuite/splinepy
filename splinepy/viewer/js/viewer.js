@@ -296,7 +296,7 @@ async function renderGrid(el, scene) {
   const layout = new ResizeObserver(arrange);
   layout.observe(el);
   arrange();
-  const handles = [], cells = [], linked = [];
+  const handles = [], cells = [], linked = [], names = [];
   let syncing = false;
   const cameraOf = (h) => ({ position: h.camera.position.toArray(), target: h.controls.target.toArray(), up: h.camera.up.toArray() });
   const enlarge = (i) => {
@@ -322,7 +322,7 @@ async function renderGrid(el, scene) {
     const h = await build(cell, panel).catch((e) => { dispose(); throw e; });
     const bar = document.createElement("div");
     bar.style.cssText = "position:absolute;left:0;right:0;top:0;height:22px;line-height:22px;text-align:center;font:600 12px/22px sans-serif;color:#333;background:#f3f3f3cc;border-bottom:1px solid #ddd;z-index:1;user-select:none";
-    bar.textContent = (titles && titles[i]) || "";
+    names.push(bar.appendChild(document.createTextNode(titles?.[i] || "")));
     bar.ondblclick = () => enlarge(i);
     const tool = (text, tip, onclick) => {
       const b = document.createElement("span");
@@ -361,7 +361,7 @@ async function renderGrid(el, scene) {
     // a direct call from updating some panels and leaving others stale
     setScene: (s) => {
       if (layoutKey(s) !== layoutKey(scene)) throw new Error("setScene: the panel layout changed");
-      s.panels.forEach((p, i) => handles[i].setScene(p));
+      s.panels.forEach((p, i) => { names[i].nodeValue = s.options.titles?.[i] || ""; handles[i].setScene(p); });
     },
     setUI: (on) => handles.forEach((h) => h.setUI(on)),
     draw: () => handles.forEach((h) => h.draw()),
@@ -561,6 +561,7 @@ async function renderPanel(el, scene) {
 
   const v = new THREE.Vector3();
   function draw() {
+    if (!el.contains(renderer.domElement)) return;  // disposed; a texture may still finish loading
     headlight.position.copy(camera.position);
     for (const m of materials) m.resolution.set(W(), H());
     renderer.render(three, camera);
@@ -625,9 +626,11 @@ async function renderPanel(el, scene) {
 
 const build = (el, scene) => (scene.panels ? renderGrid(el, scene) : renderPanel(el, scene));
 
-/// what setScene of a grid cannot change: panel count, nesting and grid options
+/// what setScene of a grid cannot change: panel count, nesting and grid
+/// options. Titles change in place, so the panels keep their cameras.
 function layoutKey(scene) {
-  return scene.panels ? JSON.stringify([scene.options, scene.panels.map(layoutKey)]) : "panel";
+  if (!scene.panels) return "panel";
+  return JSON.stringify([{ ...scene.options, titles: null }, scene.panels.map(layoutKey)]);
 }
 
 /// Draws scene in el. The returned handle stays valid across setScene: a scene
